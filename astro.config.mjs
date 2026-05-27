@@ -1,0 +1,110 @@
+// @ts-check
+import { defineConfig } from 'astro/config';
+import mdx from '@astrojs/mdx';
+import sitemap from '@astrojs/sitemap';
+import react from '@astrojs/react';
+import tailwindcss from '@tailwindcss/vite';
+import { readFileSync, existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import tinaDirective from './astro-tina-directive/register';
+
+// ─────────────────────────────────────────────────────────────
+// tinaAdminDevFix
+//
+// One dev-only Vite middleware that does TWO things:
+//
+// 1) Redirects `/admin` and `/admin/` to `/admin/index.html`.
+//    Astro/Vite doesn't auto-resolve directory indexes for files
+//    served out of `public/`, so without this, `/admin` returns 404.
+//
+// 2) Patches a bug in `@tinacms/cli@2.3.1` (and at least 3.8.x):
+//    - Tina's dev server (port 4001) sets its Vite `base` to
+//      `/<outputFolder>/` — i.e. `/admin/` for our config.
+//    - BUT the admin-stub HTML it writes to `public/admin/index.html`
+//      references asset URLs WITHOUT that prefix:
+//        http://localhost:4001/src/main.tsx
+//        http://localhost:4001/@vite/client
+//        http://localhost:4001/@react-refresh
+//    - Result: the stub's <script> tags fire `onerror`, the fallback
+//      "Failed loading TinaCMS assets" page renders, admin never boots.
+//
+//    The fix below intercepts requests for `/admin/index.html`, reads
+//    the stub from disk, and rewrites those URLs to include the
+//    `/admin/` prefix (e.g. `http://localhost:4001/admin/src/main.tsx`).
+//    The on-disk file is untouched — Tina regenerates it each `tdev`
+//    session, and we re-patch on each request.
+//
+// In production builds, neither concern exists: `tinacms build`
+// outputs a real bundled SPA (no Vite stub), and static hosts
+// (Vercel/Netlify/etc.) resolve directory indexes natively.
+// ─────────────────────────────────────────────────────────────
+function tinaAdminDevFix() {
+  return {
+    name: 'tina-admin-dev-fix',
+    apply: 'serve',
+    configureServer(server) {
+      // Registering with `use` here runs BEFORE Vite's internal
+      // static-file middleware — important so we get a chance to
+      // intercept `/admin/index.html` before Vite serves it raw.
+      server.middlewares.use((req, res, next) => {
+        const reqPath = (req.url || '').split('?')[0];
+
+        // (1) /admin → /admin/index.html
+        if (reqPath === '/admin' || reqPath === '/admin/') {
+          res.statusCode = 302;
+          res.setHeader('Location', '/admin/index.html');
+          res.end();
+          return;
+        }
+
+        // (2) Serve a patched version of the Tina admin stub HTML.
+        if (reqPath === '/admin/index.html') {
+          const filePath = resolve('./public/admin/index.html');
+          if (existsSync(filePath)) {
+            let html = readFileSync(filePath, 'utf-8');
+            // Add the missing `/admin/` segment to any localhost asset
+            // URL that doesn't already have it. Negative lookahead
+            // ensures we never double-prefix.
+            html = html.replace(
+              /(http:\/\/localhost:\d+)\/(?!admin\/)/g,
+              '$1/admin/',
+            );
+            res.statusCode = 200;
+            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            res.end(html);
+            return;
+          }
+        }
+
+        next();
+      });
+    },
+  };
+}
+
+// https://astro.build/config
+export default defineConfig({
+  site: process.env.SITE_URL || `https://${process.env.VERCEL_URL || 'www.allsafeit.com'}`,
+  integrations: [mdx(), sitemap(), react(), tinaDirective()],
+  vite: {
+    plugins: [
+      tailwindcss(),
+      tinaAdminDevFix(), // ← /admin redirect + Tina stub URL patch (dev only)
+    ],
+    build: {
+      rollupOptions: {
+        onwarn(warning, warn) {
+          // Suppress noisy TinaCMS generated-file warning during build.
+          // Tracking issue: https://github.com/tinacms/tinacms/issues/6386
+          if (
+            warning.code === 'UNUSED_EXTERNAL_IMPORT' &&
+            warning.exporter === 'tinacms/dist/client'
+          ) {
+            return;
+          }
+          warn(warning);
+        },
+      },
+    },
+  },
+});

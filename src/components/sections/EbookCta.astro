@@ -1,0 +1,134 @@
+---
+/**
+ * EbookCta — single-email-capture banner for ebook lead-magnet flows.
+ *
+ * Refactored to accept props. Defaults preserve the original homepage
+ * usage (the generic AllSafe IT support ebook), so existing pages
+ * continue to render unchanged.
+ *
+ * Pass custom values to reuse this on per-ebook landing pages —
+ * `/co-managed-it-for-small-businesses-ebook` and
+ * `/it-services-for-manufacturing-los-angeles` do exactly that.
+ */
+
+interface Props {
+  heading?: string;
+  /** Plain text body. */
+  body?: string;
+  /** Form `action` URL — the download page that fulfills the request. */
+  formAction?: string;
+  /** Cover image shown on the right side of the CTA banner. */
+  coverImage?: string;
+  coverImageAlt?: string;
+  /** Submit button label. */
+  submitText?: string;
+  /** Optional DOM id for deep-linking to the form. */
+  formId?: string;
+}
+
+const {
+  heading = 'Everything to know about AllSafe IT support in California',
+  body =
+    'This e-book contains everything you need to know about our local IT support across Southern California. Get your free copy now and gain a sneak peek into our world of IT bliss.',
+  formAction = '/lead-magnet-download',
+  coverImage = '/images/book.avif',
+  coverImageAlt = 'E-book PDF about local IT support California',
+  submitText = 'Download Ebook',
+  formId = 'email-book-download-form',
+} = Astro.props;
+---
+
+<section class="section margin-top-small">
+  <section class="quote-below-title">
+    <div class="container">
+      <div class="large-quote-box book">
+        <div class="large-quote-box-text">
+          <div class="section-content">
+            <div class="content">
+              <h2 class="h4 color__white-shade1">{heading}</h2>
+              <p class="lead-text color__white-shade1">{body}</p>
+            </div>
+            <form
+              id={formId}
+              name="email-form"
+              method="get"
+              action={formAction}
+              class="form book"
+            >
+              <input
+                class="form-input whiteversion"
+                maxlength="256"
+                name="Email"
+                placeholder="Email Address"
+                type="email"
+                required
+              />
+              <input
+                class="hidden-form-input"
+                maxlength="256"
+                name="source_url"
+                type="text"
+                id={`${formId}-source_url`}
+                tabindex="-1"
+                aria-hidden="true"
+              />
+              <input
+                type="submit"
+                class="button form-button"
+                value={submitText}
+              />
+            </form>
+            <div class="form-success" role="alert" hidden>
+              <div>Thank you! Your submission has been received!</div>
+            </div>
+            <div class="form-error" role="alert" hidden>
+              <div>Oops! Something went wrong while submitting the form.</div>
+            </div>
+          </div>
+        </div>
+        <div class="quote-author">
+          <img
+            src={coverImage}
+            loading="lazy"
+            alt={coverImageAlt}
+            width="200"
+            height="260"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</section>
+
+<style>
+  .form.book {
+    flex-direction: row;
+    width: auto;
+    gap: 12px;
+  }
+
+  .form-input.whiteversion {
+    border-color: var(--color-light-1);
+    color: var(--color-light-2);
+  }
+
+  .form-input.whiteversion::placeholder {
+    color: var(--color-light-1);
+  }
+
+  .quote-author {
+    gap: 24px;
+    border-left: 1px dotted var(--color-dark-faded);
+    justify-content: center;
+    align-items: center;
+    padding-left: 48px;
+    padding-right: 48px;
+    display: flex;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 767px) {
+    .form.book    { flex-direction: column; }
+    .quote-author { border-left: none; padding-left: 0; padding-right: 0; }
+  }
+</style>

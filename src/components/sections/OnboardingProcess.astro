@@ -1,0 +1,88 @@
+---
+interface Phase {
+  number: number;
+  title: string;
+  body: string;
+}
+
+interface Props {
+  heading: string;
+  phases: Phase[];
+  image: string;
+  imageAlt: string;
+  /**
+   * Label rendered before the step number — defaults to "Phase" (the
+   * original onboarding-flow copy). Pass "Step" for generic step-based
+   * processes (e.g. referral programs), or "" to render the number alone.
+   */
+  stepLabel?: string;
+}
+
+const { heading, phases, image, imageAlt, stepLabel = 'Phase' } = Astro.props;
+---
+
+<section class="section">
+  <div class="container">
+    <div class="section-content">
+      <div class="grid">
+        <div class="justify-vertical">
+          <div class="content">
+            <h2 class="h3" set:html={heading}></h2>
+          </div>
+          <div class="phase-wrapper">
+            {phases.map(phase => (
+              <article class="phase-card">
+                <p class="h5 phase-title">
+                  <span class="phase-number">
+                    {stepLabel ? `${stepLabel} ${phase.number}:` : `${phase.number}.`}
+                  </span> {phase.title}
+                </p>
+                <p class="body-text">{phase.body}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+        <div class="square-image-wrap sticky">
+          <img
+            src={image}
+            alt={imageAlt}
+            class="square-parallax-image"
+            width="600"
+            height="600"
+            loading="lazy"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .phase-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .phase-card {
+    background-color: var(--color-light-1);
+    border-left: 3px solid var(--color-accent);
+    border-radius: var(--radius-default);
+    padding: 1.5rem 1.75rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  .phase-title {
+    margin: 0;
+    color: var(--color-brand-dark);
+    font-weight: 600;
+  }
+
+  .phase-number {
+    color: var(--color-accent);
+    font-weight: 600;
+  }
+</style>

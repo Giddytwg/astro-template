@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import HeroServiceDetail from '../../../components/sections/HeroServiceDetail.astro';
+import ServiceDetailIntro from '../../../components/sections/ServiceDetailIntro.astro';
+import ArticleWithSidebar from '../../../components/sections/ArticleWithSidebar.astro';
+import ContactSidebar from '../../../components/sections/ContactSidebar.astro';
+import FaqSection from '../../../components/sections/FaqSection.astro';
+import ContactSection from '../../../components/sections/ContactSection.astro';
+
+const VALID_CATEGORIES = [
+  'managed-it',
+  'cybersecurity',
+  'it-consulting',
+  'it-infrastructure-and-cloud',
+] as const;
+
+export async function getStaticPaths() {
+  const entries = await getCollection('services');
+  return entries.map((entry) => {
+    // entry.id is e.g. "managed-it/help-desk" — split into category/slug.
+    const parts = entry.id.split('/');
+    const category = parts[0];
+    const slug = parts.slice(1).join('/');
+    return {
+      params: { category, slug },
+      props: { entry, category },
+    };
+  });
+}
+
+const { entry, category } = Astro.props as {
+  entry: Awaited<ReturnType<typeof getCollection<'services'>>>[number];
+  category: string;
+};
+
+if (!VALID_CATEGORIES.includes(category as (typeof VALID_CATEGORIES)[number])) {
+  throw new Error(
+    `Unknown service category "${category}". Expected one of: ${VALID_CATEGORIES.join(', ')}`
+  );
+}
+
+const { Content } = await render(entry);
+
+const {
+  title,
+  lead,
+  featuredImage,
+  featuredImageAlt,
+  topIntro,
+  faqs,
+  metaTitle,
+  metaDescription,
+  ctaBody,
+} = entry.data;
+
+const pageTitle = metaTitle ?? `${title} | AllSafe IT`;
+const pageDescription =
+  metaDescription ??
+  `${title} — ${lead.slice(0, 140)}`;
+
+const canonical = `https://www.allsafeit.com/services/${category}/${entry.id.split('/').slice(1).join('/')}`;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
+    {
+      '@type': 'ListItem',
+      position: 2,
+      name:
+        category === 'managed-it'
+          ? 'Managed IT Services'
+          : category === 'cybersecurity'
+            ? 'Cybersecurity Services'
+            : category === 'it-consulting'
+              ? 'IT Consulting Services'
+              : 'IT Infrastructure & Cloud',
+      item: `https://www.allsafeit.com/services/${category}`,
+    },
+    { '@type': 'ListItem', position: 3, name: title, item: canonical },
+  ],
+};
+
+const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
+---
+
+<Base
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  schema={[breadcrumbSchema]}
+>
+  <HeroServiceDetail
+    badge="[IT Services]"
+    heading={title}
+    lead={lead}
+    image={featuredImage}
+    imageAlt={featuredImageAlt}
+  />
+
+  <ServiceDetailIntro
+    category={category}
+    title={title}
+    topIntro={topIntro}
+  />
+
+  <ArticleWithSidebar>
+    <Content />
+    <ContactSidebar slot="sidebar" />
+  </ArticleWithSidebar>
+
+  <FaqSection faqs={faqs} heading="Frequently Asked Questions" />
+
+  <ContactSection
+    heading="Ready to transform your IT? Contact us today!"
+    body={ctaBody ?? DEFAULT_CTA_BODY}
+  />
+</Base>

@@ -1,0 +1,76 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HeroIndustry from '../../components/sections/HeroIndustry.astro';
+import ArticleWithSidebar from '../../components/sections/ArticleWithSidebar.astro';
+import ContactSidebar from '../../components/sections/ContactSidebar.astro';
+import ContactSection from '../../components/sections/ContactSection.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('industries');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props as {
+  entry: Awaited<ReturnType<typeof getCollection<'industries'>>>[number];
+};
+
+const { Content } = await render(entry);
+
+const {
+  title,
+  lead,
+  featuredImage,
+  featuredImageAlt,
+  portraitImage,
+  portraitImageAlt,
+  metaTitle,
+  metaDescription,
+  ctaBody,
+} = entry.data;
+
+const pageTitle = metaTitle ?? `${title} IT Services | AllSafe IT`;
+const pageDescription = metaDescription ?? `${title} — ${lead.slice(0, 140)}`;
+const canonical = `https://www.allsafeit.com/industries/${entry.id}`;
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
+    { '@type': 'ListItem', position: 2, name: 'Industries', item: 'https://www.allsafeit.com/industries' },
+    { '@type': 'ListItem', position: 3, name: title, item: canonical },
+  ],
+};
+
+const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
+---
+
+<Base
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  schema={[breadcrumbSchema]}
+>
+  <HeroIndustry
+    title={title}
+    lead={lead}
+    featuredImage={featuredImage}
+    featuredImageAlt={featuredImageAlt}
+    portraitImage={portraitImage}
+    portraitImageAlt={portraitImageAlt}
+  />
+
+  <ArticleWithSidebar>
+    <Content />
+    <ContactSidebar slot="sidebar" />
+  </ArticleWithSidebar>
+
+  <ContactSection
+    heading="Ready to transform your IT? Contact us today!"
+    body={ctaBody ?? DEFAULT_CTA_BODY}
+  />
+</Base>

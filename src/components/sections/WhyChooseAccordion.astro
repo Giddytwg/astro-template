@@ -1,0 +1,121 @@
+---
+import Icon from '../primitives/Icon.astro';
+
+interface Item {
+  label: string;
+  body: string;
+  /** Optional inline SVG markup for the item icon. Falls back to a green check. */
+  icon?: string;
+  /** Optional extra class on widget__embed-icons wrapper. */
+  iconClass?: string;
+}
+
+interface Props {
+  heading: string;
+  intro: string;
+  items: Item[];
+  image: string;
+  imageAlt: string;
+  /** Cybersecurity "Additional services" places image on the left, accordion on the right. */
+  imageLeft?: boolean;
+  /** Default 'gradient'. IT-consulting "process works" section uses no background. */
+  bg?: 'gradient' | 'plain';
+}
+
+const { heading, intro, items, image, imageAlt, imageLeft = false, bg = 'gradient' } = Astro.props;
+const bgClass = bg === 'gradient' ? ' bg-gradient' : '';
+---
+
+<div class={`section${bgClass}`}>
+  <div class="container">
+    <div class="section-content">
+      <div class={`grid${imageLeft ? ' image-left' : ''}`}>
+        {imageLeft && (
+          <div class="square-image-wrap sticky">
+            <img
+              src={image}
+              alt={imageAlt}
+              class="square-parallax-image"
+              width="500"
+              height="500"
+              loading="lazy"
+            />
+          </div>
+        )}
+
+        <div class="justify-vertical">
+          <div class="content">
+            <h2 class="h3">{heading}</h2>
+            <p class="lead-text" set:html={intro}></p>
+          </div>
+          <div>
+            <div class="accordion">
+              {items.map(item => (
+                <div class="accordion-item no-anime">
+                  <div class="acc-title">
+                    <div class="accordion-icon-title">
+                      {item.icon ? (
+                        <div class="boxed-icon lightbackground">
+                          <div class={`widget__embed-icons${item.iconClass ? ' ' + item.iconClass : ''}`} set:html={item.icon} />
+                        </div>
+                      ) : (
+                        <Icon name="check-circle" class="widget__embed-icons green-icon" />
+                      )}
+                      <div class="accordion-title no_padding">{item.label}</div>
+                    </div>
+                  </div>
+                  <div class="accordion-content-wrap">
+                    <div class="accordion-content">
+                      <p class="accordion-text">{item.body}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {!imageLeft && (
+          <div class="square-image-wrap sticky">
+            <img
+              src={image}
+              alt={imageAlt}
+              class="square-parallax-image"
+              width="500"
+              height="500"
+              loading="lazy"
+            />
+          </div>
+        )}
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .acc-title {
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px;
+    font-weight: 500;
+    display: flex;
+  }
+
+  .accordion-icon-title {
+    gap: 0.6rem;
+    justify-content: flex-start;
+    align-items: center;
+    display: flex;
+  }
+
+  .accordion-title.no_padding {
+    color: var(--color-brand-dark);
+    padding: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+  }
+
+  @media (max-width: 767px) {
+    .accordion-title.no_padding { font-size: 1.1rem; }
+  }
+</style>

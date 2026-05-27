@@ -1,0 +1,32 @@
+---
+// Unsubscribe confirmation page.
+// Shown after a recipient clicks the unsubscribe link in an AllSafe email.
+//
+// Webflow parity: matches /unsubscribed on the live site exactly —
+//   heading "We're sorry to see you go!"
+//   body "We have removed your email address from our list."
+//   "Back to Home" CTA links to /contact-us (preserving the original
+//   Webflow behavior — counterintuitively the live site routes here,
+//   probably so churned subscribers see a re-engagement path).
+//
+// Indexing: noindex — this is a transactional landing, not a marketing page.
+
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+---
+
+<Base
+  title="Unsubscribed | AllSafe IT"
+  description="You've successfully unsubscribed from AllSafe IT communications. We're sorry to see you go and hope to reconnect in the future."
+  noindex={true}
+>
+  <section class="section padding-small">
+    <div class="container">
+      <div class="centered-title">
+        <h1 class="h2">We're sorry to see you go!</h1>
+        <p class="lead-text">We have removed your email address from our list.</p>
+        <Button href="/contact-us">Back to Home</Button>
+      </div>
+    </div>
+  </section>
+</Base>

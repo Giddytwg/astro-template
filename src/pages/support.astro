@@ -1,0 +1,234 @@
+---
+import Base from '../layouts/Base.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
+      { '@type': 'ListItem', position: 2, name: 'Remote Support', item: 'https://www.allsafeit.com/support' },
+    ],
+  },
+];
+
+const helpfulLinks = [
+  {
+    title: 'AllSafe App — Windows',
+    description: 'Download the AllSafe remote support app for Windows.',
+    href: 'https://forms.allsafeit.com/wp-content/downloads/AllSafeApp-v4-6-0-0.zip',
+    label: 'Download ZIP',
+  },
+  {
+    title: 'AllSafe App — MacOS',
+    description: 'Download the AllSafe remote support app for macOS.',
+    href: 'https://forms.allsafeit.com/wp-content/uploads/2024/05/AllSafeAppMac_v6.zip',
+    label: 'Download ZIP',
+  },
+  {
+    title: 'SOS Instant Remote Support',
+    description: 'One-click remote session for urgent support.',
+    href: 'https://sos.allsafeit.com/',
+    label: 'Go to SOS Support',
+  },
+  {
+    title: 'New Clients Welcome Page',
+    description: 'Onboarding resources and setup guides for new clients.',
+    href: '/new-client-page',
+    label: 'Go to Welcome Page',
+  },
+];
+---
+
+<Base
+  title="Remote Support | AllSafe IT App, Billing Portal & Resources"
+  description="Access AllSafe IT remote support tools, the billing portal, app downloads, and SOS instant remote support. Everything you need to get help fast."
+  canonical="https://www.allsafeit.com/support"
+  schema={schema}
+>
+  <div aria-hidden="true" style="height: var(--navbar-height)"></div>
+
+  <!-- Hero -->
+  <section class="section bg-gradient support-hero">
+    <div class="container">
+      <div class="support-hero-inner">
+        <nav class="breadcrumb" aria-label="Breadcrumb">
+          <a href="/" class="breadcrumb-link">Home</a>
+          <span class="breadcrumb-sep" aria-hidden="true">/</span>
+          <span class="breadcrumb-current">Remote Support</span>
+        </nav>
+        <p class="badge-tag">[Remote support]</p>
+        <h1 class="h2 color__white-shade1">AllSafe IT Remote Support: App, Billing Portal &amp; Resources</h1>
+      </div>
+    </div>
+  </section>
+
+  <!-- Portal tabs -->
+  <section class="section">
+    <div class="container">
+      <div class="portal-grid">
+        <a href="https://app.allsafeit.com" target="_blank" rel="noopener noreferrer" class="portal-card">
+          <div class="portal-card-inner">
+            <h2 class="h4">AllSafe App</h2>
+            <p class="lead-text">Enjoy seamless access to your services, resources, and support here.</p>
+            <span class="portal-cta">Visit the AllSafe App &rarr;</span>
+          </div>
+        </a>
+        <a href="https://pay.allsafeit.com/" target="_blank" rel="noopener noreferrer" class="portal-card">
+          <div class="portal-card-inner">
+            <h2 class="h4">Billing Portal</h2>
+            <p class="lead-text">View your invoices and manage your billing preferences here.</p>
+            <span class="portal-cta">Visit Billing Portal &rarr;</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Helpful links -->
+  <section class="section bg-gradient">
+    <div class="container">
+      <div class="section-content">
+        <div class="content_grid">
+          <div class="title">
+            <h2 class="h3 color__white-shade1">Helpful links</h2>
+          </div>
+        </div>
+        <div class="links-grid">
+          {helpfulLinks.map(link => (
+            <a href={link.href} class="link-card" target={link.href.startsWith('http') ? '_blank' : undefined} rel={link.href.startsWith('http') ? 'noopener noreferrer' : undefined}>
+              <h3 class="h5">{link.title}</h3>
+              <p class="body-text">{link.description}</p>
+              <span class="link-cta">{link.label} &rarr;</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</Base>
+
+<style>
+  .support-hero {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+
+  .support-hero-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    max-width: var(--container-8col);
+    margin: 0 auto;
+    text-align: center;
+    align-items: center;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: var(--text-sm, 0.875rem);
+  }
+
+  .breadcrumb-link {
+    color: var(--color-text-light);
+    opacity: 0.7;
+    text-decoration: none;
+  }
+
+  .breadcrumb-link:hover { opacity: 1; }
+
+  .breadcrumb-sep,
+  .breadcrumb-current {
+    color: var(--color-text-light);
+    opacity: 0.7;
+  }
+
+  .badge-tag {
+    font-size: var(--text-badge);
+    font-weight: 600;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .portal-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .portal-card {
+    display: block;
+    text-decoration: none;
+    border-radius: var(--radius-default);
+    background: var(--color-brand-dark);
+    color: var(--color-text-light);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    min-height: 220px;
+  }
+
+  .portal-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 25, 68, 0.2);
+  }
+
+  .portal-card-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 2.5rem;
+    height: 100%;
+  }
+
+  .portal-card .h4 { color: var(--color-text-light); }
+  .portal-card .lead-text { color: var(--color-text-light); opacity: 0.8; }
+
+  .portal-cta {
+    font-size: var(--text-lead);
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-top: auto;
+  }
+
+  .links-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: var(--spacing-section-sm);
+  }
+
+  .link-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1.75rem;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: var(--radius-default);
+    text-decoration: none;
+    transition: background 0.2s ease;
+  }
+
+  .link-card:hover { background: rgba(255, 255, 255, 0.14); }
+
+  .link-card .h5 { color: var(--color-text-light); }
+  .link-card .body-text { color: var(--color-text-light); opacity: 0.75; }
+
+  .link-cta {
+    font-size: var(--text-lead);
+    font-weight: 600;
+    color: var(--color-accent);
+    margin-top: auto;
+  }
+
+  @media (max-width: 767px) {
+    .portal-grid { grid-template-columns: 1fr; }
+    .links-grid { grid-template-columns: 1fr; }
+  }
+</style>

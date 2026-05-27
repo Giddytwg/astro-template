@@ -1,0 +1,58 @@
+---
+/**
+ * Section under the hero on a service-detail page.
+ * Background: bg-gradient (matches Webflow `section padding-top-small bg-gradient`).
+ *
+ * Layout per Webflow source:
+ *   - Breadcrumb is rendered INSIDE the section but OUTSIDE the container
+ *     (it sits flush above the centered content).
+ *   - Container then holds `.section-content.horizontal` with:
+ *       - `.title` block: `[summary]` badge + H2 templated from category/title
+ *       - `.article.topintro` richtext (HTML allowed via set:html)
+ */
+import Breadcrumb from '../Breadcrumb.astro';
+
+const CATEGORY_LABELS: Record<string, string> = {
+  'managed-it': 'Managed IT',
+  cybersecurity: 'Cybersecurity',
+  'it-consulting': 'IT Consulting',
+  'it-infrastructure-and-cloud': 'IT Infrastructure & Cloud',
+};
+
+interface Props {
+  category: string;
+  title: string;
+  topIntro: string;
+}
+
+const { category, title, topIntro } = Astro.props;
+
+const categoryLabel = CATEGORY_LABELS[category] ?? category;
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: categoryLabel, href: `/services/${category}` },
+  { label: title },
+];
+---
+
+<section class="section padding-top-small bg-gradient">
+  <div class="container detail-breadcrumb-container">
+    <Breadcrumb crumbs={crumbs} />
+  </div>
+
+  <div class="container">
+    <div class="section-content horizontal">
+      <div class="title">
+        <div class="badge-text">[summary]</div>
+        <h2 class="h3">Overview of AllSafe IT's {title} solutions</h2>
+      </div>
+      <div class="article topintro article-richtext" set:html={topIntro}></div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .detail-breadcrumb-container {
+    margin-bottom: 0.5rem;
+  }
+</style>

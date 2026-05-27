@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroService from '../components/sections/HeroService.astro';
+import SplitContent from '../components/sections/SplitContent.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
+      { '@type': 'ListItem', position: 2, name: 'Careers', item: 'https://www.allsafeit.com/careers' },
+    ],
+  },
+];
+---
+
+<Base
+  title="Careers at AllSafe IT | Join Our Managed IT Team in California"
+  description="Join AllSafe IT — a fast-growing managed IT services provider in Southern California. We're looking for motivated IT professionals who love solving problems and building great systems."
+  canonical="https://www.allsafeit.com/careers"
+  schema={schema}
+>
+  <HeroService
+    heading="Join our team to learn as fast as you can"
+    lead="Everyone who works with us is qualified to think alongside us. To contribute. To make systems secure, robust, elegant. We give you enough responsibility to accelerate your learning. Do you love IT as much as we do?"
+    image="/images/AllsafeIT-team.avif"
+    imageAlt="AllSafe IT team — careers in managed IT services in Southern California"
+  />
+
+  <SplitContent
+    heading="Our mission is to turn managed IT services into a fine art"
+    image="/images/ladyfromourteam.avif"
+    imageAlt="AllSafe IT professional delivering expert managed IT services"
+    imageRight
+    bg="gradient"
+  >
+    <p class="body-text">Are you ready to think alongside us? To contribute ideas and to support the rest of the team with your IT skills? We are always innovating within our business, to make managed IT services even better.</p>
+    <p class="body-text">IT services are an art, with high stakes at hand. Every single working day is a dive into new systems and thus, excitement. We build teams who care deeply about the work they do and the clients they support.</p>
+  </SplitContent>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-content">
+        <div class="openings-wrap">
+          <p class="badge-tag">[job openings]</p>
+          <h2 class="h3">Current job openings</h2>
+          <p class="lead-text">We are always excited to hear from anyone motivated to provide the best possible service to our clients. If no positions are available, please feel free to send an open application.</p>
+          <a
+            href="https://allsafeit.hrpartner.io/jobs"
+            class="button small"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <div class="button-text-wrapper">
+              <span class="button-text">View open positions</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <ContactSection />
+</Base>
+
+<style>
+  .badge-tag {
+    font-size: var(--text-badge);
+    font-weight: 600;
+    color: var(--color-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .openings-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: var(--container-6col);
+  }
+</style>

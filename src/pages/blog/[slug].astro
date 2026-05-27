@@ -1,0 +1,120 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import HeroBlogPost from '../../components/sections/HeroBlogPost.astro';
+import RelatedPosts, { type RelatedPost } from '../../components/sections/RelatedPosts.astro';
+import ContactSection from '../../components/sections/ContactSection.astro';
+
+export async function getStaticPaths() {
+  const entries = await getCollection('blog');
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry, allEntries: entries },
+  }));
+}
+
+const { entry, allEntries } = Astro.props as {
+  entry: Awaited<ReturnType<typeof getCollection<'blog'>>>[number];
+  allEntries: Awaited<ReturnType<typeof getCollection<'blog'>>>;
+};
+
+const { Content } = await render(entry);
+
+const {
+  title,
+  lead,
+  featuredImage,
+  featuredImageAlt,
+  category,
+  categoryHref,
+  publishDate,
+  metaTitle,
+  metaDescription,
+  ctaBody,
+} = entry.data;
+
+const pageTitle = metaTitle ?? `${title} | AllSafe IT Blog`;
+// Some legacy migrated posts have no `lead` — fall back to title-based
+// description so the SEO meta still has content.
+const pageDescription =
+  metaDescription ?? (lead ? lead.slice(0, 160) : title);
+const canonical = `https://www.allsafeit.com/blog/${entry.id}`;
+
+// Related posts: 3 most-recent OTHER entries by publish date.
+const related: RelatedPost[] = allEntries
+  .filter((e) => e.id !== entry.id)
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .slice(0, 3)
+  .map((e) => ({
+    title: e.data.title,
+    href: `/blog/${e.id}`,
+    featuredImage: e.data.featuredImage,
+    featuredImageAlt: e.data.featuredImageAlt,
+    category: e.data.category,
+    categoryHref: e.data.categoryHref,
+    publishDate: e.data.publishDate,
+  }));
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.allsafeit.com/blog' },
+    { '@type': 'ListItem', position: 3, name: title, item: canonical },
+  ],
+};
+
+// JSON-LD BlogPosting. `description` and `image` only set when the source
+// data has them — keeps the schema valid for migrated legacy posts that are
+// missing fields. Required fields per Schema.org (`headline`, `datePublished`,
+// `publisher`, `mainEntityOfPage`) are always present.
+const articleSchema: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: title,
+  datePublished: publishDate.toISOString(),
+  publisher: {
+    '@type': 'Organization',
+    name: 'AllSafe IT',
+    url: 'https://www.allsafeit.com',
+  },
+  mainEntityOfPage: canonical,
+};
+if (lead) articleSchema.description = lead;
+if (featuredImage) {
+  articleSchema.image = featuredImage.startsWith('http')
+    ? featuredImage
+    : `https://www.allsafeit.com${featuredImage}`;
+}
+
+const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
+---
+
+<Base
+  title={pageTitle}
+  description={pageDescription}
+  canonical={canonical}
+  ogType="article"
+  ogImage={featuredImage}
+  schema={[breadcrumbSchema, articleSchema]}
+>
+  <HeroBlogPost
+    title={title}
+    lead={lead}
+    featuredImage={featuredImage}
+    featuredImageAlt={featuredImageAlt}
+    category={category}
+    categoryHref={categoryHref}
+    publishDate={publishDate}
+  >
+    <Content />
+  </HeroBlogPost>
+
+  <RelatedPosts posts={related} />
+
+  <ContactSection
+    heading="Ready to transform your IT? Contact us today!"
+    body={ctaBody ?? DEFAULT_CTA_BODY}
+  />
+</Base>

@@ -1,0 +1,79 @@
+---
+// Author profile page.
+//
+// Route: /author/<slug>
+// Renders the author's bio and a list of their posts.
+//
+// Phase 0 scaffold — refine after ETL once authors are populated.
+
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const authors = await getCollection('author');
+  return authors.map((a) => ({ params: { slug: a.id }, props: { author: a } }));
+}
+
+const { author } = Astro.props as {
+  author: Awaited<ReturnType<typeof getCollection<'author'>>>[number];
+};
+
+const { Content } = await render(author);
+
+const allPosts = await getCollection('blog');
+const posts = allPosts
+  .filter((p) => p.data.author === author.id)
+  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+
+const pageTitle = author.data.metaTitle ?? `${author.data.name} — AllSafe IT`;
+const pageDescription =
+  author.data.metaDescription ??
+  `Posts and contributions by ${author.data.name} on the AllSafe IT blog.`;
+---
+
+<Base title={pageTitle} description={pageDescription}>
+  <section class="section">
+    <div class="container">
+      <header class="content_grid">
+        {author.data.picture && (
+          <div class="square-image-wrap">
+            <img
+              src={author.data.picture}
+              alt={author.data.name}
+              class="square-parallax-image reversed"
+              loading="eager"
+            />
+          </div>
+        )}
+        <div class="content">
+          <h1 class="h1">{author.data.name}</h1>
+          {author.data.position && (
+            <p class="lead-text">{author.data.position}</p>
+          )}
+          <article class="article-richtext">
+            <Content />
+          </article>
+        </div>
+      </header>
+
+      {posts.length > 0 && (
+        <section style="margin-top: var(--spacing-section-sm);">
+          <h2 class="h2">Recent posts</h2>
+          <div class="card-grid thirds">
+            {posts.map((p) => (
+              <a href={`/blog/${p.id}`} class="service-card">
+                <img
+                  src={p.data.thumbnailImage ?? p.data.featuredImage}
+                  alt={p.data.featuredImageAlt}
+                  loading="lazy"
+                />
+                <h3 class="h4">{p.data.title}</h3>
+                <p class="body-text">{p.data.lead}</p>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,281 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroService from '../components/sections/HeroService.astro';
+import SplitContent from '../components/sections/SplitContent.astro';
+import ServiceCardGrid from '../components/sections/ServiceCardGrid.astro';
+import FaqSection from '../components/sections/FaqSection.astro';
+import IndustriesGrid from '../components/sections/IndustriesGrid.astro';
+import AwardMarquee from '../components/sections/AwardMarquee.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+import type { Faq } from '../components/sections/FaqSection.astro';
+
+const problems: Faq[] = [
+  {
+    q: 'Slow IT Support & Disruptive Downtime',
+    a: 'Every minute your team waits on IT support is productivity lost. AllSafe IT resolves 85–90% of issues remotely within 15 minutes, 24/7. Our proactive monitoring catches problems before they interrupt your day — so your team stays focused on what matters.',
+  },
+  {
+    q: 'Cybersecurity threats and fear of data breach',
+    a: 'Ransomware, phishing, and business email compromise are daily threats. AllSafe IT runs 24/7 Managed Detection and Response with real humans monitoring your environment. We combine zero-trust architecture, dark web monitoring, and layered defenses to stop threats before they become incidents.',
+  },
+  {
+    q: 'Compliance concerns (HIPAA, Finance, Education)',
+    a: 'HIPAA, CCPA, PCI-DSS, and SOC 2 compliance require ongoing documentation, monitoring, and evidence — not just a one-time checklist. We hold SOC 2 Type II certification ourselves, which means we\'ve walked this path and know how to guide you through it.',
+  },
+  {
+    q: 'Technology feels overwhelming',
+    a: 'You shouldn\'t need to become an IT expert to run your business. AllSafe IT translates technology into business language. Our vCIO service gives you strategic clarity — a roadmap, a budget, and a plan that makes technology an asset, not a burden.',
+  },
+  {
+    q: 'IT isn\'t aligned with business goals',
+    a: 'Technology that doesn\'t support business growth is just overhead. Our EOS-aligned approach links every IT decision to your company\'s objectives. Quarterly business reviews ensure your IT roadmap adapts as your business evolves — not the other way around.',
+  },
+  {
+    q: 'Internal IT teams are overloaded',
+    a: 'One or two internal IT staff can\'t maintain infrastructure, handle helpdesk tickets, manage security, and plan strategy simultaneously. Our co-managed IT services extend your team — covering routine workload so your staff can focus on high-value initiatives.',
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
+      { '@type': 'ListItem', position: 2, name: 'Why Choose Us', item: 'https://www.allsafeit.com/why-choose-us' },
+    ],
+  },
+];
+---
+
+<Base
+  title="Why Choose AllSafe IT | Trusted Outsourced IT in Los Angeles"
+  description="Discover why California businesses choose AllSafe IT for managed IT services. SOC 2 certified, 97% CSAT, 98% retention, 20+ years serving Southern California."
+  canonical="https://www.allsafeit.com/why-choose-us"
+  schema={schema}
+>
+  <HeroService
+    heading="Why choose AllSafe IT: Trusted outsourced IT in Los Angeles"
+    lead="At AllSafe IT we provide outsourced IT in Los Angeles built around one core belief: Diagnose first. Prescribe second. Because great IT support isn't about selling services — it's about understanding people, solving problems, and protecting what matters most to your business."
+  />
+
+  <SplitContent
+    heading="AllSafe IT prevents downtime and cyber risks"
+    image="/images/ladyfromourteam.avif"
+    imageAlt="AllSafe IT professional preventing downtime for Los Angeles businesses"
+    bg="gradient"
+  >
+    <p class="body-text">With a 99.999% uptime track record, 24/7/365 support, and a human approach to IT, AllSafe IT helps businesses eliminate IT stress, boost productivity, and strengthen cybersecurity.</p>
+    <p class="body-text">We monitor your systems around the clock, patch vulnerabilities before attackers find them, and respond to threats in real time. Most issues resolve in 15 minutes without disrupting your team.</p>
+  </SplitContent>
+
+  <SplitContent
+    heading="Transform your business with cybersecurity-focused IT solutions"
+    image="/images/office.avif"
+    imageAlt="AllSafe IT delivering strategic IT solutions for California businesses"
+    imageRight
+  >
+    <p class="body-text">We believe in the power of technology to transform businesses. Our approach is centered around understanding your specific needs and crafting strategic IT solutions that propel you forward.</p>
+    <p class="body-text">We've helped hundreds of clients navigate the complexities of IT infrastructure, cybersecurity, and strategic planning — with results they can measure and audit.</p>
+  </SplitContent>
+
+  <ServiceCardGrid />
+
+  <FaqSection
+    heading="The problems we solve"
+    lead="Every IT challenge has a solution. Here's how we address the issues that affect California businesses most."
+    faqs={problems}
+  />
+
+  <!-- AI Enhancement section -->
+  <section class="section">
+    <div class="container">
+      <div class="section-content">
+        <div class="content_grid">
+          <div class="title">
+            <h2 class="h3">AI enhancement through AllSafe Intelligence</h2>
+          </div>
+          <div class="content">
+            <p class="lead-text">At AllSafe IT, innovation doesn't stop at managed services. Through AllSafe Intelligence, we help Los Angeles and Orange County businesses move from spreadsheets to smart automation. We build AI solutions that fit your workflow, not the other way around.</p>
+          </div>
+        </div>
+        <div class="ai-grid">
+          <div class="ai-card">
+            <div class="ai-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+            </div>
+            <h3 class="h5">AI audits & workflow assessments</h3>
+            <p class="body-text">We map your existing processes and identify where AI can eliminate manual work, reduce errors, and save hours every week.</p>
+          </div>
+          <div class="ai-card">
+            <div class="ai-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+            </div>
+            <h3 class="h5">Custom AI integrations</h3>
+            <p class="body-text">We connect AI tools to your existing stack — Microsoft 365, your CRM, your ERP — so automation works inside systems your team already uses.</p>
+          </div>
+          <div class="ai-card">
+            <div class="ai-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <h3 class="h5">Process automation</h3>
+            <p class="body-text">Repetitive tasks — data entry, report generation, ticket routing — get automated so your team focuses on decisions, not busywork.</p>
+          </div>
+          <div class="ai-card">
+            <div class="ai-icon-box">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+            </div>
+            <h3 class="h5">AI-powered business dashboards</h3>
+            <p class="body-text">Real-time visibility into the metrics that matter. Custom dashboards surface insights from your data without requiring a data science team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <IndustriesGrid />
+
+  <SplitContent
+    heading="Managed services for small business"
+    image="/images/managedIThollywood.avif"
+    imageAlt="AllSafe IT delivering managed IT services for small businesses in Los Angeles"
+    imageRight
+    bg="gradient"
+  >
+    <p class="body-text">Many IT companies design their services for enterprises — leaving small and growing businesses stuck with overpriced, overbuilt solutions. AllSafe IT is different.</p>
+    <p class="body-text">We're known as the best MSP for small business partners who want enterprise-level protection without enterprise-level complexity. Flat pricing, no long-term lock-ins, and a team that scales with you.</p>
+  </SplitContent>
+
+  <!-- Office locations map -->
+  <section class="section">
+    <div class="container">
+      <div class="section-content">
+        <div class="content_grid">
+          <div class="title">
+            <h2 class="h3">Find us near you</h2>
+          </div>
+          <div class="content">
+            <p class="lead-text">With offices in Pasadena, Los Angeles, and Newport Beach, we're close to the businesses we serve across Southern California.</p>
+          </div>
+        </div>
+        <div class="map-grid">
+          <div class="map-card">
+            <div class="map-frame">
+              <iframe
+                src="https://maps.google.com/maps?q=70+S+Lake+Ave+Suite+690+Pasadena+CA+91101&output=embed"
+                width="100%"
+                height="300"
+                style="border:0;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="AllSafe IT Pasadena office"
+              ></iframe>
+            </div>
+            <p class="map-label">Pasadena, California</p>
+          </div>
+          <div class="map-card">
+            <div class="map-frame">
+              <iframe
+                src="https://maps.google.com/maps?q=AllSafe+IT+Los+Angeles+CA&output=embed"
+                width="100%"
+                height="300"
+                style="border:0;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="AllSafe IT Los Angeles office"
+              ></iframe>
+            </div>
+            <p class="map-label">Los Angeles, California</p>
+          </div>
+          <div class="map-card">
+            <div class="map-frame">
+              <iframe
+                src="https://maps.google.com/maps?q=AllSafe+IT+Newport+Beach+CA&output=embed"
+                width="100%"
+                height="300"
+                style="border:0;"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                title="AllSafe IT Newport Beach office"
+              ></iframe>
+            </div>
+            <p class="map-label">Newport Beach, California</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <AwardMarquee />
+  <ContactSection />
+</Base>
+
+<style>
+  .ai-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-top: var(--spacing-section-sm);
+  }
+
+  .ai-card {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--color-light-2);
+    border-radius: var(--radius-default);
+  }
+
+  .ai-icon-box {
+    width: 48px;
+    height: 48px;
+    background: var(--color-brand-dark);
+    border-radius: var(--radius-sm, 8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--color-text-light);
+    flex-shrink: 0;
+  }
+
+  .map-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: var(--spacing-section-sm);
+  }
+
+  .map-card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .map-frame {
+    border-radius: var(--radius-default);
+    overflow: hidden;
+    aspect-ratio: 4/3;
+  }
+
+  .map-frame iframe {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+
+  .map-label {
+    font-size: var(--text-lead);
+    font-weight: 600;
+    color: var(--color-brand-dark);
+  }
+
+  @media (max-width: 991px) {
+    .ai-grid { grid-template-columns: repeat(2, 1fr); }
+    .map-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 767px) {
+    .ai-grid { grid-template-columns: 1fr; }
+  }
+</style>

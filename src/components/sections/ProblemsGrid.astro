@@ -1,0 +1,109 @@
+---
+interface Problem {
+  title: string;
+  /** Body copy. HTML allowed for inline anchors. */
+  body: string;
+  /** Optional inline SVG markup for the boxed icon. */
+  icon?: string;
+  /** Optional extra class on the icon wrapper (yellow-icon / cyan-icon / rotate). */
+  iconClass?: string;
+}
+
+interface Props {
+  heading: string;
+  intro: string;
+  problems: Problem[];
+}
+
+const { heading, intro, problems } = Astro.props;
+
+// Webflow renders items in two vertical accordion columns (top-to-bottom),
+// not a 2-col row-flow grid. Split the array so column 1 takes the first
+// half and column 2 takes the rest.
+const half = Math.ceil(problems.length / 2);
+const colA = problems.slice(0, half);
+const colB = problems.slice(half);
+---
+
+<section class="section">
+  <div class="container">
+    <div class="section-content">
+      <div class="centered-title">
+        <h2 class="h3 text_center">{heading}</h2>
+        <p class="lead-text text_center">{intro}</p>
+      </div>
+      <div class="problems-grid">
+        {[colA, colB].map(col => (
+          <div class="problems-col">
+            {col.map(p => (
+              <article class="problem-item">
+                <div class="problem-icon-title">
+                  {p.icon && (
+                    <div class="boxed-icon lightbackground">
+                      <div class={`widget__embed-icons${p.iconClass ? ' ' + p.iconClass : ''}`} set:html={p.icon} />
+                    </div>
+                  )}
+                  <h3 class="h5 problem-title">{p.title}</h3>
+                </div>
+                <p class="body-text problem-body" set:html={p.body}></p>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .centered-title {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    align-items: center;
+    max-width: var(--container-6col);
+    margin: 0 auto 3rem;
+  }
+
+  .problems-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+  }
+
+  .problems-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .problem-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem 0;
+  }
+
+  .problem-icon-title {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .problem-title {
+    margin: 0;
+    color: var(--color-brand-dark);
+  }
+
+  .problem-body {
+    margin: 0;
+  }
+
+  @media (max-width: 991px) {
+    .problems-grid {
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+  }
+</style>

@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base
+  title="Thank You | AllSafe IT"
+  description="Thank you for reaching out to AllSafe IT. We'll be in touch shortly."
+  noindex={true}
+>
+  <div aria-hidden="true" style="height: var(--navbar-height)"></div>
+  <section class="section bg-gradient thankyou-section">
+    <div class="container">
+      <div class="thankyou-wrap">
+        <h1 class="h2">Thank you!</h1>
+        <p class="lead-text">We've received your message and will be in touch within one business day. For urgent matters, call us directly:</p>
+        <a href="tel:+18884002748" class="phone-link">888-400-2748</a>
+        <a href="/" class="button small">
+          <div class="button-text-wrapper">
+            <span class="button-text">Back to Home</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .thankyou-section {
+    min-height: calc(100vh - var(--navbar-height));
+    display: flex;
+    align-items: center;
+  }
+
+  .thankyou-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: var(--container-6col);
+  }
+
+  .phone-link {
+    font-size: var(--text-h4);
+    font-weight: 600;
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .phone-link:hover {
+    text-decoration: underline;
+  }
+</style>

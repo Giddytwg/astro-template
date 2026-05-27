@@ -1,0 +1,201 @@
+---
+/**
+ * Hero for industry-detail CMS pages.
+ * Matches Webflow `detail_industries.html` hero section:
+ *   - Light bg (no dark hero like service-detail)
+ *   - Breadcrumb inside section, outside container
+ *   - Row 1 (.horizontal-title): H1 title left + lead subhead right
+ *   - Row 2 (.hero-4-grid): 3-column collage — square image | metric box | portrait image
+ *
+ * The "CUSTOMER SATISFACTION RATE 98%" metric box is static across all
+ * industry pages per the Webflow source — not CMS-bound.
+ */
+import Breadcrumb from '../Breadcrumb.astro';
+
+interface Props {
+  title: string;
+  lead: string;
+  featuredImage: string;
+  featuredImageAlt: string;
+  portraitImage: string;
+  portraitImageAlt: string;
+}
+
+const {
+  title,
+  lead,
+  featuredImage,
+  featuredImageAlt,
+  portraitImage,
+  portraitImageAlt,
+} = Astro.props;
+
+const crumbs = [
+  { label: 'Home', href: '/' },
+  { label: 'Industries', href: '/industries' },
+  { label: title },
+];
+---
+
+<section class="section margin-top-small hero-industry">
+  <div class="container detail-breadcrumb-container">
+    <Breadcrumb crumbs={crumbs} />
+  </div>
+
+  <div class="container">
+    <div class="section-content">
+      <div class="horizontal-title">
+        <div class="title">
+          <h1 class="h2">{title}</h1>
+        </div>
+        <p class="lead-text horizontal-subheading">{lead}</p>
+      </div>
+
+      <div class="hero-4-grid">
+        <img
+          src={featuredImage}
+          alt={featuredImageAlt}
+          class="square-image"
+          width="600"
+          height="600"
+          loading="eager"
+          fetchpriority="high"
+        />
+
+        <div class="hero-metric-box">
+          <div class="badge-text">CUSTOMER SATISFACTION RATE</div>
+          <div class="metric-text">98%</div>
+          <p class="lead-text color__white-shade1">
+            Based on survey responses for 2025 service tickets.
+          </p>
+        </div>
+
+        <img
+          src={portraitImage}
+          alt={portraitImageAlt}
+          class="portrait-image"
+          width="400"
+          height="600"
+          loading="eager"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-industry {
+    padding-top: var(--spacing-section-sm);
+    padding-bottom: var(--spacing-section-sm);
+  }
+
+  .detail-breadcrumb-container {
+    margin-bottom: 1rem;
+  }
+
+  /* Webflow `.horizontal-title` — title + subhead side-by-side, bottom-aligned */
+  .horizontal-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 2rem;
+    margin-bottom: var(--spacing-section-sm);
+  }
+
+  .horizontal-title .title {
+    flex: 0 1 auto;
+  }
+
+  .horizontal-title h1 {
+    margin: 0;
+  }
+
+  .horizontal-subheading {
+    flex: 1 1 var(--container-5col);
+    max-width: var(--container-6col);
+    margin: 0;
+    color: var(--color-text-dark-body);
+  }
+
+  /* Webflow `.hero-4-grid` — 1.5fr 1fr 1fr layout, 12px gap */
+  .hero-4-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr;
+    gap: 12px;
+  }
+
+  .square-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: var(--radius-default);
+  }
+
+  .portrait-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: var(--radius-default);
+  }
+
+  /* Webflow `.hero-metric-box` — dark navy bg, light text, flex column */
+  .hero-metric-box {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 24px;
+    padding: 24px;
+    background-color: var(--color-brand-dark);
+    color: var(--color-text-light);
+    border-radius: var(--radius-default);
+    overflow: hidden;
+  }
+
+  .hero-metric-box .badge-text {
+    color: var(--color-light-1);
+    z-index: 1;
+  }
+
+  /* Webflow `.metric-text` — 81px geist mono, line-height 0.9em */
+  .hero-metric-box .metric-text {
+    font-family: var(--font-badges);
+    font-size: 81px;
+    line-height: 0.9em;
+    font-weight: 400;
+    text-transform: uppercase;
+    color: var(--color-text-light);
+    z-index: 1;
+    margin: 0;
+  }
+
+  .hero-metric-box .lead-text {
+    z-index: 1;
+    margin: 0;
+  }
+
+  /* Mobile — stack the collage vertically, drop side-by-side title */
+  @media (max-width: 991px) {
+    .horizontal-title {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-4-grid {
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .portrait-image {
+      aspect-ratio: 4 / 3;
+    }
+
+    .hero-metric-box .metric-text {
+      font-size: 64px;
+    }
+  }
+</style>

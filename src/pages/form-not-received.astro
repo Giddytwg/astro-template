@@ -1,0 +1,53 @@
+---
+// Form-submission failure page.
+// Shown by the form handler (originally Basin on Webflow) when a submission
+// fails. The phone number is rendered as a tel: link so mobile users can
+// dial directly from the error message.
+//
+// Webflow parity: matches /form-not-received on the live site —
+//   heading "We did not receive your form"
+//   body line + clickable phone (888) 400-2748
+//   "Back to Home" CTA → /
+//
+// Indexing: noindex — error/landing page, not for search results.
+
+import Base from '../layouts/Base.astro';
+import Button from '../components/Button.astro';
+
+const SUPPORT_PHONE_DISPLAY = '(888) 400-2748';
+const SUPPORT_PHONE_HREF = 'tel:+18884002748';
+---
+
+<Base
+  title="Form not received | AllSafe IT"
+  description="Your form submission did not go through. Please call us or try again."
+  noindex={true}
+>
+  <section class="section padding-small">
+    <div class="container">
+      <div class="centered-title">
+        <h1 class="h2">We did not receive your form</h1>
+        <p class="lead-text">
+          Unfortunately, something went wrong. Please call us on
+          <a href={SUPPORT_PHONE_HREF}>{SUPPORT_PHONE_DISPLAY}</a>
+          or try again.
+        </p>
+        <Button href="/">Back to Home</Button>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* Inline phone link inherits the brand color treatment used elsewhere
+     in lead-text rendered links. Keeps visual parity without adding a new
+     utility class. */
+  .lead-text a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .lead-text a:hover {
+    color: var(--color-brand-primary);
+  }
+</style>
