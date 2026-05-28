@@ -11,9 +11,12 @@ import tinaClient from '../../../tina/__generated__/client';
 export async function getStaticPaths() {
   const entries = await getCollection('industries');
   // Parallel-fetch Tina visual-editing data for every industry.
+  // `.catch(() => null)`: the page renders from local content; this query only
+  // feeds the editing bridge, so a Tina Cloud outage/stale index must not fail
+  // the static build (locally or on Cloudflare) — degrade to no bridge instead.
   const tinaResponses = await Promise.all(
     entries.map((entry) =>
-      tinaClient.queries.industry({ relativePath: `${entry.id}.mdx` }),
+      tinaClient.queries.industry({ relativePath: `${entry.id}.mdx` }).catch(() => null),
     ),
   );
   return entries.map((entry, i) => ({
@@ -24,7 +27,7 @@ export async function getStaticPaths() {
 
 const { entry, tinaProps } = Astro.props as {
   entry: Awaited<ReturnType<typeof getCollection<'industries'>>>[number];
-  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> } | null;
 };
 
 const { Content } = await render(entry);
@@ -64,7 +67,7 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
   canonical={canonical}
   schema={[breadcrumbSchema]}
 >
-  <TinaEditableProvider {...tinaProps} client:tina />
+  {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 
   <HeroIndustry
     title={title}

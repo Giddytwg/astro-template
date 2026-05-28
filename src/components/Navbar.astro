@@ -447,7 +447,11 @@ function linkClass(link: NavLink, base: string): string {
 
     .dropdown--mega > .dropdown-list {
       position: fixed;
-      top: var(--navbar-height);
+      /* Raised ~20px above the navbar's bottom edge so the box lines up
+         vertically with the small dropdowns (which anchor to the
+         trigger's bottom, mid-navbar). The full-height trigger <li>
+         overlaps this, so the hover path stays gap-free. */
+      top: calc(var(--navbar-height) - 20px);
       left: 0;
       right: 0;
       /* Full width — drop the inherited left:50%/translateX(-50%). */

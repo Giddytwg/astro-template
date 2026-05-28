@@ -12,8 +12,11 @@ export async function getStaticPaths() {
   const entries = await getCollection('blog');
   // Fetch Tina visual-editing data with bounded concurrency (12 in-flight).
   // Firing all 202 at once exhausts connections / trips rate limits.
+  // `.catch(() => null)`: the page renders from local content; this query only
+  // feeds the editing bridge, so a Tina Cloud outage/stale index must not fail
+  // the static build (locally or on Cloudflare) — degrade to no bridge instead.
   const tinaResponses = await mapWithConcurrency(entries, 12, (entry) =>
-    tinaClient.queries.blog({ relativePath: `${entry.id}.mdx` }),
+    tinaClient.queries.blog({ relativePath: `${entry.id}.mdx` }).catch(() => null),
   );
   return entries.map((entry, i) => ({
     params: { slug: entry.id },
@@ -28,7 +31,7 @@ export async function getStaticPaths() {
 const { entry, allEntries, tinaProps } = Astro.props as {
   entry: Awaited<ReturnType<typeof getCollection<'blog'>>>[number];
   allEntries: Awaited<ReturnType<typeof getCollection<'blog'>>>;
-  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> } | null;
 };
 
 const { Content } = await render(entry);
@@ -117,7 +120,7 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
     preview iframe (via `client:tina`). On the public site it never
     runs, so it adds zero JS/payload for visitors.
   */}
-  <TinaEditableProvider {...tinaProps} client:tina />
+  {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 
   <HeroBlogPost
     title={title}

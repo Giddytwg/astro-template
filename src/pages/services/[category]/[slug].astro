@@ -41,7 +41,10 @@ export async function getStaticPaths() {
     // Each service Tina collection's `path` already includes the category
     // (e.g. serviceCybersecurity → src/content/services/cybersecurity), so
     // relativePath is JUST the filename — NOT "<category>/<slug>".
-    return query({ relativePath: `${slug}.mdx` });
+    // `.catch(() => null)`: the page renders from local content; this query only
+    // feeds the editing bridge, so a Tina Cloud outage/stale index must not fail
+    // the static build (locally or on Cloudflare) — degrade to no bridge instead.
+    return query({ relativePath: `${slug}.mdx` }).catch(() => null);
   });
   return entries.map((entry, i) => {
     const parts = entry.id.split('/');
@@ -57,7 +60,7 @@ export async function getStaticPaths() {
 const { entry, category, tinaProps } = Astro.props as {
   entry: Awaited<ReturnType<typeof getCollection<'services'>>>[number];
   category: string;
-  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> } | null;
 };
 
 if (!VALID_CATEGORIES.includes(category as (typeof VALID_CATEGORIES)[number])) {
@@ -118,7 +121,7 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
   canonical={canonical}
   schema={[breadcrumbSchema]}
 >
-  <TinaEditableProvider {...tinaProps} client:tina />
+  {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 
   <HeroServiceDetail
     badge="[IT Services]"

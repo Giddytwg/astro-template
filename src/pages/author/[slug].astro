@@ -13,9 +13,13 @@ import tinaClient from '../../../tina/__generated__/client';
 
 export async function getStaticPaths() {
   const authors = await getCollection('author');
+  // `.catch(() => null)`: the page renders entirely from local content
+  // (getCollection + render) — this Tina query only feeds the visual-editing
+  // bridge. A Tina Cloud outage or stale index must never fail the static
+  // build (locally or on Cloudflare), so we degrade to no bridge instead.
   const tinaResponses = await Promise.all(
     authors.map((a) =>
-      tinaClient.queries.author({ relativePath: `${a.id}.md` }),
+      tinaClient.queries.author({ relativePath: `${a.id}.md` }).catch(() => null),
     ),
   );
   return authors.map((a, i) => ({
@@ -26,7 +30,7 @@ export async function getStaticPaths() {
 
 const { author, tinaProps } = Astro.props as {
   author: Awaited<ReturnType<typeof getCollection<'author'>>>[number];
-  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> } | null;
 };
 
 const { Content } = await render(author);
@@ -43,7 +47,7 @@ const pageDescription =
 ---
 
 <Base title={pageTitle} description={pageDescription}>
-  <TinaEditableProvider {...tinaProps} client:tina />
+  {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 
   <section class="section">
     <div class="container">

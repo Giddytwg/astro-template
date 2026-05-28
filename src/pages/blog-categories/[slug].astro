@@ -14,9 +14,12 @@ import tinaClient from '../../../tina/__generated__/client';
 
 export async function getStaticPaths() {
   const cats = await getCollection('blogCategory');
+  // `.catch(() => null)`: the page renders from local content; this query only
+  // feeds the editing bridge, so a Tina Cloud outage/stale index must not fail
+  // the static build (locally or on Cloudflare) — degrade to no bridge instead.
   const tinaResponses = await Promise.all(
     cats.map((cat) =>
-      tinaClient.queries.blogCategory({ relativePath: `${cat.id}.json` }),
+      tinaClient.queries.blogCategory({ relativePath: `${cat.id}.json` }).catch(() => null),
     ),
   );
   return cats.map((cat, i) => ({
@@ -27,7 +30,7 @@ export async function getStaticPaths() {
 
 const { cat, tinaProps } = Astro.props as {
   cat: Awaited<ReturnType<typeof getCollection<'blogCategory'>>>[number];
-  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> } | null;
 };
 
 // Posts in this category (deferred until blog entries exist with the
@@ -44,7 +47,7 @@ const pageDescription =
 ---
 
 <Base title={pageTitle} description={pageDescription}>
-  <TinaEditableProvider {...tinaProps} client:tina />
+  {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 
   <section class="section">
     <div class="container">
