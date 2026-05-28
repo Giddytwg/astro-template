@@ -145,7 +145,10 @@ function linkClass(link: NavLink, base: string): string {
               item.variant === 'big' ? 'dropdown-content widget__biggerwidth' : 'dropdown-content smaller';
 
             return (
-              <li class="dropdown" data-dropdown>
+              <li
+                class:list={['dropdown', { 'dropdown--mega': item.variant === 'big' }]}
+                data-dropdown
+              >
                 <button
                   class="dropdown-toggle nav-link"
                   data-dropdown-trigger
@@ -416,6 +419,59 @@ function linkClass(link: NavLink, base: string): string {
     .dropdown:hover > .dropdown-toggle .dropdown-arrow,
     .dropdown:focus-within > .dropdown-toggle .dropdown-arrow {
       transform: rotate(180deg);
+    }
+
+    /* ── Big "IT Services" mega-menu ──────────────────────────────
+       The 4-column panel is wider than the room beside its trigger, so
+       anchoring it to the trigger always hangs off one edge (centered →
+       clips left; left-aligned → clips right). And centering it on the
+       viewport left a diagonal dead-zone that snapped the menu shut.
+
+       Fix (standard mega-menu pattern): a FULL-WIDTH transparent strip
+       pinned under the navbar, with the visible box CENTERED inside the
+       page container.
+         • Full-width strip → the cursor's path down from the trigger
+           always lands on it, so the menu never disappears.
+         • Centered + gutter-padded box → it can't run off either edge,
+           so it never clips.
+       The strip is invisible; only .dropdown-content (the box) shows.
+
+       The trigger <li> is stretched to the full navbar height so the
+       strip (which starts at the navbar's bottom edge) is reachable
+       with no vertical gap. */
+    .dropdown--mega {
+      align-self: stretch;
+      display: flex;
+      align-items: center;
+    }
+
+    .dropdown--mega > .dropdown-list {
+      position: fixed;
+      top: var(--navbar-height);
+      left: 0;
+      right: 0;
+      /* Full width — drop the inherited left:50%/translateX(-50%). */
+      transform: translateY(4px);
+    }
+
+    .dropdown--mega:hover > .dropdown-list,
+    .dropdown--mega:focus-within > .dropdown-list {
+      transform: translateY(0);
+    }
+
+    /* Center the visible box within the page container; gutters keep it
+       clear of both screen edges. The full-width strip (above) — not the
+       box's proximity to the trigger — is what keeps hover seamless, so
+       centering is safe and never disappears. */
+    .dropdown--mega .dropdown-content-wrapper {
+      display: flex;
+      justify-content: center;
+      padding-left: var(--container-gutter);
+      padding-right: var(--container-gutter);
+    }
+
+    .dropdown--mega .dropdown-content {
+      max-width: 100%;
     }
   }
 
