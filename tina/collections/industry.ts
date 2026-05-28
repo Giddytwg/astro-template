@@ -37,8 +37,10 @@ export const IndustryCollection: Collection = {
       type: "string",
       name: "lead",
       label: "Lead / Subhead",
-      ui: { component: "textarea" },
-      required: true,
+      ui: {
+        component: "textarea",
+        description: "Recommended — appears as the subhead in the hero.",
+      },
     },
     {
       type: "string",
@@ -66,13 +68,13 @@ export const IndustryCollection: Collection = {
       type: "image",
       name: "featuredImage",
       label: "Featured (Square) Image",
-      required: true,
+      ui: { description: "Recommended — used in industry grids + hero." },
     },
     {
       type: "string",
       name: "featuredImageAlt",
       label: "Featured Image Alt Text",
-      required: true,
+      ui: { description: "Recommended for accessibility." },
     },
     {
       type: "image",

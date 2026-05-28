@@ -14,6 +14,8 @@ import { TeamMemberCollection } from "./collections/team-member";
 import { JobOpeningCollection } from "./collections/job-opening";
 import { CareerCollection } from "./collections/career";
 import { ProfessionalServiceCollection } from "./collections/professional-service";
+// Site config
+import { NavigationCollection } from "./collections/navigation";
 
 // ─────────────────────────────────────────────────────────────
 // GlobalConfigCollection — DISABLED for now.
@@ -82,7 +84,10 @@ export default defineConfig({
       CareerCollection,
       ProfessionalServiceCollection,
 
-      // Disabled until Navbar/footer editing is wanted:
+      // Site navigation (hybrid: editable + auto-populated dropdowns)
+      NavigationCollection,
+
+      // Disabled until footer editing is wanted:
       // GlobalConfigCollection,
     ],
   },

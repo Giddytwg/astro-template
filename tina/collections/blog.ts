@@ -42,20 +42,26 @@ export const BlogCollection: Collection = {
       type: "string",
       name: "lead",
       label: "Lead / Excerpt",
-      ui: { component: "textarea" },
-      required: true,
+      ui: {
+        component: "textarea",
+        description:
+          "Recommended — falls back to title in SEO meta if empty.",
+      },
     },
     {
       type: "image",
       name: "featuredImage",
       label: "Featured Image",
-      required: true,
+      ui: { description: "Recommended for SEO + social card previews." },
     },
     {
       type: "string",
       name: "featuredImageAlt",
       label: "Featured Image Alt Text",
-      required: true,
+      ui: {
+        description:
+          "Recommended for accessibility. Describe what the image shows.",
+      },
     },
     {
       type: "image",

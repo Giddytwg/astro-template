@@ -87,6 +87,19 @@ export default defineConfig({
   site: process.env.SITE_URL || `https://${process.env.VERCEL_URL || 'www.allsafeit.com'}`,
   integrations: [mdx(), sitemap(), react(), tinaDirective()],
   vite: {
+    // Force a SINGLE React instance across the CLIENT bundle. Without this,
+    // Astro's React renderer and TinaCMS's `useTina` hook can resolve to
+    // different copies of React, triggering "Invalid hook call" errors when
+    // the bridge hydrates inside the admin iframe.
+    //
+    // NOTE: the SSR-side "Invalid hook call" warning is handled at the source
+    // in src/components/tina/TinaEditableProvider.tsx — the exported component
+    // is hookless and never reaches `useTina` during server render. We don't
+    // bundle tinacms through SSR (`ssr.noExternal`) because it didn't fix the
+    // warning and only adds SSR bundling overhead.
+    resolve: {
+      dedupe: ['react', 'react-dom', 'tinacms', '@tinacms/toolkit'],
+    },
     plugins: [
       tailwindcss(),
       tinaAdminDevFix(), // ← /admin redirect + Tina stub URL patch (dev only)

@@ -9,13 +9,10 @@
     "dev": "astro dev",
     "tdev": "tinacms dev -c \"astro dev\"",
     "astro-dev": "astro dev",
-    "build": "tinacms build && astro build",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tinacms build --skip-cloud-checks && astro build",
     "preview": "astro preview",
     "astro": "astro",
     "migrate:webflow": "tsx --env-file=.env scripts/migrate-webflow/index.ts"
-  },
-  "overrides": {
-    "vite": "6.3.5"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.3.13",
@@ -38,6 +35,7 @@
     "@types/react": "^18.3.12",
     "@types/react-dom": "^18.3.1",
     "@types/turndown": "^5.0.6",
+    "cross-env": "^10.1.0",
     "js-yaml": "^4.1.1",
     "tsx": "^4.22.3",
     "turndown": "^7.2.4",

@@ -30,11 +30,7 @@ const { heading, lead, image, imageAlt = '' } = Astro.props;
         <div class="h-right">
           <h1 class="h2 color__white-shade1">{heading}</h1>
           <p class="lead-text color__white-shade1">{lead}</p>
-          <a href="#form" class="button small hero-cta">
-            <div class="button-text-wrapper">
-              <span class="button-text">Talk to an expert</span>
-            </div>
-          </a>
+          <a href="#form" class="button small hero-cta">Talk to an expert</a>
           <div class="partner-addendum">
             <p class="badge-text partner-label color__white-shade1">Some of our multi-national partners</p>
             <div class="partner-marquee">
@@ -113,6 +109,21 @@ const { heading, lead, image, imageAlt = '' } = Astro.props;
 
   .hero-cta {
     align-self: flex-start;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: var(--btn-height-sm);
+    padding: 0 var(--btn-px-sm);
+    border-radius: var(--radius-default);
+    background-color: var(--color-brand-primary);
+    color: var(--color-text-light);
+    font-family: var(--font-badges);
+    font-size: var(--text-small);
+    font-weight: 500;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: opacity 0.15s;
   }
 
   .partner-addendum {

@@ -2,6 +2,7 @@
 
 > Production website for AllSafe IT, built on Astro + TinaCMS.
 > Migrated from a Webflow site (allsafeit.com) in 2026.
+> Devs can use this as refrence
 
 ---
 
@@ -23,23 +24,24 @@ gains from static generation, and to remove the Webflow vendor dependency.
 
 ## Tech Stack
 
-| Layer | Choice | Version |
-|---|---|---|
-| Framework | [Astro](https://astro.build) | ^5.16.16 |
-| Headless CMS | [TinaCMS](https://tina.io) | ^3.8.1 (CLI ^2.3.1) |
-| UI runtime (for Tina components only) | React | 18.3.1 |
-| Styling | [Tailwind CSS v4](https://tailwindcss.com) | ^4.1.14 (via `@tailwindcss/vite`) |
-| MDX | `@astrojs/mdx` | ^4.3.13 |
-| Sitemap | `@astrojs/sitemap` | ^3.7.0 |
-| Forms anti-spam | Cloudflare Turnstile | — |
-| Node | 22.12.0+ | (managed via `engines.node`) |
-| Editor (recommended) | VS Code with Astro + ESLint extensions | — |
+| Layer                                 | Choice                                     | Version                           |
+| ------------------------------------- | ------------------------------------------ | --------------------------------- |
+| Framework                             | [Astro](https://astro.build)               | ^5.16.16                          |
+| Headless CMS                          | [TinaCMS](https://tina.io)                 | ^3.8.1 (CLI ^2.3.1)               |
+| UI runtime (for Tina components only) | React                                      | 18.3.1                            |
+| Styling                               | [Tailwind CSS v4](https://tailwindcss.com) | ^4.1.14 (via `@tailwindcss/vite`) |
+| MDX                                   | `@astrojs/mdx`                             | ^4.3.13                           |
+| Sitemap                               | `@astrojs/sitemap`                         | ^3.7.0                            |
+| Forms anti-spam                       | Cloudflare Turnstile                       | —                                 |
+| Node                                  | 22.12.0+                                   | (managed via `engines.node`)      |
+| Editor (recommended)                  | VS Code with Astro + ESLint extensions     | —                                 |
 
 ---
 
 ## Quick Start
 
 ### Prerequisites
+
 - Node.js ≥ 22.12.0
 - A GitHub account with access to this repository
 - (For production) A TinaCMS Cloud account at https://app.tina.io
@@ -92,14 +94,14 @@ The `.env` file is git-ignored. Never commit secrets.
 
 ## Available Commands
 
-| Command | Description |
-|---|---|
-| `npm run dev` | Astro dev server on port 4321 (no Tina admin) |
-| `npm run tdev` | TinaCMS dev server + Astro dev server (admin available at `/admin`) |
-| `npm run build` | Full production build: `tinacms build && astro build` — requires Tina Cloud env vars |
-| `npm run preview` | Serve the `dist/` build locally (smoke test before deploy) |
+| Command                   | Description                                                                                      |
+| ------------------------- | ------------------------------------------------------------------------------------------------ |
+| `npm run dev`             | Astro dev server on port 4321 (no Tina admin)                                                    |
+| `npm run tdev`            | TinaCMS dev server + Astro dev server (admin available at `/admin`)                              |
+| `npm run build`           | Full production build: `tinacms build && astro build` — requires Tina Cloud env vars             |
+| `npm run preview`         | Serve the `dist/` build locally (smoke test before deploy)                                       |
 | `npm run migrate:webflow` | One-off ETL script — pulls Webflow CMS items to MDX. See [Migration History](#migration-history) |
-| `npm run astro -- <cmd>` | Run any Astro CLI command (e.g. `npm run astro -- check`) |
+| `npm run astro -- <cmd>`  | Run any Astro CLI command (e.g. `npm run astro -- check`)                                        |
 
 The `migrate:webflow` script supports flags: `--dry-run`, `--limit=N`,
 `--only=collection-a,collection-b`, `--skip-assets`. Run with `--help` for
@@ -216,18 +218,19 @@ items have empty fields).
 
 ### Storage format per collection
 
-| Collection | File format | Path pattern |
-|---|---|---|
-| blog | MDX (rich body + frontmatter) | `src/content/blog/<slug>.mdx` |
-| blogCategory | JSON (metadata-only) | `src/content/blog-category/<slug>.json` |
-| author | MD (markdown bio + frontmatter) | `src/content/author/<slug>.md` |
-| industry | MDX | `src/content/industries/<slug>.mdx` |
-| service-* | MDX | `src/content/services/<category>/<slug>.mdx` |
-| customer, testimonial, etc. | MDX | `src/content/<collection>/<slug>.mdx` |
+| Collection                  | File format                     | Path pattern                                 |
+| --------------------------- | ------------------------------- | -------------------------------------------- |
+| blog                        | MDX (rich body + frontmatter)   | `src/content/blog/<slug>.mdx`                |
+| blogCategory                | JSON (metadata-only)            | `src/content/blog-category/<slug>.json`      |
+| author                      | MD (markdown bio + frontmatter) | `src/content/author/<slug>.md`               |
+| industry                    | MDX                             | `src/content/industries/<slug>.mdx`          |
+| service-\*                  | MDX                             | `src/content/services/<category>/<slug>.mdx` |
+| customer, testimonial, etc. | MDX                             | `src/content/<collection>/<slug>.mdx`        |
 
 ### References
 
 Only two cross-collection references:
+
 - `blog.category` → `blogCategory` collection (single-reference)
 - `blog.author` → `author` collection (single-reference)
 
@@ -258,6 +261,7 @@ npm run tdev
 ```
 
 This boots both:
+
 - Tina dev server (port 4001) — admin SPA + GraphQL endpoint
 - Astro dev server (port 4321) — the actual site
 
@@ -271,10 +275,12 @@ validates the schema against Tina Cloud and compiles the admin SPA with
 your project's clientId baked in.
 
 Required env vars (see `.env` setup above):
+
 - `PUBLIC_TINA_CLIENT_ID` — the project's UUID
 - `TINA_TOKEN` — a read token from the project's API tokens page
 
 Setting up a new Tina Cloud project:
+
 1. https://app.tina.io → Create Project → connect this GitHub repo
 2. Wait for initial repo sync (~3–10 min for first index)
 3. Generate Client ID + Token from the project dashboard
@@ -305,6 +311,7 @@ indexes natively.
 ## Migration History
 
 ### Phase 0 — Schema Scaffolding (complete)
+
 - Tina collections created for all 14 entities
 - Astro Zod schemas added
 - 4-way service split (matches Webflow's structure)
@@ -312,33 +319,35 @@ indexes natively.
 - Astro page templates added for `blog-categories/[slug]` and `author/[slug]`
 
 ### Phase 1 — Core Editorial ETL (complete)
+
 Migrated via `scripts/migrate-webflow/`. Results:
 
-| Collection | Items | Assets |
-|---|---|---|
-| blog-category | 3 | 0 |
-| author | 1 | 1 |
-| blog | 202 | 588 |
-| industry | 8 | 40 |
-| service-managed-it | 6 | (in services total) |
-| service-cybersecurity | 5 | |
-| service-it-consulting | 7 | |
-| service-it-infrastructure-and-cloud | 7 | services: 59 total |
-| **TOTAL Phase 1** | **239 items** | **~690 assets / ~125 MB** |
+| Collection                          | Items         | Assets                    |
+| ----------------------------------- | ------------- | ------------------------- |
+| blog-category                       | 3             | 0                         |
+| author                              | 1             | 1                         |
+| blog                                | 202           | 588                       |
+| industry                            | 8             | 40                        |
+| service-managed-it                  | 6             | (in services total)       |
+| service-cybersecurity               | 5             |                           |
+| service-it-consulting               | 7             |                           |
+| service-it-infrastructure-and-cloud | 7             | services: 59 total        |
+| **TOTAL Phase 1**                   | **239 items** | **~690 assets / ~125 MB** |
 
 ### Phase 2 — Secondary Collections (complete)
 
-| Collection | Items |
-|---|---|
-| customer | 0 (Webflow's collection was empty) |
-| testimonial | 25 |
-| team-member | 12 |
-| job-opening | 2 |
-| career | 1 |
-| professional-service | 7 |
-| **TOTAL Phase 2** | **47 items** |
+| Collection           | Items                              |
+| -------------------- | ---------------------------------- |
+| customer             | 0 (Webflow's collection was empty) |
+| testimonial          | 25                                 |
+| team-member          | 12                                 |
+| job-opening          | 2                                  |
+| career               | 1                                  |
+| professional-service | 7                                  |
+| **TOTAL Phase 2**    | **47 items**                       |
 
 ### Phase 3 — Tina Cloud setup (in progress)
+
 - `npm run build` requires valid Tina Cloud credentials
 - See [Production Deployment](#production-deployment) for setup steps
 
@@ -350,11 +359,11 @@ Three dedicated form components, one per unique Webflow form. **Not
 extended from each other** — each is a self-contained component for
 context-specific evolution:
 
-| Component | Where used |
-|---|---|
-| `InquiryForm.astro` | `/contact-us`, all CMS-templated detail pages, homepage bottom — 17-field inquiry |
-| `EbookEmailForm.astro` | Homepage EbookCta section, ebook landing pages — 1-field email capture |
-| `AssetTagReportingForm.astro` | `/client-asset-tag-reporting` — replaces Webflow's Basin iframe |
+| Component                     | Where used                                                                        |
+| ----------------------------- | --------------------------------------------------------------------------------- |
+| `InquiryForm.astro`           | `/contact-us`, all CMS-templated detail pages, homepage bottom — 17-field inquiry |
+| `EbookEmailForm.astro`        | Homepage EbookCta section, ebook landing pages — 1-field email capture            |
+| `AssetTagReportingForm.astro` | `/client-asset-tag-reporting` — replaces Webflow's Basin iframe                   |
 
 All forms use Cloudflare Turnstile (site key in the components). Form
 submission destinations need to be wired up to whatever backend you use
@@ -365,6 +374,7 @@ submission destinations need to be wired up to whatever backend you use
 ## Known Issues & Gotchas
 
 ### Editorial data quality (from migration)
+
 Issues Webflow had that we faithfully preserved — editors should clean up
 incrementally via Tina admin:
 
@@ -378,26 +388,32 @@ incrementally via Tina admin:
 These are accepted in the Zod schema as optional fields with template-side fallbacks.
 
 ### `GlobalConfigCollection` is disabled
+
 Commented out in `tina/config.ts`. Re-enable when ready to give editors
 control over Navbar/Footer/global SEO. Steps:
+
 1. Uncomment the import + the array entry
 2. Create `src/content/config/config.json` with shape `{ seo, nav, contactLinks }`
 3. Wire `Navbar.astro` / `Footer.astro` to read from that JSON
 
 ### Astro renders bare `<h2>` at h4-size
+
 Webflow's design uses `<h2>` semantic tags at h4 visual scale (32px),
 reserving the larger h2-size (51px) for `.h2` utility class. Our
 `global.css` matches this. If you want a real 51px heading, use `<h2 class="h2">…</h2>`.
 
 ### Windows MAX_PATH
+
 Some migrated blog images have very long filenames (Google AI Studio
 generated paths). Windows' default 260-char path limit can choke git
 operations. Fix:
+
 ```powershell
 git config --global core.longpaths true
 ```
 
 ### Image filenames have ugly hashes
+
 Some Webflow assets come with hex-hash prefixes the converter couldn't
 fully clean. They render fine but look noisy in URLs. Acceptable; can be
 batch-renamed later if desired.
@@ -420,12 +436,12 @@ npm run preview
 
 Tested with: **Vercel**, **Netlify**, **Cloudflare Pages**. All work with the same config:
 
-| Setting | Value |
-|---|---|
-| Build command | `npm run build` |
-| Output directory | `dist` |
-| Node version | 22.x |
-| Env vars | `PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN` (NOT `WEBFLOW_TOKEN` — that's only for migration) |
+| Setting          | Value                                                                                   |
+| ---------------- | --------------------------------------------------------------------------------------- |
+| Build command    | `npm run build`                                                                         |
+| Output directory | `dist`                                                                                  |
+| Node version     | 22.x                                                                                    |
+| Env vars         | `PUBLIC_TINA_CLIENT_ID`, `TINA_TOKEN` (NOT `WEBFLOW_TOKEN` — that's only for migration) |
 
 The site is fully static — no server runtime needed. The admin SPA at
 `/admin` is also static and authenticates against Tina Cloud at runtime.
@@ -434,16 +450,16 @@ The site is fully static — no server runtime needed. The admin SPA at
 
 ## Useful References
 
-| Topic | Link |
-|---|---|
-| Astro docs | https://docs.astro.build |
+| Topic                     | Link                                                    |
+| ------------------------- | ------------------------------------------------------- |
+| Astro docs                | https://docs.astro.build                                |
 | Astro Content Collections | https://docs.astro.build/en/guides/content-collections/ |
-| Tina docs | https://tina.io/docs |
-| Tina collections schema | https://tina.io/docs/reference/types/ |
-| Tina Cloud | https://app.tina.io |
-| Webflow Data API v2 | https://developers.webflow.com/v2.0.0/reference/intro |
-| Cloudflare Turnstile | https://developers.cloudflare.com/turnstile/ |
-| Tailwind v4 | https://tailwindcss.com/docs/v4-beta |
+| Tina docs                 | https://tina.io/docs                                    |
+| Tina collections schema   | https://tina.io/docs/reference/types/                   |
+| Tina Cloud                | https://app.tina.io                                     |
+| Webflow Data API v2       | https://developers.webflow.com/v2.0.0/reference/intro   |
+| Cloudflare Turnstile      | https://developers.cloudflare.com/turnstile/            |
+| Tailwind v4               | https://tailwindcss.com/docs/v4-beta                    |
 
 ---
 
@@ -451,12 +467,12 @@ The site is fully static — no server runtime needed. The admin SPA at
 
 The migration was driven from the live Webflow site at `www.allsafeit.com`:
 
-| Webflow item | Value |
-|---|---|
-| Site ID | `691bbcb19d346b7748f2fd5b` |
-| Workspace ID | `67bcb5809a9df4cb04f5ac95` |
-| Default branch | `main` |
-| Locale | English only |
+| Webflow item   | Value                      |
+| -------------- | -------------------------- |
+| Site ID        | `691bbcb19d346b7748f2fd5b` |
+| Workspace ID   | `67bcb5809a9df4cb04f5ac95` |
+| Default branch | `main`                     |
+| Locale         | English only               |
 
 Original Webflow had **14 CMS collections** (all migrated). The ETL
 script in `scripts/migrate-webflow/` is idempotent — re-running it pulls

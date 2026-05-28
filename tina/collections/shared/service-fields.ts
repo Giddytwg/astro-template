@@ -29,13 +29,13 @@ export const SERVICE_FIELDS: TinaField[] = [
     type: "image",
     name: "featuredImage",
     label: "Hero Featured Image",
-    required: true,
+    ui: { description: "Recommended — used in hero + service grids." },
   },
   {
     type: "string",
     name: "featuredImageAlt",
     label: "Featured Image Alt Text",
-    required: true,
+    ui: { description: "Recommended for accessibility." },
   },
   {
     type: "string",
@@ -57,15 +57,19 @@ export const SERVICE_FIELDS: TinaField[] = [
     type: "string",
     name: "lead",
     label: "Hero Subhead",
-    ui: { component: "textarea" },
-    required: true,
+    ui: {
+      component: "textarea",
+      description: "Recommended — appears as the subhead in the hero.",
+    },
   },
   {
     type: "string",
     name: "topIntro",
     label: "Top Intro (HTML allowed)",
-    ui: { component: "textarea" },
-    required: true,
+    ui: {
+      component: "textarea",
+      description: "Optional intro shown under the breadcrumb.",
+    },
   },
   {
     type: "rich-text",

@@ -1,8 +1,8 @@
 ---
 import { Image } from 'astro:assets';
+import { getEntry, getCollection } from 'astro:content';
 import logoColored from '../assets/logos/logo.avif';
 import logoWhite from '../assets/logos/allsafeit-white.svg';
-import { PRIMARY_NAV, CONTACT_CTA, type NavLink } from '../data/navigation';
 
 interface Props {
   variant?: 'light' | 'transparent';
@@ -11,6 +11,92 @@ interface Props {
 const { variant = 'light' } = Astro.props;
 const isTransparent = variant === 'transparent';
 const path = Astro.url.pathname;
+
+// ── Local nav shapes (match the render loop below) ──────────────────
+type NavLink = { label: string; href: string; emphasis?: boolean };
+type NavColumn = { header?: NavLink; items: NavLink[] };
+type NavItem =
+  | { kind: 'link'; label: string; href: string }
+  | { kind: 'group'; label: string; variant: 'big' | 'small'; columns: NavColumn[] };
+
+// ── Editable nav config (Tina-managed) ──────────────────────────────
+const navDoc = await getEntry('navigation', 'main');
+const navConfig = navDoc.data;
+
+// ── Auto-population sources ─────────────────────────────────────────
+// The 4 service categories are structural (they map 1:1 to the 4 service
+// Tina collections). Items within each are pulled live from the CMS.
+const SERVICE_COLUMNS = [
+  { category: 'managed-it', header: 'Managed IT' },
+  { category: 'cybersecurity', header: 'Cybersecurity' },
+  { category: 'it-consulting', header: 'IT Consulting' },
+  { category: 'it-infrastructure-and-cloud', header: 'Infrastructure & Cloud' },
+] as const;
+
+const isLive = (status?: string) => status !== 'archived' && status !== 'draft';
+const byOrder = (a: { data: { order?: number } }, b: { data: { order?: number } }) =>
+  (a.data.order ?? 999) - (b.data.order ?? 999);
+
+const allServices = (await getCollection('services')).filter((s) => isLive(s.data.status));
+const allIndustries = (await getCollection('industries')).filter((i) => isLive(i.data.status));
+
+// ── Build the IT Services dropdown (big, 4 columns) from CMS ────────
+function buildServicesGroup(label: string): NavItem {
+  const columns: NavColumn[] = SERVICE_COLUMNS.map(({ category, header }) => ({
+    header: { label: header, href: `/services/${category}`, emphasis: true },
+    items: allServices
+      .filter((s) => s.id.startsWith(`${category}/`))
+      .sort(byOrder)
+      .map((s) => ({ label: s.data.navHeading || s.data.title, href: `/services/${s.id}` })),
+  }));
+  return { kind: 'group', label, variant: 'big', columns };
+}
+
+// ── Build the Industries dropdown (small) from CMS ──────────────────
+function buildIndustriesGroup(label: string): NavItem {
+  return {
+    kind: 'group',
+    label,
+    variant: 'small',
+    columns: [
+      {
+        items: allIndustries
+          .sort(byOrder)
+          .map((i) => ({ label: i.data.navHeading || i.data.title, href: `/industries/${i.id}` })),
+      },
+    ],
+  };
+}
+
+// ── Resolve the editable config into render-ready NavItems ──────────
+const resolvedNav: NavItem[] = navConfig.items.map((item): NavItem => {
+  switch (item.type) {
+    case 'auto-services':
+      return buildServicesGroup(item.label);
+    case 'auto-industries':
+      return buildIndustriesGroup(item.label);
+    case 'group':
+      return {
+        kind: 'group',
+        label: item.label,
+        variant: 'small',
+        columns: [
+          {
+            items: (item.links ?? []).map((l) => ({
+              label: l.label,
+              href: l.href,
+              emphasis: l.emphasis,
+            })),
+          },
+        ],
+      };
+    case 'link':
+    default:
+      return { kind: 'link', label: item.label, href: item.href ?? '#' };
+  }
+});
+
+const CONTACT_CTA = navConfig.cta;
 
 const arrowSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512" width="12" height="12" aria-hidden="true" focusable="false"><path d="M31.5 192h257c28.4 0 42.8 34.5 22.6 54.6l-128.5 128c-12.5 12.5-32.8 12.5-45.3 0l-128.5-128C-11.3 226.5 3.1 192 31.5 192z" fill="currentColor"/></svg>`;
 
@@ -40,7 +126,7 @@ function linkClass(link: NavLink, base: string): string {
       <!-- Desktop nav links (hidden on mobile via CSS) -->
       <nav aria-label="Main navigation" class="nav-menu-desktop">
         <ul class="nav-links" role="list">
-          {PRIMARY_NAV.map((item) => {
+          {resolvedNav.map((item) => {
             if (item.kind === 'link') {
               return (
                 <li>
@@ -126,7 +212,7 @@ function linkClass(link: NavLink, base: string): string {
     class="mobile-nav"
   >
     <ul class="mobile-nav-list" role="list">
-      {PRIMARY_NAV.map((item) => {
+      {resolvedNav.map((item) => {
         if (item.kind === 'link') {
           return (
             <li class="mobile-nav-item">

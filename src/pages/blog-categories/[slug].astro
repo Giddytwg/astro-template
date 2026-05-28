@@ -9,14 +9,25 @@
 
 import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
+import tinaClient from '../../../tina/__generated__/client';
 
 export async function getStaticPaths() {
   const cats = await getCollection('blogCategory');
-  return cats.map((cat) => ({ params: { slug: cat.id }, props: { cat } }));
+  const tinaResponses = await Promise.all(
+    cats.map((cat) =>
+      tinaClient.queries.blogCategory({ relativePath: `${cat.id}.json` }),
+    ),
+  );
+  return cats.map((cat, i) => ({
+    params: { slug: cat.id },
+    props: { cat, tinaProps: tinaResponses[i] },
+  }));
 }
 
-const { cat } = Astro.props as {
+const { cat, tinaProps } = Astro.props as {
   cat: Awaited<ReturnType<typeof getCollection<'blogCategory'>>>[number];
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
 };
 
 // Posts in this category (deferred until blog entries exist with the
@@ -33,6 +44,8 @@ const pageDescription =
 ---
 
 <Base title={pageTitle} description={pageDescription}>
+  <TinaEditableProvider {...tinaProps} client:tina />
+
   <section class="section">
     <div class="container">
       <header class="centered-title">

@@ -7,6 +7,9 @@ import ArticleWithSidebar from '../../../components/sections/ArticleWithSidebar.
 import ContactSidebar from '../../../components/sections/ContactSidebar.astro';
 import FaqSection from '../../../components/sections/FaqSection.astro';
 import ContactSection from '../../../components/sections/ContactSection.astro';
+import TinaEditableProvider from '../../../components/tina/TinaEditableProvider.tsx';
+import tinaClient from '../../../../tina/__generated__/client';
+import { mapWithConcurrency } from '../../../lib/tina-fetch';
 
 const VALID_CATEGORIES = [
   'managed-it',
@@ -16,22 +19,45 @@ const VALID_CATEGORIES = [
 ] as const;
 
 export async function getStaticPaths() {
+  // Note: Astro's getStaticPaths runs in an ISOLATED scope — it cannot
+  // access top-level `const` declarations from the module scope (only
+  // imports). The category→Tina-query dispatch lives inside the function
+  // body for that reason.
+  const SERVICE_QUERY: Record<string, (args: { relativePath: string }) => Promise<any>> = {
+    'managed-it': (args) => tinaClient.queries.serviceManagedIt(args),
+    'cybersecurity': (args) => tinaClient.queries.serviceCybersecurity(args),
+    'it-consulting': (args) => tinaClient.queries.serviceItConsulting(args),
+    'it-infrastructure-and-cloud': (args) => tinaClient.queries.serviceItInfrastructure(args),
+  };
+
   const entries = await getCollection('services');
-  return entries.map((entry) => {
-    // entry.id is e.g. "managed-it/help-desk" — split into category/slug.
+  // Bounded-concurrency fetch across all 4 service sub-collections.
+  const tinaResponses = await mapWithConcurrency(entries, 12, (entry) => {
+    const parts = entry.id.split('/');
+    const category = parts[0];
+    const slug = parts.slice(1).join('/');
+    const query = SERVICE_QUERY[category];
+    if (!query) throw new Error(`No Tina query for service category "${category}"`);
+    // Each service Tina collection's `path` already includes the category
+    // (e.g. serviceCybersecurity → src/content/services/cybersecurity), so
+    // relativePath is JUST the filename — NOT "<category>/<slug>".
+    return query({ relativePath: `${slug}.mdx` });
+  });
+  return entries.map((entry, i) => {
     const parts = entry.id.split('/');
     const category = parts[0];
     const slug = parts.slice(1).join('/');
     return {
       params: { category, slug },
-      props: { entry, category },
+      props: { entry, category, tinaProps: tinaResponses[i] },
     };
   });
 }
 
-const { entry, category } = Astro.props as {
+const { entry, category, tinaProps } = Astro.props as {
   entry: Awaited<ReturnType<typeof getCollection<'services'>>>[number];
   category: string;
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
 };
 
 if (!VALID_CATEGORIES.includes(category as (typeof VALID_CATEGORIES)[number])) {
@@ -92,6 +118,8 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
   canonical={canonical}
   schema={[breadcrumbSchema]}
 >
+  <TinaEditableProvider {...tinaProps} client:tina />
+
   <HeroServiceDetail
     badge="[IT Services]"
     heading={title}

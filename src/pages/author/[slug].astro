@@ -8,14 +8,25 @@
 
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
+import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
+import tinaClient from '../../../tina/__generated__/client';
 
 export async function getStaticPaths() {
   const authors = await getCollection('author');
-  return authors.map((a) => ({ params: { slug: a.id }, props: { author: a } }));
+  const tinaResponses = await Promise.all(
+    authors.map((a) =>
+      tinaClient.queries.author({ relativePath: `${a.id}.md` }),
+    ),
+  );
+  return authors.map((a, i) => ({
+    params: { slug: a.id },
+    props: { author: a, tinaProps: tinaResponses[i] },
+  }));
 }
 
-const { author } = Astro.props as {
+const { author, tinaProps } = Astro.props as {
   author: Awaited<ReturnType<typeof getCollection<'author'>>>[number];
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
 };
 
 const { Content } = await render(author);
@@ -32,6 +43,8 @@ const pageDescription =
 ---
 
 <Base title={pageTitle} description={pageDescription}>
+  <TinaEditableProvider {...tinaProps} client:tina />
+
   <section class="section">
     <div class="container">
       <header class="content_grid">

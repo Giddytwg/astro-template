@@ -280,6 +280,32 @@ const professionalService = defineCollection({
   }),
 });
 
+// Site navigation — single global document edited via Tina.
+// Hybrid model: auto-* items are built from CMS collections at render time;
+// group/link items are authored here. See tina/collections/navigation.ts.
+const navigation = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/navigation' }),
+  schema: z.object({
+    items: z.array(
+      z.object({
+        type: z.enum(['auto-services', 'auto-industries', 'group', 'link']),
+        label: z.string(),
+        href: z.string().optional(),
+        links: z
+          .array(
+            z.object({
+              label: z.string(),
+              href: z.string(),
+              emphasis: z.boolean().optional(),
+            }),
+          )
+          .optional(),
+      }),
+    ),
+    cta: z.object({ label: z.string(), href: z.string() }),
+  }),
+});
+
 export const collections = {
   services,
   industries,
@@ -293,4 +319,6 @@ export const collections = {
   jobOpening,
   career,
   professionalService,
+  // Site config
+  navigation,
 };

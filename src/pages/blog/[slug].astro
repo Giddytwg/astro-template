@@ -4,18 +4,31 @@ import Base from '../../layouts/Base.astro';
 import HeroBlogPost from '../../components/sections/HeroBlogPost.astro';
 import RelatedPosts, { type RelatedPost } from '../../components/sections/RelatedPosts.astro';
 import ContactSection from '../../components/sections/ContactSection.astro';
+import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
+import tinaClient from '../../../tina/__generated__/client';
+import { mapWithConcurrency } from '../../lib/tina-fetch';
 
 export async function getStaticPaths() {
   const entries = await getCollection('blog');
-  return entries.map((entry) => ({
+  // Fetch Tina visual-editing data with bounded concurrency (12 in-flight).
+  // Firing all 202 at once exhausts connections / trips rate limits.
+  const tinaResponses = await mapWithConcurrency(entries, 12, (entry) =>
+    tinaClient.queries.blog({ relativePath: `${entry.id}.mdx` }),
+  );
+  return entries.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry, allEntries: entries },
+    props: {
+      entry,
+      allEntries: entries,
+      tinaProps: tinaResponses[i],
+    },
   }));
 }
 
-const { entry, allEntries } = Astro.props as {
+const { entry, allEntries, tinaProps } = Astro.props as {
   entry: Awaited<ReturnType<typeof getCollection<'blog'>>>[number];
   allEntries: Awaited<ReturnType<typeof getCollection<'blog'>>>;
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
 };
 
 const { Content } = await render(entry);
@@ -99,6 +112,13 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
   ogImage={featuredImage}
   schema={[breadcrumbSchema, articleSchema]}
 >
+  {/*
+    Tina visual-editing bridge — only hydrates inside Tina admin's
+    preview iframe (via `client:tina`). On the public site it never
+    runs, so it adds zero JS/payload for visitors.
+  */}
+  <TinaEditableProvider {...tinaProps} client:tina />
+
   <HeroBlogPost
     title={title}
     lead={lead}

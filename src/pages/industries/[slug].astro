@@ -5,17 +5,26 @@ import HeroIndustry from '../../components/sections/HeroIndustry.astro';
 import ArticleWithSidebar from '../../components/sections/ArticleWithSidebar.astro';
 import ContactSidebar from '../../components/sections/ContactSidebar.astro';
 import ContactSection from '../../components/sections/ContactSection.astro';
+import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
+import tinaClient from '../../../tina/__generated__/client';
 
 export async function getStaticPaths() {
   const entries = await getCollection('industries');
-  return entries.map((entry) => ({
+  // Parallel-fetch Tina visual-editing data for every industry.
+  const tinaResponses = await Promise.all(
+    entries.map((entry) =>
+      tinaClient.queries.industry({ relativePath: `${entry.id}.mdx` }),
+    ),
+  );
+  return entries.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry },
+    props: { entry, tinaProps: tinaResponses[i] },
   }));
 }
 
-const { entry } = Astro.props as {
+const { entry, tinaProps } = Astro.props as {
   entry: Awaited<ReturnType<typeof getCollection<'industries'>>>[number];
+  tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> };
 };
 
 const { Content } = await render(entry);
@@ -55,6 +64,8 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
   canonical={canonical}
   schema={[breadcrumbSchema]}
 >
+  <TinaEditableProvider {...tinaProps} client:tina />
+
   <HeroIndustry
     title={title}
     lead={lead}
