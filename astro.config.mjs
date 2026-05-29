@@ -8,6 +8,8 @@ import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
 import tinaDirective from './astro-tina-directive/register';
 
+import cloudflare from "@astrojs/cloudflare";
+
 // ─────────────────────────────────────────────────────────────
 // tinaAdminDevFix
 //
@@ -86,6 +88,7 @@ function tinaAdminDevFix() {
 export default defineConfig({
   site: process.env.SITE_URL || `https://${process.env.VERCEL_URL || 'www.allsafeit.com'}`,
   integrations: [mdx(), sitemap(), react(), tinaDirective()],
+
   vite: {
     // Force a SINGLE React instance across the CLIENT bundle. Without this,
     // Astro's React renderer and TinaCMS's `useTina` hook can resolve to
@@ -120,4 +123,6 @@ export default defineConfig({
       },
     },
   },
+
+  adapter: cloudflare()
 });
