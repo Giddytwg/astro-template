@@ -1,6 +1,10 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
+<<<<<<< HEAD
   "name": "allsafeit-website",
+=======
+  "name": "allsafeit-astro-website",
+>>>>>>> 7b77209b0aea05e92b2b32f3ec3270f4e1e52547
   "compatibility_date": "2026-05-29",
   "observability": {
     "enabled": true
