@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+// Plain <img> (not astro:assets <Image>) — serve the pre-optimized Webflow
+// .avif as-is, no re-encode. See StrategicSupport for rationale.
 import photoTeam from '../../assets/images/6939794b98a8d163dbb5dd90_expertguidance-1.avif';
 ---
 
@@ -14,22 +15,16 @@ import photoTeam from '../../assets/images/6939794b98a8d163dbb5dd90_expertguidan
           </div>
           <div class="content">
             <p class="lead-text">Being an Inc. 5000 company means we're one of the fastest-growing private companies in the U.S.<br /><br />This award reflects our obsession with customer satisfaction and retention. For you, it's a guarantee of quality. It means you are partnering with a stable, high-performance team that has the scale to handle your technology today, and the momentum to support you five years from now.</p>
-            <a href="/contact-us" class="button small">
-              <div class="button-text-wrapper">
-                <span class="button-text">Talk to an Expert</span>
-              </div>
-            </a>
+            <a href="/contact-us" class="button small">Talk to an Expert</a>
           </div>
         </div>
       </div>
       <div class="square-image-wrap">
-        <Image
-          src={photoTeam}
+        <img
+          src={photoTeam.src}
           loading="lazy"
           alt="Managed IT professionals of AllSafe IT at our SoCal headquarters"
           class="square-parallax-image"
-          widths={[300, 500]}
-          sizes="(max-width: 991px) 90vw, 500px"
         />
       </div>
     </div>
@@ -38,4 +33,9 @@ import photoTeam from '../../assets/images/6939794b98a8d163dbb5dd90_expertguidan
 
 <style>
   .widget__inc-width { max-width: 150px; }
+
+  /* #5: image stacks above the text when the grid collapses on mobile. */
+  @media (max-width: 991px) {
+    .square-image-wrap { order: -1; }
+  }
 </style>

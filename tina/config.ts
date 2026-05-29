@@ -43,8 +43,14 @@ const branch =
 export default defineConfig({
   branch,
 
-  // Get these from tina.io
-  clientId: process.env.PUBLIC_TINA_CLIENT_ID || process.env.NEXT_PUBLIC_TINA_CLIENT_ID,
+  // Get these from tina.io.
+  // clientId is PUBLIC (it's exposed in the browser / admin URL), so we keep a
+  // hardcoded fallback — that way the build only depends on TINA_TOKEN being
+  // present in the build env. The TOKEN is secret and must stay in env only.
+  clientId:
+    process.env.PUBLIC_TINA_CLIENT_ID ||
+    process.env.NEXT_PUBLIC_TINA_CLIENT_ID ||
+    "f3c93893-9635-4824-8436-7060ba0592c1",
   token: process.env.TINA_TOKEN,
 
   build: {

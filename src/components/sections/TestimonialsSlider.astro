@@ -1,6 +1,6 @@
 ---
 import Icon from '../primitives/Icon.astro';
-import { TESTIMONIALS } from '../../data/testimonials';
+import { getCollection } from 'astro:content';
 
 interface Props {
   heading?: string;
@@ -11,6 +11,26 @@ const {
   heading = 'Testimonials',
   lead = 'See what our clients are saying about our IT services',
 } = Astro.props;
+
+// Testimonials are managed in TinaCMS (collection `testimonial`). The quote is
+// the MDX body; `title` is the author; `photo` is the avatar. Drop hidden /
+// non-published items and sort by the editor-controlled `order`.
+const entries = await getCollection(
+  'testimonial',
+  (e) =>
+    e.data.status !== 'archived' &&
+    e.data.status !== 'draft' &&
+    !e.data.hide,
+);
+const testimonials = entries
+  .map((e) => ({
+    quote: (e.body ?? '').trim(),
+    author: e.data.title,
+    photo: e.data.photo,
+    order: e.data.order ?? 999,
+  }))
+  .filter((t) => t.quote.length > 0)
+  .sort((a, b) => a.order - b.order);
 ---
 
 <section class="section quote-slider-section smal-margin-top">
@@ -31,26 +51,32 @@ const {
       </div>
 
       <div data-slider data-slider-delay="4000" class="quote-box-slider">
-        <div data-slider-mask class="quote-box-slider-mask">
-          {TESTIMONIALS.map(t => (
-            <div data-slider-slide class="quote-box-slide">
-              <div class="quote-box">
-                <img
-                  src="/images/stars-ratings-saas-x-template.svg"
-                  alt="5-star rating"
-                  class="image-26"
-                  width="120"
-                  height="24"
-                  loading="lazy"
-                />
-                <div class="lead-text color__darkblue bold-text">{t.quote}</div>
-                <div class="quote-author-wrap inside-quote-box">
-                  <div class="avatar-initial" aria-hidden="true">{t.author.charAt(0)}</div>
-                  <p class="badge-text">{t.author}</p>
+        <div class="quote-box-slider-viewport">
+          <div data-slider-mask class="quote-box-slider-mask">
+            {testimonials.map(t => (
+              <div data-slider-slide class="quote-box-slide">
+                <div class="quote-box">
+                  <img
+                    src="/images/stars-ratings-saas-x-template.svg"
+                    alt="5-star rating"
+                    class="image-26"
+                    width="120"
+                    height="24"
+                    loading="lazy"
+                  />
+                  <div class="quote-text">{t.quote}</div>
+                  <div class="quote-author-wrap inside-quote-box">
+                    {t.photo ? (
+                      <img src={t.photo} alt={t.author} class="avatar" width="54" height="54" loading="lazy" />
+                    ) : (
+                      <div class="avatar-initial" aria-hidden="true">{t.author.charAt(0)}</div>
+                    )}
+                    <p class="badge-text">{t.author}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
 
         <button data-slider-prev class="circle-button slider-prev" aria-label="Previous testimonial">
@@ -74,33 +100,27 @@ const {
         <span class="badge-text">See All Testimonials</span>
       </a>
 
-      <div id="testimonial" class="slider-testimonial" aria-hidden="true" style="display:none;">
-        <div role="list" class="testimonial-list">
-          <div role="listitem" class="collection-item">
-            <div class="quote-box">
-              <img alt="" src="/images/stars-ratings-saas-x-template.svg" width="120" height="24" loading="lazy" />
-              <p class="lead-text color__darkblue"></p>
-              <div class="quote-author-wrap inside-quote-box">
-                <img alt="" src="/images/customer-02.webp" class="avatar" width="54" height="54" loading="lazy" />
-                <div><p class="badge-text"></p></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
 
     </div>
   </div>
 </section>
 
 <style>
+  /* #1 fix: the slider itself must NOT clip — its prev/next buttons sit
+     ABOVE the track (top: -96px). Clipping happens on the inner viewport
+     instead, so the off-screen slides are hidden but the buttons show. */
   .quote-box-slider {
     background-color: transparent;
     position: relative;
     display: flex;
     flex-direction: column;
     gap: 24px;
+    overflow: visible;
+  }
+
+  .quote-box-slider-viewport {
     overflow: hidden;
+    width: 100%;
   }
 
   .quote-box-slider-mask {
@@ -211,8 +231,16 @@ const {
 
   .google-logo  { width: 30px; height: 30px; }
   .image-26     { width: 120px; height: auto; }
-  .bold-text    { font-weight: 600; }
-  .slider-testimonial { display: none; }
+
+  /* #2 fix: quote text — was lead-size + weight 700 (too heavy). Webflow
+     renders the quote at regular weight; use lead size, weight 400. */
+  .quote-text {
+    color: var(--color-brand-dark);
+    font-size: var(--text-lead);
+    line-height: var(--leading-lead);
+    font-weight: 400;
+    overflow-wrap: break-word;
+  }
 
   .avatar-initial {
     width: 40px;

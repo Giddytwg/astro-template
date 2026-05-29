@@ -40,7 +40,7 @@ import avatarKevin from '../../assets/images/Kevin-Hughes-optimized.avif';
 
         <div class="hero-image-wrapper">
           <div class="blur-overlay"></div>
-          <Image
+          <!-- <Image
             class="hero-image"
             src={heroImg}
             alt="Small business owner smiling in Los Angeles café — AllSafe IT managed IT services client"
@@ -48,7 +48,9 @@ import avatarKevin from '../../assets/images/Kevin-Hughes-optimized.avif';
             sizes="(max-width: 991px) 90vw, 50vw"
             loading="eager"
             fetchpriority="high"
-          />
+          /> -->
+
+          <img src={heroImg.src} alt="Small business owner smiling in Los Angeles café — AllSafe IT managed IT services client" class="hero-image" loading="eager" fetchpriority="high" />
         </div>
 
       </div>
@@ -82,7 +84,7 @@ import avatarKevin from '../../assets/images/Kevin-Hughes-optimized.avif';
 
   .hero-grid {
     z-index: 2;
-    gap: 2rem;
+    gap: 3rem;
     grid-template-columns: 1fr 1fr;
     place-items: start center;
     display: grid;
@@ -91,9 +93,6 @@ import avatarKevin from '../../assets/images/Kevin-Hughes-optimized.avif';
     width: 100%;
   }
 
-  .hero-grid.home {
-    gap: 5.1rem;
-  }
 
   .hero-title {
     gap: 1rem;
@@ -189,6 +188,11 @@ import avatarKevin from '../../assets/images/Kevin-Hughes-optimized.avif';
   }
 
   @media (max-width: 991px) {
+    .container.inside-hero {
+    padding-top: 0px;
+    padding-bottom: 48px;
+    position: relative;
+  }
     .hero-wrap { min-height: auto; }
 
     .hero-grid {
@@ -198,11 +202,6 @@ import avatarKevin from '../../assets/images/Kevin-Hughes-optimized.avif';
       margin-left: auto;
       margin-right: auto;
       place-items: center;
-    }
-
-    .hero-image-wrapper {
-      order: -9999;
-      position: static;
     }
 
     .hero-title,

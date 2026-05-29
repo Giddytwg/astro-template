@@ -39,7 +39,9 @@ const bgClass = bg === 'gradient' ? 'bg-gradient' : '';
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 3rem;
-    align-items: center;
+    /* Top-align so the text starts level with the top of the image
+       (Webflow grids are top-aligned, not vertically centered). */
+    align-items: start;
   }
 
   .split-grid.img-right .square-image-wrap { order: 2; }

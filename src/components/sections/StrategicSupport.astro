@@ -1,5 +1,7 @@
 ---
-import { Image } from 'astro:assets';
+// Section image uses a plain <img> (not astro:assets <Image>) so the
+// already-optimized Webflow .avif is served as-is — no Astro re-encode,
+// no quality loss. `.src` is the fingerprinted asset URL from the import.
 import photoEmployee from '../../assets/images/allsafe-employee-1.avif';
 ---
 
@@ -21,12 +23,10 @@ import photoEmployee from '../../assets/images/allsafe-employee-1.avif';
           </div>
         </div>
         <div class="square-image-wrap sticky">
-          <Image
+          <img
             class="square-parallax-image reversed"
-            src={photoEmployee}
+            src={photoEmployee.src}
             alt="Team lead for Managed Services in California office"
-            widths={[300, 500]}
-            sizes="(max-width: 991px) 90vw, 500px"
             loading="lazy"
           />
         </div>
@@ -51,5 +51,31 @@ import photoEmployee from '../../assets/images/allsafe-employee-1.avif';
     font-size: 1.125rem;
     line-height: 1.6em;
     color: var(--color-brand-dark);
+  }
+
+  /* Webflow .list — flex column with 1rem gap between paragraphs/list. */
+  .list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  /* #4: restore Webflow rich-text bullets (Tailwind preflight strips them). */
+  .list ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .list li {
+    font-size: var(--text-body);
+    line-height: var(--leading-body);
+  }
+
+  /* #5: image stacks above the text when the grid collapses on mobile. */
+  @media (max-width: 991px) {
+    .square-image-wrap { order: -1; }
   }
 </style>

@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+// Plain <img> (not astro:assets <Image>) — serve the pre-optimized Webflow
+// .avif as-is, no re-encode. See StrategicSupport for rationale.
 import photoWhisk from '../../assets/images/Whisk_ccb50cadff38ba0a4e94c479a58da933dr.avif';
 
 const items = [
@@ -24,6 +25,15 @@ const items = [
 <section class="section padding-top-small">
   <div class="container">
     <div class="grid">
+      <div class="square-image-wrap sticky">
+        <img
+          class="square-parallax-image"
+          src={photoWhisk.src}
+          alt="Trained tech member offering IT support in California"
+          loading="lazy"
+        />
+      </div>
+
       <div class="justify-vertical">
         <div class="content">
           <h2 class="h3">Are you tired of waiting for Local IT Support in California?</h2>
@@ -43,17 +53,6 @@ const items = [
             ))}
           </div>
         </div>
-      </div>
-
-      <div class="square-image-wrap sticky">
-        <Image
-          class="square-parallax-image"
-          src={photoWhisk}
-          alt="Trained tech member offering IT support in California"
-          widths={[300, 500]}
-          sizes="(max-width: 991px) 90vw, 500px"
-          loading="lazy"
-        />
       </div>
     </div>
   </div>

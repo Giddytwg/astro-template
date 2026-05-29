@@ -63,11 +63,11 @@ const heroPreload = await getImage({
   <TestimonialsSlider />
   <IncAward />
   <IndustriesGrid />
+  <EbookCta />
+  <LocationCards />
   <TrustChecklist />
   <BlogGrid />
   <FaqSection faqs={HOME_FAQS} heading="Common Questions About Managed IT Services in California" />
-  <EbookCta />
-  <LocationCards />
   <ContactSection />
 </Base>
 
@@ -78,26 +78,31 @@ const heroPreload = await getImage({
 
 <style is:global>
   /* ── Button (reused across pages) ───────────────────────────── */
+  /* Matches Webflow `.button`: brand-primary fill, Geist Mono UPPERCASE 13px,
+     fixed 60px height (42px small), 48px x-padding (18px small). */
   .button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    background-color: var(--color-brand-dark);
+    height: var(--btn-height);
+    padding: 0 var(--btn-px);
+    background-color: var(--color-brand-primary);
     color: var(--color-text-light);
     border-radius: var(--radius-default);
-    padding: 14px 28px;
     text-decoration: none;
-    font-family: var(--font-body);
-    font-size: var(--text-lead);
+    font-family: var(--font-badges);
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
     font-weight: 500;
+    text-transform: uppercase;
     transition: opacity 0.15s ease;
   }
 
   .button:hover { opacity: 0.85; }
 
   .button.small {
-    padding: 10px 20px;
-    font-size: var(--text-small);
+    height: var(--btn-height-sm);
+    padding: 0 var(--btn-px-sm);
   }
 
   /* ── Section title spacing ───────────────────────────────────── */

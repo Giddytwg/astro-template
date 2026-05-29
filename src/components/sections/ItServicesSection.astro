@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+// Plain <img> (not astro:assets <Image>) — serve the pre-optimized Webflow
+// .avif as-is, no re-encode. See StrategicSupport for rationale.
 import photoCeo from '../../assets/images/DSC_1897DSC_1896.avif';
 ---
 
@@ -8,12 +9,10 @@ import photoCeo from '../../assets/images/DSC_1897DSC_1896.avif';
     <div class="section-content">
       <div class="grid">
         <div class="square-image-wrap sticky">
-          <Image
+          <img
             class="square-parallax-image"
-            src={photoCeo}
+            src={photoCeo.src}
             alt="CEO of AllSafe IT, California's Managed Services Provider"
-            widths={[300, 500]}
-            sizes="(max-width: 991px) 90vw, 500px"
             loading="lazy"
           />
         </div>

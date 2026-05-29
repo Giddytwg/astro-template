@@ -66,10 +66,14 @@ async function convertItem(
       })
     : undefined;
 
-  // Canonical quote body uses the rich-text 'tetsimonial-new' field
-  // (sic — Webflow has the typo in the slug).
-  const bodyHtml = (fd["tetsimonial-new"] as string) ?? "";
-  const body = htmlToMdx(bodyHtml, warnings);
+  // Quote body. The plain-string `testimonial` field is the canonical source
+  // — the rich-text `tetsimonial-new` is EMPTY for nearly every item (the
+  // original Phase-1 assumption was wrong, which is why bodies migrated blank).
+  // Fall back to the rich-text field on the rare item where `testimonial` is
+  // blank but `tetsimonial-new` has content.
+  const plainQuote = ((fd["testimonial"] as string) ?? "").trim();
+  const richQuote = (fd["tetsimonial-new"] as string) ?? "";
+  const body = plainQuote ? plainQuote : htmlToMdx(richQuote, warnings);
 
   const data = {
     title: fd.name as string,

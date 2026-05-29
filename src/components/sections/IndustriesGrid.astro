@@ -36,13 +36,16 @@ import { INDUSTRIES } from '../../data/industries';
 </section>
 
 <style>
+  /* Matches Webflow `.info-card` (bg light-1, 1rem padding, 6px radius).
+     The hover (darken + white-icon swap) replicates Webflow's two-icon
+     interaction on these industry cards. */
   .info-card {
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
-    padding: 24px;
+    padding: 1rem;
     border-radius: var(--radius-default);
-    background-color: var(--color-light-2);
+    background-color: var(--color-light-1);
     transition: background-color 0.2s ease, color 0.2s ease;
     cursor: pointer;
   }
