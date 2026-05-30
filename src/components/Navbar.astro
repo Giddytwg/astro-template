@@ -206,14 +206,22 @@ function linkClass(link: NavLink, base: string): string {
 
     </div>
   </div>
+</div>
 
-  <!-- Mobile nav drawer — separate from nav-left, fills full height -->
-  <nav
-    id="mobile-nav"
-    aria-label="Mobile navigation"
-    data-nav-menu
-    class="mobile-nav"
-  >
+{/* Mobile nav drawer — MUST live OUTSIDE `.navbar` because the navbar
+    uses `backdrop-filter: blur(...)`, which creates a new containing
+    block. Any `position: fixed` descendant inside that block is positioned
+    relative to the navbar (height = var(--navbar-height)) instead of the
+    viewport — meaning when a user scrolled mid-page and tapped the
+    hamburger, the open drawer rendered up at the document top and they'd
+    have to scroll up to find it. Hoisting it to a sibling of `.navbar`
+    restores true viewport-relative fixed positioning. */}
+<nav
+  id="mobile-nav"
+  aria-label="Mobile navigation"
+  data-nav-menu
+  class="mobile-nav"
+>
     <ul class="mobile-nav-list" role="list">
       {resolvedNav.map((item) => {
         if (item.kind === 'link') {
@@ -267,8 +275,7 @@ function linkClass(link: NavLink, base: string): string {
     <div class="mobile-nav-footer">
       <a href={CONTACT_CTA.href} class="mobile-cta-btn">{CONTACT_CTA.label}</a>
     </div>
-  </nav>
-</div>
+</nav>
 
 <style>
   /* ── Layout ─────────────────────────────────────────────────── */
@@ -729,6 +736,27 @@ function linkClass(link: NavLink, base: string): string {
 
     /* Hide the transparent hero nav entirely on mobile */
     .navbar--transparent { display: none; }
+
+    /* MOBILE NAVBAR — switch from sticky to fixed.
+       `position: sticky` is unreliable on mobile (iOS Safari's address-bar
+       collapse + Chrome's URL-bar tricks can drift sticky elements off
+       screen; some browsers also disengage sticky when an ancestor
+       containing block changes). `position: fixed` is rock-solid on every
+       mobile browser — the hamburger button always stays at the top of
+       the viewport, so users can open/close the menu from anywhere on
+       the page without scrolling back up.
+
+       Body gets matching `padding-top` so page content isn't hidden
+       beneath the now out-of-flow navbar. */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+    }
+    :global(body) {
+      padding-top: var(--navbar-height);
+    }
   }
 
   /* ── Close-icon swap ────────────────────────────────────────── */

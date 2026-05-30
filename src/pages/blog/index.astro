@@ -1,54 +1,100 @@
 ---
 import Base from '../../layouts/Base.astro';
-import LocationCards from '../../components/sections/LocationCards.astro';
+import { getCollection } from 'astro:content';
+import HeroCentered from '../../components/sections/HeroCentered.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
 import ContactSection from '../../components/sections/ContactSection.astro';
 import Icon from '../../components/primitives/Icon.astro';
-import { BLOGS } from '../../data/blogs';
+
+// All published blogs that have a hero image (so cards don't render broken),
+// most-recent first. The newest one becomes the featured post; the rest fill
+// the grid below.
+const all = await getCollection(
+  'blog',
+  (e) =>
+    e.data.status !== 'archived' &&
+    e.data.status !== 'draft' &&
+    !!e.data.featuredImage,
+);
+const sorted = all.sort(
+  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+);
+const [featured, ...rest] = sorted;
+
+const dateFmt = new Intl.DateTimeFormat('en-US', {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric',
+});
 ---
 
 <Base
-  title="IT & Cybersecurity Blog | AllSafe IT"
-  description="Insights on managed IT services, cybersecurity, AI automation, and technology strategy for California businesses. AllSafe IT blog."
+  title="Stay Informed with AllSafe IT Blog | Technology Insights"
+  description="Explore the latest in technology trends, insights, and updates on the AllSafe IT Blog. Stay informed with our expert articles on IT solutions. Read more!"
   canonical="https://www.allsafeit.com/blog"
 >
-  <div class="blog-hero-wrap">
-    <div aria-hidden="true" style="height: var(--navbar-height)"></div>
-    <section class="section blog-hero">
-      <div class="container">
-        <div class="blog-hero-inner">
-          <p class="badge-text blog-badge">[AllSafe IT Blog]</p>
-          <h1 class="h2">Insights on Managed IT &amp; Cybersecurity</h1>
-          <p class="lead-text">Practical technology guidance for California businesses. No jargon, no vendor pitches — just honest insights on IT, security, and AI.</p>
-        </div>
-      </div>
-    </section>
-  </div>
+  <HeroCentered badge="[Here’s what’s new]" title="News & Industry Insight">
+    <p class="lead-text text_center color__white-shade1">We help businesses scale sustainable operations through strategy, technology, and deep industry expertise.</p>
+  </HeroCentered>
 
-  <section class="section">
+  <section class="section padding-small">
     <div class="container">
-      <div class="blogs-grid">
-        {BLOGS.map(post => (
-          <div class="blog-card">
-            <div class="card">
-              <div>
-                <img
-                  src={post.imgSrc}
-                  alt={post.imgAlt}
-                  class="card-image"
-                  width="800"
-                  height="500"
-                  loading="lazy"
-                />
-                <div class="card-line" aria-hidden="true"></div>
-              </div>
-              <div class="card-body">
-                <h2 class="lead-text strong">{post.heading}</h2>
-                <p class="lead-text body-text">{post.desc}</p>
-                <div class="button-flex">
-                  <a href={post.href} class="badge-text-blue hover-text-link-label">Read more</a>
-                  <Icon name="arrow-right" class="small_icon color__lightblue" />
+      <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Blogs' }]} />
+
+      {featured && (
+        <div class="featured-post">
+          <div class="featured-post-content">
+            <div class="featured-post-top">
+              <div class="featured-post-line" aria-hidden="true"></div>
+              <div class="featured-post-title">
+                <div class="blog-meta">
+                  <span class="badge-text">{dateFmt.format(featured.data.publishDate)}</span>
                 </div>
+                <a href={`/blog/${featured.id}`} class="featured-post-headline-link">
+                  <h2 class="h3 long-text">{featured.data.title}</h2>
+                </a>
               </div>
+            </div>
+            <a href={`/blog/${featured.id}`} class="icon-button-link">
+              <div class="circle-button">
+                <Icon name="custom-arrow" class="icon--arrow" />
+              </div>
+              <span class="badge-text">Read Story</span>
+            </a>
+          </div>
+          <a href={`/blog/${featured.id}`} class="featured-post-image-link">
+            <img
+              src={featured.data.featuredImage}
+              alt={featured.data.featuredImageAlt ?? featured.data.title}
+              class="featured-blog-post"
+              loading="eager"
+            />
+          </a>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="section padding-top-small">
+    <div class="container">
+      <div class="blog-grid-thirds">
+        {rest.map((post) => (
+          <div class="blog-item bg-light1">
+            <a href={`/blog/${post.id}`} class="blog-item-link">
+              <img
+                src={post.data.featuredImage}
+                alt={post.data.featuredImageAlt ?? post.data.title}
+                loading="lazy"
+              />
+            </a>
+            <div class="blog-item-content">
+              <div class="blog-item-title">
+                <div class="blog-meta">
+                  <span class="badge-text">{dateFmt.format(post.data.publishDate)}</span>
+                </div>
+                <a href={`/blog/${post.id}`} class="blog-item-headline h5">{post.data.title}</a>
+              </div>
+              <a href={`/blog/${post.id}`} class="button small">Read story</a>
             </div>
           </div>
         ))}
@@ -56,83 +102,150 @@ import { BLOGS } from '../../data/blogs';
     </div>
   </section>
 
-  <LocationCards />
   <ContactSection />
 </Base>
 
 <style>
-  .blog-hero-wrap {
-    margin-top: var(--navbar-negative-height);
+  /* ── Featured post (latest): 2-col grid, content left, image right. ── */
+  /* One unified card (matches Webflow .featured-post). The image fills its
+     column flush to the right edge — the parent's overflow:hidden rounds it. */
+  .featured-post {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    border-radius: var(--radius-large);
     background-color: var(--color-light-2);
+    overflow: hidden;
   }
-
-  .blog-hero {
-    padding-bottom: var(--spacing-section-sm);
+  /* Content side: top group (line + meta + title) sticks to the top, the
+     "Read Story" link sticks to the bottom — only two flex children, so
+     space-between can't strand anything in the middle. */
+  .featured-post-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 24px 48px 24px 24px;
+    justify-content: space-between;
+    align-items: flex-start;
   }
-
-  .blog-hero-inner {
-    max-width: var(--container-8col);
+  .featured-post-top {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    width: 100%;
+  }
+  .featured-post-line {
+    width: 100%;
+    height: 1px;
+    background-color: var(--color-dark-border);
+  }
+  .featured-post-title {
     display: flex;
     flex-direction: column;
     gap: 1rem;
   }
-
-  .blog-badge {
-    color: var(--color-accent);
+  .blog-meta {
+    display: flex;
+    gap: 12px;
+    color: var(--color-brand-dark);
+  }
+  .featured-post-headline-link {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+  }
+  .featured-post-headline-link:hover { color: var(--color-accent); }
+  .featured-post-headline-link .h3 { margin: 0; }
+  /* Webflow's .icon-button-link sits below the title; it shouldn't stretch
+     to fill the column (default flex-child behavior). */
+  .icon-button-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--color-brand-dark);
+    text-decoration: none;
+    align-self: flex-start;
+  }
+  .icon-button-link .badge-text { white-space: nowrap; }
+  .icon-button-link .icon--arrow {
+    width: 18px;
+    height: 18px;
+    display: flex;
+  }
+  /* Image link fills its column edge-to-edge. */
+  .featured-post-image-link {
+    display: block;
+    overflow: hidden;
+  }
+  /* Webflow defines the card's vertical size via the image's min-height
+     (.featured-blog-post { min-height: 559px }), not a cap on the card. */
+  .featured-blog-post {
+    width: 100%;
+    height: 100%;
+    min-height: 559px;
+    object-fit: cover;
+    display: block;
   }
 
-  .blogs-grid {
+  /* ── Blog grid (3-col → 2-col → 1-col), matches Webflow .blog-item. ── */
+  .blog-grid-thirds {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 24px;
-    width: 100%;
   }
-
-  .blog-card { display: flex; flex-direction: column; }
-
-  .lead-text.strong { font-weight: 600; }
-
-  .hover-text-link-label {
-    text-decoration: none;
-    transition: color 0.15s ease;
-  }
-
-  .hover-text-link-label:hover { color: var(--color-brand-dark); }
-
-  .card {
-    gap: 12px;
-    border-radius: var(--radius-default);
-    background-color: var(--color-light-2);
-    flex-direction: column;
+  .blog-item {
     display: flex;
-    overflow: hidden;
+    flex-direction: column;
+    gap: 18px;
+    padding: 10px;
+    border: 0.5px solid #3b3b331c;
+    border-radius: var(--radius-default);
     height: 100%;
   }
-
-  .card-line {
-    background-color: var(--color-brand-primary);
-    background-image: linear-gradient(94deg, var(--color-accent), #fff);
-    width: 100%;
-    height: 6px;
+  .blog-item.bg-light1 { background-color: var(--color-light-1); }
+  .blog-item-link {
+    display: block;
+    border-radius: var(--radius-default);
+    overflow: hidden;
+    aspect-ratio: 16 / 10;
   }
-
-  .card-image {
+  .blog-item-link img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
-    width: 100%;
-    height: auto;
-    min-height: 200px;
+    display: block;
   }
-
-  .card-body {
-    gap: 1.5rem;
+  .blog-item-content {
+    display: flex;
     flex-direction: column;
+    gap: 1.5rem;
     flex: 1;
+    padding: 0.5rem 0.75rem 0.75rem;
     justify-content: space-between;
     align-items: flex-start;
-    padding: 1rem;
-    display: flex;
   }
+  .blog-item-title {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .blog-item-headline {
+    color: var(--color-brand-dark);
+    text-decoration: none;
+  }
+  .blog-item-headline:hover { color: var(--color-accent); }
 
-  @media (max-width: 991px) { .blogs-grid { grid-template-columns: 1fr 1fr; } }
-  @media (max-width: 767px) { .blogs-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 991px) {
+    /* Stack: content (DOM #1) above image (DOM #2). Image goes natural-aspect
+       so it doesn't dominate the column on phones. */
+    .featured-post { grid-template-columns: 1fr; }
+    .featured-blog-post {
+      height: auto;
+      min-height: 0;
+    }
+    .blog-grid-thirds { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 767px) {
+    .blog-grid-thirds { grid-template-columns: 1fr; }
+  }
 </style>

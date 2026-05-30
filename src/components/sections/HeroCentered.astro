@@ -26,6 +26,7 @@ const { badge, title } = Astro.props;
       <div class="centered-title">
         {badge && <div class="badge-text color__white-shade1">{badge}</div>}
         <h1 class="h2 text_center color__white-shade1" set:html={title}></h1>
+        <slot />
       </div>
     </div>
   </section>

@@ -11,30 +11,40 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 import { CYBERSECURITY_FAQS } from '../../data/faqs/cybersecurity';
 import type { ServiceItem } from '../../components/sections/ServiceCardList.astro';
 
+// Hrefs point at the contact-us form anchor — Cybersecurity sub-service
+// detail pages don't exist yet as Tina entries; falling back to the contact
+// form keeps the CTA functional. Swap to slugs as content is added.
+const CYBER_HREF = '/contact-us#form';
 const coreServices: ServiceItem[] = [
   {
     title: 'Endpoint Protection (EDR)',
     description: 'Advanced detection and response on every device. Stops ransomware, malware, and zero-day threats before they spread across your network.',
+    href: CYBER_HREF,
   },
   {
     title: 'Email Security',
     description: 'Multi-layer protection against phishing, spam, and business email compromise — the #1 attack vector for small businesses.',
+    href: CYBER_HREF,
   },
   {
     title: 'Managed Firewall',
     description: 'Next-gen firewall configured and monitored by our security team. Controls what gets in and out of your network, around the clock.',
+    href: CYBER_HREF,
   },
   {
     title: 'Penetration Testing',
     description: 'Ethical hackers test your defenses before real attackers do. Identify and fix vulnerabilities on your own terms.',
+    href: CYBER_HREF,
   },
   {
     title: 'Security Awareness Training',
     description: 'Turn your team from a liability into a security asset. Simulated phishing, training modules, and compliance reporting included.',
+    href: CYBER_HREF,
   },
   {
     title: '24/7 Threat Monitoring (SIEM)',
     description: 'Centralized security monitoring across your entire IT environment. Threats detected and neutralized before they cause damage.',
+    href: CYBER_HREF,
   },
 ];
 
@@ -95,15 +105,18 @@ const breadcrumbSchema = {
 
 <Base
   title="Cybersecurity Services for Small Businesses | AllSafe IT"
-  description="Protect your business with Cybersecurity Services for Small Businesses. Threat monitoring, EDR, email security, and proactive defense. Free assessment."
+  description="Protect your business with Cybersecurity Services for Small Businesses. Threat monitoring, EDR, email security, and proactive defense for small businesses."
   canonical="https://www.allsafeit.com/services/cybersecurity"
   schema={[serviceSchema, breadcrumbSchema]}
 >
   <HeroService
     heading="Cybersecurity Services for Small Business"
     lead="Cybersecurity services for small business that protect your data, maintain compliance, and let your team focus on growth without the constant worry of evolving cyber threats."
-    image="/images/Cybersecurity.avif"
-    imageAlt="Cybersecurity services protecting small business systems"
+    video={{
+      poster: '/videos/2176-155747466_small_poster.0000000.jpg',
+      mp4: '/videos/2176-155747466_small_mp4.mp4',
+      webm: '/videos/2176-155747466_small_webm.webm',
+    }}
   />
 
   <SectionIntro heading="Cybersecurity that lets you focus on winning">
@@ -116,7 +129,6 @@ const breadcrumbSchema = {
     heading="Layered security that works together"
     image="/images/businesstruly.webp"
     imageAlt="Security monitoring and threat protection for small business technology systems"
-    imageRight
     bg="gradient"
   >
     <p class="body-text">Real cybersecurity solutions require multiple layers working in harmony. Think of it like protecting a building. You wouldn't rely on just a lock or just an alarm. You need both, plus cameras, access controls, and trained security personnel.</p>
@@ -137,7 +149,6 @@ const breadcrumbSchema = {
     items={additionalServices}
     image="/images/personalized-it-support.jpg"
     imageAlt="Cybersecurity services helping small businesses prevent cyber attacks"
-    imageLeft
   />
 
   <SplitContent
@@ -168,7 +179,6 @@ const breadcrumbSchema = {
     heading="Trusted Cybersecurity Services across Industries"
     image="/images/allsafe-employee-1.avif"
     imageAlt="Small business systems protected with professional cybersecurity services"
-    imageRight
   >
     <p class="body-text">We've helped businesses across industries strengthen their security and maintain compliance. Healthcare organizations rely on us to maintain HIPAA compliance while protecting patient data. Retail businesses trust our PCI-DSS expertise to secure payment processing. Manufacturing companies depend on our protection for operational technology and intellectual property.</p>
     <p class="body-text">From construction firms protecting project data to hospitality businesses securing customer information, nonprofits safeguarding donor records to entertainment companies defending creative assets, we understand industry-specific security challenges. Our cybersecurity services adapt to your unique needs.</p>

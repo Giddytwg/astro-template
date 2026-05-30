@@ -680,6 +680,39 @@
 }
 
 /* ── Button flex row (card footer) ─────────────────────────── */
+/* ── Button (site-wide; matches Webflow `.button`) ──
+   Brand-primary fill, Geist Mono UPPERCASE 13px, 60px height (42px small),
+   48px x-padding (18px small). Previously this lived in the homepage's
+   <style is:global>, so every other page rendered .button as a plain link. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--btn-height);
+  padding: 0 var(--btn-px);
+  background-color: var(--color-brand-primary);
+  color: var(--color-text-light);
+  border-radius: var(--radius-default);
+  text-decoration: none;
+  font-family: var(--font-badges);
+  font-size: var(--text-small);
+  line-height: var(--leading-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  transition: opacity 0.15s ease;
+}
+.button:hover { opacity: 0.85; }
+.button.small {
+  height: var(--btn-height-sm);
+  padding: 0 var(--btn-px-sm);
+}
+
+/* Section-title vertical rhythm (used by Breadcrumb + others). */
+.section-title {
+  margin-top: var(--spacing-section-xs);
+  margin-bottom: var(--spacing-section-xs);
+}
+
 .button-flex {
   display: flex;
   gap: 0.5rem;
@@ -1001,6 +1034,10 @@
     gap: 2rem;
   }
 
+  /* Webflow `.content_grid` tightens from 2rem → 1.5rem at ≤767px so the
+     stacked title + body sit closer together on phones. */
+  .content_grid { gap: 1.5rem; }
+
   .metric-grid {
     grid-template-columns: 1fr;
   }
@@ -1119,4 +1156,64 @@
     display: block;
     max-width: 100%;
   }
+}
+
+/* ── Astro View Transitions ────────────────────────────────────────
+   Speed up the default cross-fade to ~180ms so transitions feel snappy
+   rather than draggy (Astro's stock animation is ~300ms, which reads as
+   slow on a content site). Easing is `ease` for clean acceleration.
+   Reduced-motion users skip the animation entirely (no fade — instant cut). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 180ms;
+  animation-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   COVERAGE TABLE — used inside the Tabs component on location pages
+   (Pasadena / LA / Orange County). Rendered via set:html from a string
+   in each page's frontmatter, so it cannot use Astro scoped styles —
+   the global selectors are namespaced under .coverage-* to keep blast
+   radius minimal.
+   ============================================================ */
+.panel-intro {
+  font-size: var(--text-lead);
+  line-height: var(--leading-lead);
+  color: var(--color-brand-dark);
+  font-weight: 500;
+  margin: 0 0 1rem;
+}
+.coverage-table {
+  border-radius: var(--radius-default);
+  overflow: hidden;
+  border: 1px solid var(--color-light-2);
+  margin: 0 0 1.25rem;
+}
+.coverage-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border-top: 1px solid var(--color-light-2);
+}
+.coverage-row:first-child { border-top: 0; }
+.coverage-row__head {
+  background-color: var(--color-brand-dark);
+  color: var(--color-text-light);
+  font-weight: 600;
+}
+.coverage-label {
+  font-weight: 600;
+  color: var(--color-brand-dark);
+}
+@media (max-width: 767px) {
+  .coverage-row { grid-template-columns: 1fr; gap: 0.25rem; }
+  .coverage-row__head { display: none; }
 }

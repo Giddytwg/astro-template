@@ -1,113 +1,175 @@
 ---
 import Base from '../layouts/Base.astro';
-import TestimonialsSlider from '../components/sections/TestimonialsSlider.astro';
-import TrustChecklist from '../components/sections/TrustChecklist.astro';
-import LocationCards from '../components/sections/LocationCards.astro';
+import { getCollection } from 'astro:content';
+import HeroCentered from '../components/sections/HeroCentered.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
-import { TESTIMONIALS } from '../data/testimonials';
+
+// All testimonials from TinaCMS, ordered. First one is the featured quote;
+// the rest fill the "Reviews from Our Customers" grid.
+const entries = await getCollection(
+  'testimonial',
+  (e) =>
+    e.data.status !== 'archived' &&
+    e.data.status !== 'draft' &&
+    !e.data.hide,
+);
+const testimonials = entries
+  .map((e) => ({
+    quote: (e.body ?? '').trim(),
+    author: e.data.title,
+    photo: e.data.photo,
+    order: e.data.order ?? 999,
+  }))
+  .filter((t) => t.quote.length > 0)
+  .sort((a, b) => a.order - b.order);
+
+const [featured, ...rest] = testimonials;
 ---
 
 <Base
-  title="Client Testimonials | AllSafe IT Managed IT Services"
-  description="Read what AllSafe IT clients say about our managed IT services, cybersecurity, and IT support. 94.9% CSAT, 98% retention. California businesses trust us."
+  title="Hear from Our Clients | AllSafe IT Positive Testimonials"
+  description="Discover what clients are saying about AllSafe IT. Read our positive testimonials highlighting our commitment to delivering exceptional IT services."
   canonical="https://www.allsafeit.com/testimonials"
 >
-  <div class="testimonials-hero-wrap">
-    <div aria-hidden="true" style="height: var(--navbar-height)"></div>
-    <section class="section testimonials-hero">
+  <HeroCentered badge="[Testimonials]" title="Don’t take our word for it. See what our clients say.">
+    <div class="rating-testimonial-wrppaer">
+      <img src="/images/Google__G__Logo.svg_1Google__G__Logo.svg.avif" alt="" class="google-logo" width="30" height="30" loading="lazy" />
+      <img src="/images/stars-ratings-saas-x-template.svg" alt="5 star rating" class="rating-stars" width="120" height="24" loading="lazy" />
+      <h4 class="lead-text color__white-shade1">4.8 ({testimonials.length} reviews)</h4>
+    </div>
+  </HeroCentered>
+
+  {featured && (
+    <section class="quote-below-title">
       <div class="container">
-        <div class="testimonials-hero-inner">
-          <div class="badge-text testimonials-badge">[Client Stories]</div>
-          <h1 class="h2">What our clients say about AllSafe IT</h1>
-          <p class="lead-text">94.9% customer satisfaction. 98% retention. These numbers come from the businesses we serve every day — not from a marketing deck.</p>
+        <div class="large-quote-box">
+          <div class="large-quote-box-text">
+            <p class="h4 color__white-shade1">{featured.quote}</p>
+          </div>
+          <div class="featured-author">
+            {featured.photo ? (
+              <img src={featured.photo} alt={featured.author} class="avatar avatar-large" loading="lazy" />
+            ) : (
+              <div class="avatar-initial avatar-large" aria-hidden="true">{featured.author.charAt(0)}</div>
+            )}
+            <div class="badge-text color__white-shade1">{featured.author}</div>
+          </div>
         </div>
       </div>
     </section>
+  )}
+
+  <div class="container">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Testimonials' }]} />
   </div>
 
   <section class="section">
     <div class="container">
-      <div class="all-testimonials-grid">
-        {TESTIMONIALS.map(t => (
-          <div class="testimonial-card">
-            <div class="quote-mark">"</div>
-            <blockquote class="lead-text testimonial-quote">{t.quote}</blockquote>
-            <p class="badge-text testimonial-author">— {t.author}</p>
-          </div>
-        ))}
+      <div class="section-content">
+        <div class="title">
+          <h2 class="h3">Reviews from Our Customers</h2>
+        </div>
+        <div class="reviews-grid">
+          {rest.map((t) => (
+            <div class="review-card">
+              <div class="review-author">
+                {t.photo ? (
+                  <img src={t.photo} alt={t.author} class="avatar" width="54" height="54" loading="lazy" />
+                ) : (
+                  <div class="avatar-initial" aria-hidden="true">{t.author.charAt(0)}</div>
+                )}
+                <p class="badge-text">{t.author}</p>
+              </div>
+              <p class="h5 review-quote">{t.quote}</p>
+            </div>
+          ))}
+        </div>
       </div>
     </div>
   </section>
 
-  <TrustChecklist />
-  <TestimonialsSlider />
-  <LocationCards />
   <ContactSection />
 </Base>
 
 <style>
-  .testimonials-hero-wrap {
-    margin-top: var(--navbar-negative-height);
-    background-color: var(--color-brand-dark);
-  }
-
-  .testimonials-hero {
-    padding-bottom: var(--spacing-section-sm);
-  }
-
-  .testimonials-hero-inner {
-    max-width: var(--container-8col);
+  /* Rating row inside the dark hero (Webflow .rating-testimonial-wrppaer). */
+  .rating-testimonial-wrppaer {
     display: flex;
-    flex-direction: column;
-    gap: 1rem;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 1rem;
+  }
+  .google-logo { width: 30px; height: 30px; }
+  .rating-stars { width: 120px; height: auto; }
+  .rating-testimonial-wrppaer h4 { margin: 0; }
+
+  /* Featured quote — uses global .large-quote-box + .quote-below-title to
+     overlap the bottom of the dark hero. */
+  .large-quote-box-text .h4 { margin: 0; }
+  .featured-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .avatar-large {
+    width: 72px;
+    height: 72px;
+    font-size: 1.5rem;
   }
 
-  .testimonials-badge {
-    color: var(--color-accent);
+  /* Avatar (shared shape). */
+  .avatar {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .avatar-initial {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    background-color: var(--color-brand-dark);
+    color: var(--color-light-1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 1rem;
+    flex-shrink: 0;
   }
 
-  .testimonials-hero-inner h1,
-  .testimonials-hero-inner .lead-text {
-    color: var(--color-text-light);
-  }
-
-  .all-testimonials-grid {
+  /* Reviews grid (3-col → 2-col → 1-col). */
+  .reviews-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 1.5rem;
   }
-
-  .testimonial-card {
-    background-color: var(--color-light-2);
-    border-radius: var(--radius-default);
-    padding: 2rem;
+  .review-card {
     display: flex;
     flex-direction: column;
     gap: 1rem;
+    padding: 1.5rem;
+    background-color: var(--color-light-2);
+    border-radius: var(--radius-default);
   }
-
-  .quote-mark {
-    font-size: 4rem;
-    line-height: 1;
-    color: var(--color-accent);
-    font-family: var(--font-body);
-    font-weight: 700;
+  .review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
   }
-
-  .testimonial-quote {
-    font-style: italic;
-    flex: 1;
-  }
-
-  .testimonial-author {
-    color: var(--color-brand-primary);
+  .review-author .badge-text { margin: 0; }
+  .review-quote {
+    margin: 0;
+    color: var(--color-brand-dark);
   }
 
   @media (max-width: 991px) {
-    .all-testimonials-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
   }
-
   @media (max-width: 767px) {
-    .all-testimonials-grid { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr; }
   }
 </style>

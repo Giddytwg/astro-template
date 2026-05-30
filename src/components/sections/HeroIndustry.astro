@@ -7,8 +7,10 @@
  *   - Row 1 (.horizontal-title): H1 title left + lead subhead right
  *   - Row 2 (.hero-4-grid): 3-column collage — square image | metric box | portrait image
  *
- * The "CUSTOMER SATISFACTION RATE 98%" metric box is static across all
- * industry pages per the Webflow source — not CMS-bound.
+ * Only the SQUARE image is CMS-driven (per-industry). The metric box
+ * ("98% CSAT") and the portrait image (a static AllSafe IT employee photo)
+ * are constant across every industry page — matches Webflow's pattern of
+ * one swap-able image plus brand-consistent decoration.
  */
 import Breadcrumb from '../Breadcrumb.astro';
 
@@ -17,18 +19,13 @@ interface Props {
   lead: string;
   featuredImage: string;
   featuredImageAlt: string;
-  portraitImage: string;
-  portraitImageAlt: string;
 }
 
-const {
-  title,
-  lead,
-  featuredImage,
-  featuredImageAlt,
-  portraitImage,
-  portraitImageAlt,
-} = Astro.props;
+const { title, lead, featuredImage, featuredImageAlt } = Astro.props;
+
+// Static portrait — same on every industry page.
+const PORTRAIT_SRC = '/images/DSC_2148-mission.avif';
+const PORTRAIT_ALT = 'AllSafe IT team member at work';
 
 const crumbs = [
   { label: 'Home', href: '/' },
@@ -71,8 +68,8 @@ const crumbs = [
         </div>
 
         <img
-          src={portraitImage}
-          alt={portraitImageAlt}
+          src={PORTRAIT_SRC}
+          alt={PORTRAIT_ALT}
           class="portrait-image"
           width="400"
           height="600"
@@ -84,22 +81,21 @@ const crumbs = [
 </section>
 
 <style>
-  .hero-industry {
-    padding-top: var(--spacing-section-sm);
-    padding-bottom: var(--spacing-section-sm);
-  }
+  /* Section padding comes from the global `.section` rule (48px top / 72px
+     bottom) — matches Webflow `.section.margin-top-small { padding-top: 48px }`. */
 
   .detail-breadcrumb-container {
     margin-bottom: 1rem;
   }
 
-  /* Webflow `.horizontal-title` — title + subhead side-by-side, bottom-aligned */
+  /* Webflow `.horizontal-title` — title + subhead side-by-side, bottom-aligned.
+     No bottom margin: spacing to .hero-4-grid is the parent `.section-content`
+     gap (72px). A margin here would double that gap. */
   .horizontal-title {
     display: flex;
     justify-content: space-between;
     align-items: flex-end;
     gap: 2rem;
-    margin-bottom: var(--spacing-section-sm);
   }
 
   .horizontal-title .title {
@@ -132,11 +128,14 @@ const crumbs = [
     border-radius: var(--radius-default);
   }
 
+  /* Portrait image — width fills column, height stretches to row (driven by
+     the square-image's 1:1 aspect at 1.5fr) and cover-crops cleanly. */
   .portrait-image {
     width: 100%;
     height: 100%;
     object-fit: cover;
     border-radius: var(--radius-default);
+    display: block;
   }
 
   /* Webflow `.hero-metric-box` — dark navy bg, light text, flex column */
@@ -176,13 +175,19 @@ const crumbs = [
     margin: 0;
   }
 
-  /* Mobile — stack the collage vertically, drop side-by-side title */
+  /* Mobile — stack the collage vertically, drop side-by-side title. No
+     margin-bottom here either — `.section-content` gap handles the spacing. */
   @media (max-width: 991px) {
+    /* Tighten the parent gap on this hero only — the global 72px is too
+       much above the (now-stacked) image grid on tablet/mobile. */
+    .hero-industry .section-content {
+      gap: 2rem;
+    }
+
     .horizontal-title {
       flex-direction: column;
       align-items: flex-start;
       gap: 1rem;
-      margin-bottom: 2rem;
     }
 
     .hero-4-grid {
@@ -190,6 +195,8 @@ const crumbs = [
       gap: 1rem;
     }
 
+    /* Stacked: image-link parent is unconstrained, give portrait a defined
+       aspect so it doesn't stretch awkwardly tall on phones. */
     .portrait-image {
       aspect-ratio: 4 / 3;
     }

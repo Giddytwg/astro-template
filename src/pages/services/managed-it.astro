@@ -10,30 +10,39 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 import { MANAGED_IT_FAQS } from '../../data/faqs/managed-it';
 import type { ServiceItem } from '../../components/sections/ServiceCardList.astro';
 
+// Hrefs match the Tina sub-service collection slugs in
+// `src/content/services/managed-it/*.mdx`. The vCIO card has no dedicated
+// content file yet → link to the it-consulting pillar where vCIO is covered.
 const coreServices: ServiceItem[] = [
   {
     title: '24/7/365 Helpdesk Support',
     description: 'Unlimited IT support from real experts, around the clock. Password resets, software issues, hardware problems, complex troubleshooting — resolved remotely within minutes.',
+    href: '/services/managed-it/24-7-365-it-helpdesk',
   },
   {
     title: 'Advanced Endpoint Management',
     description: 'Every device on your network monitored, patched, and secured. We deploy updates automatically and respond to threats before they impact operations.',
+    href: '/services/managed-it/endpoint-management',
   },
   {
     title: 'Co-Managed IT Services',
     description: 'Supplement your existing IT team with specialized expertise, additional coverage, and strategic guidance. The best of both worlds for growing businesses.',
+    href: '/services/managed-it/co-managed',
   },
   {
     title: 'Data Recovery Services',
     description: 'Automated backups with tested disaster recovery. When the unexpected happens, your data is protected and your business gets back online fast.',
+    href: '/services/managed-it/data-backup-and-recovery',
   },
   {
     title: 'Proactive IT Maintenance',
     description: 'Continuous monitoring catches problems before they become outages. We find and fix issues you never knew existed, keeping operations smooth.',
+    href: '/services/managed-it/proactive-maintenance',
   },
   {
     title: 'Strategic vCIO Guidance',
     description: 'Technology leadership aligned to your business goals. Quarterly reviews, vendor management, budget planning, and roadmaps for sustainable growth.',
+    href: '/services/it-consulting',
   },
 ];
 
@@ -65,9 +74,12 @@ const breadcrumbSchema = {
 >
   <HeroService
     heading="Managed IT Services for Small Businesses"
-    lead="Proactive managed IT services for small businesses that prevent downtime, secure your systems, and keep your team productive with 24/7 expert support and strategic technology services."
-    image="/images/Retail.avif"
-    imageAlt="Managed IT services team supporting small business technology"
+    lead="Proactive managed it services for small businesses that prevent downtime, secure your systems, and keep your team productive with 24/7 expert support and strategic technology services."
+    video={{
+      poster: '/videos/itservices_poster.0000000.jpg',
+      mp4: '/videos/itservices_mp4.mp4',
+      webm: '/videos/itservices_webm.webm',
+    }}
   />
 
   <SectionIntro heading="IT that works for you, not against you">
@@ -105,7 +117,6 @@ const breadcrumbSchema = {
     heading="How Managed Services work at AllSafe"
     image="/images/allsafe-employee-1.avif"
     imageAlt="IT specialist monitoring and managing technology for small businesses"
-    imageRight
     bg="gradient"
   >
     <p class="body-text">We don't wait for something to break. Our remote monitoring tools track your IT infrastructure continuously (servers, workstations, network devices, cloud based services).</p>
@@ -137,7 +148,6 @@ const breadcrumbSchema = {
     heading="What makes our Managed IT Services different"
     image="/images/office.avif"
     imageAlt="Managed IT services for small businesses supporting daily technology operations"
-    imageRight
   >
     <p class="body-text">Most managed it services companies fix problems after they happen. We prevent them in the first place through proactive monitoring and management.</p>
     <p class="body-text">We solve root problems, not just symptoms. When IT network performance slows, we find and fix underlying causes rather than applying quick patches. This approach to management reduces support costs and prevents expensive emergency repairs.</p>

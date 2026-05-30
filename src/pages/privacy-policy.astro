@@ -5,11 +5,15 @@ import ContactSection from '../components/sections/ContactSection.astro';
 ---
 
 <Base
-  title="Privacy Policy | AllSafe IT"
-  description="AllSafe IT's privacy policy — how we collect, use, and protect your personal data."
+  title="AllSafe IT Privacy Policy | Protecting Our Customers"
+  description="Understand how we prioritize and protect your privacy at AllSafe IT. Explore our comprehensive Privacy Policy for a secure online experience. Read more."
   canonical="https://www.allsafeit.com/privacy-policy"
 >
   <LegalContent title="Privacy Policy" lastUpdated="V1.1 — Last edited 10 January 2022">
+
+    {/* Webflow opens the policy with a lead paragraph (not a numbered
+        section) — included verbatim to match the live page. */}
+    <p class="lead-text"><strong>AllSafe IT</strong> (the "Company") respects the privacy of its online visitors and customers of its products and services (including, but not limited to <strong>allsafeit.com</strong>) and complies with applicable laws for the protection of your privacy.</p>
 
     <h2>1. Definitions</h2>
     <p>"Personal Data" means any information that relates to an identified or identifiable natural person. This includes but is not limited to: name, email address, phone number, IP address, location data, and any other information that could be used to identify you directly or indirectly.</p>
@@ -75,7 +79,7 @@ import ContactSection from '../components/sections/ContactSection.astro';
     <h2>7. Children</h2>
     <p>Our services are not directed to individuals under the age of 16. We do not knowingly collect personal data from children. If you believe we have inadvertently collected data from a minor, contact us immediately.</p>
 
-    <h2>8. Contact Information</h2>
+    <h2>8. Contact Info</h2>
     <p>For questions about this privacy policy or our data practices, contact our Data Protection Officer at <a href="mailto:info@allsafeit.com">info@allsafeit.com</a> or call <a href="tel:+18884002748">888-400-2748</a>.</p>
 
     <h2>9. Revision Date</h2>
@@ -83,5 +87,5 @@ import ContactSection from '../components/sections/ContactSection.astro';
 
   </LegalContent>
 
-  <ContactSection />
+  <ContactSection heading="Ready to transform your IT? Contact us today!" />
 </Base>

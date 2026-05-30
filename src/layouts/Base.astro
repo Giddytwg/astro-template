@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import { ClientRouter } from 'astro:transitions';
 import funnelSansUrl from '../assets/fonts/FunnelSans-VariableFont_wght.woff2?url';
 import geistMonoUrl from '../assets/fonts/GeistMono-VariableFont_wght.woff2?url';
 import Navbar from '../components/Navbar.astro';
@@ -96,6 +97,14 @@ const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
     <!-- Page-specific head additions (preloads, etc.) -->
     <slot name="head" />
 
+    {/* Astro View Transitions — enables SPA-style cross-fades between
+        pages. Animations are intentionally subtle (default fade) for a
+        "clean" feel. `prefers-reduced-motion` users get an instant cut
+        automatically. Navbar + Footer use `transition:persist` below so
+        they stay mounted across navigations (no flicker, no scroll-state
+        reset on the sticky header). */}
+    <ClientRouter />
+
     <!-- Google Tag Manager -->
     <!-- <script is:inline>
       (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -116,9 +125,17 @@ const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
       ></iframe>
     </noscript> -->
 
-    <Navbar />
-    <slot />
-    <Footer />
+    {/* `transition:persist` keeps the navbar mounted across page navigations.
+        Without it, the sticky/fixed nav would flicker on every transition
+        and the mobile menu's open state would reset mid-route-change. The
+        nav script's bindings also survive — no re-init needed. */}
+    <Navbar transition:persist />
+    <main transition:animate="fade">
+      <slot />
+    </main>
+    {/* Footer persists for the same reason — it's identical on every page,
+        so re-rendering it on each transition would be a wasted cross-fade. */}
+    <Footer transition:persist />
 
     <script>
       import '../scripts/init';

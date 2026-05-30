@@ -14,12 +14,16 @@ import TestimonialsSlider from '../components/sections/TestimonialsSlider.astro'
 import FaqSection from '../components/sections/FaqSection.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 import { SECONDARY_LOCATIONS } from '../data/secondary-locations';
+import Breadcrumb from '../components/Breadcrumb.astro';
 
 const loc = SECONDARY_LOCATIONS.find(l => l.slug === 'it-support-anaheim')!;
 ---
 
 <Base title={loc.title} description={loc.description} canonical={loc.canonical} schema={loc.schema as Record<string, unknown>[]}>
   <HeroService heading={loc.heroHeading} lead={loc.heroLead} image={loc.heroImage} imageAlt={loc.heroImageAlt} />
+  <div class="container">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: loc.cityName }]} />
+  </div>
 
   <IntroSplit
     heading={loc.problemStatementHeading}
@@ -65,6 +69,7 @@ const loc = SECONDARY_LOCATIONS.find(l => l.slug === 'it-support-anaheim')!;
       items={loc.whyChooseItems}
       image={loc.whyChooseImage}
       imageAlt={loc.whyChooseImageAlt}
+      imageLeft
     />
   )}
 

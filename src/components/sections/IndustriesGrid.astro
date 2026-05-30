@@ -87,10 +87,12 @@ import { INDUSTRIES } from '../../data/industries';
     gap: 0.75rem;
   }
 
+  /* Webflow `.industry-card-grid`: 3-col desktop → 2-col tablet → 1-col mobile.
+     2rem gap matches Webflow's grid-column-gap/row-gap. */
   .industry-card-grid {
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
     width: 100%;
     margin-top: var(--spacing-section-sm);
   }

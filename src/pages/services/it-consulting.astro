@@ -11,30 +11,39 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 import { IT_CONSULTING_FAQS } from '../../data/faqs/it-consulting';
 import type { ServiceItem } from '../../components/sections/ServiceCardList.astro';
 
+// Sub-service detail pages don't exist as Tina entries yet — link the
+// CTAs to the contact form anchor so the cards are still actionable.
+const CONSULT_HREF = '/contact-us#form';
 const coreServices: ServiceItem[] = [
   {
     title: 'vCIO Services',
     description: 'Strategic technology leadership without the full-time cost. Quarterly roadmaps, vendor management, budget planning, and executive-level technology guidance.',
+    href: CONSULT_HREF,
   },
   {
     title: 'Technology Roadmap Planning',
     description: 'Align IT investments with business goals. Know exactly what to spend, when, and why — with no surprises and clear ROI at every stage.',
+    href: CONSULT_HREF,
   },
   {
     title: 'Cloud Migration Consulting',
     description: 'Plan and execute migrations to Microsoft Azure and Microsoft 365 with minimal disruption, optimized cost, and maximum operational benefit.',
+    href: CONSULT_HREF,
   },
   {
     title: 'IT Assessment Services',
     description: 'Comprehensive audit of your current environment. Identify gaps, risks, and opportunities before they become costly problems.',
+    href: CONSULT_HREF,
   },
   {
     title: 'AI & Automation Consulting',
     description: 'AllSafe Intelligence helps automate repetitive tasks, integrate AI tools, and free your team to focus on high-value strategic work.',
+    href: CONSULT_HREF,
   },
   {
     title: 'Vendor Management',
     description: "We manage your technology relationships so you don't have to. Better pricing, accountability, and results from every vendor you work with.",
+    href: CONSULT_HREF,
   },
 ];
 
@@ -88,15 +97,18 @@ const breadcrumbSchema = {
 
 <Base
   title="IT Consulting Services for Small Businesses | AllSafe IT"
-  description="Strategic IT consulting services that align technology with your business goals. vCIO, cloud migration, AI automation, and technology roadmap planning. Free assessment."
+  description="Expert IT consulting for small businesses. vCIO guidance, strategic technology roadmaps, and budget planning. 7x CRN MSP 500 winner. Get a free consultation."
   canonical="https://www.allsafeit.com/services/it-consulting"
   schema={[serviceSchema, breadcrumbSchema]}
 >
   <HeroService
-    heading="IT Consulting Services for Small Businesses"
+    heading="IT Consulting for Small Businesses"
     lead="Strategic IT consulting services for small businesses that align technology with your goals, improve efficiency, and drive growth without the overhead of a full-time IT team."
-    image="/images/vCIO.avif"
-    imageAlt="IT consulting services for small business strategic planning"
+    video={{
+      poster: '/videos/itconsulting2_poster.0000000.jpg',
+      mp4: '/videos/itconsulting2_mp4.mp4',
+      webm: '/videos/itconsulting2_webm.webm',
+    }}
   />
 
   <SectionIntro heading="What is IT Consulting for Small Businesses?">
@@ -110,7 +122,6 @@ const breadcrumbSchema = {
     heading="Why Small Business owners choose IT Consulting"
     image="/images/ITconsultingservices.avif"
     imageAlt="IT consultant advising a small business on technology solutions and infrastructure"
-    imageRight
     bg="gradient"
   >
     <p class="body-text">Technology shouldn't slow you down. But for most small businesses, it does.</p>
@@ -131,6 +142,7 @@ const breadcrumbSchema = {
     heading="Why businesses choose AllSafe IT as their IT Consulting partner"
     image="/images/ITconsultingpartner.jpg"
     imageAlt="Professional IT consulting services supporting small business technology decisions"
+    imageRight
     bg="gradient"
   >
     <p class="body-text bold"><strong>Real results matter more than buzzwords.</strong></p>
@@ -144,6 +156,7 @@ const breadcrumbSchema = {
     items={processSteps}
     image="/images/managementservice.avif"
     imageAlt="IT consulting for small businesses focused on efficiency, security, and growth"
+    imageLeft
     bg="plain"
   />
 
@@ -151,6 +164,7 @@ const breadcrumbSchema = {
     heading="How to choose the right IT Consulting Firm"
     image="/images/ITconsultingprovidersinLA.avif"
     imageAlt="Small business owner discussing technology planning during an IT consulting session"
+    imageRight
     bg="gradient"
   >
     <p class="lead-text">Not all consultants deliver the same value. Here's what to look for when selecting the right consulting firm for your business.</p>

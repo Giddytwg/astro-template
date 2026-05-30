@@ -11,30 +11,39 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 import { IT_INFRASTRUCTURE_FAQS } from '../../data/faqs/it-infrastructure';
 import type { ServiceItem } from '../../components/sections/ServiceCardList.astro';
 
+// Sub-service detail pages don't exist as Tina entries yet — link the
+// CTAs to the contact form anchor so the cards are still actionable.
+const INFRA_HREF = '/contact-us#form';
 const coreServices: ServiceItem[] = [
   {
     title: 'Server Management',
     description: 'Proactive monitoring, maintenance, and optimization of your physical and virtual servers. Maximum uptime, minimum surprises, and predictable performance.',
+    href: INFRA_HREF,
   },
   {
     title: 'Network Infrastructure',
     description: 'Design, deploy, and manage reliable networks. Redundancy built in, performance tuned, security hardened. Networks that support how your business actually works.',
+    href: INFRA_HREF,
   },
   {
     title: 'Microsoft Azure Management',
     description: 'Cloud infrastructure provisioned correctly, optimized for cost, and monitored continuously. We manage Azure so you get the benefits without the complexity.',
+    href: INFRA_HREF,
   },
   {
     title: 'Microsoft 365 Administration',
     description: 'User provisioning, license management, Teams configuration, and ongoing optimization of your M365 environment for maximum productivity.',
+    href: INFRA_HREF,
   },
   {
     title: 'Cloud Cost Optimization',
     description: 'Most businesses overspend on cloud by 30–40%. We find and eliminate waste while maintaining — and often improving — performance and reliability.',
+    href: INFRA_HREF,
   },
   {
     title: 'Disaster Recovery & Business Continuity',
     description: 'Tested recovery plans that get your business back online fast when the unexpected happens. Backup strategies that actually work under pressure.',
+    href: INFRA_HREF,
   },
 ];
 
@@ -91,15 +100,18 @@ const breadcrumbSchema = {
 
 <Base
   title="IT Infrastructure Management Services | AllSafe IT"
-  description="IT infrastructure management and cloud management services that keep your systems reliable, data secure, and business growing. Microsoft Azure, M365, hybrid cloud. Free assessment."
+  description="Get reliable IT infrastructure management services nearby. Networks, servers, cloud migration, and Microsoft 365 for small businesses. Get a free assessment."
   canonical="https://www.allsafeit.com/services/it-infrastructure-and-cloud"
   schema={[serviceSchema, breadcrumbSchema]}
 >
   <HeroService
-    heading="IT Infrastructure Management Services"
+    heading="IT Infrastructure & Cloud Management Services"
     lead="IT infrastructure management services and cloud management services that keep your systems reliable, your data secure, and your business growing without constant IT firefighting or expensive downtime."
-    image="/images/Cloudsolutions.avif"
-    imageAlt="IT infrastructure and cloud management services"
+    video={{
+      poster: '/videos/servers_poster.0000000.jpg',
+      mp4: '/videos/servers_mp4.mp4',
+      webm: '/videos/servers_webm.webm',
+    }}
   />
 
   <SectionIntro heading="IT Infrastructure Management Services that fuel business growth">

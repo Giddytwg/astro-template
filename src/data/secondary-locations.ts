@@ -86,7 +86,11 @@ export interface LocationConfig {
   heroImage: string;
   heroImageAlt: string;
   heroHeading: string;
-  heroLead: string;
+  /** One paragraph (string) or multiple paragraphs (array) — each array
+   *  entry renders as its own `<p class="lead-text">` in HeroService.
+   *  Webflow secondary location pages use a `<br><br>` split inside one
+   *  `.lead-text` div; we represent that as two array items. */
+  heroLead: string | string[];
 
   introHeading: string;
   introParagraphs: string[];
@@ -176,13 +180,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-services-burbank',
     cityName: 'Burbank',
-    title: 'Managed IT Services Burbank | Fast IT Support | AllSafe IT',
-    description: 'Expert managed IT services and IT support in Burbank. SOC 2 certified, 24/7 monitoring, 15-min response. Serving Burbank\'s media, healthcare, and professional services firms.',
+    title: 'Managed IT Services Burbank | Rapid IT Support',
+    description: 'Expert IT support Burbank businesses trust. Managed IT services, cybersecurity, 24/7 help desk. 15-min response. SOC 2 certified. Call AllSafe IT now.',
     canonical: `${BASE}/it-services-burbank`,
     heroImage: '/images/ITservicesinBurbank.avif',
     heroImageAlt: 'IT services and managed IT support for Burbank businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Burbank',
-    heroLead: 'AllSafe IT delivers enterprise-grade managed IT services and cybersecurity to Burbank businesses. From our Hollywood office — just 15 minutes from Burbank\'s Media District — our team responds to critical issues within 15 minutes and dispatches onsite technicians fast when needed.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      "Searching for managed IT Support Burbank organizations depend on? AllSafe IT provides proactive IT management from our Los Angeles headquarters, just 15 minutes from Burbank's Media District. We deliver managed IT services in Burbank including round-the-clock help desk support, managed cybersecurity, and AllSafe Intelligence. Everything your company requires from technology under one roof.",
+    ],
     introHeading: 'Burbank IT Support & Managed IT Services That Work',
     introParagraphs: [
       'Burbank\'s business community spans entertainment studios, healthcare practices, aerospace firms, and professional services — each with distinct technology demands. AllSafe IT has served Southern California businesses for over 20 years and understands the IT pressures unique to each industry.',
@@ -320,13 +327,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-services-glendale',
     cityName: 'Glendale',
-    title: 'Managed IT Services Glendale | IT Support | AllSafe IT',
-    description: 'Expert managed IT services and IT support in Glendale. SOC 2 certified, 15-min response, 24/7 monitoring. Serving healthcare, finance, and professional services in Glendale.',
+    title: 'Managed IT Services Glendale | 24/7 SOC 2 Certified Support',
+    description: 'Expert managed IT services and IT support in Glendale. 7x CRN MSP 500 winner, 15-min response, cybersecurity and cloud solutions. Free IT assessment.',
     canonical: `${BASE}/it-services-glendale`,
     heroImage: '/images/AllSafeITinGlendale.avif',
     heroImageAlt: 'IT services and managed IT support for Glendale businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Glendale',
-    heroLead: 'AllSafe IT provides SOC 2-compliant managed IT services and cybersecurity to Glendale businesses. From our Pasadena headquarters — minutes from Downtown Glendale — we deliver 24/7 monitoring, rapid response, and strategic IT consulting that keeps your operations running.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Searching for dependable IT support in Glendale? Our Los Angeles dispatch center sits just 15 minutes from your location, positioned to respond when technology challenges arise. We provide proactive managed IT services in Glendale including round-the-clock help desk support, enterprise cybersecurity protection, and AllSafe Intelligence. One partner delivering everything your company requires from technology under one roof.',
+    ],
     introHeading: 'Glendale IT Support & Managed Services Delivered Locally',
     introParagraphs: [
       'Glendale\'s business district is home to financial firms, healthcare organizations, entertainment companies, and retail operations — all with demanding IT needs and strict compliance obligations. AllSafe IT has served the San Gabriel Valley and surrounding areas for over 20 years.',
@@ -475,13 +485,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-services-long-beach',
     cityName: 'Long Beach',
-    title: 'Managed IT Services Long Beach | IT Support | AllSafe IT',
-    description: 'Managed IT services and IT support in Long Beach. SOC 2 certified, 24/7 helpdesk, proactive cybersecurity. Serving Long Beach healthcare, logistics, and professional services firms.',
+    title: 'IT Support Long Beach | Managed IT Services',
+    description: 'Expert IT support Long Beach businesses trust. Managed IT services, cybersecurity, 24/7 help desk. 30-min response. SOC 2 certified. Call today.',
     canonical: `${BASE}/it-services-long-beach`,
     heroImage: '/images/ITservicesLong-Beach.avif',
     heroImageAlt: 'IT services and managed IT support for Long Beach businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Long Beach',
-    heroLead: 'AllSafe IT delivers managed IT services and cybersecurity solutions to Long Beach businesses. With offices serving all of Southern California and 20+ years of regional expertise, we provide 24/7 monitoring, rapid remote support, and strategic IT leadership for Long Beach organizations.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Searching for dependable IT support in Long Beach? Our Los Angeles dispatch center sits just 30 minutes from your facility, positioned to respond when technology challenges arise. We provide proactive managed IT services in Long Beach including round-the-clock help desk support, enterprise cybersecurity protection, and AllSafe Intelligence. One partner delivering everything your company requires from technology under one roof.',
+    ],
     introHeading: 'Long Beach IT Support & Managed IT Services',
     introParagraphs: [
       'Long Beach is home to a diverse business ecosystem — port logistics and shipping, healthcare systems, aerospace, entertainment, and a thriving professional services sector. Each has distinct IT requirements, compliance obligations, and security risks.',
@@ -614,13 +627,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-services-northridge',
     cityName: 'Northridge',
-    title: 'Managed IT Services Northridge | IT Support | AllSafe IT',
-    description: 'Managed IT services and IT support in Northridge, CA. SOC 2 compliant, 24/7 monitoring, rapid response. Serving Northridge healthcare, education, and business sectors.',
+    title: 'IT Support Northridge | Managed IT Services',
+    description: 'Reliable IT support Northridge businesses trust. Managed IT services, cybersecurity, 24/7 help desk. 35-min response. SOC 2 certified. Get started.',
     canonical: `${BASE}/it-services-northridge`,
     heroImage: '/images/Northridge-Landmark-Photo.avif',
     heroImageAlt: 'IT services and managed IT support for Northridge businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Northridge',
-    heroLead: 'AllSafe IT provides managed IT services, cybersecurity, and strategic IT consulting to Northridge businesses. From our Hollywood and Pasadena offices, we cover the San Fernando Valley with 24/7 monitoring, rapid response, and a team that understands California\'s compliance landscape.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Looking for reliable IT support in Northridge? You need a partner that is close by and ready to respond. With our Los Angeles dispatch center located just 35 minutes away, we deliver proactive managed IT services in Northridge, including 24/7 help desk support, cybersecurity, and AllSafe Intelligence. Everything your business needs from technology, under one roof.',
+    ],
     introHeading: 'Northridge IT Support & Managed IT Services',
     introParagraphs: [
       'Northridge businesses — from healthcare practices and educational institutions to professional services and manufacturing — depend on reliable technology to operate efficiently and securely. AllSafe IT has supported Southern California businesses for over two decades.',
@@ -775,13 +791,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-services-santa-monica',
     cityName: 'Santa Monica',
-    title: 'Managed IT Services Santa Monica | IT Support | AllSafe IT',
-    description: 'Managed IT services and IT support in Santa Monica. SOC 2 certified, 24/7 helpdesk, cybersecurity and cloud solutions. Serving tech, media, and professional services in Santa Monica.',
+    title: 'Managed IT Services Santa Monica | 7x CRN Award-Winning MSP',
+    description: 'Expert managed IT services and IT support in Santa Monica. SOC 2 certified, 15-min response, 7x CRN MSP 500 winner. Free IT assessment.',
     canonical: `${BASE}/it-services-santa-monica`,
     heroImage: '/images/ITservices_santamonica.avif',
     heroImageAlt: 'IT services and managed IT support for Santa Monica businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Santa Monica',
-    heroLead: 'AllSafe IT delivers managed IT services, cybersecurity, and cloud solutions to Santa Monica businesses. From our Hollywood office — approximately 25 minutes east — we provide 24/7 monitoring, 15-minute remote response, and strategic IT consulting for the tech-forward organizations operating on the Westside.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Searching for dependable IT support in Santa Monica? Our Los Angeles dispatch center sits just 20 minutes from your office, positioned to respond when technology challenges arise. We provide proactive managed IT services in Santa Monica including round-the-clock help desk support, enterprise cybersecurity protection, and AllSafe Intelligence. One trusted partner supplying everything your company requires from technology under one roof.',
+    ],
     introHeading: 'Santa Monica IT Support & Managed IT Services',
     introParagraphs: [
       'Santa Monica\'s business landscape is defined by technology companies, creative agencies, healthcare organizations, and professional services firms that demand sophisticated, reliable IT. AllSafe IT understands this environment — and has built systems that meet its pace.',
@@ -930,13 +949,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-services-torrance',
     cityName: 'Torrance',
-    title: 'Managed IT Services Torrance | IT Support | AllSafe IT',
-    description: 'Managed IT services and IT support in Torrance. SOC 2 certified, 24/7 monitoring, cybersecurity and cloud. Serving Torrance manufacturing, healthcare, and professional services.',
+    title: 'Managed IT Services Torrance | AllSafe IT',
+    description: 'Reliable Managed IT Services and IT Support in Torrance, CA. Proactive monitoring, cybersecurity, business solutions. Fast response. Call today.',
     canonical: `${BASE}/it-services-torrance`,
     heroImage: '/images/ITservices_Torrance.avif',
     heroImageAlt: 'IT services and managed IT support for Torrance businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Torrance',
-    heroLead: 'AllSafe IT delivers managed IT services and cybersecurity to Torrance businesses. Serving the South Bay from our Los Angeles offices, we provide 24/7 system monitoring, rapid helpdesk response, and strategic technology leadership for manufacturers, healthcare providers, and professional services firms in Torrance.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Searching for dependable IT support in Torrance? Our Los Angeles dispatch center sits just 30 minutes from your facility, ready to respond when technology demands attention. We provide proactive managed IT services in Torrance including always-available help desk support, enterprise cybersecurity protection, and AllSafe Intelligence. One partner delivering everything your company requires from technology under one roof.',
+    ],
     introHeading: 'Torrance IT Support & Managed IT Services',
     introParagraphs: [
       'Torrance is one of Southern California\'s strongest business hubs — home to major automotive, aerospace, healthcare, and retail operations. Each requires reliable technology infrastructure and robust security practices to operate at scale.',
@@ -1086,13 +1108,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'beverly-hills-it-support',
     cityName: 'Beverly Hills',
-    title: 'IT Support Beverly Hills | Managed IT Services | AllSafe IT',
-    description: 'Expert IT support and managed IT services in Beverly Hills. SOC 2 certified, 24/7 monitoring, cybersecurity and cloud. Serving Beverly Hills financial, legal, and healthcare firms.',
+    title: 'IT Support Beverly Hills | Managed IT Services',
+    description: 'Expert IT support Beverly Hills companies depend on. Managed IT services, cloud solutions, security. Fast response, proven results. Schedule now.',
     canonical: `${BASE}/beverly-hills-it-support`,
     heroImage: '/images/managedIThollywood.avif',
     heroImageAlt: 'IT support and managed IT services for Beverly Hills businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Beverly Hills',
-    heroLead: 'AllSafe IT provides managed IT services and cybersecurity to Beverly Hills businesses. From our Hollywood office — approximately 20 minutes away — we deliver SOC 2-compliant IT management, 24/7 monitoring, and strategic consulting to the financial, legal, entertainment, and healthcare firms that operate in this market.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Looking for managed IT services in Beverly Hills? AllSafe IT delivers proactive IT support in Beverly Hills for businesses from our Los Angeles headquarters, just 25 minutes away. We provide 24/7 help desk coverage, managed cybersecurity, and AllSafe Intelligence to companies across entertainment, professional services, and finance. Complete technology solutions for your business under one roof.',
+    ],
     introHeading: 'Beverly Hills IT Support & Managed IT Services',
     introParagraphs: [
       'Beverly Hills is home to financial advisors, wealth management firms, legal practices, entertainment companies, luxury retail, and private healthcare — all with demanding technology requirements and strict obligations around client data protection.',
@@ -1246,13 +1271,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'hollywood-it-support',
     cityName: 'Hollywood',
-    title: 'IT Support Hollywood | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in Hollywood, CA. AllSafe IT\'s Hollywood office at 1800 Vine St delivers SOC 2-compliant IT management, cybersecurity, and 24/7 helpdesk support.',
+    title: 'Managed IT Services Hollywood | Proactive IT Support',
+    description: 'Expert managed IT services Hollywood businesses trust. IT support, cybersecurity, 24/7 help desk. 5-min response. SOC 2 certified. Call now.',
     canonical: `${BASE}/hollywood-it-support`,
     heroImage: '/images/ITSupportHollywood.avif',
     heroImageAlt: 'AllSafe IT Hollywood office — managed IT services and IT support',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Hollywood',
-    heroLead: 'AllSafe IT is headquartered on the Westside with our Los Angeles office at 1800 North Vine Street in Hollywood — the heart of the entertainment district. We deliver SOC 2-compliant managed IT services, cybersecurity, and AllSafe Intelligence to Hollywood businesses from your own backyard.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'When Hollywood production studios need managed IT services in Hollywood, proximity matters. Our Los Angeles headquarters sits just 5 minutes away, delivering IT support in Hollywood with rapid on-site response when render farms fail during final delivery deadlines. We provide complete IT services: 24/7 help desk support, managed cybersecurity, and AllSafe Intelligence. One partner for everything technology should deliver.',
+    ],
     introHeading: 'Hollywood IT Support From a Local Office',
     introParagraphs: [
       'Hollywood\'s entertainment, media, and creative industries demand technology that is fast, secure, and never a distraction. Production companies, post-production studios, agencies, and entertainment law firms need IT that works as hard as they do.',
@@ -1408,13 +1436,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-culver-city',
     cityName: 'Culver City',
-    title: 'IT Support Culver City | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in Culver City. SOC 2 certified, 24/7 monitoring, cybersecurity and cloud solutions. Serving Culver City tech, media, and professional services firms.',
+    title: 'IT Support Culver City | Managed IT Services',
+    description: 'Leading IT support Culver City companies depend on. Managed IT services, cloud solutions, security. Fast response. Schedule consultation now.',
     canonical: `${BASE}/it-support-culver-city`,
     heroImage: '/images/ITSupportinCulver-City.avif',
     heroImageAlt: 'IT support and managed IT services for Culver City businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Culver City',
-    heroLead: 'AllSafe IT provides managed IT services, cybersecurity, and cloud solutions to Culver City businesses. From our Hollywood office — approximately 20 minutes away — we deliver SOC 2-compliant IT management, 24/7 monitoring, and strategic consulting to the technology, media, and healthcare companies operating in Culver City.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Managed IT services in Culver City businesses demand cutting-edge solutions that match the innovation of the entertainment and tech industries. AllSafe IT delivers IT support in Culver City from our Los Angeles headquarters, just 15 minutes away. We provide 24/7 help desk coverage, managed cybersecurity, and AllSafe Intelligence to companies across media production, professional services, and technology sectors. Complete IT solutions for your business under one roof.',
+    ],
     introHeading: 'Culver City IT Support & Managed IT Services',
     introParagraphs: [
       'Culver City has become one of Los Angeles\'s premier tech and media hubs — home to major streaming platforms, gaming studios, advertising agencies, and professional services firms. Technology is mission-critical in this environment, and IT failures directly impact business outcomes.',
@@ -1570,13 +1601,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-inglewood',
     cityName: 'Inglewood',
-    title: 'IT Support Inglewood | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in Inglewood. SOC 2 certified, 24/7 helpdesk, proactive cybersecurity. Serving Inglewood businesses near SoFi Stadium and LAX corridor.',
+    title: 'IT Support Inglewood | Managed IT Services',
+    description: 'Trusted IT support Inglewood businesses rely on. Managed IT services, cybersecurity, 24/7 help desk. 30-min response. SOC 2 certified. Get started.',
     canonical: `${BASE}/it-support-inglewood`,
     heroImage: '/images/ITsupport_InglewoodNature.avif',
     heroImageAlt: 'IT support and managed IT services for Inglewood businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Inglewood',
-    heroLead: 'AllSafe IT provides managed IT services and cybersecurity to Inglewood businesses. Serving the LAX corridor and surrounding communities from our Los Angeles offices, we deliver 24/7 monitoring, rapid helpdesk response, and strategic IT leadership for Inglewood organizations.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Searching for dependable IT support in Inglewood? Our Los Angeles dispatch center sits just 30 minutes from your facility, positioned to respond when technology challenges arise. We provide proactive managed IT services in Inglewood including round-the-clock help desk support, enterprise cybersecurity protection, and AllSafe Intelligence. One partner delivering everything your company requires from technology under one roof.',
+    ],
     introHeading: 'Inglewood IT Support & Managed IT Services',
     introParagraphs: [
       'Inglewood\'s resurgence as a business destination — anchored by SoFi Stadium, entertainment venues, hospitality, healthcare, and logistics operations near LAX — has brought new technology demands and security requirements to local businesses.',
@@ -1726,13 +1760,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-montebello',
     cityName: 'Montebello',
-    title: 'IT Support Montebello | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in Montebello, CA. SOC 2 certified, 15-min response, 24/7 monitoring. Serving Montebello manufacturing, healthcare, and professional services.',
+    title: 'IT Support Montebello | Rapid IT Assistance',
+    description: 'Dependable Managed IT Services and IT Support in Montebello. Cybersecurity, on-site support, reliable business solutions. Call Today.',
     canonical: `${BASE}/it-support-montebello`,
     heroImage: '/images/ITsupportMontebello.avif',
     heroImageAlt: 'IT support and managed IT services for Montebello businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Montebello',
-    heroLead: 'AllSafe IT provides managed IT services and cybersecurity to Montebello businesses. From our Pasadena headquarters — approximately 20 minutes away — we deliver SOC 2-compliant IT management, 24/7 monitoring, and strategic IT leadership for businesses in Montebello and the surrounding east Los Angeles region.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Need managed IT services in Montebello? AllSafe IT delivers proactive technology solutions from our Los Angeles headquarters located just 30 minutes away. We provide IT support in Montebello businesses with 24/7 help desk coverage, managed cybersecurity, and AllSafe Intelligence. Everything your company needs from technology, under one roof.',
+    ],
     introHeading: 'Montebello IT Support & Managed IT Services',
     introParagraphs: [
       'Montebello\'s business community spans manufacturing, healthcare, retail, and professional services — sectors that depend on reliable, secure technology to operate efficiently. AllSafe IT has served the San Gabriel Valley and east Los Angeles region for over 20 years.',
@@ -1883,13 +1920,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-pomona',
     cityName: 'Pomona',
-    title: 'IT Support Pomona | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in Pomona, CA. SOC 2 certified, 24/7 helpdesk, cybersecurity and cloud. Serving Pomona businesses in healthcare, education, and manufacturing.',
+    title: 'IT Support Pomona | Expert Managed IT Services',
+    description: 'Reliable IT support Pomona companies depend on. Managed IT services, cloud solutions, security. Fast response. Schedule consultation today.',
     canonical: `${BASE}/it-support-pomona`,
     heroImage: '/images/ITSupportPomona-Hero.avif',
     heroImageAlt: 'IT support and managed IT services for Pomona businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Pomona',
-    heroLead: 'AllSafe IT provides managed IT services, cybersecurity, and strategic consulting to Pomona businesses. From our Pasadena headquarters — approximately 30 minutes west — we deliver SOC 2-compliant IT management, 24/7 monitoring, and rapid response for businesses throughout the Pomona Valley.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Searching for dependable managed IT services Pomona organizations depend on? Our Los Angeles headquarters sits just 35 minutes from your location, ready to respond when technology challenges arise. We provide proactive IT support in Pomona including round-the-clock help desk support, enterprise cybersecurity, and AllSafe Intelligence. One trusted partner delivering everything your small business requires from technology under one roof.',
+    ],
     introHeading: 'Pomona IT Support & Managed IT Services',
     introParagraphs: [
       'Pomona\'s diverse business community includes healthcare organizations, educational institutions, manufacturing companies, and professional services firms — all with growing technology dependencies and increasing security requirements.',
@@ -2045,13 +2085,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-san-fernando',
     cityName: 'San Fernando',
-    title: 'IT Support San Fernando | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in San Fernando Valley, CA. SOC 2 certified, 24/7 monitoring, cybersecurity and cloud. Serving San Fernando Valley businesses.',
+    title: 'Managed IT Services San Fernando | Rapid IT Support',
+    description: 'Expert managed IT services San Fernando companies depend on. IT support, tech services, security. Fast response. Schedule free consultation today.',
     canonical: `${BASE}/it-support-san-fernando`,
     heroImage: '/images/ITsupport_sanfernando.avif',
     heroImageAlt: 'IT support and managed IT services for San Fernando Valley businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services San Fernando',
-    heroLead: 'AllSafe IT delivers managed IT services and cybersecurity to businesses throughout the San Fernando Valley. From our Hollywood and Pasadena offices, we provide 24/7 system monitoring, rapid helpdesk response, and strategic IT consulting for the manufacturing, healthcare, and professional services organizations operating in this market.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Looking for reliable managed IT services in San Fernando? AllSafe IT delivers proactive IT support in San Fernando from our Los Angeles headquarters, located just 30 minutes away. We provide comprehensive tech support, managed cybersecurity, and AllSafe Intelligence to San Fernando businesses. Everything your business needs from technology, under one roof.',
+    ],
     introHeading: 'San Fernando Valley IT Support & Managed IT Services',
     introParagraphs: [
       'The San Fernando Valley is home to major manufacturing operations, healthcare networks, entertainment productions, and a wide range of professional services companies — each with distinct IT demands and security requirements.',
@@ -2205,13 +2248,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-santa-clarita',
     cityName: 'Santa Clarita',
-    title: 'IT Support Santa Clarita | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in Santa Clarita, CA. SOC 2 certified, 24/7 monitoring, cybersecurity and cloud. Serving Santa Clarita businesses in healthcare, manufacturing, and professional services.',
+    title: 'IT Support Santa Clarita | Managed IT Services',
+    description: 'Leading IT support Santa Clarita companies depend on. Managed IT services, cloud solutions, security. Fast response. Schedule consultation today.',
     canonical: `${BASE}/it-support-santa-clarita`,
     heroImage: '/images/ITconsultingSanta-Clarita.avif',
     heroImageAlt: 'IT support and managed IT services for Santa Clarita businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Santa Clarita',
-    heroLead: 'AllSafe IT provides managed IT services and cybersecurity to Santa Clarita businesses. From our Los Angeles and Pasadena offices, we deliver SOC 2-compliant IT management, 24/7 monitoring, and strategic consulting for the healthcare, manufacturing, and professional services businesses driving Santa Clarita\'s growing economy.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Managed IT services in Santa Clarita businesses need local expertise and rapid response times. With our Los Angeles headquarters just 30 minutes away, AllSafe IT delivers IT support in Santa Clarita for companies across aerospace, medical devices, advanced manufacturing, and healthcare. We provide 24/7 desk support, managed cybersecurity, and AllSafe Intelligence. Complete technology solutions under one roof.',
+    ],
     introHeading: 'Santa Clarita IT Support & Managed IT Services',
     introParagraphs: [
       'Santa Clarita is one of the San Fernando Valley\'s fastest-growing business communities — with strong manufacturing, healthcare, educational, and professional services sectors that increasingly depend on reliable, secure technology.',
@@ -2367,13 +2413,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'business-it-support-westlake',
     cityName: 'Westlake Village',
-    title: 'IT Support Westlake Village | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in Westlake Village, CA. SOC 2 certified, 24/7 monitoring, cybersecurity and cloud. Serving Westlake Village financial, healthcare, and professional services firms.',
+    title: 'Managed IT Services Westlake Village | IT Support',
+    description: 'Premier managed IT services Westlake Village businesses trust. IT support, cybersecurity, 24/7 help desk. 45-min response. SOC 2 certified. Call now.',
     canonical: `${BASE}/business-it-support-westlake`,
     heroImage: '/images/WestlakeCaliforniaLandmark.avif',
     heroImageAlt: 'IT support and managed IT services for Westlake Village businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Westlake Village',
-    heroLead: 'AllSafe IT provides managed IT services and cybersecurity to Westlake Village businesses. Serving the Conejo Valley from our Los Angeles offices, we deliver SOC 2-compliant IT management, 24/7 monitoring, and strategic consulting for the financial services, healthcare, and professional firms that call this community home.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Need managed IT services Westlake Village? AllSafe IT delivers comprehensive technology solutions from our Los Angeles headquarters, just 45 minutes away. We provide business IT support in Westlake Village with 24/7 help desk coverage, managed cybersecurity, and AllSafe Intelligence. Complete technology coverage for your business under one roof.',
+    ],
     introHeading: 'Westlake Village IT Support & Managed IT Services',
     introParagraphs: [
       'Westlake Village\'s business park is home to financial services companies, healthcare organizations, technology firms, and professional services practices — with sophisticated IT needs and strict client data protection requirements.',
@@ -2489,13 +2538,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-irvine',
     cityName: 'Irvine',
-    title: 'Managed IT Services Irvine | IT Support | AllSafe IT',
-    description: 'Expert managed IT services and IT support in Irvine. SOC 2 certified, 15-min response, 24/7 monitoring, cybersecurity and cloud. Serving Irvine tech, healthcare, and financial services.',
+    title: 'Managed IT Services Irvine | Rapid IT Support',
+    description: 'Expert managed IT services Irvine companies depend on. 24/7 IT support, security, cloud infrastructure. Fast response. Schedule consultation today.',
     canonical: `${BASE}/it-support-irvine`,
     heroImage: '/images/IT-irvine.avif',
     heroImageAlt: 'IT support and managed IT services for Irvine businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Irvine',
-    heroLead: 'AllSafe IT delivers managed IT services, cybersecurity, and cloud solutions to Irvine businesses. From our Newport Beach office — approximately 15 minutes away — we provide SOC 2-compliant IT management, 24/7 monitoring, and strategic IT consulting for the technology, financial, and healthcare companies that define Irvine\'s thriving business park.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Looking for reliable IT support in Irvine? You need a partner that is close by and ready to respond. With our Orange County dispatch center located just 10 minutes away, we deliver proactive managed IT services Irvine, including 24/7 help desk support, cybersecurity, and AllSafe Intelligence. Everything your business needs from technology, under one roof.',
+    ],
     introHeading: 'Irvine IT Support & Managed IT Services',
     introParagraphs: [
       'Irvine is one of Orange County\'s premier business destinations — home to major technology companies, financial services firms, healthcare organizations, and logistics operations. Technology is mission-critical across all of these, and IT failures directly impact business outcomes.',
@@ -2641,13 +2693,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-anaheim',
     cityName: 'Anaheim',
-    title: 'IT Support Anaheim | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in Anaheim, CA. SOC 2 certified, 24/7 monitoring, cybersecurity and cloud. Serving Anaheim healthcare, hospitality, manufacturing, and professional services.',
+    title: 'IT Support Anaheim | Managed IT Services',
+    description: 'Expert IT support Anaheim businesses trust. Managed IT services, cybersecurity, 24/7 help desk. 21-min response. SOC 2 certified. Call AllSafe IT.',
     canonical: `${BASE}/it-support-anaheim`,
     heroImage: '/images/ITsupportinAnaheim.avif',
     heroImageAlt: 'IT support and managed IT services for Anaheim businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Anaheim',
-    heroLead: 'AllSafe IT provides managed IT services and cybersecurity to Anaheim businesses. From our Newport Beach office — approximately 20 minutes south — we deliver SOC 2-compliant IT management, 24/7 monitoring, and rapid response for the healthcare, hospitality, manufacturing, and professional services organizations in Anaheim.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'When businesses need managed IT services in Anaheim, proximity matters. Our Orange County headquarters sits just 20 minutes away, delivering IT support in Anaheim through instant remote support and rapid on-site assistance when manufacturing systems fail or hospitality operations need emergency assistance. We provide complete IT services: 24/7 help desk coverage, managed cybersecurity, and AllSafe Intelligence. One partner for everything technology should deliver.',
+    ],
     introHeading: 'Anaheim IT Support & Managed IT Services',
     introParagraphs: [
       'Anaheim is one of Orange County\'s largest cities and a major business hub — home to major healthcare systems, hospitality and tourism operations, manufacturing companies, and a growing professional services sector.',
@@ -2803,13 +2858,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-lake-forest',
     cityName: 'Lake Forest',
-    title: 'IT Support Lake Forest | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support in Lake Forest, CA. SOC 2 certified, 24/7 helpdesk, cybersecurity and cloud. Serving Lake Forest technology, healthcare, and manufacturing businesses.',
+    title: 'IT Support Lake Forest | Managed IT Services',
+    description: 'Get fast IT support Lake Forest companies depend on. Managed IT services, cybersecurity, cloud solutions. SOC 2 certified. 15-min onsite response. Call today.',
     canonical: `${BASE}/it-support-lake-forest`,
     heroImage: '/images/ITservices__lakeforest.avif',
     heroImageAlt: 'IT support and managed IT services for Lake Forest businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Lake Forest',
-    heroLead: 'AllSafe IT delivers managed IT services and cybersecurity to Lake Forest businesses. From our Newport Beach office — approximately 20 minutes west — we provide SOC 2-compliant IT management, 24/7 monitoring, and strategic IT consulting for the technology, healthcare, and manufacturing organizations in Lake Forest.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Need dependable IT support in Lake Forest? Our Orange County dispatch center sits just 15 minutes from your location, positioned to respond when challenges arise. We deliver proactive managed IT services in Lake Forest including round-the-clock help desk support, enterprise cybersecurity protection, and AllSafe Intelligence. One partner providing everything your company requires from technology under one roof.',
+    ],
     introHeading: 'Lake Forest IT Support & Managed IT Services',
     introParagraphs: [
       'Lake Forest is home to a strong mix of technology companies, medical device manufacturers, healthcare organizations, and professional services firms — all with demanding IT requirements and growing security obligations.',
@@ -2958,13 +3016,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-support-orange-county',
     cityName: 'Orange County',
-    title: 'IT Support Orange County | Managed IT Services | AllSafe IT',
-    description: 'Managed IT services and IT support throughout Orange County. SOC 2 certified, 24/7 monitoring, 10-min response. Serving OC healthcare, technology, financial services, and manufacturing.',
+    title: 'IT Support Orange County | AllSafe IT',
+    description: 'Fast IT support for Orange County businesses. AllSafe IT delivers 24/7 managed IT, cybersecurity & helpdesk from our Newport Beach office. SOC 2 certified.',
     canonical: `${BASE}/it-support-orange-county`,
     heroImage: '/images/Orangecounty.webp',
     heroImageAlt: 'Vibrant city view for our IT Support in Orange County',
     heroHeading: 'Your trusted IT support Orange County partner for secure, scalable, and responsive business technology',
-    heroLead: 'AllSafe IT delivers responsive, security-first managed IT services and strategic support for businesses across Orange County. From proactive monitoring and helpdesk to project leadership and cyber defense, we keep your teams productive and your systems resilient, whether you\'re in a high-growth office, a distribution facility, or a healthcare practice near John Wayne Airport.',
+    heroLead: [
+      'AllSafe IT delivers responsive, security-first managed IT services and strategic support for businesses across Orange County.',
+      "From proactive monitoring and helpdesk to project leadership and cyber defense, we keep your teams productive and your systems resilient, whether you're in a high-growth office, a distribution facility, or a healthcare practice near John Wayne Airport.",
+    ],
     introHeading: 'Orange County IT Support & Managed IT Services',
     introParagraphs: [
       'Orange County\'s diverse business ecosystem spans technology companies in Irvine, healthcare systems in Anaheim and Santa Ana, financial services firms in Newport Beach and Costa Mesa, and manufacturing throughout north OC — each with distinct technology requirements and compliance obligations.',
@@ -3067,13 +3128,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'managed-it-services-costa-mesa',
     cityName: 'Costa Mesa',
-    title: 'Managed IT Services Costa Mesa | IT Support | AllSafe IT',
-    description: 'Expert managed IT services and IT support in Costa Mesa. SOC 2 certified, 10-min response from Newport Beach, 24/7 monitoring. Serving Costa Mesa retail, professional services, and healthcare.',
+    title: 'Managed IT Services Costa Mesa | Expert IT Support',
+    description: 'Expert managed IT services Costa Mesa businesses trust. IT support, cybersecurity, 24/7 help desk. 10-min response. SOC 2 certified. Call now.',
     canonical: `${BASE}/managed-it-services-costa-mesa`,
     heroImage: '/images/ITservicesCosta-Mesa.webp',
     heroImageAlt: 'IT services and managed IT support for Costa Mesa businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Costa Mesa',
-    heroLead: 'AllSafe IT delivers managed IT services and cybersecurity to Costa Mesa businesses. From our Newport Beach office — just 10 minutes away — we provide SOC 2-compliant IT management, 24/7 monitoring, and rapid onsite response for Costa Mesa\'s retail, professional services, healthcare, and technology organizations.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Need IT support Costa Mesa organizations depend on? Our Orange County headquarters sits just 10 minutes from your office, ready to respond when you need us. We deliver comprehensive managed IT services Costa Mesa including always-available help desk support, enterprise cybersecurity, and AllSafe Intelligence. One IT partner for everything technology demands from your company.',
+    ],
     introHeading: 'Costa Mesa IT Support & Managed IT Services',
     introParagraphs: [
       'Costa Mesa\'s vibrant business community includes retail operations at South Coast Plaza, healthcare organizations, professional services firms, technology companies, and creative agencies — each with distinct technology requirements.',
@@ -3229,13 +3293,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'managed-it-services-newport',
     cityName: 'Newport Beach',
-    title: 'Managed IT Services Newport Beach | IT Support | AllSafe IT',
-    description: 'Managed IT services and IT support in Newport Beach. AllSafe IT\'s Orange County office at 4695 MacArthur Court. SOC 2 certified, 10-min response, 24/7 monitoring for Newport Beach businesses.',
+    title: 'IT Support Newport | Managed IT Services',
+    description: 'Expert Managed IT Services and IT Support in Newport Beach. Strategic IT management, cybersecurity, local business solutions. Get a Quote.',
     canonical: `${BASE}/managed-it-services-newport`,
     heroImage: '/images/ITservices_Newport.avif',
     heroImageAlt: 'AllSafe IT Newport Beach office — managed IT services and IT support',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Newport Beach',
-    heroLead: 'AllSafe IT\'s Orange County office is at 4695 MacArthur Court in Newport Beach — delivering SOC 2-compliant managed IT services, cybersecurity, and strategic IT consulting to Newport Beach businesses. Financial firms, healthcare organizations, and professional services companies in the area get enterprise-grade IT from a local team.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'Looking for managed IT services Newport Beach companies depend on? Our Orange County headquarters sits just 15 minutes from your office, positioned to respond when technology demands immediate attention. We provide rapid IT support Newport Beach including always-available help desk services, enterprise cybersecurity protection, and AllSafe Intelligence. One technology partner delivering everything your organization requires under one roof.',
+    ],
     introHeading: 'Newport Beach IT Support From a Local Office',
     introParagraphs: [
       'Newport Beach is home to wealth management firms, financial advisors, healthcare organizations, luxury hospitality, and professional services practices with sophisticated IT requirements and strict obligations around client data.',
@@ -3384,13 +3451,16 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
 {
     slug: 'it-services-fullerton',
     cityName: 'Fullerton',
-    title: 'Managed IT Services Fullerton | IT Support | AllSafe IT',
-    description: 'Managed IT services and IT support in Fullerton, CA. SOC 2 certified, 24/7 monitoring, cybersecurity and cloud. Serving Fullerton healthcare, education, manufacturing, and professional services.',
+    title: 'IT Support Fullerton | AllSafe IT',
+    description: 'Trusted Managed IT Services and IT Support Fullerton companies depend on. Cybersecurity, proactive monitoring, reliable solutions. Get a Quote.',
     canonical: `${BASE}/it-services-fullerton`,
     heroImage: '/images/IT-fullerton.avif',
     heroImageAlt: 'IT services and managed IT support for Fullerton businesses',
     heroHeading: 'Fast, Reliable IT Support & Managed IT Services Fullerton',
-    heroLead: 'AllSafe IT provides managed IT services and cybersecurity to Fullerton businesses. From our Newport Beach and Los Angeles offices, we deliver SOC 2-compliant IT management, 24/7 monitoring, and strategic consulting for healthcare, educational, manufacturing, and professional services organizations throughout Fullerton.',
+    heroLead: [
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      'When businesses need managed IT services in Fullerton, proximity matters. Our Orange County headquarters sits less than 20 minutes from your office, delivering remote IT support Fullerton instantly and on-site response when hardware emergencies strike. We provide complete IT services: 24/7 help desk support that answers in seconds, managed cybersecurity that stops threats before they reach your inbox, and AllSafe Intelligence to multiply what your team accomplishes. One partner for everything technology should do.',
+    ],
     introHeading: 'Fullerton IT Support & Managed IT Services',
     introParagraphs: [
       'Fullerton\'s business community includes major healthcare operations, Cal State Fullerton-adjacent educational organizations, manufacturing companies, and a growing professional services sector — each with distinct IT needs and compliance requirements.',

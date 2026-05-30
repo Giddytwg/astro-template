@@ -5,14 +5,15 @@ import IntroSplit from '../../components/sections/IntroSplit.astro';
 import ProblemsGrid from '../../components/sections/ProblemsGrid.astro';
 import NumberedListSplit from '../../components/sections/NumberedListSplit.astro';
 import ServiceCardGrid from '../../components/sections/ServiceCardGrid.astro';
-import CoverageSummary from '../../components/sections/CoverageSummary.astro';
+import Tabs from '../../components/sections/Tabs.astro';
 import IndustriesGrid from '../../components/sections/IndustriesGrid.astro';
 import WhyChooseAccordion from '../../components/sections/WhyChooseAccordion.astro';
 import OnboardingProcess from '../../components/sections/OnboardingProcess.astro';
 import ServiceAreas from '../../components/sections/ServiceAreas.astro';
 import FaqSection from '../../components/sections/FaqSection.astro';
 import ContactSection from '../../components/sections/ContactSection.astro';
-import { ONBOARDING_PHASES, MAP_EMBEDS } from '../../data/locations-shared';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ONBOARDING_PHASES, MAP_EMBEDS, PROBLEM_ICONS as ICONS } from '../../data/locations-shared';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -40,13 +41,13 @@ const localBusinessSchema = {
 };
 
 const problems = [
-  { title: 'System Crashes That Halt Revenue', body: 'Proactive monitoring stops failures before they kill productivity. Medical practices lose access to patient records. Manufacturers watch production lines go dark. Billing freezes mid-cycle. We\'ve watched local businesses burn thousands hourly because basic monitoring wasn\'t catching warning signs early enough.' },
-  { title: 'Ransomware and Phishing Attacks', body: 'Managed cybersecurity services demand active threat hunting, not passive software sitting idle. Phishing schemes trick your most cautious staff. Ransomware locks critical files before anyone realizes what happened. Orange County businesses managing sensitive data under HIPAA or CCPA can\'t afford gaps. We deploy audited controls proving your security posture meets compliance standards.' },
-  { title: 'IT Budgets Spiraling Out of Control', body: 'Managed IT services in Orange County deliver flat monthly rates eliminating billing surprises. Companies waste budget on duplicate platforms and licenses nobody uses. We audit what you\'re paying for, cut the waste, optimize existing tools, and align every dollar with measurable business value.' },
-  { title: 'Growth outpacing infrastructure', body: 'Current configurations reveal bottlenecks blocking expansion. Companies doubling headcount fast hit walls when cloud strategies collapse and security gaps appear. We assess capacity limits, plan migrations supporting growth trajectories, and execute without disrupting daily business operations.' },
-  { title: 'Meeting Regulatory Standards', body: 'SOC 2 certification means we\'ve survived rigorous external audits ourselves. Healthcare needs HIPAA. Retail requires PCI DSS. Defense contractors must meet CMMC frameworks. We document every control and hand you audit-ready evidence whenever regulators come calling.' },
-  { title: 'Waiting Hours for Emergency Help', body: 'Newport Beach headquarters puts our team minutes from your office when systems fail. Remote <a href="https://www.allsafeit.com/it-support-orange-county">IT support </a>connects you instantly to real technicians who already know your environment inside out. No automated menus. No callbacks. No burning time while we navigate the 405.' },
-  { title: 'Maxed-Out Internal IT Teams', body: 'Co managed IT services Orange County staff appreciate work alongside your existing people. Your team keeps strategic control. We add 24/7 coverage, specialized skills, and enterprise-grade security capabilities. Local companies have scaled from 50 seats to 200-plus without hiring additional full-time IT headcount this way.' },
+  { title: 'System Crashes That Halt Revenue', body: 'Proactive monitoring stops failures before they kill productivity. Medical practices lose access to patient records. Manufacturers watch production lines go dark. Billing freezes mid-cycle. We\'ve watched local businesses burn thousands hourly because basic monitoring wasn\'t catching warning signs early enough.', icon: ICONS.wifi },
+  { title: 'Ransomware and Phishing Attacks', body: 'Managed cybersecurity services demand active threat hunting, not passive software sitting idle. Phishing schemes trick your most cautious staff. Ransomware locks critical files before anyone realizes what happened. Orange County businesses managing sensitive data under HIPAA or CCPA can\'t afford gaps. We deploy audited controls proving your security posture meets compliance standards.', icon: ICONS.shield },
+  { title: 'IT Budgets Spiraling Out of Control', body: 'Managed IT services in Orange County deliver flat monthly rates eliminating billing surprises. Companies waste budget on duplicate platforms and licenses nobody uses. We audit what you\'re paying for, cut the waste, optimize existing tools, and align every dollar with measurable business value.', icon: ICONS.dollar },
+  { title: 'Growth outpacing infrastructure', body: 'Current configurations reveal bottlenecks blocking expansion. Companies doubling headcount fast hit walls when cloud strategies collapse and security gaps appear. We assess capacity limits, plan migrations supporting growth trajectories, and execute without disrupting daily business operations.', icon: ICONS.growth },
+  { title: 'Meeting Regulatory Standards', body: 'SOC 2 certification means we\'ve survived rigorous external audits ourselves. Healthcare needs HIPAA. Retail requires PCI DSS. Defense contractors must meet CMMC frameworks. We document every control and hand you audit-ready evidence whenever regulators come calling.', icon: ICONS.doc },
+  { title: 'Waiting Hours for Emergency Help', body: 'Newport Beach headquarters puts our team minutes from your office when systems fail. Remote <a href="/it-support-orange-county">IT support</a> connects you instantly to real technicians who already know your environment inside out. No automated menus. No callbacks. No burning time while we navigate the 405.', icon: ICONS.bolt },
+  { title: 'Maxed-Out Internal IT Teams', body: 'Co managed IT services Orange County staff appreciate work alongside your existing people. Your team keeps strategic control. We add 24/7 coverage, specialized skills, and enterprise-grade security capabilities. Local companies have scaled from 50 seats to 200-plus without hiring additional full-time IT headcount this way.', icon: ICONS.people },
 ];
 
 const lookForItems = [
@@ -96,6 +97,27 @@ const coveragePanels = [
   },
 ];
 
+// Build tab items from panels: intro paragraph + optional table + remaining
+// paragraphs joined as HTML for the Tabs component's set:html slot.
+const coverageTabs = coveragePanels.map((p) => {
+  const intro = `<p class="panel-intro">${p.intro}</p>`;
+  const table = p.table
+    ? `<div class="coverage-table">
+         <div class="coverage-row coverage-row__head">
+           <div>Solution</div><div>What it does</div>
+         </div>
+         ${p.table
+           .map(
+             (r) =>
+               `<div class="coverage-row"><div class="coverage-label">${r.label}</div><div>${r.body}</div></div>`,
+           )
+           .join('')}
+       </div>`
+    : '';
+  const paragraphs = (p.paragraphs ?? []).map((s) => `<p>${s}</p>`).join('');
+  return { label: p.heading, content: `${intro}${table}${paragraphs}` };
+});
+
 const whyChooseItems = [
   { label: 'SOC 2 compliant', body: 'Independent auditors verify our security practices annually. Most IT services providers skip this level of accountability.' },
   { label: 'Rapid onsite support', body: 'Irvine, Costa Mesa, Tustin, Anaheim. When you need business IT services Orange County companies trust for onsite work, we arrive fast.' },
@@ -115,21 +137,28 @@ const faqs = [
 
 <Base
   title="Managed IT Services Orange County | AllSafe IT"
-  description="Managed IT services in Orange County from AllSafe IT's Newport Beach office. SOC 2-compliant IT support, cybersecurity, and 24/7 helpdesk for OC businesses in Irvine, Anaheim, Newport Beach."
+  description="Expert managed IT services in Orange County. 7x CRN MSP 500 winner, 24/7 cybersecurity and cloud support. SOC 2 certified. Free IT assessment."
   canonical="https://www.allsafeit.com/locations/managed-it-services-orange-county"
   schema={[breadcrumbSchema, localBusinessSchema]}
 >
   <HeroService
     heading="Managed IT Services Orange County"
-    lead="You're tired of talking about tech support. We hear that. It's time for tech to support you. AllSafe IT operates from Newport Beach — bringing the SOC 2-compliant managed IT services Orange County companies rely on, complete cybersecurity, and AllSafe Intelligence."
-    image="/images/office.avif"
+    lead={[
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      "AllSafe IT operates from Newport Beach, bringing the SOC 2-compliant managed IT services Orange County companies rely on. Complete cybersecurity. AllSafe Intelligence. Your entire tech stack managed by one trusted partner.",
+    ]}
+    image="/images/Orange_county.avif"
     imageAlt="AllSafe IT Orange County Newport Beach office — managed IT services"
   />
+
+  <div class="container">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Managed IT Services Orange County' }]} />
+  </div>
 
   <IntroSplit
     heading="Top-Rated Managed Services Provider in Orange County"
     body="For two decades, AllSafe IT has kept Orange County businesses running strong. We handle IT infrastructure management, neutralize cyber threats, and deploy AI solutions that turn technology into your competitive advantage. Based in Newport Beach, we reach Irvine, Costa Mesa, and Tustin faster than you can sit through OC traffic. Technology exists to serve your mission. We guarantee it does."
-    image="/images/allsafeitdreamteam.avif"
+    image="/images/allsafeitdreamteam.jpg"
     imageAlt="AllSafe IT technicians providing managed IT services in Orange County near Newport Beach."
   />
 
@@ -153,11 +182,18 @@ const faqs = [
     lead="Five service pillars, one trusted partner."
   />
 
-  <CoverageSummary
-    heading="Complete IT Coverage, One Trusted Partner"
-    intro="Technology performs best as integrated systems. Managed IT keeps operations running. Cybersecurity keeps assets protected. AI multiplies what teams accomplish daily."
-    panels={coveragePanels}
-  />
+  {/* Webflow `.tabs-2` — slim no-framework tabbed coverage panel, lazy-loaded. */}
+  <section class="section bg-gradient">
+    <div class="container">
+      <div class="section-content">
+        <div class="centered-title">
+          <h2 class="h3 text_center">Complete IT Coverage, One Trusted Partner</h2>
+          <p class="lead-text text_center">Technology performs best as integrated systems. Managed IT keeps operations running. Cybersecurity keeps assets protected. AI multiplies what teams accomplish daily.</p>
+        </div>
+        <Tabs tabs={coverageTabs} initial={0} />
+      </div>
+    </div>
+  </section>
 
   <IndustriesGrid />
 
@@ -167,6 +203,7 @@ const faqs = [
     items={whyChooseItems}
     image="/images/ITsupportconsultation.avif"
     imageAlt="it professional at AllSafe IT offering IT support Orange County"
+    imageLeft
   />
 
   <OnboardingProcess

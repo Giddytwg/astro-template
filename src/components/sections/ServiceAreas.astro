@@ -51,12 +51,12 @@ const sectionClass = `section${bg === 'gradient' ? ' bg-gradient' : ''}`;
                 referrerpolicy="no-referrer-when-downgrade"
                 allowfullscreen
               ></iframe>
-              {pinLabel && (
-                <div class="map-pin-label">
-                  <h3 class="h4">{pinLabel}</h3>
-                </div>
-              )}
             </div>
+            {pinLabel && (
+              <div class="map-pin-label blur-box">
+                <h3 class="h4">{pinLabel}</h3>
+              </div>
+            )}
           </div>
         )}
 
@@ -109,10 +109,9 @@ const sectionClass = `section${bg === 'gradient' ? ' bg-gradient' : ''}`;
   }
 
   .map-wrap {
-    position: relative;
     border-radius: var(--radius-default);
     overflow: hidden;
-    aspect-ratio: 4 / 3;
+    height: 400px;
     background-color: var(--color-light-2);
   }
 
@@ -123,13 +122,17 @@ const sectionClass = `section${bg === 'gradient' ? ' bg-gradient' : ''}`;
     display: block;
   }
 
+  /* Webflow `.blog-item-content.blur-box` — translucent blue tint with
+     backdrop blur, sits below the map and overlaps it by -25px (Webflow
+     spec). The blur-box class adds the soft-glass aesthetic. */
   .map-pin-label {
-    position: absolute;
-    bottom: 1rem;
-    left: 1rem;
-    background-color: rgba(255, 255, 255, 0.92);
+    margin-top: -25px;
+    padding: 1.25rem 1.5rem;
     border-radius: var(--radius-default);
-    padding: 0.5rem 0.9rem;
+    background-color: #7cb7f01f;
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    align-self: stretch;
   }
 
   .map-pin-label .h4 {

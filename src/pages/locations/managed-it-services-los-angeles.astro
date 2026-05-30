@@ -5,14 +5,15 @@ import IntroSplit from '../../components/sections/IntroSplit.astro';
 import ProblemsGrid from '../../components/sections/ProblemsGrid.astro';
 import NumberedListSplit from '../../components/sections/NumberedListSplit.astro';
 import ServiceCardGrid from '../../components/sections/ServiceCardGrid.astro';
-import CoverageSummary from '../../components/sections/CoverageSummary.astro';
+import Tabs from '../../components/sections/Tabs.astro';
 import IndustriesGrid from '../../components/sections/IndustriesGrid.astro';
 import WhyChooseAccordion from '../../components/sections/WhyChooseAccordion.astro';
 import OnboardingProcess from '../../components/sections/OnboardingProcess.astro';
 import ServiceAreas from '../../components/sections/ServiceAreas.astro';
 import FaqSection from '../../components/sections/FaqSection.astro';
 import ContactSection from '../../components/sections/ContactSection.astro';
-import { ONBOARDING_PHASES, MAP_EMBEDS } from '../../data/locations-shared';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import { ONBOARDING_PHASES, MAP_EMBEDS, PROBLEM_ICONS as ICONS } from '../../data/locations-shared';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -40,13 +41,13 @@ const localBusinessSchema = {
 };
 
 const problems = [
-  { title: 'System Failures Stopping Production', body: 'Proactive monitoring and redundant infrastructure catch failures before they trigger outages. Core systems crash, medical facilities lose patient access, billing platforms freeze. LA businesses lose revenue by the minute when monitoring isn\'t catching early warnings. We prevent downtime before it costs you thousands.' },
-  { title: 'Cyber Threats Targeting Business Data', body: 'Real managed cybersecurity services Los Angeles organizations need demand 24/7 threat detection and active response, not basic antivirus sitting idle. Phishing campaigns fool careful employees. Ransomware encrypts data within minutes. For Los Angeles businesses under HIPAA or CCPA mandates, we implement audited security controls delivering compliance support and proving data stays protected.' },
-  { title: 'Unpredictable IT costs', body: 'Flat-rate IT managed services Los Angeles companies trust eliminate surprise costs and deliver predictable monthly planning. We\'ve seen Los Angeles County organizations paying for unused licenses and redundant platforms burning budget. We optimize what you have, eliminate waste, align spending with actual business value, and help reduce costs significantly.' },
-  { title: 'Regulatory Compliance Requirements', body: 'SOC 2 certification proves we understand rigorous compliance frameworks firsthand. Healthcare organizations need HIPAA. California businesses face CCPA requirements. Retail handles PCI DSS. Defense contractors navigate CMMC. We document controls and provide audit-ready evidence when regulators arrive.' },
-  { title: 'Emergency Response Taking Too Long', body: 'Hollywood headquarters means onsite support reaches Downtown Los Angeles, Santa Monica, Beverly Hills within minutes. For remote work, we respond quickly with actual technical expertise understanding your IT environment completely. Zero automated systems. Zero delays fighting LA traffic.' },
-  { title: 'Internal IT Team Running Out of Capacity', body: 'Co managed IT services los angeles teams value delivers both advantages. Your internal team retains control over strategy while we provide round-the-clock network support, specialized skills, and enterprise security services. Greater Los Angeles organizations have scaled from 50 to 200-plus staff without expanding IT headcount using this model.' },
-  { title: 'Infrastructure Blocking Business Growth', body: 'We assess current configurations, identify capacity bottlenecks, build IT infrastructure scaling efficiently as your business grows. When LA companies expand rapidly, cloud environments fail and security gaps emerge. We execute migrations supporting growth without disrupting smooth operations or forcing zero downtime objectives to slip.' },
+  { title: 'System Failures Stopping Production', body: 'Proactive monitoring and redundant infrastructure catch failures before they trigger outages. Core systems crash, medical facilities lose patient access, billing platforms freeze. LA businesses lose revenue by the minute when monitoring isn\'t catching early warnings. We prevent downtime before it costs you thousands.', icon: ICONS.wifi },
+  { title: 'Cyber Threats Targeting Business Data', body: 'Real managed cybersecurity services Los Angeles organizations need demand 24/7 threat detection and active response, not basic antivirus sitting idle. Phishing campaigns fool careful employees. Ransomware encrypts data within minutes. For Los Angeles businesses under HIPAA or CCPA mandates, we implement audited security controls delivering compliance support and proving data stays protected.', icon: ICONS.shield },
+  { title: 'Unpredictable IT costs', body: 'Flat-rate IT managed services Los Angeles companies trust eliminate surprise costs and deliver predictable monthly planning. We\'ve seen Los Angeles County organizations paying for unused licenses and redundant platforms burning budget. We optimize what you have, eliminate waste, align spending with actual business value, and help reduce costs significantly.', icon: ICONS.dollar },
+  { title: 'Regulatory Compliance Requirements', body: 'SOC 2 certification proves we understand rigorous compliance frameworks firsthand. Healthcare organizations need HIPAA. California businesses face CCPA requirements. Retail handles PCI DSS. Defense contractors navigate CMMC. We document controls and provide audit-ready evidence when regulators arrive.', icon: ICONS.doc },
+  { title: 'Emergency Response Taking Too Long', body: 'Hollywood headquarters means onsite support reaches Downtown Los Angeles, Santa Monica, Beverly Hills within minutes. For remote work, we respond quickly with actual technical expertise understanding your IT environment completely. Zero automated systems. Zero delays fighting LA traffic.', icon: ICONS.bolt },
+  { title: 'Internal IT Team Running Out of Capacity', body: 'Co managed IT services los angeles teams value delivers both advantages. Your internal team retains control over strategy while we provide round-the-clock network support, specialized skills, and enterprise security services. Greater Los Angeles organizations have scaled from 50 to 200-plus staff without expanding IT headcount using this model.', icon: ICONS.people },
+  { title: 'Infrastructure Blocking Business Growth', body: 'We assess current configurations, identify capacity bottlenecks, build IT infrastructure scaling efficiently as your business grows. When LA companies expand rapidly, cloud environments fail and security gaps emerge. We execute migrations supporting growth without disrupting smooth operations or forcing zero downtime objectives to slip.', icon: ICONS.growth },
 ];
 
 const lookForItems = [
@@ -96,6 +97,27 @@ const coveragePanels = [
   },
 ];
 
+// Build tab items from panels: intro paragraph + optional table + remaining
+// paragraphs joined as HTML for the Tabs component's set:html slot.
+const coverageTabs = coveragePanels.map((p) => {
+  const intro = `<p class="panel-intro">${p.intro}</p>`;
+  const table = p.table
+    ? `<div class="coverage-table">
+         <div class="coverage-row coverage-row__head">
+           <div>Solution</div><div>What it does</div>
+         </div>
+         ${p.table
+           .map(
+             (r) =>
+               `<div class="coverage-row"><div class="coverage-label">${r.label}</div><div>${r.body}</div></div>`,
+           )
+           .join('')}
+       </div>`
+    : '';
+  const paragraphs = (p.paragraphs ?? []).map((s) => `<p>${s}</p>`).join('');
+  return { label: p.heading, content: `${intro}${table}${paragraphs}` };
+});
+
 const whyChooseItems = [
   { label: 'SOC 2 compliant', body: 'We prove security standards through independent third-party audits annually. This certification demonstrates commitment to protecting your organization.' },
   { label: 'Rapid onsite support', body: 'Downtown LA, West Hollywood, Santa Monica, Beverly Hills, Culver City. At your location in minutes when you need personalized support addressing specific tasks.' },
@@ -116,21 +138,28 @@ const faqs = [
 
 <Base
   title="Managed IT Services Los Angeles | AllSafe IT"
-  description="Managed IT services in Los Angeles from AllSafe IT's Hollywood office at 1800 Vine St. SOC 2-compliant IT support, cybersecurity, and 24/7 helpdesk for LA businesses."
+  description="Expert managed IT services in Los Angeles. 7x CRN MSP 500 winner, 24/7 cybersecurity, cloud and proactive support. SOC 2 certified. Free IT assessment."
   canonical="https://www.allsafeit.com/locations/managed-it-services-los-angeles"
   schema={[breadcrumbSchema, localBusinessSchema]}
 >
   <HeroService
     heading="Managed IT Services Los Angeles"
-    lead="You're tired of talking about tech support. We hear that. It's time for tech to support you. AllSafe IT operates from 1800 North Vine Street in Hollywood — delivering SOC 2-compliant managed IT services Los Angeles companies depend on, enterprise-grade cybersecurity, and AllSafe Intelligence."
-    image="/images/allsafeitlosangeles.avif"
+    lead={[
+      "You're tired of talking about tech support. We hear that. It's time for tech to support you.",
+      "AllSafe IT operates from 1800 North Vine Street in Hollywood. We deliver SOC 2-compliant managed IT services Los Angeles companies depend on, enterprise-grade cyber security, and AllSafe Intelligence. Complete technology coverage from a single trusted partner.",
+    ]}
+    image="/images/losangeles.webp"
     imageAlt="AllSafe IT Los Angeles Hollywood office — managed IT services"
   />
+
+  <div class="container">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Managed IT Services Los Angeles' }]} />
+  </div>
 
   <IntroSplit
     heading="Top-Rated Managed Services Provider in Los Angeles"
     body="AllSafe IT has powered Los Angeles businesses for over two decades from our Hollywood headquarters. We manage IT infrastructure, eliminate cyber threats, and build AI solutions turning technology into competitive advantage. SOC2 certified, meaning independent auditors verify our security practices annually. This certification separates us in the Los Angeles market. Your technology should drive your mission forward. We make certain it does."
-    image="/images/allsafeitdreamteam.avif"
+    image="/images/allsafeitdreamteam.jpg"
     imageAlt="our team of it professionals providing managed IT services Los Angeles near Hollywood Vine Street."
   />
 
@@ -154,11 +183,18 @@ const faqs = [
     lead="Five service pillars, one trusted partner."
   />
 
-  <CoverageSummary
-    heading="Complete IT Coverage, One Trusted Partner"
-    intro="Technology performs best as integrated systems. Managed IT keeps you operational. Cybersecurity keeps you protected. AI multiplies what teams achieve daily."
-    panels={coveragePanels}
-  />
+  {/* Webflow `.tabs-2` — slim no-framework tabbed coverage panel, lazy-loaded. */}
+  <section class="section bg-gradient">
+    <div class="container">
+      <div class="section-content">
+        <div class="centered-title">
+          <h2 class="h3 text_center">Complete IT Coverage, One Trusted Partner</h2>
+          <p class="lead-text text_center">Technology performs best as integrated systems. Managed IT keeps you operational. Cybersecurity keeps you protected. AI multiplies what teams achieve daily.</p>
+        </div>
+        <Tabs tabs={coverageTabs} initial={0} />
+      </div>
+    </div>
+  </section>
 
   <IndustriesGrid />
 
@@ -168,6 +204,7 @@ const faqs = [
     items={whyChooseItems}
     image="/images/ITsupportconsultation.avif"
     imageAlt="IT professional offering expert IT support los angeles"
+    imageLeft
   />
 
   <OnboardingProcess
@@ -192,3 +229,5 @@ const faqs = [
   <FaqSection faqs={faqs} heading="Common Questions About Managed IT Services in Los Angeles" />
   <ContactSection />
 </Base>
+{/* `.coverage-table` styles for the Tabs section live in `src/styles/global.css`
+    — shared across all three location pages. */}

@@ -81,8 +81,12 @@ const { question, open = false } = Astro.props;
     padding-right: 18px;
   }
 
+  /* Webflow `.accordion-text { color: #333 }` — softer body-gray, NOT the
+     dark-blue brand color used for headings. Using --color-text-base
+     (the global #333 token) keeps it in the design system instead of
+     hard-coding the hex. */
   .accordion-text {
-    color: var(--color-brand-dark);
+    color: var(--color-text-base);
     width: 100%;
     font-size: var(--text-lead);
     line-height: var(--leading-lead);
