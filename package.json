@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "tdev": "tinacms dev -c \"astro dev\"",
     "astro-dev": "astro dev",
-    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tinacms build --skip-cloud-checks && astro build",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tinacms build --skip-cloud-checks && astro build && tsx scripts/build-worker-wrapper.mjs",
     "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "migrate:webflow": "tsx --env-file=.env scripts/migrate-webflow/index.ts",
