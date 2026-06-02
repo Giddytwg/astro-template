@@ -1,16 +1,26 @@
 import type { Collection } from "tinacms";
-import { SEO_FIELDS } from "./shared/seo";
 import { STATUS_FIELD } from "./shared/status";
 
 /**
  * Blog Categories — referenced from Blog Posts.
  *
  * Stored as JSON (one tiny file per category) because the body of a
- * category is metadata only — no editorial content. JSON parses faster
- * than MDX for these small files.
+ * category is metadata only.
  *
- * Files live at: src/content/blog-category/<slug>.json
- * Route:         /blog-categories/<slug>
+ * Files: src/content/blog-category/<slug>.json
+ * Route: /blog-categories/<slug>
+ *
+ * Schema mirrors the live Webflow Blog Categories collection 1:1. This
+ * collection uses Webflow's `seo-title` / `seo-description` slugs (NOT
+ * meta-title / meta-description like other collections), so SEO fields
+ * are declared inline rather than via SEO_FIELDS.
+ *
+ * Webflow slug         → Tina field
+ * ──────────────────────────────────────
+ *  name                → name
+ *  seo-title           → seoTitle
+ *  seo-description     → seoDescription
+ *  isDraft / Archived  → status (derived)
  */
 export const BlogCategoryCollection: Collection = {
   name: "blogCategory",
@@ -23,14 +33,14 @@ export const BlogCategoryCollection: Collection = {
     },
   },
   fields: [
+    { type: "string", name: "name", label: "Name", isTitle: true, required: true },
+    STATUS_FIELD,
+    { type: "string", name: "seoTitle", label: "SEO Title" },
     {
       type: "string",
-      name: "name",
-      label: "Category Name",
-      isTitle: true,
-      required: true,
+      name: "seoDescription",
+      label: "SEO Description",
+      ui: { component: "textarea" },
     },
-    STATUS_FIELD,
-    ...SEO_FIELDS,
   ],
 };

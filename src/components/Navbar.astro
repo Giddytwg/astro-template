@@ -34,8 +34,11 @@ const SERVICE_COLUMNS = [
 ] as const;
 
 const isLive = (status?: string) => status !== 'archived' && status !== 'draft';
-const byOrder = (a: { data: { order?: number } }, b: { data: { order?: number } }) =>
-  (a.data.order ?? 999) - (b.data.order ?? 999);
+// Webflow stores sort order as `projectNumber` on services + industries.
+const byProjectNumber = (
+  a: { data: { projectNumber?: number } },
+  b: { data: { projectNumber?: number } },
+) => (a.data.projectNumber ?? 999) - (b.data.projectNumber ?? 999);
 
 const allServices = (await getCollection('services')).filter((s) => isLive(s.data.status));
 const allIndustries = (await getCollection('industries')).filter((i) => isLive(i.data.status));
@@ -46,8 +49,8 @@ function buildServicesGroup(label: string): NavItem {
     header: { label: header, href: `/services/${category}`, emphasis: true },
     items: allServices
       .filter((s) => s.id.startsWith(`${category}/`))
-      .sort(byOrder)
-      .map((s) => ({ label: s.data.navHeading || s.data.title, href: `/services/${s.id}` })),
+      .sort(byProjectNumber)
+      .map((s) => ({ label: s.data.navHeading || s.data.name, href: `/services/${s.id}` })),
   }));
   return { kind: 'group', label, variant: 'big', columns };
 }
@@ -61,8 +64,8 @@ function buildIndustriesGroup(label: string): NavItem {
     columns: [
       {
         items: allIndustries
-          .sort(byOrder)
-          .map((i) => ({ label: i.data.navHeading || i.data.title, href: `/industries/${i.id}` })),
+          .sort(byProjectNumber)
+          .map((i) => ({ label: i.data.navHeading || i.data.name, href: `/industries/${i.id}` })),
       },
     ],
   };

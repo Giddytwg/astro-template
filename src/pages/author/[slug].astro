@@ -38,7 +38,7 @@ const { Content } = await render(author);
 const allPosts = await getCollection('blog');
 const posts = allPosts
   .filter((p) => p.data.author === author.id)
-  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime());
+  .sort((a, b) => b.data.firstPublishedDate.getTime() - a.data.firstPublishedDate.getTime());
 
 const pageTitle = author.data.metaTitle ?? `${author.data.name} — AllSafe IT`;
 const pageDescription =
@@ -80,12 +80,12 @@ const pageDescription =
             {posts.map((p) => (
               <a href={`/blog/${p.id}`} class="service-card">
                 <img
-                  src={p.data.thumbnailImage ?? p.data.featuredImage}
-                  alt={p.data.featuredImageAlt}
+                  src={p.data.thumbnailImage ?? p.data.mainImage}
+                  alt={p.data.mainImageAlt}
                   loading="lazy"
                 />
-                <h3 class="h4">{p.data.title}</h3>
-                <p class="body-text">{p.data.lead}</p>
+                <h3 class="h4">{p.data.name}</h3>
+                <p class="body-text">{p.data.introductionParagraph}</p>
               </a>
             ))}
           </div>

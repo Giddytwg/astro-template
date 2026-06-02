@@ -1,18 +1,40 @@
 import type { Collection } from "tinacms";
 import { SEO_FIELDS } from "./shared/seo";
 import { FAQS_FIELD } from "./shared/faqs";
-import { CTA_BODY_FIELD } from "./shared/cta";
 import { STATUS_FIELD } from "./shared/status";
 
 /**
- * Industries — vertical-specific landing pages (Healthcare, Manufacturing, etc.).
+ * Industries — vertical-specific landing pages.
  *
- * Files live at: src/content/industries/<slug>.mdx
- * Route:         /industries/<slug>
+ * Files: src/content/industries/<slug>.mdx · Route: /industries/<slug>
  *
- * portraitImage / portraitImageAlt are OPTIONAL — Webflow had no portrait
- * field for industries, so the Astro template renders the portrait collage
- * only when these are present.
+ * Schema mirrors the live Webflow Industries collection 1:1 (confirmed via
+ * MCP). Every Webflow slug becomes a camelCase Tina field name. No invented
+ * fields, no suffixes.
+ *
+ * Webflow slug              → Tina field
+ * ─────────────────────────────────────────────────────────────────────
+ *  name                     → name
+ *  short-description-for-   → shortDescriptionForCards
+ *  cards
+ *  featured-image           → featuredImage (+ derived featuredImageAlt)
+ *  sub-heading              → subHeading
+ *  overview-of-content      → overviewOfContent (RichText)
+ *  content                  → content (RichText, isBody)
+ *  faq1..faq5 +             → faqs[] (derived)
+ *  answer1..answer5
+ *  meta-title               → metaTitle
+ *  meta-description         → metaDescription
+ *  nav-heading              → navHeading
+ *  project-number           → projectNumber
+ *  cta                      → cta
+ *  blue-icon-2              → blueIcon2
+ *  white-icon-2             → whiteIcon2
+ *  homepage--short-desc     → homepageShortDesc
+ *  orange-county            → orangeCounty
+ *  pasadena                 → pasadena
+ *  button-label-text        → buttonLabelText
+ *  isDraft / isArchived     → status (derived)
  */
 export const IndustryCollection: Collection = {
   name: "industry",
@@ -25,95 +47,64 @@ export const IndustryCollection: Collection = {
     },
   },
   fields: [
-    {
-      type: "string",
-      name: "title",
-      label: "Title",
-      isTitle: true,
-      required: true,
-    },
+    { type: "string", name: "name", label: "Name", isTitle: true, required: true },
     STATUS_FIELD,
     {
       type: "string",
-      name: "lead",
-      label: "Lead / Subhead",
-      ui: {
-        component: "textarea",
-        description: "Recommended — appears as the subhead in the hero.",
-      },
+      name: "shortDescriptionForCards",
+      label: "Short Description for Cards",
+      ui: { component: "textarea" },
+    },
+    { type: "image", name: "featuredImage", label: "Featured image" },
+    {
+      type: "string",
+      name: "featuredImageAlt",
+      label: "Featured image alt text",
+      ui: { description: "Extracted from the Webflow image's alt." },
     },
     {
       type: "string",
-      name: "cardDescription",
-      label: "Card Description (short, for grids)",
-    },
-    {
-      type: "string",
-      name: "subheading",
+      name: "subHeading",
       label: "Sub Heading",
       ui: { component: "textarea" },
     },
     {
-      type: "string",
-      name: "navHeading",
-      label: "Nav Heading",
-      ui: { description: "Used in nav menu / breadcrumb badges." },
-    },
-    {
-      type: "number",
-      name: "order",
-      label: "Sort Order",
-    },
-    {
-      type: "image",
-      name: "featuredImage",
-      label: "Featured (Square) Image",
-      ui: { description: "Recommended — used in industry grids + hero." },
-    },
-    {
-      type: "string",
-      name: "featuredImageAlt",
-      label: "Featured Image Alt Text",
-      ui: { description: "Recommended for accessibility." },
-    },
-    {
-      type: "image",
-      name: "portraitImage",
-      label: "Portrait Image (optional)",
-    },
-    {
-      type: "string",
-      name: "portraitImageAlt",
-      label: "Portrait Image Alt Text (optional)",
-    },
-    {
-      type: "image",
-      name: "iconBlue",
-      label: "Blue Icon (optional)",
-    },
-    {
-      type: "image",
-      name: "iconWhite",
-      label: "White Icon (optional)",
-    },
-    {
       type: "rich-text",
-      name: "overview",
-      label: "Overview (above main body)",
+      name: "overviewOfContent",
+      label: "Overview of Content",
+      description: "Appears DIRECTLY under the H1 on the industry detail page.",
     },
+    { type: "rich-text", name: "content", label: "Content", isBody: true },
     FAQS_FIELD,
     ...SEO_FIELDS,
+    { type: "string", name: "navHeading", label: "Nav Heading" },
+    { type: "number", name: "projectNumber", label: "Project Number" },
+    { type: "string", name: "cta", label: "Cta" },
+    { type: "image", name: "blueIcon2", label: "Blue Icon" },
+    { type: "image", name: "whiteIcon2", label: "White Icon" },
     {
       type: "string",
-      name: "ctaCopy",
-      label: "CTA Copy (button label or short callout)",
+      name: "homepageShortDesc",
+      label: "Homepage- short desc",
+      ui: { component: "textarea" },
     },
-    CTA_BODY_FIELD,
     {
-      type: "rich-text",
-      name: "body",
-      label: "Body",
-      isBody: true,
+      type: "string",
+      name: "orangeCounty",
+      label: "Orange County",
+      ui: { component: "textarea" },
+    },
+    {
+      type: "string",
+      name: "pasadena",
+      label: "Pasadena",
+      ui: { component: "textarea" },
+    },
+    {
+      type: "string",
+      name: "buttonLabelText",
+      label: "Link Description text",
+      ui: { component: "textarea" },
     },
   ],
 };

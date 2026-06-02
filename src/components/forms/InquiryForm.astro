@@ -52,12 +52,18 @@ const services = [
 ---
 
 <div class:list={['form-block-inquiry', className]}>
+  {/* Submits to /api/contact — same handler as ContactForm. The Worker
+      auto-detects Turnstile vs reCAPTCHA from whichever token is in the
+      payload. No page reload on success/error; <noscript> below is the
+      JS-disabled fallback. */}
   <form
     id={formId}
     name="wf-form-Contact-Form"
     data-name="Contact Form"
-    method="get"
+    method="post"
+    action="/api/contact"
     class="form"
+    data-contact-form
     novalidate
   >
     <!-- Name row -->
@@ -168,14 +174,35 @@ const services = [
       tabindex="-1"
       aria-hidden="true"
     />
+
+    {/* Honeypot — see ContactForm.astro for the full rationale. */}
+    <div class="hp-field" aria-hidden="true">
+      <label for={`${formId}-hp`}>Website (leave blank)</label>
+      <input
+        type="text"
+        name="website"
+        id={`${formId}-hp`}
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
   </form>
 
   <div class="form-success" role="alert" hidden>
     <div>Thank you! Your submission has been received!</div>
   </div>
   <div class="form-error" role="alert" hidden>
-    <div>Oops! Something went wrong while submitting the form.</div>
+    <div data-error-text>Oops! Something went wrong while submitting the form.</div>
   </div>
+
+  <noscript>
+    <div class="form-error" role="alert" style="display:block;">
+      <div>
+        This form requires JavaScript. Please enable it, or call us
+        directly at <a href="tel:+18884002748">(888) 400-2748</a>.
+      </div>
+    </div>
+  </noscript>
 </div>
 
 <!-- Turnstile lazy-load (only when the widget enters the viewport) -->

@@ -32,18 +32,27 @@ const { entry, tinaProps } = Astro.props as {
 
 const { Content } = await render(entry);
 
+// All field names are camelCase derivations of Webflow slugs.
 const {
-  title,
-  lead,
+  name,
+  subHeading,
+  shortDescriptionForCards,
   featuredImage,
   featuredImageAlt,
   metaTitle,
   metaDescription,
-  ctaBody,
+  buttonLabelText,
 } = entry.data;
 
-const pageTitle = metaTitle ?? `${title} IT Services | AllSafe IT`;
-const pageDescription = metaDescription ?? `${title} — ${lead.slice(0, 140)}`;
+// Hero subhead — falls back from Sub Heading → Short Description for Cards
+// → a quiet default so the horizontal-title row never renders empty.
+const heroLead =
+  subHeading ??
+  shortDescriptionForCards ??
+  `IT services tailored to the ${name} industry.`;
+
+const pageTitle = metaTitle ?? `${name} IT Services | AllSafe IT`;
+const pageDescription = metaDescription ?? `${name} — ${heroLead.slice(0, 140)}`;
 const canonical = `https://www.allsafeit.com/industries/${entry.id}`;
 
 const breadcrumbSchema = {
@@ -52,7 +61,7 @@ const breadcrumbSchema = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
     { '@type': 'ListItem', position: 2, name: 'Industries', item: 'https://www.allsafeit.com/industries' },
-    { '@type': 'ListItem', position: 3, name: title, item: canonical },
+    { '@type': 'ListItem', position: 3, name, item: canonical },
   ],
 };
 
@@ -68,8 +77,8 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 
   <HeroIndustry
-    title={title}
-    lead={lead}
+    title={name}
+    lead={heroLead}
     featuredImage={featuredImage}
     featuredImageAlt={featuredImageAlt}
   />
@@ -81,6 +90,6 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
 
   <ContactSection
     heading="Ready to transform your IT? Contact us today!"
-    body={ctaBody ?? DEFAULT_CTA_BODY}
+    body={buttonLabelText ?? DEFAULT_CTA_BODY}
   />
 </Base>

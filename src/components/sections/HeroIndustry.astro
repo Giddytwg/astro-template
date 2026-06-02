@@ -81,11 +81,27 @@ const crumbs = [
 </section>
 
 <style>
-  /* Section padding comes from the global `.section` rule (48px top / 72px
-     bottom) — matches Webflow `.section.margin-top-small { padding-top: 48px }`. */
+  /* Section top padding — Webflow's spec uses its
+     `--_section-padding---x-small` token (48px) on `.section`. Our project
+     equivalent is `--spacing-section-xs` (also 48px). Applying it
+     explicitly here so the value can't be silently overridden by ancestor
+     cascade. The breadcrumb adds its own 1rem top padding inside, so the
+     visible whitespace above the breadcrumb text reads as ~64px — matches
+     the live Webflow industry hero. */
+  .hero-industry.section {
+    padding-top: var(--spacing-section-xs, 48px);
+  }
 
+  /* Breadcrumb container — Webflow puts the breadcrumb in a wrapper
+     classed `.section-title` (48px margin-top + 48px margin-bottom).
+     Combined with the section's 48px padding-top, Webflow's visible
+     space above the breadcrumb text is 96px and below it is 48px.
+     Our `Breadcrumb.astro` adds its OWN 16px vertical padding inside
+     the row, so the margins here are 16px lighter (32px each) — net
+     visible spacing matches Webflow's 96px/48px exactly. */
   .detail-breadcrumb-container {
-    margin-bottom: 1rem;
+    margin-top: 32px;
+    margin-bottom: 32px;
   }
 
   /* Webflow `.horizontal-title` — title + subhead side-by-side, bottom-aligned.
@@ -175,34 +191,51 @@ const crumbs = [
     margin: 0;
   }
 
-  /* Mobile — stack the collage vertically, drop side-by-side title. No
-     margin-bottom here either — `.section-content` gap handles the spacing. */
+  /* Tablet (≤991px) — Webflow keeps `.section-content` at 72px gap on
+     tablet and only tightens it to 2rem at the mobile (≤767px) breakpoint.
+     The horizontal-title flips to column with 24px gap; hero-4-grid stays
+     12px gap but stacks. */
   @media (max-width: 991px) {
-    /* Tighten the parent gap on this hero only — the global 72px is too
-       much above the (now-stacked) image grid on tablet/mobile. */
-    .hero-industry .section-content {
-      gap: 2rem;
-    }
-
+    /* Webflow `.horizontal-title` at ≤991px: column flow, 24px gap. */
     .horizontal-title {
       flex-direction: column;
       align-items: flex-start;
-      gap: 1rem;
+      gap: 24px;
     }
 
+    /* Webflow `.hero-4-grid` at ≤991px: column flow, gap stays 12px
+       (NOT 1rem — verified against Webflow CSS). */
     .hero-4-grid {
       grid-template-columns: 1fr;
-      gap: 1rem;
+      gap: 12px;
     }
 
-    /* Stacked: image-link parent is unconstrained, give portrait a defined
-       aspect so it doesn't stretch awkwardly tall on phones. */
+    /* Stacked: image-link parent is unconstrained, give portrait a
+       defined aspect so it doesn't stretch awkwardly tall on phones. */
     .portrait-image {
       aspect-ratio: 4 / 3;
     }
 
     .hero-metric-box .metric-text {
       font-size: 64px;
+    }
+
+    /* Tighten breadcrumb spacing slightly on tablet — Webflow's 96/48
+       feels disproportionate when the navbar is also smaller. Keeping
+       proportions but using `--spacing-section-xs / 1.5` as a rough
+       compromise (32 / 16px visible). */
+    .detail-breadcrumb-container {
+      margin-top: 16px;
+      margin-bottom: 16px;
+    }
+  }
+
+  /* Mobile (≤767px) — Webflow drops `.section-content` to 2rem (32px)
+     here. We mirror that to keep the H1 row close to the image collage
+     on phones where vertical real-estate is precious. */
+  @media (max-width: 767px) {
+    .hero-industry .section-content {
+      gap: 2rem;
     }
   }
 </style>

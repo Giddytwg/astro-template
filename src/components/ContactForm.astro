@@ -5,7 +5,12 @@ interface Props {
 
 const { class: className } = Astro.props;
 
-const RECAPTCHA_SITEKEY = '6Lf1IGQsAAAAAJR47V_nOr4IS2k1oGdM6lDAf1yB';
+// Cloudflare Turnstile — same widget as InquiryForm so we only manage
+// ONE captcha provider across the site. Public site key — safe to commit.
+// Production key lives in the Cloudflare dashboard:
+//   Turnstile → allsafeit.com → Site key. Server verifies with the
+//   matching secret stored as `TURNSTILE_SECRET` (wrangler secret put).
+const TURNSTILE_SITEKEY = '0x4AAAAAADcqmhIiEFkI_rGB';
 
 const services = [
   { id: 'Managed-IT',                    label: 'Managed IT' },
@@ -22,13 +27,19 @@ const services = [
 ---
 
 <div class:list={['form-block-3', className]}>
-  <!-- NOTE: Form action must be configured for deployment (Netlify Forms, Formspree, etc.).
-       Field names match original Webflow export exactly. -->
+  {/* Submits to /api/contact (see src/pages/api/contact.ts + src/lib/forms/).
+      Client controller (src/scripts/contactForm.ts) intercepts submit,
+      posts via fetch(), toggles .form-success / .form-error inline —
+      no page reload on success OR error. The action+method here are a
+      safety net if JS fails to attach; the <noscript> block tells those
+      users to call directly. */}
   <form
     id="wf-form-Contact-Form"
     name="Contact Form"
-    method="get"
+    method="post"
+    action="/api/contact"
     class="form"
+    data-contact-form
     novalidate
   >
     <!-- Name row -->
@@ -111,10 +122,10 @@ const services = [
       </details>
     </div>
 
-    <!-- reCAPTCHA v2 -->
+    <!-- Cloudflare Turnstile — same provider as InquiryForm. -->
     <div
-      class="g-recaptcha"
-      data-sitekey={RECAPTCHA_SITEKEY}
+      class="cf-turnstile"
+      data-sitekey={TURNSTILE_SITEKEY}
     ></div>
 
     <input
@@ -133,34 +144,64 @@ const services = [
       tabindex="-1"
       aria-hidden="true"
     />
+
+    {/* Honeypot — bots auto-fill every input they find. This field is
+        positioned off-screen (see .hp-field in global.css), invisible to
+        humans (both visually and via tab order). If the server sees any
+        content here on submit, it returns success silently — the bot
+        moves on without retrying. */}
+    <div class="hp-field" aria-hidden="true">
+      <label for="contact-form-hp">Website (leave blank)</label>
+      <input
+        type="text"
+        name="website"
+        id="contact-form-hp"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
   </form>
 
   <div class="form-success" role="alert" hidden>
     <div>Thank you! Your submission has been received!</div>
   </div>
   <div class="form-error" role="alert" hidden>
-    <div>Oops! Something went wrong while submitting the form.</div>
+    <div data-error-text>Oops! Something went wrong while submitting the form.</div>
   </div>
+
+  {/* JS-disabled fallback. reCAPTCHA already requires JS, so this form
+      is JS-only by design — call out the phone number for those users. */}
+  <noscript>
+    <div class="form-error" role="alert" style="display:block;">
+      <div>
+        This form requires JavaScript. Please enable it, or call us
+        directly at <a href="tel:+18884002748">(888) 400-2748</a>.
+      </div>
+    </div>
+  </noscript>
 </div>
 
-<!-- reCAPTCHA loaded lazily — only when the form enters the viewport -->
+<!-- Turnstile loaded lazily — only when the form enters the viewport,
+     and only once per page (multiple ContactForms share one script). -->
 <script>
-  const recaptchaTarget = document.querySelector('.g-recaptcha');
-  if (recaptchaTarget) {
+  const turnstileTargets = document.querySelectorAll('.cf-turnstile');
+  if (turnstileTargets.length > 0) {
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0].isIntersecting) {
-          const script = document.createElement('script');
-          script.src = 'https://www.google.com/recaptcha/api.js';
-          script.async = true;
-          script.defer = true;
-          document.head.appendChild(script);
+        if (entries.some((e) => e.isIntersecting)) {
+          if (!document.querySelector('script[src*="challenges.cloudflare.com"]')) {
+            const s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+            s.async = true;
+            s.defer = true;
+            document.head.appendChild(s);
+          }
           observer.disconnect();
         }
       },
-      { rootMargin: '200px' }
+      { rootMargin: '200px' },
     );
-    observer.observe(recaptchaTarget);
+    turnstileTargets.forEach((t) => observer.observe(t));
   }
 </script>
 
@@ -310,9 +351,10 @@ const services = [
     color: var(--color-accent);
   }
 
-  /* reCAPTCHA */
-  .g-recaptcha {
-    min-height: 78px;
+  /* Turnstile widget — keeps a placeholder height so layout doesn't
+     jump when the widget loads. */
+  .cf-turnstile {
+    min-height: 65px;
   }
 
   /* Submit button */

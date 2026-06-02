@@ -127,3 +127,30 @@ export function normalizeImage(v: unknown): WebflowImage | null {
   if (isWebflowImage(v)) return v;
   return null;
 }
+
+/**
+ * Compute lifecycle status from Webflow's system flags.
+ *
+ * Webflow's `isDraft` does NOT mean "unpublished" — it means "has staged
+ * edits since last publish". An item with `isDraft: true` AND a
+ * `lastPublished` timestamp is live on the Webflow site, just with
+ * pending CMS edits sitting in staging. The correct interpretation:
+ *
+ *   isArchived            → "archived"
+ *   lastPublished is set  → "published"  (item IS live, regardless of isDraft)
+ *   isDraft, no lastPub   → "draft"      (never published — true draft)
+ *   else                  → "published"  (fallback for items the API
+ *                                         returns without explicit flags)
+ *
+ * Without this, every item the editor recently touched in Webflow shows
+ * up as `status: draft` in our MDX — and the page templates / Navbar
+ * filter them out, even though they're live on the public site.
+ */
+export function computeStatus(
+  item: WebflowItem,
+): "published" | "draft" | "archived" {
+  if (item.isArchived) return "archived";
+  if (item.lastPublished) return "published";
+  if (item.isDraft) return "draft";
+  return "published";
+}

@@ -1,15 +1,19 @@
 /**
- * Testimonials converter.
- * Webflow collection ID: 6943db1aa93462f11314f6f0
- * Output:                src/content/testimonial/<slug>.mdx
+ * Testimonials ETL. Webflow collection: 6943db1aa93462f11314f6f0.
+ * Field names = camelCase of Webflow slugs.
  *
- * Decision (Phase 1): use the `tetsimonial-new` rich-text field (sic typo,
- * Webflow's name) as the canonical body. The legacy `testimonial` string
- * and `testimonial-long` rich-text fields are dropped during migration.
+ * Webflow exposes 3 text variants per item:
+ *   - testimonial (PlainText) — the canonical short quote
+ *   - tetsimonial-new (RichText) — alternate variant [sic typo preserved]
+ *   - testimonial-long (RichText) — long-form variant, gated by `long-text` Switch
+ *
+ * Body = `testimonial` PlainText. The two RichText variants are stored as
+ * separate frontmatter fields so the page template can choose which to
+ * render based on `longText` and content presence.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { iterateItems, normalizeImage, type WebflowItem } from "../webflow.js";
+import { iterateItems, normalizeImage, type WebflowItem, computeStatus } from "../webflow.js";
 import { registerItem } from "../lookup.js";
 import { buildMdx } from "../frontmatter.js";
 import { htmlToMdx } from "../markdown.js";
@@ -19,16 +23,9 @@ import type { RunOptions, CollectionReport } from "../types.js";
 const COLLECTION_ID = "6943db1aa93462f11314f6f0";
 const TARGET_DIR = "src/content/testimonial";
 
-export async function migrateTestimonials(
-  opts: RunOptions
-): Promise<CollectionReport> {
+export async function migrateTestimonials(opts: RunOptions): Promise<CollectionReport> {
   console.log(`\n[testimonial] fetching items…`);
-  const report: CollectionReport = {
-    collection: "testimonial",
-    items: 0,
-    errors: [],
-    warnings: [],
-  };
+  const report: CollectionReport = { collection: "testimonial", items: 0, errors: [], warnings: [] };
 
   let count = 0;
   for await (const item of iterateItems(COLLECTION_ID)) {
@@ -47,10 +44,7 @@ export async function migrateTestimonials(
   return report;
 }
 
-async function convertItem(
-  item: WebflowItem,
-  opts: RunOptions
-): Promise<string[]> {
+async function convertItem(item: WebflowItem, opts: RunOptions): Promise<string[]> {
   const fd = item.fieldData as Record<string, unknown>;
   const slug = (fd.slug as string) ?? slugify((fd.name as string) ?? item.id);
   const status = computeStatus(item);
@@ -58,45 +52,50 @@ async function convertItem(
 
   const photo = normalizeImage(fd.photo);
   const photoLocal = photo
-    ? await downloadAsset(photo.url, {
-        collection: "testimonial",
-        slug,
-        dryRun: opts.dryRun,
-        skipAssets: opts.skipAssets,
-      })
+    ? await downloadAsset(photo.url, { collection: "testimonial", slug, dryRun: opts.dryRun, skipAssets: opts.skipAssets })
     : undefined;
 
-  // Quote body. The plain-string `testimonial` field is the canonical source
-  // — the rich-text `tetsimonial-new` is EMPTY for nearly every item (the
-  // original Phase-1 assumption was wrong, which is why bodies migrated blank).
-  // Fall back to the rich-text field on the rare item where `testimonial` is
-  // blank but `tetsimonial-new` has content.
-  const plainQuote = ((fd["testimonial"] as string) ?? "").trim();
-  const richQuote = (fd["tetsimonial-new"] as string) ?? "";
-  const body = plainQuote ? plainQuote : htmlToMdx(richQuote, warnings);
+  // Body = the canonical PlainText short quote (Webflow `testimonial`).
+  const body = ((fd["testimonial"] as string) ?? "").trim();
+
+  // The two RichText variants live in frontmatter — convert HTML→MD.
+  const tetsimonialNew = htmlToMdx((fd["tetsimonial-new"] as string) ?? "", warnings).trim();
+  const testimonialLong = htmlToMdx((fd["testimonial-long"] as string) ?? "", warnings).trim();
 
   const data = {
-    title: fd.name as string,
+    name: fd.name as string,
     status,
     subtitle: fd.subtitle as string | undefined,
     photo: photoLocal,
+    tetsimonialNew: tetsimonialNew || undefined,
+    testimonialLong: testimonialLong || undefined,
     hide: fd.hide === true,
     showDarkLogo: fd["show-dark-logo"] === true,
     showLightLogo: fd["show-light-logo"] === true,
-    order: parseNumber(fd["number-order"]),
+    longText: fd["long-text"] === true,
+    numberOrder: parseNumber(fd["number-order"]),
     metaTitle: fd["meta-title"] as string | undefined,
     metaDescription: fd["meta-description"] as string | undefined,
   };
 
   const path = join(opts.projectRoot, TARGET_DIR, `${slug}.mdx`);
-  const content = buildMdx(data, body);
+  const content = buildMdx(data, body, {
+    order: [
+      "name", "status",
+      "subtitle", "photo",
+      "tetsimonialNew", "testimonialLong",
+      "hide", "showDarkLogo", "showLightLogo", "longText",
+      "numberOrder",
+      "metaTitle", "metaDescription",
+    ],
+  });
 
   if (!opts.dryRun) {
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, content);
   }
   registerItem(item.id, "testimonial", slug);
-  console.log(`  ✓ ${data.title}  →  ${TARGET_DIR}/${slug}.mdx`);
+  console.log(`  ✓ ${data.name}  →  ${TARGET_DIR}/${slug}.mdx`);
   return warnings;
 }
 
@@ -108,9 +107,4 @@ function parseNumber(v: unknown): number | undefined {
   const n = Number(v);
   return Number.isFinite(n) ? n : undefined;
 }
-
-function computeStatus(item: WebflowItem): "published" | "draft" | "archived" {
-  if (item.isArchived) return "archived";
-  if (item.isDraft) return "draft";
-  return "published";
-}
+

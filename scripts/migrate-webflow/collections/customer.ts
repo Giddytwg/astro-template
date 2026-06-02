@@ -1,11 +1,10 @@
 /**
- * Customers converter.
- * Webflow collection ID: 691bbcb39d346b7748f2fe12
- * Output:                src/content/customer/<slug>.mdx
+ * Customers ETL. Webflow collection: 691bbcb39d346b7748f2fe12.
+ * Field names = camelCase of Webflow slugs.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { iterateItems, normalizeImage, type WebflowItem } from "../webflow.js";
+import { iterateItems, normalizeImage, type WebflowItem, computeStatus } from "../webflow.js";
 import { registerItem } from "../lookup.js";
 import { buildMdx } from "../frontmatter.js";
 import { htmlToMdx } from "../markdown.js";
@@ -15,16 +14,9 @@ import type { RunOptions, CollectionReport } from "../types.js";
 const COLLECTION_ID = "691bbcb39d346b7748f2fe12";
 const TARGET_DIR = "src/content/customer";
 
-export async function migrateCustomers(
-  opts: RunOptions
-): Promise<CollectionReport> {
+export async function migrateCustomers(opts: RunOptions): Promise<CollectionReport> {
   console.log(`\n[customer] fetching items…`);
-  const report: CollectionReport = {
-    collection: "customer",
-    items: 0,
-    errors: [],
-    warnings: [],
-  };
+  const report: CollectionReport = { collection: "customer", items: 0, errors: [], warnings: [] };
 
   let count = 0;
   for await (const item of iterateItems(COLLECTION_ID)) {
@@ -43,16 +35,12 @@ export async function migrateCustomers(
   return report;
 }
 
-async function convertItem(
-  item: WebflowItem,
-  opts: RunOptions
-): Promise<string[]> {
+async function convertItem(item: WebflowItem, opts: RunOptions): Promise<string[]> {
   const fd = item.fieldData as Record<string, unknown>;
   const slug = (fd.slug as string) ?? slugify((fd.name as string) ?? item.id);
   const status = computeStatus(item);
   const warnings: string[] = [];
 
-  // Download all image fields
   const imgFields = [
     { key: "main-image", local: "mainImage" },
     { key: "secondary-image", local: "secondaryImage" },
@@ -63,25 +51,14 @@ async function convertItem(
   for (const { key, local } of imgFields) {
     const img = normalizeImage(fd[key]);
     if (img) {
-      imagePaths[local] = await downloadAsset(img.url, {
-        collection: "customer",
-        slug,
-        dryRun: opts.dryRun,
-        skipAssets: opts.skipAssets,
-      });
+      imagePaths[local] = await downloadAsset(img.url, { collection: "customer", slug, dryRun: opts.dryRun, skipAssets: opts.skipAssets });
     }
   }
 
-  // Body images from main-article
   const bodyHtml = (fd["main-article"] as string) ?? "";
   for (const src of extractImageUrls(bodyHtml)) {
     try {
-      await downloadAsset(src, {
-        collection: "customer",
-        slug,
-        dryRun: opts.dryRun,
-        skipAssets: opts.skipAssets,
-      });
+      await downloadAsset(src, { collection: "customer", slug, dryRun: opts.dryRun, skipAssets: opts.skipAssets });
     } catch (e) {
       warnings.push(`Body image fetch failed (${src}): ${(e as Error).message}`);
     }
@@ -89,7 +66,7 @@ async function convertItem(
 
   const body = htmlToMdx(bodyHtml, warnings);
 
-  // Flatten the two metric pairs into a metrics list
+  // Webflow 4-flat-field → structured array, same pattern as faqs.
   const metrics: { value: string; explainer: string }[] = [];
   const m1v = (fd["metric-1-number"] as string)?.trim();
   const m1e = (fd["metric-1-explainer-text"] as string)?.trim();
@@ -99,36 +76,45 @@ async function convertItem(
   if (m2v) metrics.push({ value: m2v, explainer: m2e ?? "" });
 
   const data = {
-    title: fd.name as string,
+    name: fd.name as string,
     status,
-    caseStudyTitle: fd["case-study-title"] as string | undefined,
-    summary: fd["summary-text"] as string | undefined,
-    location: fd.location as string | undefined,
-    industry: fd.industry as string | undefined,
-    servicesUsed: fd["services-used"] as string | undefined,
     mainImage: imagePaths.mainImage,
     secondaryImage: imagePaths.secondaryImage,
     customerLogo: imagePaths.customerLogo,
     customerAvatar: imagePaths.customerAvatar,
-    introduction: fd["introduction-paragraph"] as string | undefined,
-    quote: fd["quote-from-customer"] as string | undefined,
+    caseStudyTitle: fd["case-study-title"] as string | undefined,
+    summaryText: fd["summary-text"] as string | undefined,
+    location: fd.location as string | undefined,
+    industry: fd.industry as string | undefined,
+    servicesUsed: fd["services-used"] as string | undefined,
+    introductionParagraph: fd["introduction-paragraph"] as string | undefined,
+    quoteFromCustomer: fd["quote-from-customer"] as string | undefined,
     quoteAuthor: fd["quote-author"] as string | undefined,
     quoteAuthorPosition: fd["quote-author-position"] as string | undefined,
     metrics: metrics.length ? metrics : undefined,
-    order: parseNumber(fd["order-number"]),
-    metaTitle: undefined as string | undefined,
-    metaDescription: undefined as string | undefined,
+    orderNumber: parseNumber(fd["order-number"]),
   };
 
   const path = join(opts.projectRoot, TARGET_DIR, `${slug}.mdx`);
-  const content = buildMdx(data, body);
+  const content = buildMdx(data, body, {
+    order: [
+      "name", "status",
+      "mainImage", "secondaryImage", "customerLogo", "customerAvatar",
+      "caseStudyTitle", "summaryText",
+      "location", "industry", "servicesUsed",
+      "introductionParagraph",
+      "quoteFromCustomer", "quoteAuthor", "quoteAuthorPosition",
+      "metrics",
+      "orderNumber",
+    ],
+  });
 
   if (!opts.dryRun) {
     await mkdir(dirname(path), { recursive: true });
     await writeFile(path, content);
   }
   registerItem(item.id, "customer", slug);
-  console.log(`  ✓ ${data.title}  →  ${TARGET_DIR}/${slug}.mdx`);
+  console.log(`  ✓ ${data.name}  →  ${TARGET_DIR}/${slug}.mdx`);
   return warnings;
 }
 
@@ -148,9 +134,4 @@ function parseNumber(v: unknown): number | undefined {
   const n = Number(v);
   return Number.isFinite(n) ? n : undefined;
 }
-
-function computeStatus(item: WebflowItem): "published" | "draft" | "archived" {
-  if (item.isArchived) return "archived";
-  if (item.isDraft) return "draft";
-  return "published";
-}
+

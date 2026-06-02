@@ -1,11 +1,10 @@
 /**
- * Blog Categories converter.
- * Webflow collection ID: 691bbcb39d346b7748f2fe2b
- * Output:                src/content/blog-category/<slug>.json
+ * Blog Categories ETL. Webflow collection: 691bbcb39d346b7748f2fe2b.
+ * Field names = camelCase of Webflow slugs (seoTitle, seoDescription).
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { iterateItems, type WebflowItem } from "../webflow.js";
+import { iterateItems, type WebflowItem, computeStatus } from "../webflow.js";
 import { registerItem } from "../lookup.js";
 import { buildJson } from "../frontmatter.js";
 import type { RunOptions, CollectionReport } from "../types.js";
@@ -13,16 +12,9 @@ import type { RunOptions, CollectionReport } from "../types.js";
 const COLLECTION_ID = "691bbcb39d346b7748f2fe2b";
 const TARGET_DIR = "src/content/blog-category";
 
-export async function migrateBlogCategories(
-  opts: RunOptions
-): Promise<CollectionReport> {
+export async function migrateBlogCategories(opts: RunOptions): Promise<CollectionReport> {
   console.log(`\n[blog-category] fetching items…`);
-  const report: CollectionReport = {
-    collection: "blog-category",
-    items: 0,
-    errors: [],
-    warnings: [],
-  };
+  const report: CollectionReport = { collection: "blog-category", items: 0, errors: [], warnings: [] };
 
   let count = 0;
   for await (const item of iterateItems(COLLECTION_ID)) {
@@ -49,14 +41,12 @@ async function convertItem(item: WebflowItem, opts: RunOptions): Promise<void> {
   const data = {
     name,
     status,
-    metaTitle: fd["seo-title"],
-    metaDescription: fd["seo-description"],
+    seoTitle: fd["seo-title"],
+    seoDescription: fd["seo-description"],
   };
 
   const path = join(opts.projectRoot, TARGET_DIR, `${slug}.json`);
-  const content = buildJson(data, {
-    order: ["name", "status", "metaTitle", "metaDescription"],
-  });
+  const content = buildJson(data, { order: ["name", "status", "seoTitle", "seoDescription"] });
 
   if (!opts.dryRun) {
     await mkdir(dirname(path), { recursive: true });
@@ -67,15 +57,6 @@ async function convertItem(item: WebflowItem, opts: RunOptions): Promise<void> {
 }
 
 function slugify(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[^a-z0-9\-]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .replace(/-+/g, "-");
+  return s.toLowerCase().replace(/[^a-z0-9\-]+/g, "-").replace(/^-+|-+$/g, "").replace(/-+/g, "-");
 }
-
-function computeStatus(item: WebflowItem): "published" | "draft" | "archived" {
-  if (item.isArchived) return "archived";
-  if (item.isDraft) return "draft";
-  return "published";
-}
+

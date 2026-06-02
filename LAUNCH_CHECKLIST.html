@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AllSafe IT — Launch Checklist</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --card-2: #f9fafc;
+      --text: #001944;
+      --text-muted: #5a6478;
+      --border: rgba(0, 25, 68, 0.08);
+      --accent: #0b5de9;
+      --accent-soft: rgba(11, 93, 233, 0.08);
+      --done: #0a8a4a;
+      --done-soft: rgba(10, 138, 74, 0.08);
+      --p0: #d23a3a;
+      --p1: #e07a1a;
+      --p2: #d8a000;
+      --p3: #0a8a4a;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0e1424;
+        --card: #1a2236;
+        --card-2: #232c43;
+        --text: #e8eef9;
+        --text-muted: #93a0bc;
+        --border: rgba(255, 255, 255, 0.08);
+        --accent: #5b8df5;
+        --accent-soft: rgba(91, 141, 245, 0.14);
+        --done: #4dc987;
+        --done-soft: rgba(77, 201, 135, 0.12);
+      }
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+                   "Helvetica Neue", Arial, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ── Sticky overall progress header ─────────────────────────── */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 16px 24px;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    .topbar-inner {
+      max-width: 920px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .topbar h1 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 600;
+      flex: 1 0 auto;
+    }
+    .topbar .subtitle {
+      color: var(--text-muted);
+      font-size: 13px;
+      flex: 1 1 auto;
+    }
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 14px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+      white-space: nowrap;
+    }
+    .progress-bar {
+      width: 120px;
+      height: 6px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .actions {
+      display: flex;
+      gap: 8px;
+    }
+    .btn {
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--card-2); }
+    .btn.danger { color: var(--p0); }
+
+    /* ── Main layout ────────────────────────────────────────────── */
+    main {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 32px 24px 80px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .pill.p0 { background: rgba(210, 58, 58, 0.12); color: var(--p0); }
+    .pill.p1 { background: rgba(224, 122, 26, 0.12); color: var(--p1); }
+    .pill.p2 { background: rgba(216, 160, 0, 0.14); color: var(--p2); }
+    .pill.p3 { background: rgba(10, 138, 74, 0.12); color: var(--p3); }
+
+    .priority-section {
+      margin-bottom: 32px;
+    }
+    .priority-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .priority-header h2 {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+    }
+    .priority-meta {
+      color: var(--text-muted);
+      font-size: 13px;
+      margin-left: auto;
+    }
+
+    /* ── Category cards ─────────────────────────────────────────── */
+    .category {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 12px;
+      overflow: hidden;
+    }
+    .category-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 18px;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s;
+    }
+    .category-header:hover { background: var(--card-2); }
+    .category-header h3 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 600;
+      flex: 1 1 auto;
+    }
+    .category-progress {
+      font-size: 13px;
+      color: var(--text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .chevron {
+      color: var(--text-muted);
+      transition: transform 0.2s;
+      width: 14px;
+      height: 14px;
+      display: inline-flex;
+    }
+    .category[open] .chevron { transform: rotate(180deg); }
+
+    .category-body {
+      padding: 0 18px 14px;
+      border-top: 1px solid var(--border);
+    }
+    .category:not([open]) .category-body { display: none; }
+
+    /* ── Items ──────────────────────────────────────────────────── */
+    .item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+      cursor: pointer;
+    }
+    .item:last-child { border-bottom: none; }
+    .item:hover .item-label { color: var(--accent); }
+    .item input[type="checkbox"] {
+      flex-shrink: 0;
+      margin-top: 3px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .item-label {
+      flex: 1 1 auto;
+      transition: color 0.15s;
+    }
+    .item.done .item-label {
+      color: var(--text-muted);
+      text-decoration: line-through;
+      text-decoration-thickness: 1.5px;
+      text-decoration-color: var(--done);
+    }
+
+    .item-label code {
+      background: var(--card-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 0.92em;
+      border: 1px solid var(--border);
+    }
+    .item-label strong { font-weight: 600; }
+
+    /* ── Footer note ────────────────────────────────────────────── */
+    .footer-note {
+      margin-top: 32px;
+      padding: 16px 18px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+    .footer-note strong { color: var(--text); }
+
+    @media (max-width: 640px) {
+      .topbar-inner { gap: 10px; }
+      .topbar h1 { font-size: 16px; flex: 1 1 100%; }
+      .progress-bar { display: none; }
+      .progress-pill { font-size: 13px; padding: 5px 10px; }
+      main { padding: 20px 14px 60px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <h1>🚀 AllSafe IT — Launch Checklist</h1>
+    <span class="progress-pill">
+      <span id="progress-count">0 / 0</span>
+      <span class="progress-bar"><span class="progress-bar-fill" id="progress-fill"></span></span>
+      <span id="progress-pct">0%</span>
+    </span>
+    <div class="actions">
+      <button class="btn" id="btn-expand">Expand all</button>
+      <button class="btn" id="btn-collapse">Collapse all</button>
+      <button class="btn" id="btn-export">Export</button>
+      <button class="btn danger" id="btn-reset">Reset</button>
+    </div>
+  </div>
+</div>
+
+<main>
+  <p class="subtitle" style="color: var(--text-muted); margin-top: 0;">
+    Progress saves automatically to <code>localStorage</code>.
+    Items survive page reload + browser restart.
+  </p>
+
+  <!-- Sections populated by JS so we get IDs + persistence -->
+  <div id="checklist"></div>
+
+  <div class="footer-note">
+    <strong>How this works:</strong>
+    Click a row or its checkbox to toggle done. State is persisted to
+    <code>localStorage</code> under the key
+    <code>allsafeit-launch-checklist-v1</code>. To start fresh,
+    hit <em>Reset</em>. To back up your progress, hit <em>Export</em> —
+    a JSON file downloads. Paste it back via the browser console:
+    <code>localStorage.setItem('allsafeit-launch-checklist-v1', '&lt;contents&gt;')</code>.
+  </div>
+</main>
+
+<script>
+/**
+ * Launch checklist data — derived from the comprehensive audit.
+ *
+ * Each item has a stable `id` so reorders/edits to the source don't
+ * lose user progress. NEVER reuse an id; if an item is removed, leave
+ * its data orphaned in localStorage (harmless).
+ */
+const CHECKLIST = [
+  {
+    priority: 'P0',
+    title: 'Blockers (cannot launch without)',
+    categories: [
+      {
+        name: 'Form submission infrastructure',
+        items: [
+          { id: 'p0-form-01', label: 'Decide on email recipients (D1)' },
+          { id: 'p0-form-02', label: 'Decide on sender email + verify domain in Resend (D2)' },
+          { id: 'p0-form-03', label: 'Get reCAPTCHA secret key paired with existing site key (D3)' },
+          { id: 'p0-form-04', label: 'Confirm the two lead-webhook secrets\' purpose (D7) — or commit to sending same payload to both' },
+          { id: 'p0-form-05', label: 'Build <code>src/pages/api/contact.ts</code> + <code>src/lib/forms/{validate,email,webhooks,log,types}.ts</code>' },
+          { id: 'p0-form-06', label: 'Flip <code>ContactForm.astro</code> and <code>forms/InquiryForm.astro</code> to <code>method="post" action="/api/contact"</code>' },
+          { id: 'p0-form-07', label: 'Add honeypot field (<code>name="website"</code>, hidden) to both forms' },
+          { id: 'p0-form-08', label: 'Add 8 env vars to Cloudflare Workers secrets via <code>wrangler secret put</code>' },
+          { id: 'p0-form-09', label: 'Test all 3 webhooks fire correctly with real payloads' },
+          { id: 'p0-form-10', label: 'Test reCAPTCHA verification fails closed (rejects no-token, expired-token submissions)' },
+          { id: 'p0-form-11', label: 'Test thank-you redirect after successful submission' },
+          { id: 'p0-form-12', label: 'Test form-not-received redirect after failure' },
+        ],
+      },
+      {
+        name: 'Cloudflare Workers production deployment',
+        items: [
+          { id: 'p0-cf-01', label: 'Add <code>TINA_TOKEN</code> as Cloudflare Workers Build secret (build-time)' },
+          { id: 'p0-cf-02', label: 'Verify Cloudflare Workers Builds pipeline runs <code>tinacms build &amp;&amp; astro build</code>' },
+          { id: 'p0-cf-03', label: 'Confirm <code>PUBLIC_TINA_CLIENT_ID</code> fallback in <code>tina/config.ts</code> is correct production ID' },
+          { id: 'p0-cf-04', label: 'First successful production deploy — git push → CF Workers Build → deployed Worker URL works' },
+          { id: 'p0-cf-05', label: 'Verify all 64 page routes resolve (smoke test using a route list)' },
+          { id: 'p0-cf-06', label: 'Verify dynamic routes (<code>/blog/[slug]</code>, <code>/industries/[slug]</code>, etc.) all return 200s' },
+          { id: 'p0-cf-07', label: 'Verify static <code>/admin/</code> Tina admin SPA loads from Worker assets binding' },
+        ],
+      },
+      {
+        name: 'Domain + DNS',
+        items: [
+          { id: 'p0-dns-01', label: 'Point <code>www.allsafeit.com</code> and apex <code>allsafeit.com</code> to the Cloudflare Worker' },
+          { id: 'p0-dns-02', label: 'Apex redirect → www (or vice versa) consistent with canonical URLs in <code>&lt;head&gt;</code>' },
+          { id: 'p0-dns-03', label: 'SSL active + HSTS header' },
+          { id: 'p0-dns-04', label: 'DNS records for Resend sender verification (SPF, DKIM, MX-or-tracking)' },
+          { id: 'p0-dns-05', label: 'DMARC policy record (<code>p=quarantine</code> to start)' },
+        ],
+      },
+      {
+        name: 'Redirects from old Webflow URLs',
+        items: [
+          { id: 'p0-redir-01', label: 'Audit any Webflow URL that has a different slug than the Astro version' },
+          { id: 'p0-redir-02', label: 'Create <code>_redirects</code> rules for renamed paths + <code>.html</code> legacy URLs + trailing-slash policy' },
+          { id: 'p0-redir-03', label: 'Verify redirects return <strong>301</strong> (permanent), not 302' },
+          { id: 'p0-redir-04', label: 'Crawl old sitemap (Screaming Frog) — every URL resolves to 200 or 301' },
+        ],
+      },
+      {
+        name: 'Tina CMS production',
+        items: [
+          { id: 'p0-tina-01', label: 'Tina Cloud project linked to correct Git repo + branch' },
+          { id: 'p0-tina-02', label: 'Confirm <code>tinacms build</code> actually runs in the CI pipeline (cloud build step)' },
+          { id: 'p0-tina-03', label: 'Test editing a blog post in production Tina admin → push → deploy succeeds' },
+          { id: 'p0-tina-04', label: 'Test visual editing bridge on at least one CMS-driven page works in production' },
+        ],
+      },
+    ],
+  },
+  {
+    priority: 'P1',
+    title: 'Critical for launch quality',
+    categories: [
+      {
+        name: 'SEO baseline',
+        items: [
+          { id: 'p1-seo-01', label: '<code>robots.txt</code> exists and points to the sitemap' },
+          { id: 'p1-seo-02', label: '<code>sitemap.xml</code> generated and includes every public route' },
+          { id: 'p1-seo-03', label: 'Every page has unique <code>&lt;title&gt;</code> and <code>&lt;meta description&gt;</code> (final pass)' },
+          { id: 'p1-seo-04', label: 'Canonical URLs point to www.allsafeit.com (not the workers.dev preview)' },
+          { id: 'p1-seo-05', label: 'Open Graph image (<code>/images/og-default.jpg</code>) exists at the path <code>Base.astro</code> references' },
+          { id: 'p1-seo-06', label: 'Per-page OG image overrides (homepage, top services, top locations)' },
+          { id: 'p1-seo-07', label: 'JSON-LD structured data validates in Google Rich Results Test (Org, LocalBusiness, BreadcrumbList, Service, FAQPage, Article)' },
+        ],
+      },
+      {
+        name: 'Search Console & analytics',
+        items: [
+          { id: 'p1-gsc-01', label: 'Submit <code>sitemap.xml</code> to Google Search Console' },
+          { id: 'p1-gsc-02', label: 'Submit to Bing Webmaster Tools' },
+          { id: 'p1-gsc-03', label: 'Decide on analytics tool (GTM in <code>Base.astro</code> is commented out; or Cloudflare Web Analytics / Plausible / Fathom)' },
+          { id: 'p1-gsc-04', label: 'Verify analytics runs only after consent if EU traffic relevant (CCPA for CA — covered by current policy)' },
+          { id: 'p1-gsc-05', label: 'Set up at least one conversion event (form submission)' },
+        ],
+      },
+      {
+        name: 'Performance',
+        items: [
+          { id: 'p1-perf-01', label: 'Lighthouse on home, top services, top location, blog index, contact — target 90+ in all 4 categories' },
+          { id: 'p1-perf-02', label: 'Verify hero videos on services pages don\'t hurt LCP' },
+          { id: 'p1-perf-03', label: 'Verify hero LCP image is preloaded via <code>&lt;link rel="preload" as="image"&gt;</code> on homepage' },
+          { id: 'p1-perf-04', label: 'Check Total Blocking Time on pages with slider (testimonials) and tabs (services/why-choose)' },
+          { id: 'p1-perf-05', label: 'Convert any remaining <code>.avif</code>/<code>.webp</code> originals that ship larger than 200KB' },
+          { id: 'p1-perf-06', label: 'Verify <code>&lt;ClientRouter /&gt;</code> doesn\'t break analytics page-view tracking (<code>astro:page-load</code> listener if using GA4)' },
+        ],
+      },
+      {
+        name: 'Accessibility',
+        items: [
+          { id: 'p1-a11y-01', label: 'Run axe-core or Pa11y on home + one of each template — zero critical issues' },
+          { id: 'p1-a11y-02', label: 'All images have meaningful <code>alt</code> text (no <code>alt=""</code> on content images)' },
+          { id: 'p1-a11y-03', label: 'Color contrast on dark-bg hero text (<code>color__white-shade1</code> on <code>bg-brand-dark</code>) double-checked' },
+          { id: 'p1-a11y-04', label: 'Keyboard navigation: every CTA, dropdown, accordion, tab operable without a mouse' },
+          { id: 'p1-a11y-05', label: 'Focus styles visible on all interactive elements' },
+          { id: 'p1-a11y-06', label: 'Screen-reader testing on the contact form (labels associated, errors announced)' },
+          { id: 'p1-a11y-07', label: 'Skip-link to main content for keyboard users' },
+        ],
+      },
+      {
+        name: 'Content gaps & last-mile copy',
+        items: [
+          { id: 'p1-content-01', label: 'Replace placeholder <code>GOOGLE_REVIEW_URL</code> in <code>positive-experience-program-google.astro</code> with real Google review link' },
+          { id: 'p1-content-02', label: 'Confirm all phone numbers point to <code>(888) 400-2748</code>' },
+          { id: 'p1-content-03', label: 'Audit pages NOT in the sweep (homepage, about-us, why-choose-us, areas-we-serve, industries index, blog/[slug] template, industries/[slug] template, manufacturing landing)' },
+          { id: 'p1-content-04', label: 'Replace any <code>lorem</code> / <code>TODO</code> / <code>placeholder</code> strings (grep across repo)' },
+          { id: 'p1-content-05', label: 'Verify the vCIO link in managed-it cards points to a real destination' },
+          { id: 'p1-content-06', label: 'All footer links resolve to live pages' },
+          { id: 'p1-content-07', label: 'All nav dropdown links resolve to live pages' },
+        ],
+      },
+      {
+        name: 'Forms beyond contact',
+        items: [
+          { id: 'p1-forms-01', label: 'Customer referral form on <code>/customer-referral-program</code> — confirm <code>/contact-us</code> redirect is intended flow' },
+          { id: 'p1-forms-02', label: 'Ebook download form on <code>/co-managed-it-for-small-businesses-ebook</code> — verify redirect/landing chain' },
+          { id: 'p1-forms-03', label: 'PDF downloads (<code>/files/*.pdf</code>) — confirm all referenced files exist in <code>public/files/</code>' },
+        ],
+      },
+    ],
+  },
+  {
+    priority: 'P2',
+    title: 'Production hardening',
+    categories: [
+      {
+        name: 'Security',
+        items: [
+          { id: 'p2-sec-01', label: 'Content Security Policy header — <code>default-src \'self\'</code> + allow-list for reCAPTCHA, Tina CDN, Resend, analytics, fonts' },
+          { id: 'p2-sec-02', label: 'X-Frame-Options or <code>frame-ancestors</code> CSP (set so Tina admin iframe still works)' },
+          { id: 'p2-sec-03', label: 'Strict-Transport-Security header (HSTS), 1-year max-age' },
+          { id: 'p2-sec-04', label: 'Referrer-Policy: <code>strict-origin-when-cross-origin</code>' },
+          { id: 'p2-sec-05', label: 'Permissions-Policy disabling unused browser APIs' },
+          { id: 'p2-sec-06', label: 'Confirm no secrets leak into client bundle (grep <code>dist/</code> for TINA_TOKEN, RESEND_API_KEY, RECAPTCHA_SECRET)' },
+          { id: 'p2-sec-07', label: 'Rate-limit <code>/api/contact</code> (Cloudflare Rate Limiting, e.g. 10/IP/hour)' },
+        ],
+      },
+      {
+        name: 'Observability + alerting',
+        items: [
+          { id: 'p2-obs-01', label: 'Cloudflare Workers logs to long-term sink if needed (Logpush to R2 or Logtail/Axiom)' },
+          { id: 'p2-obs-02', label: 'Alert on form-submission failures (CF alert when 5xx on <code>/api/contact</code> spikes)' },
+          { id: 'p2-obs-03', label: 'Uptime monitoring on home + contact (UptimeRobot / Better Stack)' },
+          { id: 'p2-obs-04', label: 'Status page if public transparency desired (optional)' },
+        ],
+      },
+      {
+        name: 'Backup & disaster recovery',
+        items: [
+          { id: 'p2-dr-01', label: 'Confirm Git is the source of truth for all CMS content' },
+          { id: 'p2-dr-02', label: 'Backup <code>.env</code> values to password manager (Resend key, Tina token, reCAPTCHA secret)' },
+          { id: 'p2-dr-03', label: 'Document deploy procedure in <code>README.md</code> so someone else can roll back' },
+          { id: 'p2-dr-04', label: 'Test a rollback: <code>git revert &lt;commit&gt; &amp;&amp; git push</code> → CF rebuilds prior version' },
+        ],
+      },
+      {
+        name: 'Legal & compliance',
+        items: [
+          { id: 'p2-legal-01', label: 'Privacy policy mentions Resend, Wingman CRM, lead-capture worker, Google reCAPTCHA, Cloudflare (Third-party data processors section)' },
+          { id: 'p2-legal-02', label: 'Cookie banner if EU traffic plausible (US-only B2B can usually skip)' },
+          { id: 'p2-legal-03', label: 'CCPA "Do Not Sell" link in footer (required for California audience)' },
+          { id: 'p2-legal-04', label: 'Update <em>Last edited</em> date on privacy policy + terms when launching' },
+        ],
+      },
+      {
+        name: 'Quality bar / final QA',
+        items: [
+          { id: 'p2-qa-01', label: 'Cross-browser test: Chrome, Safari, Firefox, Edge desktop + iOS Safari + Android Chrome' },
+          { id: 'p2-qa-02', label: 'Test on actual mobile devices (navbar fix — open menu while scrolled, multiple browsers)' },
+          { id: 'p2-qa-03', label: 'Print stylesheet for legal pages (privacy / terms) — optional but useful' },
+          { id: 'p2-qa-04', label: 'All external links use <code>rel="noopener noreferrer"</code> + <code>target="_blank"</code> where appropriate' },
+          { id: 'p2-qa-05', label: 'Favicon + apple-touch-icon set in <code>Base.astro</code> head' },
+          { id: 'p2-qa-06', label: '<code>manifest.json</code> for PWA / homescreen (optional)' },
+        ],
+      },
+      {
+        name: 'Documentation',
+        items: [
+          { id: 'p2-docs-01', label: '<code>README.md</code> covers: dev, content editing (Tina), deploy, env vars, rollback' },
+          { id: 'p2-docs-02', label: '<code>CONTRIBUTING.md</code> for component naming, file structure, where pages go' },
+          { id: 'p2-docs-03', label: 'Runbook for common ops: rotating Resend API key, adding locations, updating navigation, restoring from git' },
+        ],
+      },
+    ],
+  },
+  {
+    priority: 'P3',
+    title: 'Polish & nice-to-haves',
+    categories: [
+      {
+        name: 'Polish',
+        items: [
+          { id: 'p3-pol-01', label: '404 page logs broken URL so dead inbound links can be fixed over time' },
+          { id: 'p3-pol-02', label: 'OG image generation per-page (Satori or Vercel OG) for blog posts without featured image' },
+          { id: 'p3-pol-03', label: 'Image optimization — <code>&lt;picture&gt;</code> with <code>srcset</code> for hero images on mobile' },
+          { id: 'p3-pol-04', label: 'Add Schema.org <code>Review</code> markup from testimonial collection (boosts SERP)' },
+          { id: 'p3-pol-05', label: 'Add "Last updated" date to blog posts (<code>updatedDate?</code> alongside <code>publishDate</code>)' },
+          { id: 'p3-pol-06', label: 'Algolia / DocSearch on blog if it grows past ~50 posts' },
+          { id: 'p3-pol-07', label: 'Auto-reply email to submitter ("We received your message")' },
+          { id: 'p3-pol-08', label: 'Spam-score keyword block on form submissions (alongside reCAPTCHA + honeypot)' },
+          { id: 'p3-pol-09', label: 'Astro Action or middleware for strong cache headers per route type (static = long, blog = short, <code>/api</code> = no-cache)' },
+        ],
+      },
+    ],
+  },
+];
+
+const STORAGE_KEY = 'allsafeit-launch-checklist-v1';
+
+/**
+ * State shape:
+ *   {
+ *     items: { [id]: boolean },    // checked state
+ *     openCategories: { [name]: boolean }  // expansion state
+ *   }
+ */
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { items: {}, openCategories: {} };
+    const parsed = JSON.parse(raw);
+    return {
+      items: parsed.items || {},
+      openCategories: parsed.openCategories || {},
+    };
+  } catch {
+    return { items: {}, openCategories: {} };
+  }
+}
+
+function saveState(state) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch {
+    /* silent — quota or private mode */
+  }
+}
+
+const state = loadState();
+
+// ── Render ──────────────────────────────────────────────────────
+function render() {
+  const container = document.getElementById('checklist');
+  container.innerHTML = '';
+
+  CHECKLIST.forEach((section) => {
+    const sectionEl = document.createElement('div');
+    sectionEl.className = 'priority-section';
+
+    // Section progress
+    const totalInSection = section.categories.reduce((n, c) => n + c.items.length, 0);
+    const doneInSection = section.categories.reduce((n, c) => {
+      return n + c.items.filter((i) => state.items[i.id]).length;
+    }, 0);
+
+    sectionEl.innerHTML = `
+      <div class="priority-header">
+        <span class="pill ${section.priority.toLowerCase()}">${section.priority}</span>
+        <h2>${section.title}</h2>
+        <span class="priority-meta">${doneInSection} / ${totalInSection}</span>
+      </div>
+    `;
+
+    section.categories.forEach((cat) => {
+      const totalInCat = cat.items.length;
+      const doneInCat = cat.items.filter((i) => state.items[i.id]).length;
+      const isOpen = state.openCategories[cat.name] ?? true;
+
+      const catEl = document.createElement('details');
+      catEl.className = 'category';
+      catEl.open = isOpen;
+
+      catEl.innerHTML = `
+        <summary class="category-header">
+          <h3>${cat.name}</h3>
+          <span class="category-progress">${doneInCat} / ${totalInCat}</span>
+          <svg class="chevron" viewBox="0 0 24 24" fill="none"
+               stroke="currentColor" stroke-width="2.5"
+               stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </summary>
+        <div class="category-body">
+          ${cat.items.map((item) => {
+            const checked = !!state.items[item.id];
+            return `
+              <label class="item ${checked ? 'done' : ''}" data-id="${item.id}">
+                <input type="checkbox" ${checked ? 'checked' : ''} />
+                <span class="item-label">${item.label}</span>
+              </label>
+            `;
+          }).join('')}
+        </div>
+      `;
+
+      // Track open/close
+      catEl.addEventListener('toggle', () => {
+        state.openCategories[cat.name] = catEl.open;
+        saveState(state);
+      });
+
+      sectionEl.appendChild(catEl);
+    });
+
+    container.appendChild(sectionEl);
+  });
+
+  // ── Wire up item checkboxes ─────────────────────────────────────
+  container.querySelectorAll('.item').forEach((labelEl) => {
+    const id = labelEl.dataset.id;
+    const checkbox = labelEl.querySelector('input[type="checkbox"]');
+    checkbox.addEventListener('change', () => {
+      state.items[id] = checkbox.checked;
+      saveState(state);
+      labelEl.classList.toggle('done', checkbox.checked);
+      updateProgress();
+    });
+  });
+
+  updateProgress();
+}
+
+// ── Progress totals ─────────────────────────────────────────────
+function updateProgress() {
+  let total = 0, done = 0;
+  CHECKLIST.forEach((section) => {
+    section.categories.forEach((cat) => {
+      cat.items.forEach((item) => {
+        total++;
+        if (state.items[item.id]) done++;
+      });
+    });
+  });
+  const pct = total === 0 ? 0 : Math.round((done / total) * 100);
+  document.getElementById('progress-count').textContent = `${done} / ${total}`;
+  document.getElementById('progress-pct').textContent = `${pct}%`;
+  document.getElementById('progress-fill').style.width = `${pct}%`;
+
+  // Also refresh in-place section + category totals without full re-render
+  document.querySelectorAll('.priority-section').forEach((sec, i) => {
+    const section = CHECKLIST[i];
+    const tot = section.categories.reduce((n, c) => n + c.items.length, 0);
+    const dn = section.categories.reduce((n, c) => {
+      return n + c.items.filter((it) => state.items[it.id]).length;
+    }, 0);
+    sec.querySelector('.priority-meta').textContent = `${dn} / ${tot}`;
+
+    sec.querySelectorAll('.category').forEach((catEl, j) => {
+      const cat = section.categories[j];
+      const ct = cat.items.length;
+      const cd = cat.items.filter((it) => state.items[it.id]).length;
+      catEl.querySelector('.category-progress').textContent = `${cd} / ${ct}`;
+    });
+  });
+}
+
+// ── Top-bar buttons ─────────────────────────────────────────────
+document.getElementById('btn-expand').addEventListener('click', () => {
+  document.querySelectorAll('details.category').forEach((d) => { d.open = true; });
+  CHECKLIST.forEach((s) => s.categories.forEach((c) => {
+    state.openCategories[c.name] = true;
+  }));
+  saveState(state);
+});
+
+document.getElementById('btn-collapse').addEventListener('click', () => {
+  document.querySelectorAll('details.category').forEach((d) => { d.open = false; });
+  CHECKLIST.forEach((s) => s.categories.forEach((c) => {
+    state.openCategories[c.name] = false;
+  }));
+  saveState(state);
+});
+
+document.getElementById('btn-reset').addEventListener('click', () => {
+  if (!confirm('Reset all progress? This wipes every checkmark.')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state.items = {};
+  state.openCategories = {};
+  render();
+});
+
+document.getElementById('btn-export').addEventListener('click', () => {
+  const blob = new Blob([JSON.stringify(state, null, 2)], {
+    type: 'application/json',
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const today = new Date().toISOString().slice(0, 10);
+  a.href = url;
+  a.download = `allsafeit-launch-checklist-${today}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+});
+
+// Initial render
+render();
+</script>
+
+</body>
+</html>

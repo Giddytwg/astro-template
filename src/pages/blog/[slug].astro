@@ -9,22 +9,18 @@ import tinaClient from '../../../tina/__generated__/client';
 import { mapWithConcurrency } from '../../lib/tina-fetch';
 
 export async function getStaticPaths() {
-  const entries = await getCollection('blog');
-  // Fetch Tina visual-editing data with bounded concurrency (12 in-flight).
-  // Firing all 202 at once exhausts connections / trips rate limits.
-  // `.catch(() => null)`: the page renders from local content; this query only
-  // feeds the editing bridge, so a Tina Cloud outage/stale index must not fail
-  // the static build (locally or on Cloudflare) — degrade to no bridge instead.
+  // Skip archived items entirely. Skip drafts that lack a mainImage —
+  // those would render a broken hero. The blog index applies the same
+  // mainImage filter.
+  const entries = (await getCollection('blog'))
+    .filter((e) => e.data.status !== 'archived')
+    .filter((e) => e.data.status !== 'draft' || !!e.data.mainImage);
   const tinaResponses = await mapWithConcurrency(entries, 12, (entry) =>
     tinaClient.queries.blog({ relativePath: `${entry.id}.mdx` }).catch(() => null),
   );
   return entries.map((entry, i) => ({
     params: { slug: entry.id },
-    props: {
-      entry,
-      allEntries: entries,
-      tinaProps: tinaResponses[i],
-    },
+    props: { entry, allEntries: entries, tinaProps: tinaResponses[i] },
   }));
 }
 
@@ -36,39 +32,40 @@ const { entry, allEntries, tinaProps } = Astro.props as {
 
 const { Content } = await render(entry);
 
+// All field names mirror Webflow slugs (camelCased).
 const {
-  title,
-  lead,
-  featuredImage,
-  featuredImageAlt,
+  name,
+  introductionParagraph,
+  mainImage,
+  mainImageAlt,
   category,
-  categoryHref,
-  publishDate,
-  metaTitle,
-  metaDescription,
-  ctaBody,
+  firstPublishedDate,
+  metaTitleForBlogs,
+  metaDescriptionForBlogs,
 } = entry.data;
 
-const pageTitle = metaTitle ?? `${title} | AllSafe IT Blog`;
-// Some legacy migrated posts have no `lead` — fall back to title-based
-// description so the SEO meta still has content.
+const pageTitle = metaTitleForBlogs ?? `${name} | AllSafe IT Blog`;
 const pageDescription =
-  metaDescription ?? (lead ? lead.slice(0, 160) : title);
+  metaDescriptionForBlogs ?? (introductionParagraph ? introductionParagraph.slice(0, 160) : name);
 const canonical = `https://www.allsafeit.com/blog/${entry.id}`;
+
+// Category link is derived from the slug — Webflow stores the reference
+// only, not the href.
+const categoryHref = category ? `/blog-categories/${category}` : undefined;
 
 // Related posts: 3 most-recent OTHER entries by publish date.
 const related: RelatedPost[] = allEntries
   .filter((e) => e.id !== entry.id)
-  .sort((a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime())
+  .sort((a, b) => b.data.firstPublishedDate.getTime() - a.data.firstPublishedDate.getTime())
   .slice(0, 3)
   .map((e) => ({
-    title: e.data.title,
+    title: e.data.name,
     href: `/blog/${e.id}`,
-    featuredImage: e.data.featuredImage,
-    featuredImageAlt: e.data.featuredImageAlt,
+    featuredImage: e.data.mainImage,
+    featuredImageAlt: e.data.mainImageAlt,
     category: e.data.category,
-    categoryHref: e.data.categoryHref,
-    publishDate: e.data.publishDate,
+    categoryHref: e.data.category ? `/blog-categories/${e.data.category}` : undefined,
+    publishDate: e.data.firstPublishedDate,
   }));
 
 const breadcrumbSchema = {
@@ -77,19 +74,16 @@ const breadcrumbSchema = {
   itemListElement: [
     { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
     { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.allsafeit.com/blog' },
-    { '@type': 'ListItem', position: 3, name: title, item: canonical },
+    { '@type': 'ListItem', position: 3, name, item: canonical },
   ],
 };
 
-// JSON-LD BlogPosting. `description` and `image` only set when the source
-// data has them — keeps the schema valid for migrated legacy posts that are
-// missing fields. Required fields per Schema.org (`headline`, `datePublished`,
-// `publisher`, `mainEntityOfPage`) are always present.
+// JSON-LD BlogPosting — only set optional fields when source data exists.
 const articleSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
-  headline: title,
-  datePublished: publishDate.toISOString(),
+  headline: name,
+  datePublished: firstPublishedDate.toISOString(),
   publisher: {
     '@type': 'Organization',
     name: 'AllSafe IT',
@@ -97,11 +91,11 @@ const articleSchema: Record<string, unknown> = {
   },
   mainEntityOfPage: canonical,
 };
-if (lead) articleSchema.description = lead;
-if (featuredImage) {
-  articleSchema.image = featuredImage.startsWith('http')
-    ? featuredImage
-    : `https://www.allsafeit.com${featuredImage}`;
+if (introductionParagraph) articleSchema.description = introductionParagraph;
+if (mainImage) {
+  articleSchema.image = mainImage.startsWith('http')
+    ? mainImage
+    : `https://www.allsafeit.com${mainImage}`;
 }
 
 const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
@@ -112,24 +106,19 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
   description={pageDescription}
   canonical={canonical}
   ogType="article"
-  ogImage={featuredImage}
+  ogImage={mainImage}
   schema={[breadcrumbSchema, articleSchema]}
 >
-  {/*
-    Tina visual-editing bridge — only hydrates inside Tina admin's
-    preview iframe (via `client:tina`). On the public site it never
-    runs, so it adds zero JS/payload for visitors.
-  */}
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 
   <HeroBlogPost
-    title={title}
-    lead={lead}
-    featuredImage={featuredImage}
-    featuredImageAlt={featuredImageAlt}
+    title={name}
+    lead={introductionParagraph}
+    featuredImage={mainImage}
+    featuredImageAlt={mainImageAlt}
     category={category}
     categoryHref={categoryHref}
-    publishDate={publishDate}
+    publishDate={firstPublishedDate}
   >
     <Content />
   </HeroBlogPost>
@@ -138,6 +127,6 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
 
   <ContactSection
     heading="Ready to transform your IT? Contact us today!"
-    body={ctaBody ?? DEFAULT_CTA_BODY}
+    body={DEFAULT_CTA_BODY}
   />
 </Base>

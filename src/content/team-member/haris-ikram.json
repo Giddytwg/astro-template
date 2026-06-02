@@ -1,7 +1,7 @@
 {
   "name": "Haris Ikram",
   "status": "archived",
-  "position": "CS Supervisor",
   "image": "/images/team-member/haris-ikram/haris-ikram-headshot-2.webp",
-  "order": 6
+  "position": "CS Supervisor",
+  "orderList": 6
 }

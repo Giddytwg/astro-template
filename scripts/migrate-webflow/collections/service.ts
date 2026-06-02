@@ -1,14 +1,19 @@
 /**
- * Generic Services converter — parameterized by category.
+ * Services ETL — parameterized by category.
  *
- * Used 4× — once per Webflow service collection. Output goes into the
- * matching subfolder under src/content/services/<category>.
+ * Used 4× — once per Webflow service collection. Writes to the matching
+ * subfolder under src/content/services/<category>.
  *
- * Shared schema; field names match across all four Webflow collections.
+ * Schema: managed-it superset (the most complete of the 4 Webflow service
+ * collections). cybersecurity / it-consulting / it-infrastructure-and-cloud
+ * items will have empty `cta` and/or `linkDescriptionText` values where
+ * Webflow doesn't carry them.
+ *
+ * All frontmatter field names are camelCase derivations of Webflow slugs.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { iterateItems, normalizeImage, type WebflowItem } from "../webflow.js";
+import { iterateItems, normalizeImage, type WebflowItem, computeStatus } from "../webflow.js";
 import { registerItem } from "../lookup.js";
 import { buildMdx } from "../frontmatter.js";
 import { htmlToMdx } from "../markdown.js";
@@ -23,30 +28,10 @@ export interface ServiceVariant {
 }
 
 export const SERVICE_VARIANTS: ServiceVariant[] = [
-  {
-    category: "managed-it",
-    collectionId: "692eb950a6b4b47e11865770",
-    tinaName: "serviceManagedIt",
-    label: "service-managed-it",
-  },
-  {
-    category: "cybersecurity",
-    collectionId: "692eb99bf4f62ea5a926f03c",
-    tinaName: "serviceCybersecurity",
-    label: "service-cybersecurity",
-  },
-  {
-    category: "it-consulting",
-    collectionId: "692eb97f05707649a9f56d3e",
-    tinaName: "serviceItConsulting",
-    label: "service-it-consulting",
-  },
-  {
-    category: "it-infrastructure-and-cloud",
-    collectionId: "692d7cc6e9a9724c42104cfc",
-    tinaName: "serviceItInfrastructure",
-    label: "service-it-infrastructure-and-cloud",
-  },
+  { category: "managed-it", collectionId: "692eb950a6b4b47e11865770", tinaName: "serviceManagedIt", label: "service-managed-it" },
+  { category: "cybersecurity", collectionId: "692eb99bf4f62ea5a926f03c", tinaName: "serviceCybersecurity", label: "service-cybersecurity" },
+  { category: "it-consulting", collectionId: "692eb97f05707649a9f56d3e", tinaName: "serviceItConsulting", label: "service-it-consulting" },
+  { category: "it-infrastructure-and-cloud", collectionId: "692d7cc6e9a9724c42104cfc", tinaName: "serviceItInfrastructure", label: "service-it-infrastructure-and-cloud" },
 ];
 
 export async function migrateService(
@@ -54,12 +39,7 @@ export async function migrateService(
   opts: RunOptions
 ): Promise<CollectionReport> {
   console.log(`\n[${variant.label}] fetching items…`);
-  const report: CollectionReport = {
-    collection: variant.label,
-    items: 0,
-    errors: [],
-    warnings: [],
-  };
+  const report: CollectionReport = { collection: variant.label, items: 0, errors: [], warnings: [] };
 
   let count = 0;
   for await (const item of iterateItems(variant.collectionId)) {
@@ -92,74 +72,59 @@ async function convertItem(
 
   const featured = normalizeImage(fd["featured-image"]);
   const featuredLocal = featured
-    ? await downloadAsset(featured.url, {
-        collection: assetCollection,
-        slug,
-        dryRun: opts.dryRun,
-        skipAssets: opts.skipAssets,
-      })
+    ? await downloadAsset(featured.url, { collection: assetCollection, slug, dryRun: opts.dryRun, skipAssets: opts.skipAssets })
     : undefined;
 
+  // Body images
   const bodyHtml = (fd.content as string) ?? "";
   for (const src of extractImageUrls(bodyHtml)) {
     try {
-      await downloadAsset(src, {
-        collection: assetCollection,
-        slug,
-        dryRun: opts.dryRun,
-        skipAssets: opts.skipAssets,
-      });
+      await downloadAsset(src, { collection: assetCollection, slug, dryRun: opts.dryRun, skipAssets: opts.skipAssets });
     } catch (e) {
       warnings.push(`Body image fetch failed (${src}): ${(e as Error).message}`);
     }
   }
 
-  const overview = htmlToMdx(
-    (fd["overview-of-content"] as string) ?? "",
-    warnings
-  );
+  // Webflow's `overview-of-content` is a RichText field — Webflow returns
+  // it as HTML. The service detail page renders it via Astro `set:html`,
+  // so we store the raw HTML verbatim. (Don't run htmlToMdx here: that
+  // would convert to Markdown, which `set:html` won't parse — bullets
+  // like `-   item` would render as literal text instead of <ul><li>.)
+  const overviewOfContent = ((fd["overview-of-content"] as string) ?? "").trim();
   const body = htmlToMdx(bodyHtml, warnings);
 
-  const faqs = flattenFaqs(fd);
-
+  // Frontmatter field names = camelCase of Webflow slugs. No invented names.
   const data = {
-    title: fd.name as string,
+    name: fd.name as string,
     status,
-    cardDescription: fd["short-description-for-cards"] as string | undefined,
+    shortDescriptionForCards: fd["short-description-for-cards"] as string | undefined,
     featuredImage: featuredLocal,
     featuredImageAlt: featured?.alt ?? "",
-    subheading: fd["sub-heading"] as string | undefined,
-    navHeading: fd["nav-heading"] as string | undefined,
-    order: parseNumber(fd["project-number"]),
-    lead: ((fd["sub-heading"] as string) ?? "").trim(),
-    topIntro: ((fd["sub-heading"] as string) ?? "").trim(),
-    overview: overview || undefined,
-    faqs,
+    subHeading: fd["sub-heading"] as string | undefined,
+    overviewOfContent: overviewOfContent || undefined,
+    faqs: flattenFaqs(fd),
     metaTitle: fd["meta-title"] as string | undefined,
     metaDescription: fd["meta-description"] as string | undefined,
-    ctaCopy: fd.cta as string | undefined,
-    ctaBody: undefined as string | undefined,
+    navHeading: fd["nav-heading"] as string | undefined,
+    projectNumber: parseNumber(fd["project-number"]),
+    cta: fd.cta as string | undefined,
+    linkDescriptionText: fd["link-description-text"] as string | undefined,
   };
 
   const path = join(opts.projectRoot, targetDir, `${slug}.mdx`);
   const content = buildMdx(data, body, {
     order: [
-      "title",
-      "status",
-      "lead",
-      "cardDescription",
-      "featuredImage",
-      "featuredImageAlt",
-      "subheading",
-      "navHeading",
-      "order",
-      "topIntro",
-      "overview",
+      "name", "status",
+      "shortDescriptionForCards",
+      "featuredImage", "featuredImageAlt",
+      "subHeading",
+      "overviewOfContent",
       "faqs",
-      "metaTitle",
-      "metaDescription",
-      "ctaCopy",
-      "ctaBody",
+      "metaTitle", "metaDescription",
+      "navHeading",
+      "projectNumber",
+      "cta",
+      "linkDescriptionText",
     ],
   });
 
@@ -168,13 +133,11 @@ async function convertItem(
     await writeFile(path, content);
   }
   registerItem(item.id, variant.tinaName, slug);
-  console.log(`  ✓ ${data.title}  →  ${targetDir}/${slug}.mdx`);
+  console.log(`  ✓ ${data.name}  →  ${targetDir}/${slug}.mdx`);
   return warnings;
 }
 
-function flattenFaqs(
-  fd: Record<string, unknown>
-): { q: string; a: string }[] {
+function flattenFaqs(fd: Record<string, unknown>): { q: string; a: string }[] {
   const out: { q: string; a: string }[] = [];
   for (let i = 1; i <= 5; i++) {
     const q = (fd[`faq${i}`] as string | undefined)?.trim();
@@ -193,11 +156,7 @@ function extractImageUrls(html: string): string[] {
 }
 
 function slugify(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[^a-z0-9\-]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .replace(/-+/g, "-");
+  return s.toLowerCase().replace(/[^a-z0-9\-]+/g, "-").replace(/^-+|-+$/g, "").replace(/-+/g, "-");
 }
 
 function parseNumber(v: unknown): number | undefined {
@@ -205,8 +164,3 @@ function parseNumber(v: unknown): number | undefined {
   return Number.isFinite(n) ? n : undefined;
 }
 
-function computeStatus(item: WebflowItem): "published" | "draft" | "archived" {
-  if (item.isArchived) return "archived";
-  if (item.isDraft) return "draft";
-  return "published";
-}

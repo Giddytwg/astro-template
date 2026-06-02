@@ -5,11 +5,18 @@ import { STATUS_FIELD } from "./shared/status";
 /**
  * Authors — referenced from Blog Posts.
  *
- * Stored as Markdown so the bio can be rich text (rendered as the body).
- * One file per author.
+ * Files: src/content/author/<slug>.md · Route: /author/<slug>
  *
- * Files live at: src/content/author/<slug>.md
- * Route:         /author/<slug>
+ * Webflow slug         → Tina field
+ * ──────────────────────────────────────
+ *  name                → name
+ *  position            → position
+ *  picture             → picture
+ *  bio                 → bio (RichText, isBody)
+ *  number-order        → numberOrder
+ *  meta-title          → metaTitle
+ *  meta-description    → metaDescription
+ *  isDraft / Archived  → status (derived)
  */
 export const AuthorCollection: Collection = {
   name: "author",
@@ -22,36 +29,17 @@ export const AuthorCollection: Collection = {
     },
   },
   fields: [
-    {
-      type: "string",
-      name: "name",
-      label: "Full Name",
-      isTitle: true,
-      required: true,
-    },
+    { type: "string", name: "name", label: "Name", isTitle: true, required: true },
     STATUS_FIELD,
-    {
-      type: "string",
-      name: "position",
-      label: "Position / Title (optional)",
-    },
-    {
-      type: "image",
-      name: "picture",
-      label: "Profile Picture (optional)",
-    },
-    {
-      type: "number",
-      name: "order",
-      label: "Sort Order (optional)",
-      ui: { description: "Lower numbers appear first in author lists." },
-    },
+    { type: "image", name: "picture", label: "Picture" },
+    { type: "string", name: "position", label: "Position" },
+    { type: "rich-text", name: "bio", label: "Bio", isBody: true },
     ...SEO_FIELDS,
     {
-      type: "rich-text",
-      name: "body",
-      label: "Bio",
-      isBody: true,
+      type: "number",
+      name: "numberOrder",
+      label: "Number order",
+      ui: { description: "Lower numbers appear first in author lists." },
     },
   ],
 };

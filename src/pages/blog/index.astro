@@ -14,10 +14,10 @@ const all = await getCollection(
   (e) =>
     e.data.status !== 'archived' &&
     e.data.status !== 'draft' &&
-    !!e.data.featuredImage,
+    !!e.data.mainImage,
 );
 const sorted = all.sort(
-  (a, b) => b.data.publishDate.getTime() - a.data.publishDate.getTime(),
+  (a, b) => b.data.firstPublishedDate.getTime() - a.data.firstPublishedDate.getTime(),
 );
 const [featured, ...rest] = sorted;
 
@@ -48,10 +48,10 @@ const dateFmt = new Intl.DateTimeFormat('en-US', {
               <div class="featured-post-line" aria-hidden="true"></div>
               <div class="featured-post-title">
                 <div class="blog-meta">
-                  <span class="badge-text">{dateFmt.format(featured.data.publishDate)}</span>
+                  <span class="badge-text">{dateFmt.format(featured.data.firstPublishedDate)}</span>
                 </div>
                 <a href={`/blog/${featured.id}`} class="featured-post-headline-link">
-                  <h2 class="h3 long-text">{featured.data.title}</h2>
+                  <h2 class="h3 long-text">{featured.data.name}</h2>
                 </a>
               </div>
             </div>
@@ -64,8 +64,8 @@ const dateFmt = new Intl.DateTimeFormat('en-US', {
           </div>
           <a href={`/blog/${featured.id}`} class="featured-post-image-link">
             <img
-              src={featured.data.featuredImage}
-              alt={featured.data.featuredImageAlt ?? featured.data.title}
+              src={featured.data.mainImage}
+              alt={featured.data.mainImageAlt ?? featured.data.name}
               class="featured-blog-post"
               loading="eager"
             />
@@ -82,17 +82,17 @@ const dateFmt = new Intl.DateTimeFormat('en-US', {
           <div class="blog-item bg-light1">
             <a href={`/blog/${post.id}`} class="blog-item-link">
               <img
-                src={post.data.featuredImage}
-                alt={post.data.featuredImageAlt ?? post.data.title}
+                src={post.data.mainImage}
+                alt={post.data.mainImageAlt ?? post.data.name}
                 loading="lazy"
               />
             </a>
             <div class="blog-item-content">
               <div class="blog-item-title">
                 <div class="blog-meta">
-                  <span class="badge-text">{dateFmt.format(post.data.publishDate)}</span>
+                  <span class="badge-text">{dateFmt.format(post.data.firstPublishedDate)}</span>
                 </div>
-                <a href={`/blog/${post.id}`} class="blog-item-headline h5">{post.data.title}</a>
+                <a href={`/blog/${post.id}`} class="blog-item-headline h5">{post.data.name}</a>
               </div>
               <a href={`/blog/${post.id}`} class="button small">Read story</a>
             </div>

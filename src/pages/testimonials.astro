@@ -17,9 +17,9 @@ const entries = await getCollection(
 const testimonials = entries
   .map((e) => ({
     quote: (e.body ?? '').trim(),
-    author: e.data.title,
+    author: e.data.name,
     photo: e.data.photo,
-    order: e.data.order ?? 999,
+    order: e.data.numberOrder ?? 999,
   }))
   .filter((t) => t.quote.length > 0)
   .sort((a, b) => a.order - b.order);

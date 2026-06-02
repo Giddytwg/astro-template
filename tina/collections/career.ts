@@ -2,9 +2,17 @@ import type { Collection } from "tinacms";
 import { STATUS_FIELD } from "./shared/status";
 
 /**
- * Careers — internal career posts (different from Job Openings).
+ * Careers.
  *
- * Files live at: src/content/career/<slug>.mdx
+ * Files: src/content/career/<slug>.mdx
+ *
+ * Webflow slug         → Tina field
+ * ────────────────────────────────────────
+ *  name                → name
+ *  location            → location
+ *  basis               → basis
+ *  description         → description (RichText, isBody)
+ *  isDraft / Archived  → status (derived)
  */
 export const CareerCollection: Collection = {
   name: "career",
@@ -15,10 +23,10 @@ export const CareerCollection: Collection = {
     router: ({ document }) => `/careers/${document._sys.filename}`,
   },
   fields: [
-    { type: "string", name: "title", label: "Title", isTitle: true, required: true },
+    { type: "string", name: "name", label: "Name", isTitle: true, required: true },
     STATUS_FIELD,
     { type: "string", name: "location", label: "Location" },
-    { type: "string", name: "basis", label: "Basis (Full-time, Part-time, etc.)" },
-    { type: "rich-text", name: "body", label: "Description", isBody: true },
+    { type: "string", name: "basis", label: "Basis" },
+    { type: "rich-text", name: "description", label: "Description", isBody: true },
   ],
 };

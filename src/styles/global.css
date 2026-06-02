@@ -1020,8 +1020,22 @@
     gap: 2rem;
   }
 
+  /* Mobile sticky reset — and equally important, CONSTRAIN the image's
+     height. A square image at 100% column width on a 400px-wide phone
+     is a 400px-tall image; combined with stacked text it pushes the next
+     section far below the fold and visually "overlaps" earlier content
+     when the user is mid-scroll. Capping the wrapper at 380px (with
+     `object-fit: cover` on the inner image) keeps the section compact
+     and predictable on phones. */
   .square-image-wrap.sticky {
     position: static;
+  }
+  .square-image-wrap {
+    max-height: 380px;
+  }
+  .square-image-wrap > img {
+    height: 100%;
+    object-fit: cover;
   }
 }
 
@@ -1156,6 +1170,21 @@
     display: block;
     max-width: 100%;
   }
+}
+
+/* ── Honeypot anti-spam field (used by ContactForm + InquiryForm) ─
+   Positioned off-screen instead of `display: none` — some bots skip
+   `display: none` inputs because that's a recognised anti-bot pattern.
+   Off-screen + `tabindex="-1"` + `aria-hidden` is invisible to real users
+   (visual + keyboard + screen reader) but still in the DOM as a plain
+   text input, so naive scrapers happily fill it. */
+.hp-field {
+  position: absolute;
+  left: -9999px;
+  top: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
 }
 
 /* ── Astro View Transitions ────────────────────────────────────────

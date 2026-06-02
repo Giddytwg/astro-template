@@ -1,11 +1,10 @@
 /**
- * Authors converter.
- * Webflow collection ID: 6943a7215005cc4e782024ed
- * Output:                src/content/author/<slug>.md
+ * Authors ETL. Webflow collection: 6943a7215005cc4e782024ed.
+ * Field names = camelCase of Webflow slugs.
  */
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
-import { iterateItems, normalizeImage, type WebflowItem } from "../webflow.js";
+import { iterateItems, normalizeImage, type WebflowItem, computeStatus } from "../webflow.js";
 import { registerItem } from "../lookup.js";
 import { buildMdx } from "../frontmatter.js";
 import { htmlToMdx } from "../markdown.js";
@@ -15,16 +14,9 @@ import type { RunOptions, CollectionReport } from "../types.js";
 const COLLECTION_ID = "6943a7215005cc4e782024ed";
 const TARGET_DIR = "src/content/author";
 
-export async function migrateAuthors(
-  opts: RunOptions
-): Promise<CollectionReport> {
+export async function migrateAuthors(opts: RunOptions): Promise<CollectionReport> {
   console.log(`\n[author] fetching items…`);
-  const report: CollectionReport = {
-    collection: "author",
-    items: 0,
-    errors: [],
-    warnings: [],
-  };
+  const report: CollectionReport = { collection: "author", items: 0, errors: [], warnings: [] };
 
   let count = 0;
   for await (const item of iterateItems(COLLECTION_ID)) {
@@ -43,35 +35,26 @@ export async function migrateAuthors(
   return report;
 }
 
-async function convertItem(
-  item: WebflowItem,
-  opts: RunOptions
-): Promise<string[]> {
+async function convertItem(item: WebflowItem, opts: RunOptions): Promise<string[]> {
   const fd = item.fieldData as Record<string, unknown>;
   const slug = (fd.slug as string) ?? slugify((fd.name as string) ?? item.id);
   const status = computeStatus(item);
   const warnings: string[] = [];
 
-  // Download picture if present
   const picture = normalizeImage(fd.picture);
   let pictureLocal: string | undefined;
   if (picture) {
-    pictureLocal = await downloadAsset(picture.url, {
-      collection: "author",
-      slug,
-      dryRun: opts.dryRun,
-      skipAssets: opts.skipAssets,
-    });
+    pictureLocal = await downloadAsset(picture.url, { collection: "author", slug, dryRun: opts.dryRun, skipAssets: opts.skipAssets });
   }
 
-  // Bio rich text → Markdown body
+  // Webflow `bio` is RichText — rendered as the Markdown body of the .md file.
   const bioHtml = (fd.bio as string) ?? "";
   const body = htmlToMdx(bioHtml, warnings);
 
-  const orderRaw = fd["number-order"];
-  const order =
-    orderRaw != null && orderRaw !== ""
-      ? Number(orderRaw)
+  const numberOrderRaw = fd["number-order"];
+  const numberOrder =
+    numberOrderRaw != null && numberOrderRaw !== ""
+      ? Number(numberOrderRaw)
       : undefined;
 
   const data = {
@@ -79,14 +62,14 @@ async function convertItem(
     status,
     position: fd.position as string | undefined,
     picture: pictureLocal,
-    order: Number.isFinite(order) ? order : undefined,
+    numberOrder: Number.isFinite(numberOrder) ? numberOrder : undefined,
     metaTitle: fd["meta-title"] as string | undefined,
     metaDescription: fd["meta-description"] as string | undefined,
   };
 
   const path = join(opts.projectRoot, TARGET_DIR, `${slug}.md`);
   const content = buildMdx(data, body, {
-    order: ["name", "status", "position", "picture", "order", "metaTitle", "metaDescription"],
+    order: ["name", "status", "position", "picture", "numberOrder", "metaTitle", "metaDescription"],
   });
 
   if (!opts.dryRun) {
@@ -99,15 +82,6 @@ async function convertItem(
 }
 
 function slugify(s: string): string {
-  return s
-    .toLowerCase()
-    .replace(/[^a-z0-9\-]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .replace(/-+/g, "-");
+  return s.toLowerCase().replace(/[^a-z0-9\-]+/g, "-").replace(/^-+|-+$/g, "").replace(/-+/g, "-");
 }
-
-function computeStatus(item: WebflowItem): "published" | "draft" | "archived" {
-  if (item.isArchived) return "archived";
-  if (item.isDraft) return "draft";
-  return "published";
-}
+

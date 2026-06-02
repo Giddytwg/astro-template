@@ -138,7 +138,7 @@ const industries = (
     'industries',
     (e) => e.data.status !== 'archived' && e.data.status !== 'draft',
   )
-).sort((a, b) => (a.data.order ?? 999) - (b.data.order ?? 999));
+).sort((a, b) => (a.data.projectNumber ?? 999) - (b.data.projectNumber ?? 999));
 
 const schema = [
   {
@@ -288,11 +288,11 @@ const schema = [
           {industries.map((ind) => (
             <a href={`/industries/${ind.id}`} class="sector-card">
               <div class="sector-image">
-                <img src={ind.data.featuredImage} alt={ind.data.featuredImageAlt ?? ind.data.title} loading="lazy" />
+                <img src={ind.data.featuredImage} alt={ind.data.featuredImageAlt ?? ind.data.name} loading="lazy" />
               </div>
               <div class="sector-content">
-                <h3 class="h5">{ind.data.title}</h3>
-                {ind.data.cardDescription && <p class="lead-text body-text">{ind.data.cardDescription}</p>}
+                <h3 class="h5">{ind.data.name}</h3>
+                {ind.data.shortDescriptionForCards && <p class="lead-text body-text">{ind.data.shortDescriptionForCards}</p>}
                 <div class="button-flex">
                   <span class="badge-text-blue">Learn more</span>
                   <Icon name="arrow-right" class="small_icon color__lightblue" />

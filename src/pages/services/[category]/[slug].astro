@@ -71,22 +71,24 @@ if (!VALID_CATEGORIES.includes(category as (typeof VALID_CATEGORIES)[number])) {
 
 const { Content } = await render(entry);
 
+// All field names are camelCase derivations of Webflow slugs (see
+// content.config.ts for the full map). No legacy fallbacks remain after
+// the strict re-migration.
 const {
-  title,
-  lead,
+  name,
+  subHeading,
+  overviewOfContent,
   featuredImage,
   featuredImageAlt,
-  topIntro,
   faqs,
   metaTitle,
   metaDescription,
-  ctaBody,
+  linkDescriptionText,
 } = entry.data;
 
-const pageTitle = metaTitle ?? `${title} | AllSafe IT`;
+const pageTitle = metaTitle ?? `${name} | AllSafe IT`;
 const pageDescription =
-  metaDescription ??
-  `${title} — ${lead.slice(0, 140)}`;
+  metaDescription ?? `${name} — ${(subHeading ?? '').slice(0, 140)}`;
 
 const canonical = `https://www.allsafeit.com/services/${category}/${entry.id.split('/').slice(1).join('/')}`;
 
@@ -108,7 +110,7 @@ const breadcrumbSchema = {
               : 'IT Infrastructure & Cloud',
       item: `https://www.allsafeit.com/services/${category}`,
     },
-    { '@type': 'ListItem', position: 3, name: title, item: canonical },
+    { '@type': 'ListItem', position: 3, name, item: canonical },
   ],
 };
 
@@ -125,16 +127,17 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
 
   <HeroServiceDetail
     badge="[IT Services]"
-    heading={title}
-    lead={lead}
+    heading={name}
+    lead={subHeading ?? ''}
     image={featuredImage}
     imageAlt={featuredImageAlt}
   />
 
+  {/* Webflow CMS "Overview of content" field rendered directly under the H1. */}
   <ServiceDetailIntro
     category={category}
-    title={title}
-    topIntro={topIntro}
+    title={name}
+    overview={overviewOfContent ?? ''}
   />
 
   <ArticleWithSidebar>
@@ -142,10 +145,10 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
     <ContactSidebar slot="sidebar" />
   </ArticleWithSidebar>
 
-  <FaqSection faqs={faqs} heading="Frequently Asked Questions" />
+  <FaqSection faqs={faqs ?? []} heading="Frequently Asked Questions" />
 
   <ContactSection
     heading="Ready to transform your IT? Contact us today!"
-    body={ctaBody ?? DEFAULT_CTA_BODY}
+    body={linkDescriptionText ?? DEFAULT_CTA_BODY}
   />
 </Base>

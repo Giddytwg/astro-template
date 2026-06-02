@@ -12,9 +12,10 @@ const {
   lead = 'See what our clients are saying about our IT services',
 } = Astro.props;
 
-// Testimonials are managed in TinaCMS (collection `testimonial`). The quote is
-// the MDX body; `title` is the author; `photo` is the avatar. Drop hidden /
-// non-published items and sort by the editor-controlled `order`.
+// Testimonials are managed in TinaCMS (collection `testimonial`). The quote
+// is the MDX body (Webflow's `testimonial` PlainText). `name` is the author
+// (Webflow displayName "Prominent Title"); `photo` is the avatar. Drop
+// hidden / non-published items and sort by Webflow's `number-order` field.
 const entries = await getCollection(
   'testimonial',
   (e) =>
@@ -25,9 +26,9 @@ const entries = await getCollection(
 const testimonials = entries
   .map((e) => ({
     quote: (e.body ?? '').trim(),
-    author: e.data.title,
+    author: e.data.name,
     photo: e.data.photo,
-    order: e.data.order ?? 999,
+    order: e.data.numberOrder ?? 999,
   }))
   .filter((t) => t.quote.length > 0)
   .sort((a, b) => a.order - b.order);

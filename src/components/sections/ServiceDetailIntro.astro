@@ -1,14 +1,18 @@
 ---
 /**
- * Section under the hero on a service-detail page.
- * Background: bg-gradient (matches Webflow `section padding-top-small bg-gradient`).
+ * Section under the hero on a service-detail page — renders the
+ * Webflow CMS "Overview of content" field.
  *
  * Layout per Webflow source:
- *   - Breadcrumb is rendered INSIDE the section but OUTSIDE the container
- *     (it sits flush above the centered content).
+ *   - Breadcrumb is rendered INSIDE the section but OUTSIDE the container.
  *   - Container then holds `.section-content.horizontal` with:
  *       - `.title` block: `[summary]` badge + H2 templated from category/title
  *       - `.article.topintro` richtext (HTML allowed via set:html)
+ *
+ * Per the recent CMS consolidation, the prop is named `overview` (was
+ * `topIntro` — a duplicate). Existing MDX files that still hold a
+ * `topIntro:` key in frontmatter remain readable; the page template
+ * falls back to it if `overview` is empty.
  */
 import Breadcrumb from '../Breadcrumb.astro';
 
@@ -22,10 +26,11 @@ const CATEGORY_LABELS: Record<string, string> = {
 interface Props {
   category: string;
   title: string;
-  topIntro: string;
+  /** Webflow CMS "Overview of content". Plain text or inline HTML. */
+  overview: string;
 }
 
-const { category, title, topIntro } = Astro.props;
+const { category, title, overview } = Astro.props;
 
 const categoryLabel = CATEGORY_LABELS[category] ?? category;
 const crumbs = [
@@ -46,7 +51,7 @@ const crumbs = [
         <div class="badge-text">[summary]</div>
         <h2 class="h3">Overview of AllSafe IT's {title} solutions</h2>
       </div>
-      <div class="article topintro article-richtext" set:html={topIntro}></div>
+      <div class="article topintro article-richtext" set:html={overview}></div>
     </div>
   </div>
 </section>

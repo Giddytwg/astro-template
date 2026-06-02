@@ -13,6 +13,7 @@
     "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "migrate:webflow": "tsx --env-file=.env scripts/migrate-webflow/index.ts",
+    "generate:redirects": "node scripts/generate-redirects.mjs",
     "deploy": "npm run build && wrangler deploy",
     "cf-typegen": "wrangler types"
   },
