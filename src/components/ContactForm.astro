@@ -20,8 +20,8 @@ const services = [
   { id: 'Cybersecurity-Compliance',      label: 'Cybersecurity & Compliance' },
   { id: 'Cloud-Solutions',               label: 'Cloud Solutions' },
   { id: 'Network-Management',            label: 'Network Management' },
-  { id: 'Unified-Communications-VOIP',   label: 'Unified Communications and VOIP' },
-  { id: 'Purchasing-IT-Projects',        label: 'Purchasing and IT Projects' },
+  { id: 'Unified-Communications-and-VOIP', label: 'Unified Communications and VOIP' },
+  { id: 'Purchasing-and-IT-Projects',      label: 'Purchasing and IT Projects' },
   { id: 'Not-sure',                      label: 'Not sure' },
 ];
 ---
@@ -35,7 +35,8 @@ const services = [
       users to call directly. */}
   <form
     id="wf-form-Contact-Form"
-    name="Contact Form"
+    name="wf-form-Contact-Form"
+    data-name="Contact Form"
     method="post"
     action="/api/contact"
     class="form"

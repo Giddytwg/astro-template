@@ -6,9 +6,15 @@ import {
   validateRequired,
 } from '../../lib/forms/validate';
 import { verifyCaptcha } from '../../lib/forms/recaptcha';
-import { sendNotificationEmail } from '../../lib/forms/email';
 import { buildWebflowPayload, fireWebhook } from '../../lib/forms/webhooks';
 import { log } from '../../lib/forms/log';
+
+// New email service (replaces src/lib/forms/email.ts).
+import {
+  loadEmailConfig,
+  mergeEnvSources,
+  sendContactFormEmail,
+} from '../../lib/email';
 
 /**
  * Contact form submission endpoint.
@@ -105,22 +111,33 @@ export async function POST(context: APIContext): Promise<Response> {
   // ── 5. Build payload, fan out (email + 3 webhooks) ─────────
   const payload = buildWebflowPayload(data, env.SITE_ID, submissionId);
 
-  // Build the recipient list + display sender. Recipients live in env
-  // (comma-separated) so adding/removing humans is a dashboard edit,
-  // not a code change.
+  // Recipients live in env (comma-separated) so adding/removing humans
+  // is a dashboard edit, not a code change. In non-production envs the
+  // email service replaces these with STAGING_EMAIL_OVERRIDE regardless.
   const recipients = (env.NOTIFICATION_TO_EMAILS ?? '')
     .split(',')
     .map((s) => s.trim())
     .filter(Boolean);
-  const fromHeader = `${env.FROM_NAME} <${env.FROM_EMAIL}>`;
+
+  // Build EmailConfig from the merged env (Cloudflare runtime + import.meta.env).
+  // Throws synchronously with a multi-line diagnostic if anything's missing.
+  const emailConfig = loadEmailConfig(
+    mergeEnvSources(import.meta.env as Record<string, unknown>, cfEnv),
+  );
 
   const results = await Promise.allSettled([
-    sendNotificationEmail({
-      apiKey: env.RESEND_API_KEY,
-      from: fromHeader,
+    sendContactFormEmail(emailConfig, {
       to: recipients,
-      data,
-      submissionId,
+      data: {
+        firstName: data.firstName,
+        lastName: data.lastName,
+        email: data.email,
+        phone: data.phone,
+        company: data.company,
+        services: data.services,
+        sourceUrl: data.sourceUrl,
+        submissionId,
+      },
     }),
     fireWebhook('crm', env.WEBHOOK_CRM_URL, payload),
     fireWebhook('lead_1', env.WEBHOOK_LEAD_URL_1, payload),
@@ -130,16 +147,20 @@ export async function POST(context: APIContext): Promise<Response> {
   const [emailResult, ...webhookResults] = results;
 
   // Log each outcome with the same submissionId for end-to-end traces.
+  // The new email service returns a Result type:
+  //   { ok: true, id, durationMs, meta }
+  //   { ok: false, code, message, durationMs, meta }
   if (emailResult.status === 'fulfilled') {
+    const v = emailResult.value;
     log({
-      level: emailResult.value.ok ? 'info' : 'error',
+      level: v.ok ? 'info' : 'error',
       event: 'email_complete',
       submissionId,
-      ok: emailResult.value.ok,
-      durationMs: emailResult.value.durationMs,
-      ...(emailResult.value.ok
-        ? { meta: emailResult.value.meta }
-        : { error: emailResult.value.error, meta: emailResult.value.meta }),
+      ok: v.ok,
+      durationMs: v.durationMs,
+      ...(v.ok
+        ? { meta: { ...v.meta, messageId: v.id } }
+        : { error: v.code, meta: { ...v.meta, message: v.message } }),
     });
   } else {
     log({

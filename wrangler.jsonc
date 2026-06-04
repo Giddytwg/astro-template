@@ -11,29 +11,22 @@
     "binding": "ASSETS",
     "directory": "dist"
   },
-  // Public, non-secret env vars consumed by /api/contact.
-  // SENSITIVE values (RESEND_API_KEY, TURNSTILE_SECRET) MUST be set via:
-  //   wrangler secret put RESEND_API_KEY
-  //   wrangler secret put TURNSTILE_SECRET
-  // and never committed here.
-  "vars": {
-    // What the recipient sees in Outlook:
-    //   From: AllSafe IT <notifications@allsafeit.com>
-    //   Reply-To: <the form submitter's email>
-    // Hitting "Reply" in Outlook replies to the lead, not back to
-    // `notifications@`. The sender is the root domain (verified in
-    // Resend with DNS TXT records — does NOT touch O365's MX setup).
-    "FROM_EMAIL": "notifications@allsafeit.com",
-    "FROM_NAME": "AllSafe IT",
-
-    // Comma-separated list of inboxes that receive notifications.
-    // Update here (or via dashboard → Workers → vars) to change
-    // recipients — no code change required.
-    "NOTIFICATION_TO_EMAILS": "support@allsafeit.com",
-
-    "SITE_ID": "allsafeit-website",
-    "WEBHOOK_CRM_URL": "https://wingman-crm.replit.app/api/webhooks/webflow",
-    "WEBHOOK_LEAD_URL_1": "https://allsafeit-lead-webhook.little-wind-986c.workers.dev?secret=kDdL3lwwEII4JkYBzlgN5E5WAxYHUKFjsQS71LZCGv4",
-    "WEBHOOK_LEAD_URL_2": "https://allsafeit-lead-webhook.little-wind-986c.workers.dev?secret=_aBoeajxxXbAFk75r3lVKD81mC-Crwx6oKdRZ-_H2go"
-  }
+  // All runtime env vars + secrets are managed in the Cloudflare
+  // dashboard so production and preview can diverge without touching
+  // git, and so non-devs can rotate values without a deploy:
+  //   Workers & Pages → allsafeit-astro-website → Settings →
+  //   Variables and Secrets
+  //
+  // Required (all runtime, all set in the dashboard):
+  //   RESEND_API_KEY            (Secret) — Resend API key (re_…)
+  //   TURNSTILE_SECRET          (Secret) — Cloudflare Turnstile site secret
+  //   EMAIL_FROM                (Text)   — sender header ("Name <email>")
+  //   APP_ENV                   (Text)   — development | staging | production
+  //   STAGING_EMAIL_OVERRIDE    (Text)   — reroutes all email in non-prod;
+  //                                        leave unset in production
+  //   NOTIFICATION_TO_EMAILS    (Text)   — comma-separated recipient list
+  //   SITE_ID                   (Text)   — Webflow-shape webhook payload
+  //   WEBHOOK_CRM_URL           (Text)   — Wingman CRM endpoint
+  //   WEBHOOK_LEAD_URL_1        (Text)   — Lead-capture Worker (with secret)
+  //   WEBHOOK_LEAD_URL_2        (Text)   — Second lead-capture Worker
 }
