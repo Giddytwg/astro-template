@@ -52,6 +52,10 @@ const formatter = new Intl.DateTimeFormat('en-US', {
                     width="600"
                     height="400"
                   />
+                  {/* sr-only label gives SEO crawlers anchor text — the
+                      title text below is inside a separate <a>, so this
+                      image-wrapping link otherwise has none. */}
+                  <span class="sr-only">{post.title}</span>
                 </a>
                 <div class="blog-item-content">
                   <div class="blog-item-title">

@@ -9,12 +9,10 @@ import tinaClient from '../../../tina/__generated__/client';
 import { mapWithConcurrency } from '../../lib/tina-fetch';
 
 export async function getStaticPaths() {
-  // Skip archived items entirely. Skip drafts that lack a mainImage —
-  // those would render a broken hero. The blog index applies the same
-  // mainImage filter.
+  // Only generate routes for published posts. Drafts and archived posts
+  // must not be publicly reachable — including by direct URL.
   const entries = (await getCollection('blog'))
-    .filter((e) => e.data.status !== 'archived')
-    .filter((e) => e.data.status !== 'draft' || !!e.data.mainImage);
+    .filter((e) => e.data.status === 'published');
   const tinaResponses = await mapWithConcurrency(entries, 12, (entry) =>
     tinaClient.queries.blog({ relativePath: `${entry.id}.mdx` }).catch(() => null),
   );

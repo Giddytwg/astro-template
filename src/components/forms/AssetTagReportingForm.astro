@@ -19,21 +19,24 @@
  * Standalone component — does NOT extend or share with InquiryForm or
  * EbookEmailForm. Each Webflow form is its own component.
  *
- * Submit handler: GET to /thank-you for now (placeholder). When connecting
- * to a real backend (Netlify Forms, Formspree, your own Basin account, etc.),
- * change the `action` prop or the form `action` attribute below.
+ * Submission flow:
+ *   1. Client script POSTs multipart/form-data to /api/asset-tag-report
+ *   2. Endpoint validates required fields, verifies Turnstile, attaches
+ *      the photo (if uploaded) and sends the notification email
+ *   3. On success: browser redirects to `redirectTo` (default /thank-you)
+ *   4. On failure: inline .form-error is shown
  */
 
 interface Props {
-  /** Form submit target. Defaults to /thank-you so submission lands somewhere visible. */
-  action?: string;
+  /** Where to send the user AFTER successful submission. */
+  redirectTo?: string;
   /** Submit button label. */
   submitText?: string;
   class?: string;
 }
 
 const {
-  action = '/thank-you',
+  redirectTo = '/thank-you',
   submitText = 'Submit Asset Tag Report',
   class: className,
 } = Astro.props;
@@ -52,9 +55,12 @@ const deviceTypes = [
 <div class:list={['form-block-asset-tag', className]}>
   <form
     id="asset-tag-reporting-form"
-    name="Asset Tag Reporting"
-    method="get"
-    action={action}
+    name="asset-tag-reporting-form"
+    data-name="Asset Tag Reporting"
+    method="post"
+    action="/api/asset-tag-report"
+    data-asset-tag-form
+    data-redirect-to={redirectTo}
     enctype="multipart/form-data"
     class="form"
     novalidate
@@ -239,11 +245,84 @@ const deviceTypes = [
 </script>
 
 <script>
-  document
-    .querySelectorAll<HTMLInputElement>('.form-block-asset-tag input[name="source_url"]')
-    .forEach((el) => {
-      el.value = window.location.href;
+  /**
+   * AssetTagReportingForm submit handler.
+   *
+   * Same pattern as the EbookEmailForm but multipart/form-data so the
+   * Photo file is preserved in the POST body. Fetch handles multipart
+   * encoding automatically when you pass a FormData object.
+   */
+  function initAssetTagForms() {
+    const forms = document.querySelectorAll<HTMLFormElement>(
+      'form[data-asset-tag-form]:not([data-asset-tag-bound])',
+    );
+
+    forms.forEach((form) => {
+      form.setAttribute('data-asset-tag-bound', '1');
+
+      const sourceUrlInput = form.querySelector<HTMLInputElement>(
+        'input[name="source_url"]',
+      );
+      if (sourceUrlInput) sourceUrlInput.value = window.location.href;
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const wrap = form.closest('.form-block-asset-tag');
+        const successEl = wrap?.querySelector<HTMLElement>('.form-success');
+        const errorEl = wrap?.querySelector<HTMLElement>('.form-error');
+        const submitBtn = form.querySelector<HTMLInputElement>(
+          'input[type="submit"]',
+        );
+        const originalBtnText = submitBtn?.value;
+
+        if (sourceUrlInput) sourceUrlInput.value = window.location.href;
+        successEl?.setAttribute('hidden', '');
+        errorEl?.setAttribute('hidden', '');
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.value = 'Sending...';
+        }
+
+        try {
+          const res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' },
+          });
+          const data = (await res.json().catch(() => ({ ok: false }))) as {
+            ok?: boolean;
+          };
+
+          if (res.ok && data.ok) {
+            const target =
+              form.getAttribute('data-redirect-to') || '/thank-you';
+            window.location.href = target;
+            return;
+          }
+
+          if (errorEl) errorEl.removeAttribute('hidden');
+        } catch {
+          if (errorEl) errorEl.removeAttribute('hidden');
+        } finally {
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            if (originalBtnText) submitBtn.value = originalBtnText;
+          }
+          const tsAPI = (
+            window as unknown as {
+              turnstile?: { reset: (el: Element | string) => void };
+            }
+          ).turnstile;
+          const widget = form.querySelector('.cf-turnstile');
+          if (tsAPI && widget) tsAPI.reset(widget);
+        }
+      });
     });
+  }
+
+  initAssetTagForms();
+  document.addEventListener('astro:page-load', initAssetTagForms);
 </script>
 
 <style>

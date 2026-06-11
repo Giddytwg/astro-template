@@ -8,15 +8,15 @@ import { INDUSTRIES } from '../../data/industries';
     <div class="section-content">
       <div class="content_grid">
         <div class="title">
-          <h2 class="h3 text_center">Industries We Serve: Managed IT Solutions for California Businesses</h2>
+          <h2 class="h3">Industries We Serve: </br>Managed IT Solutions for California Businesses</h2>
         </div>
       </div>
       <div class="industry-card-grid">
         {INDUSTRIES.map(ind => (
           <div class="info-card">
             <div class="icon">
-              <img src={ind.iconWhite} class="widget__embed-icons-white" alt="" width="32" height="32" loading="lazy" />
-              <img src={ind.iconBlue}  class="widget__embed-icons-blue"  alt="" width="32" height="32" loading="lazy" />
+              <img src={ind.iconWhite} class="embed-icons-white" alt="" width="32" height="32" loading="lazy" />
+              <img src={ind.iconBlue}  class="embed-icons-blue"  alt="" width="32" height="32" loading="lazy" />
             </div>
             <div class="card-body">
               <div class="card-text-copy">
@@ -56,8 +56,8 @@ import { INDUSTRIES } from '../../data/industries';
     height: 40px;
   }
 
-  .info-card .widget__embed-icons-white,
-  .info-card .widget__embed-icons-blue {
+  .info-card .embed-icons-white,
+  .info-card .embed-icons-blue {
     width: 40px;
     height: 40px;
     object-fit: contain;
@@ -67,13 +67,13 @@ import { INDUSTRIES } from '../../data/industries';
     transition: opacity 0.2s ease;
   }
 
-  .info-card .widget__embed-icons-white { opacity: 0; }
-  .info-card .widget__embed-icons-blue  { opacity: 1; }
+  .info-card .embed-icons-white { opacity: 0; }
+  .info-card .embed-icons-blue  { opacity: 1; }
 
   .info-card:hover { background-color: var(--color-brand-dark); }
 
-  .info-card:hover .widget__embed-icons-white { opacity: 1; }
-  .info-card:hover .widget__embed-icons-blue  { opacity: 0; }
+  .info-card:hover .embed-icons-white { opacity: 1; }
+  .info-card:hover .embed-icons-blue  { opacity: 0; }
 
   .info-card:hover .h4,
   .info-card:hover .lead-text,

@@ -15,8 +15,11 @@ interface Props {
   heading?: string;
   /** Plain text body. */
   body?: string;
-  /** Form `action` URL — the download page that fulfills the request. */
-  formAction?: string;
+  /**
+   * Where to send the user AFTER successful submission. Mirrors Webflow's
+   * `redirect` attribute on `email-book-download-form`.
+   */
+  redirectTo?: string;
   /** Cover image shown on the right side of the CTA banner. */
   coverImage?: string;
   coverImageAlt?: string;
@@ -30,12 +33,15 @@ const {
   heading = 'Everything to know about AllSafe IT support in California',
   body =
     'This e-book contains everything you need to know about our local IT support across Southern California. Get your free copy now and gain a sneak peek into our world of IT bliss.',
-  formAction = '/lead-magnet-download',
+  redirectTo = '/lead-magnet-download',
   coverImage = '/images/book.avif',
   coverImageAlt = 'E-book PDF about local IT support California',
   submitText = 'Download Ebook',
   formId = 'email-book-download-form',
 } = Astro.props;
+
+// Same Turnstile sitekey as every form on the site — public key, safe to commit.
+const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
 ---
 
 <section class="section margin-top-small">
@@ -51,8 +57,11 @@ const {
             <form
               id={formId}
               name="email-form"
-              method="get"
-              action={formAction}
+              data-name="Email Form"
+              method="post"
+              action="/api/ebook-download"
+              data-ebook-form
+              data-redirect-to={redirectTo}
               class="form book"
             >
               <input
@@ -72,6 +81,10 @@ const {
                 tabindex="-1"
                 aria-hidden="true"
               />
+              <div
+                class="cf-turnstile"
+                data-sitekey={TURNSTILE_SITEKEY}
+              ></div>
               <input
                 type="submit"
                 class="button form-button"
@@ -100,11 +113,43 @@ const {
   </section>
 </section>
 
+<!-- Lazy-load Turnstile API (once per page, shared with other ebook/contact forms) -->
+<script>
+  const ebookCtaTurnstile = document.querySelectorAll('.large-quote-box.book .cf-turnstile');
+  if (ebookCtaTurnstile.length > 0) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          if (!document.querySelector('script[src*="challenges.cloudflare.com"]')) {
+            const s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+            s.async = true;
+            s.defer = true;
+            document.head.appendChild(s);
+          }
+          observer.disconnect();
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    ebookCtaTurnstile.forEach((w) => observer.observe(w));
+  }
+</script>
+
+<!-- Submit handler — shared with EbookEmailForm via src/scripts/ebookForm.ts -->
+<script>
+  import '../../scripts/ebookForm';
+</script>
+
 <style>
   .form.book {
     flex-direction: row;
     width: auto;
     gap: 12px;
+  }
+  .cf-turnstile {
+    min-height: 65px;
+    align-self: center;
   }
 
   .form-input.whiteversion {

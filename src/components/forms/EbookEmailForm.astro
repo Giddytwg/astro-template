@@ -2,26 +2,31 @@
 /**
  * EbookEmailForm — single-email-capture form for ebook lead-magnet flows.
  *
- * Replicates Webflow's `email-book-download-form` exactly:
+ * Replicates Webflow's `email-book-download-form` (data-name "Email Form")
+ * exactly:
  *   - One Email input
- *   - GET method
- *   - Cloudflare Turnstile CAPTCHA
  *   - Hidden source_url populated by JS
- *   - Redirects (via the form `action`) to the matching download page
+ *   - Cloudflare Turnstile CAPTCHA
  *
- * Standalone component — does NOT extend or share with InquiryForm.
- * Each Webflow form is its own component per the directive.
+ * Submission flow:
+ *   1. Client script POSTs FormData to `/api/ebook-download`
+ *   2. Endpoint validates email, verifies captcha, fires notification email
+ *   3. On success: client redirects browser to the `redirectTo` page
+ *   4. On failure: error message is shown inline
  *
  * Appears on the live Webflow site at:
  *   - / (homepage, inside the EbookCta section)
  *
  * In our Astro project this component is also reused on the per-ebook
- * landing pages (T1) since they need the same single-email shape.
+ * landing pages since they need the same single-email shape.
  */
 
 interface Props {
-  /** Form submit target (the page that delivers the file). */
-  action?: string;
+  /**
+   * Where to send the user AFTER successful submission. Mirrors Webflow's
+   * `redirect` form attribute. Defaults to `/lead-magnet-download`.
+   */
+  redirectTo?: string;
   /** Submit button label. */
   submitText?: string;
   /** Render variant — "light" places it on dark backgrounds (default). */
@@ -32,7 +37,7 @@ interface Props {
 }
 
 const {
-  action = '/lead-magnet-download',
+  redirectTo = '/lead-magnet-download',
   submitText = 'Download Ebook',
   variant = 'light',
   formId = 'email-book-download-form',
@@ -48,8 +53,10 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
     id={formId}
     name="email-form"
     data-name="Email Form"
-    method="get"
-    action={action}
+    method="post"
+    action="/api/ebook-download"
+    data-ebook-form
+    data-redirect-to={redirectTo}
     class="form book"
   >
     <input
@@ -115,13 +122,9 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
   }
 </script>
 
+<!-- Submit handler — shared with EbookCta via src/scripts/ebookForm.ts -->
 <script>
-  // Populate hidden source_url on every ebook email form on the page.
-  document
-    .querySelectorAll<HTMLInputElement>('.form-block-ebook input[name="source_url"]')
-    .forEach((el) => {
-      el.value = window.location.href;
-    });
+  import '../../scripts/ebookForm';
 </script>
 
 <style>

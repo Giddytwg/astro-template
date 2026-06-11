@@ -19,11 +19,15 @@ import type {
   SendEmailInput,
   ContactFormEmailInput,
   NotificationEmailInput,
+  EbookDownloadEmailInput,
+  AssetTagReportEmailInput,
 } from './types';
 import { getResendClient } from './client';
 import {
   contactFormTemplate,
   notificationTemplate,
+  ebookDownloadTemplate,
+  assetTagReportTemplate,
 } from './templates';
 
 // ─────────────────────────────────────────────────────────────────────
@@ -180,6 +184,7 @@ export async function sendEmail(
       html,
       text,
       tags: input.tags,
+      attachments: input.attachments,
       headers: input.idempotencyKey
         ? { 'X-Idempotency-Key': input.idempotencyKey }
         : undefined,
@@ -289,5 +294,66 @@ export async function sendNotificationEmail(
       { name: 'category', value: 'notification' },
       { name: 'env', value: config.appEnv },
     ],
+  });
+}
+
+/**
+ * Ebook download lead-capture email.
+ *
+ * Fires when someone enters their email on an ebook landing page.
+ * Mirrors Webflow's `email-book-download-form` payload shape (Email +
+ * source_url). Reply-To set to the submitter.
+ */
+export async function sendEbookDownloadEmail(
+  config: EmailConfig,
+  input: EbookDownloadEmailInput,
+): Promise<EmailResult> {
+  const rendered = ebookDownloadTemplate(input.data);
+  return sendEmail(config, {
+    to: input.to,
+    subject: rendered.subject,
+    html: rendered.html,
+    text: rendered.text,
+    replyTo: input.data.email,
+    tags: [
+      { name: 'category', value: 'ebook_download' },
+      { name: 'env', value: config.appEnv },
+    ],
+    idempotencyKey: input.data.submissionId,
+  });
+}
+
+/**
+ * Asset tag report email.
+ *
+ * Sends the report to support with the device + reporter info. When a
+ * photo was uploaded, it's attached as base64 so the recipient can see
+ * the tagged device. Reply-To set to the reporter.
+ */
+export async function sendAssetTagReportEmail(
+  config: EmailConfig,
+  input: AssetTagReportEmailInput,
+): Promise<EmailResult> {
+  const rendered = assetTagReportTemplate(input.data);
+  return sendEmail(config, {
+    to: input.to,
+    subject: rendered.subject,
+    html: rendered.html,
+    text: rendered.text,
+    replyTo: input.data.reporterEmail,
+    tags: [
+      { name: 'category', value: 'asset_tag_report' },
+      { name: 'env', value: config.appEnv },
+    ],
+    idempotencyKey: input.data.submissionId,
+    attachments: input.photo
+      ? [
+          {
+            filename: input.photo.filename,
+            content: input.photo.content,
+            contentType: input.photo.contentType,
+          },
+        ]
+      : undefined,
   });
 }

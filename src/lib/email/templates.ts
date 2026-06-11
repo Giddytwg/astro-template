@@ -145,6 +145,169 @@ export const contactFormTemplate: EmailTemplate<ContactFormPayload> = (
 };
 
 // ─────────────────────────────────────────────────────────────────────
+// Ebook download lead-capture template
+// ─────────────────────────────────────────────────────────────────────
+
+/**
+ * Webflow form: `email-book-download-form` / data-name "Email Form".
+ * Fires when someone enters their email on an ebook landing page; the
+ * page then redirects them to the actual download.
+ *
+ * Webflow's webhook posts:
+ *   { Email: "...", source_url: "..." }
+ *
+ * We mirror that shape in the email body — each field as its own row.
+ */
+
+export interface EbookDownloadPayload {
+  /** Webflow field: Email */
+  email: string;
+  /** Webflow field: source_url — the page the form was submitted from. */
+  sourceUrl: string;
+  submissionId: string;
+}
+
+export const ebookDownloadTemplate: EmailTemplate<EbookDownloadPayload> = (
+  data,
+): RenderedEmail => {
+  const subject = `Ebook lead: ${data.email}`;
+
+  const rows: Array<[string, string]> = [];
+  rows.push(['Email', data.email]);
+  if (data.sourceUrl) rows.push(['source_url', data.sourceUrl]);
+  rows.push(['Submission ID', data.submissionId]);
+
+  const tableHtml = rows
+    .map(
+      ([label, value]) => `
+      <tr>
+        <td style="padding:8px 0;width:160px;color:#71717a;font-size:14px;vertical-align:top;font-family:-apple-system,Menlo,monospace;">${esc(label)}</td>
+        <td style="padding:8px 0;color:#18181b;font-size:14px;word-break:break-word;">${esc(value)}</td>
+      </tr>`,
+    )
+    .join('');
+
+  const html = shell(
+    subject,
+    `
+    <h1 style="margin:0 0 16px;font-size:20px;font-weight:600;">New ebook download lead</h1>
+    <p style="margin:0 0 24px;color:#52525b;font-size:14px;">
+      Replying to this email will reply to <strong>${esc(data.email)}</strong>.
+    </p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+      ${tableHtml}
+    </table>
+    `,
+  );
+
+  const widest = Math.max(...rows.map(([k]) => k.length));
+  const text = [
+    'New ebook download lead',
+    '',
+    ...rows.map(([k, v]) => `${k.padEnd(widest + 2)} ${v}`),
+    '',
+    `Reply to this email to reach ${data.email} directly.`,
+  ].join('\n');
+
+  return { subject, html, text };
+};
+
+// ─────────────────────────────────────────────────────────────────────
+// Asset tag reporting template
+// ─────────────────────────────────────────────────────────────────────
+
+/**
+ * No live Webflow form to mirror — the live page is informational only.
+ * Fields below come from the existing AssetTagReportingForm component,
+ * which captures everything support needs to register a tagged device.
+ *
+ * Photo handling: when a photo file is uploaded, the email service
+ * attaches it; this renderer doesn't render the file bytes — only its
+ * name + size as a confirmation row.
+ */
+
+export interface AssetTagReportPayload {
+  reporterName: string;
+  reporterCompany: string;
+  reporterEmail: string;
+  assetTagNumber: string;
+  deviceType: string;
+  deviceMake: string;
+  deviceModel: string;
+  deviceSerial: string;
+  /** When set, a photo file was uploaded — surfaced as a row noting its name+size. */
+  photoFilename?: string;
+  photoSizeBytes?: number;
+  notes: string;
+  sourceUrl: string;
+  submissionId: string;
+}
+
+function humanBytes(n: number): string {
+  if (n < 1024) return `${n} B`;
+  if (n < 1024 * 1024) return `${(n / 1024).toFixed(1)} KB`;
+  return `${(n / 1024 / 1024).toFixed(2)} MB`;
+}
+
+export const assetTagReportTemplate: EmailTemplate<AssetTagReportPayload> = (
+  data,
+): RenderedEmail => {
+  const subject = `Asset tag report: ${data.assetTagNumber} (${data.reporterName}, ${data.reporterCompany})`;
+
+  // One row per form field — mirrors the form layout.
+  const rows: Array<[string, string]> = [];
+  rows.push(['Reporter-Name', data.reporterName]);
+  rows.push(['Reporter-Company', data.reporterCompany]);
+  rows.push(['Reporter-Email', data.reporterEmail]);
+  rows.push(['Asset-Tag-Number', data.assetTagNumber]);
+  rows.push(['Device-Type', data.deviceType]);
+  if (data.deviceMake) rows.push(['Device-Make', data.deviceMake]);
+  if (data.deviceModel) rows.push(['Device-Model', data.deviceModel]);
+  if (data.deviceSerial) rows.push(['Device-Serial', data.deviceSerial]);
+  if (data.photoFilename) {
+    const size = data.photoSizeBytes ? ` (${humanBytes(data.photoSizeBytes)})` : '';
+    rows.push(['Photo', `${data.photoFilename}${size} — see attachment`]);
+  }
+  if (data.notes) rows.push(['Notes', data.notes]);
+  if (data.sourceUrl) rows.push(['source_url', data.sourceUrl]);
+  rows.push(['Submission ID', data.submissionId]);
+
+  const tableHtml = rows
+    .map(
+      ([label, value]) => `
+      <tr>
+        <td style="padding:8px 0;width:180px;color:#71717a;font-size:14px;vertical-align:top;font-family:-apple-system,Menlo,monospace;">${esc(label)}</td>
+        <td style="padding:8px 0;color:#18181b;font-size:14px;word-break:break-word;white-space:pre-wrap;">${esc(value)}</td>
+      </tr>`,
+    )
+    .join('');
+
+  const html = shell(
+    subject,
+    `
+    <h1 style="margin:0 0 16px;font-size:20px;font-weight:600;">New asset tag report</h1>
+    <p style="margin:0 0 24px;color:#52525b;font-size:14px;">
+      Reply to this email to reach <strong>${esc(data.reporterEmail)}</strong> directly.
+    </p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+      ${tableHtml}
+    </table>
+    `,
+  );
+
+  const widest = Math.max(...rows.map(([k]) => k.length));
+  const text = [
+    'New asset tag report',
+    '',
+    ...rows.map(([k, v]) => `${k.padEnd(widest + 2)} ${v}`),
+    '',
+    `Reply to this email to reach ${data.reporterEmail} directly.`,
+  ].join('\n');
+
+  return { subject, html, text };
+};
+
+// ─────────────────────────────────────────────────────────────────────
 // Generic notification template — for ad-hoc system alerts
 // ─────────────────────────────────────────────────────────────────────
 

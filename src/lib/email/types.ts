@@ -55,6 +55,19 @@ export interface SendEmailInput {
    * Surfaces in logs + lets you tie a Resend message back to a form submit.
    */
   idempotencyKey?: string;
+  /**
+   * Optional file attachments. Resend caps total payload at ~40MB.
+   *
+   *   content: base64-encoded file bytes (string), OR raw Uint8Array.
+   *            We pass through whatever Resend's SDK accepts.
+   *   filename: shown in the recipient's mail client.
+   *   contentType: MIME type. Optional; Resend infers from filename if absent.
+   */
+  attachments?: Array<{
+    filename: string;
+    content: string | Uint8Array;
+    contentType?: string;
+  }>;
 }
 
 // ─────────────────────────────────────────────────────────────────────
@@ -133,6 +146,59 @@ export interface NotificationEmailInput {
   /** When set, used as the email's HTML alongside `body` for plain text. */
   html?: string;
   replyTo?: string;
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Ebook download lead-capture (Webflow `email-form` / "Email Form")
+// ─────────────────────────────────────────────────────────────────────
+
+/**
+ * Mirrors Webflow's `email-book-download-form` payload — just an email
+ * + the source URL. Used by EbookEmailForm across the homepage and
+ * the ebook landing pages.
+ */
+export interface EbookDownloadPayload {
+  email: string;
+  sourceUrl: string;
+  submissionId: string;
+}
+
+export interface EbookDownloadEmailInput {
+  to: string | string[];
+  data: EbookDownloadPayload;
+}
+
+// ─────────────────────────────────────────────────────────────────────
+// Asset tag reporting (no Webflow live form — see AssetTagReportingForm)
+// ─────────────────────────────────────────────────────────────────────
+
+export interface AssetTagReportPayload {
+  reporterName: string;
+  reporterCompany: string;
+  reporterEmail: string;
+  assetTagNumber: string;
+  deviceType: string;
+  deviceMake: string;
+  deviceModel: string;
+  deviceSerial: string;
+  /** Original photo filename if a file was uploaded, else undefined. */
+  photoFilename?: string;
+  /** Photo size in bytes, surfaced in the email body for context. */
+  photoSizeBytes?: number;
+  notes: string;
+  sourceUrl: string;
+  submissionId: string;
+}
+
+export interface AssetTagReportEmailInput {
+  to: string | string[];
+  data: AssetTagReportPayload;
+  /** When provided, attached to the email so support can see the device. */
+  photo?: {
+    filename: string;
+    content: Uint8Array;
+    contentType?: string;
+  };
 }
 
 // ─────────────────────────────────────────────────────────────────────

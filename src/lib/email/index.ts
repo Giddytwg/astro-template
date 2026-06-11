@@ -14,6 +14,8 @@ export {
   sendEmail,
   sendContactFormEmail,
   sendNotificationEmail,
+  sendEbookDownloadEmail,
+  sendAssetTagReportEmail,
 } from './service';
 
 // ── Types ───────────────────────────────────────────────────────────
@@ -27,6 +29,10 @@ export type {
   ContactFormPayload,
   ContactFormEmailInput,
   NotificationEmailInput,
+  EbookDownloadPayload,
+  EbookDownloadEmailInput,
+  AssetTagReportPayload,
+  AssetTagReportEmailInput,
   RenderedEmail,
   EmailTemplate,
 } from './types';
