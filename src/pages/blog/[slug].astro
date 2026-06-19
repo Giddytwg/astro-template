@@ -7,6 +7,8 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
 import tinaClient from '../../../tina/__generated__/client';
 import { mapWithConcurrency } from '../../lib/tina-fetch';
+import { resolvePageSettings } from '../../lib/page-settings';
+import { richTextToPlainText } from '../../lib/rich-text';
 
 export async function getStaticPaths() {
   // Only generate routes for published posts. Drafts and archived posts
@@ -43,8 +45,9 @@ const {
 } = entry.data;
 
 const pageTitle = metaTitleForBlogs ?? `${name} | AllSafe IT Blog`;
+const introPlain = richTextToPlainText(introductionParagraph);
 const pageDescription =
-  metaDescriptionForBlogs ?? (introductionParagraph ? introductionParagraph.slice(0, 160) : name);
+  metaDescriptionForBlogs ?? (introPlain ? introPlain.slice(0, 160) : name);
 const canonical = `https://www.allsafeit.com/blog/${entry.id}`;
 
 // Category link is derived from the slug — Webflow stores the reference
@@ -89,23 +92,38 @@ const articleSchema: Record<string, unknown> = {
   },
   mainEntityOfPage: canonical,
 };
-if (introductionParagraph) articleSchema.description = introductionParagraph;
+if (introPlain) articleSchema.description = introPlain;
 if (mainImage) {
   articleSchema.image = mainImage.startsWith('http')
     ? mainImage
     : `https://www.allsafeit.com${mainImage}`;
 }
 
+// Apply editor's per-page overrides on top of the computed defaults.
+const seo = resolvePageSettings(entry.data.pageSettings, {
+  name: pageTitle,
+  description: pageDescription,
+});
+const builtInSchema: Record<string, unknown>[] = [breadcrumbSchema, articleSchema];
+const combinedSchema = seo.schema
+  ? [...builtInSchema, ...(Array.isArray(seo.schema) ? seo.schema : [seo.schema])]
+  : builtInSchema;
+
 const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
 ---
 
 <Base
-  title={pageTitle}
-  description={pageDescription}
-  canonical={canonical}
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical ?? canonical}
+  noindex={seo.noindex}
   ogType="article"
-  ogImage={mainImage}
-  schema={[breadcrumbSchema, articleSchema]}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={seo.ogImage ?? mainImage}
+  headScript={seo.headScript}
+  footerScript={seo.footerScript}
+  schema={combinedSchema}
 >
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 

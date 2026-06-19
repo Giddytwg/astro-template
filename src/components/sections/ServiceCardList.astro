@@ -54,7 +54,7 @@ const {
           <a href={item.href ?? defaultHref} class="light-card">
             <div class="card-inner">
               <h3 class="card-header color__darkblue">{item.title}</h3>
-              <p class="card-paragraph">{item.description}</p>
+              <p class="card-paragraph color__darkblue">{item.description}</p>
             </div>
             <div class="button-flex">
               <span class="badge-text hover-text-link-label color__lightblue">
@@ -85,13 +85,17 @@ const {
     gap: 16px;
   }
 
-  /* Webflow `.light-card` — `padding: 1rem`, `gap: 1rem`, light-1 fill.
-     Click target is the whole card so visitors don't have to aim at a
-     tiny "Learn more" link. */
+  /* Webflow `.light-card` — `padding: 1rem`, `gap: 1rem`, light-1 fill,
+     6px radius, `height: 100%`. The Webflow card itself is a <div> with
+     a click target only on the small "Learn more" anchor; we promote the
+     whole card to an <a> so any tap area triggers the link (better touch
+     target). The +2px lift on hover is a small, deliberate UX add — the
+     Webflow source has no card hover state. */
   .light-card {
     background-color: var(--color-light-1);
-    border-radius: var(--radius-default);
+    border-radius: 6px;
     padding: 1rem;
+    height: 100%;                            /* equal-height rows — Webflow parity */
     display: flex;
     flex-direction: column;
     justify-content: space-between;
@@ -101,7 +105,6 @@ const {
     transition: background-color 0.2s ease, transform 0.2s ease;
   }
   .light-card:hover {
-    background-color: var(--color-light-1);
     transform: translateY(-2px);
   }
 
@@ -122,12 +125,17 @@ const {
     color: var(--color-brand-dark);
   }
 
-  /* Webflow `.card-paragraph.color__darkblue` — body-lead size, dark text. */
+  /* Webflow `.card-paragraph` — body-lead size + line-height. The
+     `.color__darkblue` modifier (added in the template above) flips the
+     text to the strong brand-dark colour, matching Webflow's
+     `--_colors---ui--dark`. */
   .card-paragraph {
     margin: 0;
     font-size: var(--text-lead);
     line-height: var(--leading-lead);
-    color: var(--color-text-dark-body);
+  }
+  .card-paragraph.color__darkblue {
+    color: var(--color-brand-dark);
   }
 
   /* Webflow `.button-flex` — label + arrow row. The arrow nudges right on
@@ -141,6 +149,11 @@ const {
   .hover-text-link-label {
     text-decoration: none;
     transition: color 0.15s ease;
+  }
+  /* Webflow `.hover-text-link-label.color__lightblue { white-space: normal }`
+     — lets long link labels wrap rather than overflow the card. */
+  .hover-text-link-label.color__lightblue {
+    white-space: normal;
   }
   .light-card:hover .hover-text-link-label { color: var(--color-brand-dark); }
   .small_icon {

@@ -1,0 +1,123 @@
+{
+  "name": "Example service-area landing page",
+  "title": "IT Services Example — AllSafe IT",
+  "description": "Sample landing page to use as a starting template. Duplicate this file (or this page in Tina admin) when creating a new service-area page.",
+  "canonical": "https://www.allsafeit.com/it-services-example",
+  "pageSettings": {
+    "seoTitle": "IT Services Example City — managed IT for local businesses",
+    "seoDescription": "Trusted managed IT, cybersecurity, and 24/7 support for businesses in Example City. SOC 2 certified.",
+    "noIndex": false,
+    "sitemapInclude": true,
+    "ogTitle": "AllSafe IT — Example City",
+    "ogDescription": "Local managed IT, cybersecurity, and 24/7 support.",
+    "schemaJson": "{\"@context\":\"https://schema.org\",\"@type\":\"LocalBusiness\",\"name\":\"AllSafe IT Example City\"}"
+  },
+  "blocks": [
+    {
+      "heading": "IT Services Example City",
+      "lead": "Brief pain statement — the problem businesses in this city face.\n\nBrief solution statement — how AllSafe IT solves it locally.",
+      "image": "/images/AllSafeITinGlendale.avif",
+      "imageAlt": "AllSafe IT team supporting local businesses",
+      "_template": "heroService"
+    },
+    {
+      "heading": "Why local IT support matters in Example City",
+      "body": "Replace this body with the city-specific problem statement. 2–4 sentences that establish why a business owner here should pick a local MSP.",
+      "image": "/images/Hero-image-optiized.avif",
+      "imageAlt": "Local IT team in Example City",
+      "_template": "introSplit"
+    },
+    {
+      "heading": "Why businesses pick AllSafe IT",
+      "metrics": [
+        {
+          "label": "Years serving California",
+          "body": "20+ years partnering with Southern California businesses."
+        },
+        {
+          "label": "SOC 2 certified",
+          "body": "Independently audited security controls."
+        },
+        {
+          "label": "24/7 helpdesk",
+          "body": "Real engineers, not call-center scripts."
+        }
+      ],
+      "_template": "valueMetrics"
+    },
+    {
+      "heading": "Problems we solve for businesses in Example City",
+      "intro": "Common IT pain points we hear from local clients — and how managed IT fixes them.",
+      "problems": [
+        {
+          "title": "Slow response times",
+          "body": "We respond in minutes, not hours, with 24/7 monitoring."
+        },
+        {
+          "title": "Cybersecurity gaps",
+          "body": "Layered protection plus dark-web monitoring keeps your data safe."
+        },
+        {
+          "title": "Unpredictable IT costs",
+          "body": "Flat-rate monthly pricing means no surprise bills."
+        }
+      ],
+      "_template": "problemsGrid"
+    },
+    {
+      "_template": "serviceCardGrid"
+    },
+    {
+      "heading": "Why choose AllSafe IT for Example City",
+      "intro": "Specific reasons local businesses choose us over national chains.",
+      "items": [
+        {
+          "label": "Local technicians",
+          "body": "Onsite support when remote isn't enough."
+        },
+        {
+          "label": "California-aware compliance",
+          "body": "CCPA, HIPAA, PCI guidance built in."
+        }
+      ],
+      "image": "/images/Hero-image-optiized.avif",
+      "imageAlt": "AllSafe IT engineer onsite",
+      "imageLeft": false,
+      "_template": "whyChooseAccordion"
+    },
+    {
+      "heading": "Accreditations",
+      "body": "AllSafe IT is SOC 2-certified, HIPAA-compliant, and recognized by CRN as one of the top MSPs in the country for 7 consecutive years.",
+      "_template": "accreditations"
+    },
+    {
+      "heading": "Recognized for excellence",
+      "body": "From CRN's MSP 500 to Inc. 5000, our work for Southern California businesses is regularly recognized by independent industry bodies.",
+      "image": "/images/Hero-image-optiized.avif",
+      "imageAlt": "AllSafe IT award team photo",
+      "bg": "plain",
+      "showLogos": true,
+      "_template": "awardsBanner"
+    },
+    {
+      "_template": "testimonials"
+    },
+    {
+      "heading": "Common questions from Example City businesses",
+      "faqs": [
+        {
+          "q": "Do you support onsite work?",
+          "a": "Yes — replace with city-specific details."
+        },
+        {
+          "q": "How fast can we start?",
+          "a": "Typical onboarding takes 2–3 weeks."
+        }
+      ],
+      "_template": "faqSection"
+    },
+    {
+      "_template": "contactSection"
+    }
+  ]
+}

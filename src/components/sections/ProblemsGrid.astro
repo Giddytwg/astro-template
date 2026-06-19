@@ -12,21 +12,24 @@
  * Each Problem may include an `icon` (inline SVG string) — pages compose the
  * Font Awesome SVG inline so we don't ship a separate icon font for one page.
  */
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
 interface Problem {
   title: string;
-  /** Body copy. HTML allowed for inline anchors. */
-  body: string;
+  /** Body copy. Rich-text. */
+  body: RichTextValue;
   /** Inline SVG markup for the boxed icon (Font Awesome paths from Webflow). */
   icon?: string;
 }
 
 interface Props {
-  heading: string;
-  intro: string;
+  heading: RichTextValue;
+  intro: RichTextValue;
   problems: Problem[];
 }
 
 const { heading, intro, problems } = Astro.props;
+const introHtml = richTextToHtml(intro);
 
 // Webflow renders items in two vertical columns (top-to-bottom), not row-flow.
 const half = Math.ceil(problems.length / 2);
@@ -38,8 +41,8 @@ const colB = problems.slice(half);
   <div class="container">
     <div class="section-content">
       <div class="centered-title">
-        <h2 class="h3 text_center">{heading}</h2>
-        <p class="lead-text text_center">{intro}</p>
+        <h2 class="h3 text_center" set:html={richTextToHtmlInline(heading)}></h2>
+        <div class="lead-text text_center" set:html={introHtml}></div>
       </div>
       <div class="problems-grid">
         {[colA, colB].map(col => (
@@ -64,7 +67,7 @@ const colB = problems.slice(half);
                   </div>
                 </summary>
                 <div class="accordion-content-wrap">
-                  <p class="body-text accordion-text" set:html={p.body}></p>
+                  <div class="body-text accordion-text" set:html={richTextToHtml(p.body)}></div>
                 </div>
               </details>
             ))}

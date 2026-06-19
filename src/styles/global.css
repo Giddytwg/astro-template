@@ -1206,6 +1206,40 @@
 }
 
 /* ============================================================
+   SITE-WIDE MOTION
+   - Smooth scrolling for anchor jumps (in-page anchors, browser
+     "back to top", etc).
+   - Subtle slide-up + fade-in for every <section> in <main> as it
+     enters the viewport (driven by src/scripts/scrollReveal.ts).
+   Both honor `prefers-reduced-motion: reduce` — that media query
+   suppresses everything below.
+   ============================================================ */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* The attribute is added by JS only. SSR renders with content
+     fully visible, so a no-JS user (or pre-hydration FOUC window)
+     never sees a blank section. */
+  main section[data-scroll-reveal] {
+    transition:
+      opacity 500ms ease-out,
+      transform 500ms ease-out;
+    will-change: opacity, transform;
+  }
+  main section[data-scroll-reveal]:not(.is-visible) {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  /* Drop `will-change` after the section settles to free the
+     compositor layer — no ongoing GPU memory cost. */
+  main section[data-scroll-reveal].is-visible {
+    will-change: auto;
+  }
+}
+
+/* ============================================================
    COVERAGE TABLE — used inside the Tabs component on location pages
    (Pasadena / LA / Orange County). Rendered via set:html from a string
    in each page's frontmatter, so it cannot use Astro scoped styles —

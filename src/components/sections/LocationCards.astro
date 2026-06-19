@@ -11,9 +11,10 @@
  */
 import Icon from '../primitives/Icon.astro';
 import { LOCATIONS } from '../../data/locations';
+import { richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
 interface Props {
-  heading?: string;
+  heading?: RichTextValue;
 }
 
 const { heading = 'Rapid On-Site IT Support Near These Locations' } = Astro.props;
@@ -32,7 +33,7 @@ const formatPhone = (digits: string): string => {
     <div class="section-content">
       <div class="centered-title">
         {/* Webflow uses a plain `.h3` heading here — no <strong> wrap. */}
-        <h2 class="h3 text_center">{heading}</h2>
+        <h2 class="h3 text_center" set:html={richTextToHtmlInline(heading)}></h2>
       </div>
       <div class="locations-grid">
         {LOCATIONS.map(loc => (

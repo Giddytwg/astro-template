@@ -1,0 +1,191 @@
+{
+  "name": "Pomona",
+  "title": "IT Support Pomona | Expert Managed IT Services",
+  "description": "Reliable IT support Pomona companies depend on. Managed IT services, cloud solutions, security. Fast response. Schedule consultation today.",
+  "canonical": "https://www.allsafeit.com/it-support-pomona",
+  "blocks": [
+    {
+      "_template": "heroService",
+      "heading": "Fast, Reliable IT Support & Managed IT Services Pomona",
+      "lead": "You're tired of talking about tech support. We hear that. It's time for tech to support you.\n\nSearching for dependable managed IT services Pomona organizations depend on? Our Los Angeles headquarters sits just 35 minutes from your location, ready to respond when technology challenges arise. We provide proactive IT support in Pomona including round-the-clock help desk support, enterprise cybersecurity, and AllSafe Intelligence. One trusted partner delivering everything your small business requires from technology under one roof.",
+      "image": "/images/ITSupportPomona-Hero.avif",
+      "imageAlt": "IT support and managed IT services for Pomona businesses"
+    },
+    {
+      "_template": "introSplit",
+      "heading": "Beyond IT Support: Proactive Managed IT Services in Pomona",
+      "body": "Traditional IT support is reactive. You only call when things break. But today's business environment moves too fast for that. Pomona companies navigate sophisticated ransomware campaigns, CCPA requirements for California data protection, HIPAA mandates for medical facilities, and the complexity of coordinating hybrid workforces. When internal teams spend every day firefighting instead of strategic planning, business leaders need technology that enhance growth, not constant emergencies.<br/><br/>Partnering with AllSafe IT for managed IT services Pomona businesses trust means replacing unpredictable costs with proactive strategy. We maintain SOC2 security standards, provide automated workflows, and deploy network monitoring that catches problems before they disrupt operations. You gain enterprise-grade IT infrastructure managed by professionals who understand Pomona's diverse economy and competitive pressures delivering IT support Pomona companies need.",
+      "image": "/images/allsafeitdreamteam.jpg",
+      "imageAlt": "Our full team of cybersecurity and IT support experts across Pomona CA"
+    },
+    {
+      "_template": "valueMetrics",
+      "heading": "Transform your IT support in Pomona with AllSafe IT",
+      "metrics": [
+        {
+          "label": "98% client satisfaction",
+          "body": "Experience service that consistently exceeds expectations."
+        },
+        {
+          "label": "Over 20 years of experience",
+          "body": "Benefit from decades of professional IT solutions tailored to mid-sized businesses."
+        },
+        {
+          "label": "24/7 support availability",
+          "body": "We're here for you around the clock, ensuring help is always a call away."
+        },
+        {
+          "label": "15-minute response time",
+          "body": "Enjoy rapid responses that minimize downtime and boost productivity."
+        }
+      ]
+    },
+    {
+      "_template": "problemsGrid",
+      "heading": "Problems We Solve for Businesses in Pomona",
+      "intro": "Pomona organizations face distinct challenges. Here's how we address them.",
+      "problems": [
+        {
+          "title": "Cyber Threats Targeting Valuable Data",
+          "body": "Effective cybersecurity demands 24/7 managed detection capabilities, not basic antivirus software. Pomona medical centers handling patient records and manufacturers protecting proprietary designs need audited security controls that stop threats before criminals compromise sensitive information. Our managed IT services deploy layered defenses that actually work."
+        },
+        {
+          "title": "Budget Uncertainty From Technology Spending",
+          "body": "Fixed monthly services eliminate surprise bills and financial unpredictability. We audit Microsoft 365 subscriptions, remove unused licenses, and connect IT spending with actual business value. Predictable budget planning lets you invest in growth, not emergency repairs, delivering measurable cost savings through managed IT services Pomona businesses rely on."
+        },
+        {
+          "title": "System Outages That Halt Production",
+          "body": "Our network management platforms identify deteriorating components before complete breakdowns trigger outages. When systems fail in Pomona's healthcare facilities or manufacturing operations, you lose thousands hourly to preventable downtime. We catch issues early through proactive IT support and ensure your teams focus on productive work."
+        },
+        {
+          "title": "Compliance and Industry Regulations",
+          "body": "We hold SOC2 certification ourselves. Whether <strong>Pomona</strong> clients need HIPAA for healthcare <strong>operations</strong>, PCI DSS for retail transactions, or CCPA for <strong>California</strong> data privacy, we establish documented controls <strong>ensuring</strong> regulators see audit-ready evidence when they request it."
+        },
+        {
+          "title": "Delayed Emergency Response",
+          "body": "When servers crash, waiting hours isn't acceptable. Our Los Angeles dispatch center reaches Pomona in 35 minutes for physical emergencies. We arrive rapidly when hardware failures demand hands-on attention, while remote issues receive immediate IT support from real technical expertise."
+        },
+        {
+          "title": "Internal Team Resource Constraints",
+          "body": "Co-managed IT gives you both. Your internal department maintains strategic control while we provide 24/7 coverage. We've helped local companies scale from 40 to 180+ employees without adding expensive full-time IT headcount, multiplying what small teams accomplish through strategic IT support Pomona organizations depend on."
+        }
+      ]
+    },
+    {
+      "_template": "serviceCardGrid",
+      "heading": "Managed IT Services Pomona: Complete Coverage"
+    },
+    {
+      "_template": "numberedListSplit",
+      "heading": "Supporting Pomona's Top Industries",
+      "intro": "Pomona's economy thrives on healthcare excellence, higher education through Cal Poly Pomona, advanced manufacturing, and thriving retail districts. In this diverse landscape, generic IT support doesn't keep businesses ahead. We provide specialized technology strategies calibrated to the unique demands of this San Gabriel Valley hub. Whether you operate a medical center securing patient systems or a small business serving the community, we align infrastructure with your industry's compliance requirements and competitive pressures.",
+      "items": [
+        {
+          "term": "Healthcare & Medical Services",
+          "body": "HIPAA-compliant data backup, secure IT systems for patient records, managed detection and response services, continuous monitoring for sensitive data protection, and disaster recovery ensuring business continuity during emergencies."
+        },
+        {
+          "term": "Higher Education",
+          "body": "Scalable IT infrastructure for campus operations, secure network infrastructure for student data management, cloud solutions supporting remote learning systems, and disaster recovery planning maintaining educational continuity across Cal Poly Pomona's extensive facilities."
+        },
+        {
+          "term": "Manufacturing & Distribution",
+          "body": "Robust network infrastructure supporting precision operations, compliance management for regulatory standards, data backup protecting engineering designs and supply chain information, and reliable systems with ensuring minimal downtime as priority."
+        },
+        {
+          "term": "Retail & Hospitality",
+          "body": "Secure point-of-sale systems, PCI DSS compliance for payment processing, cloud services for inventory management, network security for customer data, and support services keeping operations efficient during peak seasons across Pomona's retail districts."
+        }
+      ],
+      "image": "/images/managedIThollywood.avif",
+      "imageAlt": "Professional IT help desk technician wearing the AllSafe IT uniform."
+    },
+    {
+      "_template": "whyChooseAccordion",
+      "heading": "IT Support Pomona: Why AllSafe IT Delivers",
+      "intro": "<strong>Backed by Our </strong> <a href=\"/locations/managed-it-services-los-angeles\"><strong>Los Angeles Headquarters</strong></a><strong>. </strong>You receive personalized attention from a local services provider combined with enterprise resources our main Southern California hub provides. We understand the business landscape across Pomona, <a href=\"/locations/managed-it-services-pasadena\">Pasadena</a>, and surrounding areas delivering managed IT services Pomona companies trust.",
+      "items": [
+        {
+          "label": "SOC2 Compliant",
+          "body": "Independent auditors verify our security standards through rigorous third-party audits annually. Your sensitive data and company intellectual property remain secure through proven processes, giving you peace of mind."
+        },
+        {
+          "label": "Rapid On-Site Response",
+          "body": "Our Los Angeles dispatch center reaches Pomona in 35 minutes via direct freeway access. We arrive quickly when physical hardware emergencies require hands-on technical support. Fast response times are built into how we operate delivering reliable IT support Pomona businesses need."
+        },
+        {
+          "label": "AI Consulting Built In",
+          "body": "Our AI consulting helps you leverage technology for growth, not just operations. We automate manual workflows to increase efficiency and deliver measurable cost savings across your organization, ensuring you stay competitive."
+        },
+        {
+          "label": "97% Client Satisfaction.",
+          "body": "We track satisfaction metrics because your outcomes measure our performance. This rating confirms we're supporting Pomona businesses effectively as a reliable managed IT services provider and trusted partner."
+        },
+        {
+          "label": "Co-managed options",
+          "body": "Already have IT staff managing technology? We provide specialized 24/7 backup extending their capabilities, letting them focus on strategic planning instead of constant firefighting while we handle maintenance and technical operations as your IT support partner."
+        }
+      ],
+      "image": "/images/Whisk_ccb50cadff38ba0a4e94c479a58da933dr.avif",
+      "imageAlt": "Senior IT consultant overseeing managed IT services in Pomona.",
+      "imageLeft": true
+    },
+    {
+      "_template": "serviceAreas",
+      "heading": "Serving Pomona's Business Hubs",
+      "addressLine": "Our mobile engineers deliver IT support throughout the city. Whether you operate in Downtown Pomona's Arts Colony district, manage a business in Phillips Ranch, run an educational institution near the Cal Poly Pomona campus, or oversee operations near the Fairplex area, we understand the unique infrastructure and connectivity needs your neighborhood presents. We deliver efficient solutions through proactive IT support Pomona companies trust.",
+      "image": "/images/DSC_1834DSC_1833.avif",
+      "imageAlt": "Engineer configuring a cloud server environment from our operations center.",
+      "bg": "plain"
+    },
+    {
+      "_template": "accreditations",
+      "heading": "Accredited excellence in IT support in Pomona",
+      "body": ""
+    },
+    {
+      "_template": "awardsBanner",
+      "heading": "Award-winning Managed IT Support",
+      "body": "We're proud to have earned a range of accolades over the years for our dedicated service and commitment to technology excellence.<br/><br/>Our recognition comes from various industry bodies and reflects our deep commitment to providing unparalleled IT support and innovative solutions to our clients in Pomona.",
+      "image": "/images/allsafeitdreamteam.jpg",
+      "imageAlt": "Group photo of the IT Support partners dedicated to your business growth."
+    },
+    {
+      "_template": "testimonials",
+      "heading": "Reviews from our customers"
+    },
+    {
+      "_template": "faqSection",
+      "heading": "Common Questions about Pomona Managed IT Services",
+      "faqs": [
+        {
+          "q": "How much do managed IT services cost in Pomona?",
+          "a": "Managed IT services in Pomona typically range from $100–$200 per user per month for fully managed support. Pricing depends on team size, infrastructure complexity, and compliance requirements. AllSafe IT provides flat-rate pricing — no surprises."
+        },
+        {
+          "q": "Do you provide onsite IT support in Pomona?",
+          "a": "Yes. Our Pasadena headquarters is approximately 30 minutes from Pomona. We dispatch technicians for hardware, network, or infrastructure issues that can't be resolved remotely. Remote support handles 85–90% of issues without a site visit."
+        },
+        {
+          "q": "Do you support healthcare organizations in Pomona?",
+          "a": "Yes. We provide HIPAA-compliant IT infrastructure for medical practices and healthcare organizations throughout Pomona and the Pomona Valley. Our SOC 2 certification reflects the high security standards we apply to every client."
+        },
+        {
+          "q": "How quickly can you respond to IT emergencies in Pomona?",
+          "a": "Remote critical issues receive a 15-minute response, 24/7. For onsite emergencies in Pomona, we dispatch from our Pasadena headquarters — typically reaching your location within 45–60 minutes."
+        },
+        {
+          "q": "Do you support educational organizations in the Pomona area?",
+          "a": "Yes. We support educational institutions, including those affiliated with Cal Poly Pomona and the surrounding educational community, with secure network infrastructure, identity management, and compliance-focused IT environments."
+        }
+      ]
+    },
+    {
+      "_template": "contactSection"
+    }
+  ],
+  "pageSettings": {
+    "canonical": "https://www.allsafeit.com/it-support-pomona",
+    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"IT Support Services Pomona\",\"url\":\"https://www.allsafeit.com/it-support-pomona\",\"serviceType\":\"IT Support Services\",\"areaServed\":{\"@type\":\"City\",\"name\":\"Pomona\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://www.allsafeit.com#organization\"}},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"IT Services Pomona\",\"item\":\"https://www.allsafeit.com/it-support-pomona\"}]}]"
+  }
+}

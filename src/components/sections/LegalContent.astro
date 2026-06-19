@@ -1,10 +1,15 @@
 ---
+import { richTextToHtml, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
+
 interface Props {
   title: string;
   lastUpdated?: string;
+  /** When present, rendered into the body slot. Falls back to <slot /> when empty. */
+  body?: RichTextValue;
 }
 
-const { title, lastUpdated } = Astro.props;
+const { title, lastUpdated, body } = Astro.props;
+const hasBody = !richTextIsEmpty(body);
 ---
 
 <div aria-hidden="true" style="height: var(--navbar-height)"></div>
@@ -20,7 +25,7 @@ const { title, lastUpdated } = Astro.props;
   <div class="container">
     <div class="legal-grid">
       <div class="legal-body richtext">
-        <slot />
+        {hasBody ? <Fragment set:html={richTextToHtml(body)} /> : <slot />}
       </div>
       <aside class="legal-sidebar">
         <div class="sidebar-card">

@@ -2,6 +2,30 @@
 // Plain <img> (not astro:assets <Image>) — serve the pre-optimized Webflow
 // .avif as-is, no re-encode. See StrategicSupport for rationale.
 import photoTeam from '../../assets/images/6939794b98a8d163dbb5dd90_expertguidance-1.avif';
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
+interface Props {
+  heading?: RichTextValue;
+  body?: RichTextValue;
+  image?: string;
+  imageAlt?: string;
+  badgeImage?: string;
+  badgeAlt?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  heading = 'An Inc. 5000 Company',
+  body =
+    "Being an Inc. 5000 company means we're one of the fastest-growing private companies in the U.S.\n\nThis award reflects our obsession with customer satisfaction and retention. For you, it's a guarantee of quality. It means you are partnering with a stable, high-performance team that has the scale to handle your technology today, and the momentum to support you five years from now.",
+  image,
+  imageAlt = 'Managed IT professionals of AllSafe IT at our SoCal headquarters',
+  badgeImage = '/images/Inc5000__Allsafeit.avif',
+  badgeAlt = 'Inc 5000 logo',
+  ctaLabel = 'Talk to an Expert',
+  ctaHref = '/contact-us',
+} = Astro.props;
 ---
 
 <section class="section bg-gradient">
@@ -9,21 +33,21 @@ import photoTeam from '../../assets/images/6939794b98a8d163dbb5dd90_expertguidan
     <div class="grid">
       <div class="justify-vertical">
         <div class="content">
-          <h2 class="h3">An Inc. 5000 Company</h2>
+          <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
           <div class="widget__inc-width">
-            <img src="/images/Inc5000__Allsafeit.avif" loading="lazy" alt="Inc 5000 logo" width="150" height="60" />
+            <img src={badgeImage} loading="lazy" alt={badgeAlt} width="150" height="60" />
           </div>
           <div class="content">
-            <p class="lead-text">Being an Inc. 5000 company means we're one of the fastest-growing private companies in the U.S.<br /><br />This award reflects our obsession with customer satisfaction and retention. For you, it's a guarantee of quality. It means you are partnering with a stable, high-performance team that has the scale to handle your technology today, and the momentum to support you five years from now.</p>
-            <a href="/contact-us" class="button small">Talk to an Expert</a>
+            <div class="lead-text" set:html={richTextToHtml(body)}></div>
+            {ctaLabel && ctaHref && <a href={ctaHref} class="button small">{ctaLabel}</a>}
           </div>
         </div>
       </div>
       <div class="square-image-wrap">
         <img
-          src={photoTeam.src}
+          src={image ?? photoTeam.src}
           loading="lazy"
-          alt="Managed IT professionals of AllSafe IT at our SoCal headquarters"
+          alt={imageAlt}
           class="square-parallax-image"
         />
       </div>

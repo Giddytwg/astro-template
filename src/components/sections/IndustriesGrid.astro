@@ -1,6 +1,18 @@
 ---
 import Icon from '../primitives/Icon.astro';
 import { INDUSTRIES } from '../../data/industries';
+import { richTextToHtml, richTextToHtmlInline, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
+
+interface Props {
+  heading?: RichTextValue;
+  lead?: RichTextValue;
+}
+
+const {
+  heading = 'Industries We Serve: <br/>Managed IT Solutions for California Businesses',
+  lead,
+} = Astro.props;
+const hasLead = !richTextIsEmpty(lead);
 ---
 
 <section class="section">
@@ -8,8 +20,9 @@ import { INDUSTRIES } from '../../data/industries';
     <div class="section-content">
       <div class="content_grid">
         <div class="title">
-          <h2 class="h3">Industries We Serve: </br>Managed IT Solutions for California Businesses</h2>
+          <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
         </div>
+        {hasLead && <div class="lead-text" set:html={richTextToHtml(lead)}></div>}
       </div>
       <div class="industry-card-grid">
         {INDUSTRIES.map(ind => (

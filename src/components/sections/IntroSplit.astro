@@ -1,13 +1,16 @@
 ---
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
 interface Props {
-  heading: string;
-  body: string;
+  heading: RichTextValue;
+  body: RichTextValue;
   /** Optional. Webflow `it-support-orange-county` has no team banner. */
   image?: string;
   imageAlt?: string;
 }
 
 const { heading, body, image, imageAlt = '' } = Astro.props;
+const bodyHtml = richTextToHtml(body);
 ---
 
 <section class="section padding-small">
@@ -15,9 +18,9 @@ const { heading, body, image, imageAlt = '' } = Astro.props;
     <div class="section-content">
       <div class="content_grid">
         <div class="title">
-          <h2 class="h3">{heading}</h2>
+          <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
         </div>
-        <div class="lead-text" set:html={body}></div>
+        <div class="lead-text" set:html={bodyHtml}></div>
       </div>
       {image && (
         <div class="wide-flow-wrap">

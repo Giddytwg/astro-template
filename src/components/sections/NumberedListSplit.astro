@@ -1,19 +1,21 @@
 ---
+import { richTextToHtml, richTextToHtmlInline, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
+
 interface Item {
   /** The bold colored term at the start of the list item. */
   term: string;
-  /** The body text after the term. HTML allowed for inline anchors. */
-  body: string;
+  /** The body text after the term. Rich-text. */
+  body: RichTextValue;
 }
 
 interface Props {
-  heading: string;
+  heading: RichTextValue;
   /** Optional intro paragraph rendered above the list. */
-  intro?: string;
+  intro?: RichTextValue;
   /** Ordered list items. */
   items: Item[];
   /** Optional closing paragraph below the list. */
-  outro?: string;
+  outro?: RichTextValue;
   /** Right-column sticky image. */
   image: string;
   imageAlt: string;
@@ -23,6 +25,8 @@ interface Props {
 
 const { heading, intro, items, outro, image, imageAlt, bg = 'gradient' } = Astro.props;
 const sectionClass = `section${bg === 'gradient' ? ' bg-gradient' : ''}`;
+const hasIntro = !richTextIsEmpty(intro);
+const hasOutro = !richTextIsEmpty(outro);
 ---
 
 <div class={sectionClass}>
@@ -30,14 +34,14 @@ const sectionClass = `section${bg === 'gradient' ? ' bg-gradient' : ''}`;
     <div class="section-content">
       <div class="numbered-grid">
         <div class="numbered-content">
-          <h2 class="h3">{heading}</h2>
-          {intro && <p class="lead-text">{intro}</p>}
+          <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
+          {hasIntro && <div class="lead-text" set:html={richTextToHtml(intro)}></div>}
           <ol class="numbered-list body-text">
             {items.map(item => (
-              <li><strong class="color__lightblue">{item.term}</strong> <span set:html={item.body}></span></li>
+              <li><strong class="color__lightblue">{item.term}</strong> <Fragment set:html={richTextToHtml(item.body)} /></li>
             ))}
           </ol>
-          {outro && <p class="lead-text">{outro}</p>}
+          {hasOutro && <div class="lead-text" set:html={richTextToHtml(outro)}></div>}
         </div>
         <div class="numbered-img-wrap">
           <img

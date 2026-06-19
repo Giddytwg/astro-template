@@ -11,39 +11,41 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 import { IT_CONSULTING_FAQS } from '../../data/faqs/it-consulting';
 import type { ServiceItem } from '../../components/sections/ServiceCardList.astro';
 
-// Sub-service detail pages don't exist as Tina entries yet — link the
-// CTAs to the contact form anchor so the cards are still actionable.
-const CONSULT_HREF = '/contact-us#form';
+// Hrefs match Tina sub-service collection slugs in
+// `src/content/services/it-consulting/*.mdx`. Cloud Migration links across
+// to the it-infrastructure-and-cloud pillar where that detail lives.
+// Vendor Management has no dedicated detail page yet — falls back to the
+// contact form anchor.
 const coreServices: ServiceItem[] = [
   {
     title: 'vCIO Services',
     description: 'Strategic technology leadership without the full-time cost. Quarterly roadmaps, vendor management, budget planning, and executive-level technology guidance.',
-    href: CONSULT_HREF,
+    href: '/services/it-consulting/vcio-services',
   },
   {
     title: 'Technology Roadmap Planning',
     description: 'Align IT investments with business goals. Know exactly what to spend, when, and why — with no surprises and clear ROI at every stage.',
-    href: CONSULT_HREF,
+    href: '/services/it-consulting/technology-alignment',
   },
   {
     title: 'Cloud Migration Consulting',
     description: 'Plan and execute migrations to Microsoft Azure and Microsoft 365 with minimal disruption, optimized cost, and maximum operational benefit.',
-    href: CONSULT_HREF,
+    href: '/services/it-infrastructure-and-cloud/cloud-migration',
   },
   {
     title: 'IT Assessment Services',
     description: 'Comprehensive audit of your current environment. Identify gaps, risks, and opportunities before they become costly problems.',
-    href: CONSULT_HREF,
+    href: '/services/it-consulting/it-audit-compliance',
   },
   {
     title: 'AI & Automation Consulting',
     description: 'AllSafe Intelligence helps automate repetitive tasks, integrate AI tools, and free your team to focus on high-value strategic work.',
-    href: CONSULT_HREF,
+    href: '/services/it-consulting/artificial-intelligence',
   },
   {
     title: 'Vendor Management',
     description: "We manage your technology relationships so you don't have to. Better pricing, accountability, and results from every vendor you work with.",
-    href: CONSULT_HREF,
+    href: '/contact-us#form',
   },
 ];
 

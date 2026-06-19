@@ -1,4 +1,6 @@
 ---
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
 interface VideoSources {
   /** Poster image displayed before/while video loads (and used as a fallback
    *  when JS is off / video fails). */
@@ -10,17 +12,13 @@ interface VideoSources {
 }
 
 interface Props {
-  heading: string;
+  heading: RichTextValue;
   /**
-   * Hero subhead copy. Pass a single string for a one-paragraph lead, or
-   * an array for multi-paragraph leads — each item renders as its own
-   * `<p class="lead-text">`. Matches the Webflow location-page pattern
-   * where the lead is split into a "pain" paragraph and a "solution"
-   * paragraph (LA / OC use two `<p>`; Pasadena uses a single `<p>` with
-   * `<br><br>` — we render both as proper two-paragraph markup for cleaner
-   * semantics and CSS spacing).
+   * Hero subhead copy. Rich-text JSON tree, legacy markdown string, or
+   * a pre-split string[] (kept for back-compat with hand-coded .astro pages
+   * that pass two-paragraph leads).
    */
-  lead: string | string[];
+  lead: RichTextValue | string[];
   /** Static square (1:1) image for the hero. Mutually exclusive with `video`. */
   image?: string;
   imageAlt?: string;
@@ -34,7 +32,11 @@ interface Props {
 }
 
 const { heading, lead, image, imageAlt = '', video } = Astro.props;
-const leadParagraphs = Array.isArray(lead) ? lead : [lead];
+// For Array<string> input (legacy .astro pages), render each as its own paragraph.
+// For RichTextValue, run through richTextToHtml which emits <p> tags itself.
+const leadHtml = Array.isArray(lead)
+  ? lead.map((p) => `<p>${p}</p>`).join('')
+  : richTextToHtml(lead);
 const hasMedia = Boolean(image) || Boolean(video);
 ---
 
@@ -82,14 +84,10 @@ const hasMedia = Boolean(image) || Boolean(video);
             the bottom, matching the live Webflow layout. */}
         <div class="h-right">
           <div class="hero_title">
-            <h1 class="h2 color__white-shade1">{heading}</h1>
+            <h1 class="h2 color__white-shade1" set:html={richTextToHtmlInline(heading)}></h1>
           </div>
           <div class="hero-content">
-          <div class="hero-lead-stack">
-            {leadParagraphs.map((p) => (
-              <p class="lead-text color__white-shade1" set:html={p}></p>
-            ))}
-          </div>
+          <div class="hero-lead-stack lead-text color__white-shade1" set:html={leadHtml}></div>
           <a href="#form" class="button small hero-cta">Talk to an expert</a>
           <div class="partner-addendum">
             <p class="badge-text partner-label color__white-shade1">Some of our<br />multi-national partners</p>

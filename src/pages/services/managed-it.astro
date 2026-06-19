@@ -10,9 +10,9 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 import { MANAGED_IT_FAQS } from '../../data/faqs/managed-it';
 import type { ServiceItem } from '../../components/sections/ServiceCardList.astro';
 
-// Hrefs match the Tina sub-service collection slugs in
-// `src/content/services/managed-it/*.mdx`. The vCIO card has no dedicated
-// content file yet → link to the it-consulting pillar where vCIO is covered.
+// Hrefs match Tina sub-service collection slugs in
+// `src/content/services/<pillar>/*.mdx`. vCIO lives under the it-consulting
+// pillar where its dedicated detail page exists.
 const coreServices: ServiceItem[] = [
   {
     title: '24/7/365 Helpdesk Support',
@@ -42,7 +42,7 @@ const coreServices: ServiceItem[] = [
   {
     title: 'Strategic vCIO Guidance',
     description: 'Technology leadership aligned to your business goals. Quarterly reviews, vendor management, budget planning, and roadmaps for sustainable growth.',
-    href: '/services/it-consulting',
+    href: '/services/it-consulting/vcio-services',
   },
 ];
 

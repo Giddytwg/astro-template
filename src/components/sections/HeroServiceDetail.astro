@@ -6,11 +6,13 @@
  * No partner marquee (that's the standard HeroService variant only).
  */
 
+import { richTextToHtml, type RichTextValue } from '../../lib/rich-text';
+
 interface Props {
   /** Bracketed label rendered above the H1, e.g. "[IT Services]". */
   badge?: string;
   heading: string;
-  lead: string;
+  lead: RichTextValue;
   image: string;
   imageAlt: string;
 }
@@ -47,7 +49,7 @@ const {
           <h1 class="h2 color__white-shade1">{heading}</h1>
         </div>
         <div class="content large-content">
-          <p class="lead-text color__white-shade1">{lead}</p>
+          <div class="lead-text color__white-shade1" set:html={richTextToHtml(lead)}></div>
           <a href="#form" class="button small hero-detail-cta">Talk to an expert</a>
         </div>
       </div>

@@ -1,14 +1,16 @@
 ---
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
 interface Badge {
   src: string;
   alt: string;
 }
 
 interface Props {
-  /** Per-city narrative paragraph. HTML allowed for inline anchors. */
-  body: string;
+  /** Per-city narrative paragraph. Rich-text. */
+  body: RichTextValue;
   /** Optional section heading override. Defaults to "Accreditations". */
-  heading?: string;
+  heading?: RichTextValue;
   /**
    * Optional badge override array. When omitted, renders the default
    * 4-badge accreditations set (Clutch, UpCity, HIPAA). T1 ebook
@@ -48,11 +50,9 @@ const {
     <div class="section-content">
       <div class="content_grid">
         <div class="title">
-          <h2 class="h3">{heading}</h2>
+          <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
         </div>
-        <div class="content">
-          <p class="lead-text body-text" set:html={body}></p>
-        </div>
+        <div class="content lead-text body-text" set:html={richTextToHtml(body)}></div>
       </div>
       <div class="accred-flow">
         {badges.map(b => (

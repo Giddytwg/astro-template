@@ -1,10 +1,11 @@
 ---
 import Icon from '../primitives/Icon.astro';
 import { getCollection } from 'astro:content';
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
 interface Props {
-  heading?: string;
-  lead?: string;
+  heading?: RichTextValue;
+  lead?: RichTextValue;
 }
 
 const {
@@ -40,9 +41,9 @@ const testimonials = entries
 
       <div class="content_grid">
         <div class="title">
-          <h2 class="h3">{heading}</h2>
+          <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
         </div>
-        <p class="lead-text">{lead}</p>
+        <div class="lead-text" set:html={richTextToHtml(lead)}></div>
       </div>
 
       <div class="rating-testimonial-wrppaer">

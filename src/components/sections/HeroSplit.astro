@@ -4,6 +4,45 @@ import Icon from '../primitives/Icon.astro';
 import heroImg from '../../assets/images/Hero-image-optiized.avif';
 import avatarNathan from '../../assets/images/NathanPhinney-optimized.avif';
 import avatarKevin from '../../assets/images/Kevin-Hughes-optimized.avif';
+import { richTextToHtml, richTextToHtmlInline, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
+
+interface Avatar {
+  src: string;
+  name: string;
+}
+
+interface Props {
+  /** Highlighted (dark) lead-in fragment of the headline. */
+  headingAccent?: RichTextValue;
+  /** Main accent-color headline. */
+  heading?: RichTextValue;
+  subheading?: RichTextValue;
+  /** Public-path image (e.g. /images/…). Falls back to the imported asset. */
+  image?: string;
+  imageAlt?: string;
+  ctaLabel?: string;
+  ctaHref?: string;
+  avatars?: Avatar[];
+}
+
+const DEFAULT_AVATARS = [
+  { src: avatarNathan, name: 'Nathan Phinney' },
+  { src: avatarKevin, name: 'Kevin Hughes' },
+] as const;
+
+const {
+  headingAccent = 'Managed IT Services California:',
+  heading = 'secure, proactive, reliable.',
+  subheading =
+    'Empowering growth-focused businesses across Southern California with enterprise-grade SOC 2-compliant managed IT services, cybersecurity, cloud infrastructure, and AI automation that amplify what your team can do.',
+  image,
+  imageAlt = 'Small business owner smiling in Los Angeles café — AllSafe IT managed IT services client',
+  ctaLabel = 'Talk to an Expert',
+  ctaHref = '/contact-us',
+  avatars,
+} = Astro.props;
+
+const hasCustomAvatars = Array.isArray(avatars) && avatars.length > 0;
 ---
 
 <section class="hero-wrap">
@@ -15,42 +54,61 @@ import avatarKevin from '../../assets/images/Kevin-Hughes-optimized.avif';
         <div class="content hero-content">
           <div class="hero-title align-left">
             <h1 class="hero-text">
-              <span class="text-span-4">Managed IT Services California:</span>
-              <span> secure, proactive, reliable.</span>
+              {!richTextIsEmpty(headingAccent) && (
+                <span class="text-span-4" set:html={richTextToHtmlInline(headingAccent)}></span>
+              )}
+              <span set:html={` ${richTextToHtmlInline(heading)}`}></span>
             </h1>
-            <p class="hero-lead-text">
-              Empowering growth-focused businesses across Southern California with enterprise-grade SOC&nbsp;2-compliant managed IT services, cybersecurity, cloud infrastructure, and AI automation that amplify what your team can do.
-            </p>
+            {!richTextIsEmpty(subheading) && (
+              <div class="hero-lead-text" set:html={richTextToHtml(subheading)}></div>
+            )}
           </div>
-          <a href="/contact-us" class="contact-link-cta">
-            <div class="avatar-text">
-              <div class="avatar-group">
-                <Image src={avatarNathan} alt="Nathan Phinney" class="avatar inside-group" width={54} height={54} loading="eager" />
-                <Image src={avatarKevin} alt="Kevin Hughes" class="avatar inside-group" width={54} height={54} loading="eager" />
+          {ctaLabel && ctaHref && (
+            <a href={ctaHref} class="contact-link-cta">
+              <div class="avatar-text">
+                <div class="avatar-group">
+                  {hasCustomAvatars
+                    ? avatars!.map((a) => (
+                        <img
+                          src={a.src}
+                          alt={a.name}
+                          class="avatar inside-group"
+                          width="54"
+                          height="54"
+                          loading="eager"
+                        />
+                      ))
+                    : DEFAULT_AVATARS.map((a) => (
+                        <Image
+                          src={a.src}
+                          alt={a.name}
+                          class="avatar inside-group"
+                          width={54}
+                          height={54}
+                          loading="eager"
+                        />
+                      ))}
+                </div>
+                <span class="badge-text-white">[{ctaLabel}]</span>
               </div>
-              <span class="badge-text-white">[Talk to an Expert]</span>
-            </div>
-            <div class="circle-button">
-              <div class="circle-button-icon-wrapper">
-                <Icon name="arrow-right" class="widget__embed-icons color__white-shade1 big" />
+              <div class="circle-button">
+                <div class="circle-button-icon-wrapper">
+                  <Icon name="arrow-right" class="widget__embed-icons color__white-shade1 big" />
+                </div>
               </div>
-            </div>
-          </a>
+            </a>
+          )}
         </div>
 
         <div class="hero-image-wrapper">
           <div class="blur-overlay"></div>
-          <!-- <Image
+          <img
+            src={image ?? heroImg.src}
+            alt={imageAlt}
             class="hero-image"
-            src={heroImg}
-            alt="Small business owner smiling in Los Angeles café — AllSafe IT managed IT services client"
-            widths={[400, 700, 800]}
-            sizes="(max-width: 991px) 90vw, 50vw"
             loading="eager"
             fetchpriority="high"
-          /> -->
-
-          <img src={heroImg.src} alt="Small business owner smiling in Los Angeles café — AllSafe IT managed IT services client" class="hero-image" loading="eager" fetchpriority="high" />
+          />
         </div>
 
       </div>

@@ -1,19 +1,25 @@
 ---
 import Icon from '../primitives/Icon.astro';
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
-interface Props {
-  /** Override the section heading. Defaults to the homepage heading. */
+interface Card {
   heading?: string;
-  /** Override the lead paragraph. Defaults to the homepage lead. */
-  lead?: string;
+  tagline?: string;
+  body?: RichTextValue;
+  /** Image path (icon) OR inline SVG markup. The renderer detects which. */
+  icon?: string;
+  href?: string;
+  label?: string;
 }
 
-const {
-  heading = 'Our Complete Managed IT & Cybersecurity Services',
-  lead = 'We simplify technology into clear systems designed to help you win.',
-} = Astro.props;
+interface Props {
+  heading?: RichTextValue;
+  lead?: RichTextValue;
+  /** Editor-supplied service cards. Falls back to the hardcoded default. */
+  cards?: Card[];
+}
 
-const services = [
+const DEFAULT_CARDS: Card[] = [
   {
     href: '/services/managed-it',
     label: 'Explore Managed IT Services',
@@ -54,7 +60,16 @@ const services = [
     body: 'vCIO planning turns IT management from a cost center into a strategic advantage. Budget for growth, not repairs. We anticipate your business needs before they arise through strategic planning and deep expertise.',
     icon: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" fill="currentColor" aria-hidden="true"><path d="M280 152L360 152L360 200L280 200L280 152zM272 96C245.5 96 224 117.5 224 144L224 208C224 234.5 245.5 256 272 256L288 256L288 288L64 288C46.3 288 32 302.3 32 320C32 337.7 46.3 352 64 352L160 352L160 384L144 384C117.5 384 96 405.5 96 432L96 496C96 522.5 117.5 544 144 544L240 544C266.5 544 288 522.5 288 496L288 432C288 405.5 266.5 384 240 384L224 384L224 352L416 352L416 384L400 384C373.5 384 352 405.5 352 432L352 496C352 522.5 373.5 544 400 544L496 544C522.5 544 544 522.5 544 496L544 432C544 405.5 522.5 384 496 384L480 384L480 352L576 352C593.7 352 608 337.7 608 320C608 302.3 593.7 288 576 288L352 288L352 256L368 256C394.5 256 416 234.5 416 208L416 144C416 117.5 394.5 96 368 96L272 96zM480 440L488 440L488 488L408 488L408 440L480 440zM224 440L232 440L232 488L152 488L152 440L224 440z"/></svg>`,
   },
-] as const;
+];
+
+const {
+  heading = 'Our Complete Managed IT & Cybersecurity Services',
+  lead = 'We simplify technology into clear systems designed to help you win.',
+  cards = DEFAULT_CARDS,
+} = Astro.props;
+
+// Distinguish icon image path (e.g. "/images/foo.svg") from inline SVG markup.
+const isSvgMarkup = (s: string | undefined): boolean => Boolean(s && s.trim().startsWith('<'));
 ---
 
 <section class="section rela bg-gradient">
@@ -62,29 +77,35 @@ const services = [
     <div class="section-content">
       <div class="content_grid">
         <div class="title">
-          <h2 class="h3">{heading}</h2>
+          <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
         </div>
-        <p class="lead-text">{lead}</p>
+        <div class="lead-text" set:html={richTextToHtml(lead)}></div>
       </div>
       <div class="card-grid thirds">
-        {services.map(svc => (
+        {cards.map(svc => (
           <div class="service-card centered bg-brand-2">
             <div class="div-block-20">
               <div class="boxed-icon">
-                <div class="widget__embed-icons color__white-shade1" set:html={svc.icon} />
+                {svc.icon && isSvgMarkup(svc.icon) ? (
+                  <div class="widget__embed-icons color__white-shade1" set:html={svc.icon} />
+                ) : svc.icon ? (
+                  <img src={svc.icon} alt="" class="widget__embed-icons color__white-shade1" width="32" height="32" loading="lazy" />
+                ) : null}
               </div>
               <div class="div-block-22">
                 <div class="div-block-23">
                   <h3 class="h4 color__white-shade1">{svc.heading}</h3>
-                  <h4 class="body-text color__white-shade1 italics">{svc.tagline}</h4>
+                  {svc.tagline && <h4 class="body-text color__white-shade1 italics">{svc.tagline}</h4>}
                 </div>
-                <p class="lead-text color__white-shade1">{svc.body}</p>
+                <div class="lead-text color__white-shade1" set:html={richTextToHtml(svc.body)}></div>
               </div>
             </div>
-            <div class="button-flex">
-              <a href={svc.href} class="badge-text-white">{svc.label}</a>
-              <Icon name="arrow-right" class="small_icon color__lightblue" />
-            </div>
+            {svc.href && svc.label && (
+              <div class="button-flex">
+                <a href={svc.href} class="badge-text-white">{svc.label}</a>
+                <Icon name="arrow-right" class="small_icon color__lightblue" />
+              </div>
+            )}
           </div>
         ))}
       </div>

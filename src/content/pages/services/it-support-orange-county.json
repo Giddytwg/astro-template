@@ -1,0 +1,185 @@
+{
+  "name": "Orange County",
+  "title": "IT Support Orange County | AllSafe IT",
+  "description": "Fast IT support for Orange County businesses. AllSafe IT delivers 24/7 managed IT, cybersecurity & helpdesk from our Newport Beach office. SOC 2 certified.",
+  "canonical": "https://www.allsafeit.com/it-support-orange-county",
+  "blocks": [
+    {
+      "_template": "heroService",
+      "heading": "Your trusted IT support Orange County partner for secure, scalable, and responsive business technology",
+      "lead": "AllSafe IT delivers responsive, security-first managed IT services and strategic support for businesses across Orange County.\n\nFrom proactive monitoring and helpdesk to project leadership and cyber defense, we keep your teams productive and your systems resilient, whether you're in a high-growth office, a distribution facility, or a healthcare practice near John Wayne Airport.",
+      "image": "/images/Orangecounty.webp",
+      "imageAlt": "Vibrant city view for our IT Support in Orange County"
+    },
+    {
+      "_template": "introSplit",
+      "heading": "What AllSafe IT believes",
+      "body": "AllSafe IT combines enterprise-grade security with white-glove service for Orange County organizations that expect technology to be reliable, predictable, and easy to use. Our philosophy is simple: technology should enable your goals, not distract from them. <br/><br/>We start by listening—understanding your workloads, workflows, compliance needs, and culture—then design a practical, right-sized plan that reduces risk and eliminates friction. Whether you need ongoing IT services or expert IT consulting in Orange County, we deliver both with a security-first mindset rooted in cybersecurity orange county excellence. <br/><br/>Above all, we believe trust is earned through transparent communication, measurable results, and a relentless focus on user experience",
+      "image": "",
+      "imageAlt": ""
+    },
+    {
+      "_template": "valueMetrics",
+      "heading": "Transform your IT support <br>in Orange County with AllSafe IT",
+      "metrics": [
+        {
+          "label": "Security-first operations",
+          "body": "Defensive architecture, continuous monitoring, and tested incident response to protect your data and reputation."
+        },
+        {
+          "label": "Strategic alignment",
+          "body": "Proactive technology roadmaps aligned with your budget, compliance, and growth target, not just tickets closed."
+        },
+        {
+          "label": "Proven reliability",
+          "body": "Decades of combined experience delivering it services orange county for regulated, distributed, and multi-site environments."
+        },
+        {
+          "label": "Local, responsive support",
+          "body": "Orange County-based technicians for fast onsite and remote response tailored to your neighborhood and hours."
+        }
+      ]
+    },
+    {
+      "_template": "problemsGrid",
+      "heading": "Benefits of our IT Support in Orange County",
+      "intro": "Before diving into how we can help, let's talk about why you should consider us. Our IT support isn't just about fixing problems; it's about creating an environment where your technology helps you excel.",
+      "problems": [
+        {
+          "title": "Localized response",
+          "body": "Techs who know Orange County buildings, ISPs, and permitting nuances, reducing downtime and surprises."
+        },
+        {
+          "title": "Predictable costs",
+          "body": "Right-sized service tiers and managed plans to stabilize budgets and avoid sprawl."
+        },
+        {
+          "title": "Compliance-ready",
+          "body": "Processes built to support HIPAA, PCI-DSS, SOC 2 readiness, and vendor due diligence."
+        },
+        {
+          "title": "Business continuity",
+          "body": "Backup, disaster recovery, and tested runbooks that keep operations moving during incidents."
+        },
+        {
+          "title": "Cloud clarity",
+          "body": "Practical modernization plans that leverage Microsoft 365 and Azure for security, scale, and collaboration."
+        },
+        {
+          "title": "Executive alignment",
+          "body": "Regular VCIO check-ins to turn IT from a cost center into a growth enabler."
+        }
+      ]
+    },
+    {
+      "_template": "serviceCardGrid",
+      "heading": "Our Comprehensive Technology Services for Orange County Customers"
+    },
+    {
+      "_template": "numberedListSplit",
+      "heading": "Comprehensive technology services for every sector",
+      "intro": "Every industry faces unique challenges, and at AllSafe IT, we tailor our technology solutions to meet these diverse needs.",
+      "items": [
+        {
+          "term": "Manufacturing",
+          "body": "Your ERP, production line, supply chain visibility. Every minute of uptime represents revenue. We keep systems running and reduce downtime through lifecycle management."
+        },
+        {
+          "term": "Entertainment & Media",
+          "body": "High-speed networks for massive file transfers. Production schedules moving fast. We understand TPN standards and post-production workflows in Hollywood and Burbank studios."
+        },
+        {
+          "term": "Construction",
+          "body": "Technology functioning on tablets at job sites and in offices. High-performance systems for demanding CAD workloads across distributed teams."
+        },
+        {
+          "term": "Retail",
+          "body": "IT solutions optimizing inventory management, enhancing customer experience, securing transactions across digital and physical storefronts throughout Los Angeles."
+        },
+        {
+          "term": "Nonprofit",
+          "body": "Mission-driven organizations maximizing every dollar toward impact. We help extract more value from technology and protect donor information."
+        },
+        {
+          "term": "Hospitality",
+          "body": "Secure payment processing, reliable booking systems, point-of-sale uptime. Technology your customer satisfaction depends on daily."
+        },
+        {
+          "term": "Healthcare",
+          "body": "Business continuity and compliance both essential. IT and cybersecurity protecting patient data while maintaining care delivery. HIPAA expertise integrated. Multi factor authentication and access control built in."
+        },
+        {
+          "term": "Professional Services",
+          "body": "Accounting firms, consultancies, financial advisors. Work depends on technology performing flawlessly. We ensure regulatory compliance and protect client assets through reliable managed services."
+        }
+      ],
+      "image": "/images/DSC_2096-copy_1DSC_2096-copy.avif",
+      "imageAlt": "AllSafe IT delivering technology solutions across Orange County industries"
+    },
+    {
+      "_template": "whyChooseAccordion",
+      "heading": "Why Orange County Businesses Choose AllSafe IT",
+      "intro": "",
+      "items": [
+        {
+          "label": "Defense-in-depth security",
+          "body": "Layered controls spanning identity, endpoints, networks, cloud, and email to reduce attack surface, delivered by a dedicated cybersecurity team."
+        },
+        {
+          "label": "24/7 monitoring and alerting",
+          "body": "Rapid detection and containment of threats and performance issues before they escalate."
+        },
+        {
+          "label": "User-first helpdesk",
+          "body": "Friendly, high-availability support that fixes issues and prevents repeat disruptions."
+        },
+        {
+          "label": "Standardization and governance",
+          "body": "A proven Technology Alignment Process that eliminates drift and enforces best practices."
+        },
+        {
+          "label": "Vendor management",
+          "body": "We coordinate carriers, ISPs, SaaS providers, and line-of-business vendors so you have a single point of accountability."
+        },
+        {
+          "label": "Transparent reporting",
+          "body": "Clear metrics, asset inventories, and roadmaps that keep leadership informed and in control."
+        }
+      ],
+      "image": "/images/managedIThollywood.avif",
+      "imageAlt": "AllSafe IT Orange County team delivering managed IT services",
+      "imageLeft": true
+    },
+    {
+      "_template": "serviceAreas",
+      "heading": "Orange County Managed IT Support for growing businesses",
+      "addressLine": "We bring a mature managed services framework, a defense-in-depth security posture, and a commitment to continuous improvement. Our team is experienced with leading platforms and best practices across Microsoft 365, modern endpoint management, cloud security, and network architecture.",
+      "image": "/images/DSC_2096-copy_1DSC_2096-copy.avif",
+      "imageAlt": "Remote IT Support technician resolving a software issue via remote support.",
+      "bg": "plain"
+    },
+    {
+      "_template": "accreditations",
+      "heading": "Prestigious accreditations",
+      "body": "Our IT Support in Orange County have been celebrated for excellence in service delivery, customer satisfaction, and innovative technology solutions, earning the trust of businesses across the region. By choosing AllSafe IT’s Orange County IT support, you’re partnering with a recognized leader dedicated to helping your organization thrive through secure, reliable, and forward-thinking support."
+    },
+    {
+      "_template": "awardsBanner",
+      "heading": "Award-winning IT support in Orange County",
+      "body": "From complete IT support & <a href=\"/locations/managed-it-services-orange-county\">managed IT services in Orange County</a> to specialized cybersecurity Orange County engagements, we operate with documented policies, change control, and quality assurance to support audits, vendor assessments, and compliance initiatives, giving Orange County organizations confidence in both daily reliability and long-term resilience.",
+      "image": "/images/allsafeitdreamteam.jpg",
+      "imageAlt": "Our full team of cybersecurity and support experts."
+    },
+    {
+      "_template": "testimonials",
+      "heading": "Reviews from our customers"
+    },
+    {
+      "_template": "contactSection"
+    }
+  ],
+  "pageSettings": {
+    "canonical": "https://www.allsafeit.com/it-support-orange-county",
+    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"IT Support Services Orange County\",\"url\":\"https://www.allsafeit.com/it-support-orange-county\",\"serviceType\":\"IT Support Services\",\"areaServed\":{\"@type\":\"City\",\"name\":\"Orange County\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://www.allsafeit.com#organization\"}},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"IT Services Orange County\",\"item\":\"https://www.allsafeit.com/it-support-orange-county\"}]}]"
+  }
+}

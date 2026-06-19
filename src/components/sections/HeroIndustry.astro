@@ -13,10 +13,11 @@
  * one swap-able image plus brand-consistent decoration.
  */
 import Breadcrumb from '../Breadcrumb.astro';
+import { richTextToHtml, type RichTextValue } from '../../lib/rich-text';
 
 interface Props {
   title: string;
-  lead: string;
+  lead: RichTextValue;
   featuredImage: string;
   featuredImageAlt: string;
 }
@@ -45,7 +46,7 @@ const crumbs = [
         <div class="title">
           <h1 class="h2">{title}</h1>
         </div>
-        <p class="lead-text horizontal-subheading">{lead}</p>
+        <div class="lead-text horizontal-subheading" set:html={richTextToHtml(lead)}></div>
       </div>
 
       <div class="hero-4-grid">

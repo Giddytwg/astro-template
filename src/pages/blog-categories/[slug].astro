@@ -11,6 +11,7 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
 import tinaClient from '../../../tina/__generated__/client';
+import { resolvePageSettings } from '../../lib/page-settings';
 
 export async function getStaticPaths() {
   const cats = await getCollection('blogCategory');
@@ -45,9 +46,25 @@ const pageTitle = cat.data.seoTitle ?? `${cat.data.name} | AllSafe IT Blog`;
 const pageDescription =
   cat.data.seoDescription ??
   `Latest articles from AllSafe IT in the ${cat.data.name} category.`;
+
+const seo = resolvePageSettings(cat.data.pageSettings, {
+  name: pageTitle,
+  description: pageDescription,
+});
 ---
 
-<Base title={pageTitle} description={pageDescription}>
+<Base
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  noindex={seo.noindex}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={seo.ogImage}
+  headScript={seo.headScript}
+  footerScript={seo.footerScript}
+  schema={seo.schema}
+>
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 
   <section class="section">

@@ -1,0 +1,78 @@
+---
+/**
+ * Generic CMS page route.
+ *
+ * Generates a static route for every file under `src/content/pages/`
+ * EXCEPT `home.json` (rendered by `src/pages/index.astro`).
+ *
+ * URL = the file's BASENAME (subfolders are stripped). So a page at
+ * `src/content/pages/services/it-services-glendale.json` becomes
+ * `/it-services-glendale`. Subfolders exist purely for Tina-admin
+ * grouping — they don't affect the public URL.
+ *
+ * Routing precedence: Astro picks explicit routes over dynamic `[slug]`,
+ * so existing hand-coded pages (e.g. `about-us.astro`) keep their current
+ * routes untouched. To migrate one to the CMS, delete its `.astro` file
+ * and create a same-named JSON under `src/content/pages/` (or any
+ * subfolder of it).
+ *
+ * Editor workflow:
+ *   1. Open Tina admin → "Pages" → "+ Add new"
+ *   2. Filename becomes the URL slug
+ *   3. Add blocks, save → page is live at `/<slug>`
+ */
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Blocks from '../components/Blocks.astro';
+import { resolvePageSettings } from '../lib/page-settings';
+
+export async function getStaticPaths() {
+  // Inline helper: Astro runs `getStaticPaths` in an isolated scope and
+  // can't see module-level functions declared in the frontmatter.
+  const basename = (id: string): string =>
+    id.split(/[\\/]/).pop() ?? id;
+
+  const pages = await getCollection('page');
+  // Detect duplicate basenames early — they'd silently collide at the
+  // URL level and Astro would pick one entry over the other.
+  const slugs = new Map<string, string>();
+  for (const p of pages) {
+    if (basename(p.id) === 'home') continue;
+    const slug = basename(p.id);
+    const prior = slugs.get(slug);
+    if (prior) {
+      throw new Error(
+        `Duplicate page slug "${slug}" — files "${prior}" and "${p.id}" would both serve /${slug}. ` +
+          `Subfolders are for editor organization only; basenames must be unique.`,
+      );
+    }
+    slugs.set(slug, p.id);
+  }
+  return pages
+    .filter((p) => basename(p.id) !== 'home')
+    .map((page) => ({
+      params: { slug: basename(page.id) },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+const { title, description, canonical, blocks, pageSettings } = page.data;
+
+const seo = resolvePageSettings(pageSettings, { name: title, description });
+---
+
+<Base
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical ?? canonical}
+  noindex={seo.noindex}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={seo.ogImage}
+  headScript={seo.headScript}
+  footerScript={seo.footerScript}
+  schema={seo.schema}
+>
+  <Blocks blocks={blocks} />
+</Base>

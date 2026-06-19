@@ -16,6 +16,7 @@ import { CareerCollection } from "./collections/career";
 import { ProfessionalServiceCollection } from "./collections/professional-service";
 // Site config
 import { NavigationCollection } from "./collections/navigation";
+import { PageCollection } from "./collections/page";
 
 // ─────────────────────────────────────────────────────────────
 // GlobalConfigCollection — DISABLED for now.
@@ -66,6 +67,39 @@ export default defineConfig({
       publicFolder: "public",
     },
   },
+
+  // ─────────────────────────────────────────────────────────────
+  // Search — Tina Cloud's built-in full-text index.
+  //
+  // The search bar in the Tina admin queries an index of every
+  // collection registered below (blog posts, pages, services,
+  // industries, authors, etc.). Editors can find any entry by name,
+  // title, or body content from one search box.
+  //
+  // Setup (one-time, in Tina Cloud dashboard):
+  //   1. Go to app.tina.io → your project → Tokens
+  //   2. Create a "Search Indexer Token" (separate from TINA_TOKEN)
+  //   3. Add to env as TINA_SEARCH_TOKEN (build-time only — never
+  //      shipped to the browser)
+  //   4. Redeploy. Tina rebuilds the index on each deploy.
+  //
+  // Tuning:
+  //   - indexBatchSize: items processed per indexing batch. 100 is
+  //     the default; lower if Tina Cloud rate-limits during large
+  //     re-indexes (200+ blog posts).
+  //   - maxSearchIndexFieldLength: characters per field stored in
+  //     the index. 100 keeps the index small; raise to 500 if
+  //     editors complain that searches don't match deeper body text.
+  // ─────────────────────────────────────────────────────────────
+  search: {
+    tina: {
+      indexerToken: process.env.TINA_SEARCH_TOKEN,
+      stopwordLanguages: ["eng"],
+    },
+    indexBatchSize: 100,
+    maxSearchIndexFieldLength: 100,
+  },
+
   schema: {
     collections: [
       // Editorial
@@ -92,6 +126,9 @@ export default defineConfig({
 
       // Site navigation (hybrid: editable + auto-populated dropdowns)
       NavigationCollection,
+
+      // Block-based editable pages (Home, About, ...)
+      PageCollection,
 
       // Disabled until footer editing is wanted:
       // GlobalConfigCollection,

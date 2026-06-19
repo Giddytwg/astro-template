@@ -3,8 +3,21 @@ import Icon from '../primitives/Icon.astro';
 // Plain <img> (not astro:assets <Image>) — serve the pre-optimized Webflow
 // .avif as-is, no re-encode. See StrategicSupport for rationale.
 import photoItPro from '../../assets/images/DSC_2042DSC_2041.avif';
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
-const items = [
+interface Item {
+  label?: string;
+  body?: RichTextValue;
+}
+
+interface Props {
+  heading?: RichTextValue;
+  image?: string;
+  imageAlt?: string;
+  items?: Item[];
+}
+
+const DEFAULT_ITEMS: Item[] = [
   {
     label: 'SOC 2 compliant',
     body: "Robust security practices that meet the highest independent standards. We're audited so you can trust our current IT setup protects your data.",
@@ -25,7 +38,14 @@ const items = [
     body: 'Serving small and mid sized business across SoCal. We know this market, these industries, and their challenges. Managed service provider experience you can verify.',
     static: false,
   },
-] as const;
+];
+
+const {
+  heading = 'Proof, Not Promises',
+  image,
+  imageAlt = 'IT professional offering expert IT support to businesses in Southern California',
+  items = DEFAULT_ITEMS,
+} = Astro.props;
 ---
 
 <div class="section margin-top-small">
@@ -34,7 +54,7 @@ const items = [
       <div class="grid">
         <div class="content">
           <div class="title">
-            <h2 class="h3">Proof, Not Promises</h2>
+            <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
           </div>
           <div class="accordion">
             {items.map((item, i) => (
@@ -47,7 +67,7 @@ const items = [
                 </summary>
                 <div class="accordion-content-wrap">
                   <div class="accordion-content">
-                    <p class="accordion-text">{item.body}</p>
+                    <div class="accordion-text" set:html={richTextToHtml(item.body)}></div>
                   </div>
                 </div>
               </details>
@@ -58,8 +78,8 @@ const items = [
         <div class="square-image-wrap sticky">
           <img
             class="square-parallax-image"
-            src={photoItPro.src}
-            alt="IT professional offering expert IT support to businesses in Southern California"
+            src={image ?? photoItPro.src}
+            alt={imageAlt}
             loading="lazy"
           />
         </div>

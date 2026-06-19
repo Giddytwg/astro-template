@@ -7,6 +7,8 @@ import ContactSidebar from '../../components/sections/ContactSidebar.astro';
 import ContactSection from '../../components/sections/ContactSection.astro';
 import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
 import tinaClient from '../../../tina/__generated__/client';
+import { resolvePageSettings } from '../../lib/page-settings';
+import { richTextToPlainText, richTextIsEmpty } from '../../lib/rich-text';
 
 export async function getStaticPaths() {
   const entries = await getCollection('industries');
@@ -46,13 +48,13 @@ const {
 
 // Hero subhead — falls back from Sub Heading → Short Description for Cards
 // → a quiet default so the horizontal-title row never renders empty.
-const heroLead =
-  subHeading ??
-  shortDescriptionForCards ??
-  `IT services tailored to the ${name} industry.`;
+const heroLead = !richTextIsEmpty(subHeading)
+  ? subHeading
+  : (shortDescriptionForCards ?? `IT services tailored to the ${name} industry.`);
 
 const pageTitle = metaTitle ?? `${name} IT Services | AllSafe IT`;
-const pageDescription = metaDescription ?? `${name} — ${heroLead.slice(0, 140)}`;
+const heroLeadPlain = richTextToPlainText(heroLead);
+const pageDescription = metaDescription ?? `${name} — ${heroLeadPlain.slice(0, 140)}`;
 const canonical = `https://www.allsafeit.com/industries/${entry.id}`;
 
 const breadcrumbSchema = {
@@ -65,14 +67,30 @@ const breadcrumbSchema = {
   ],
 };
 
+// Apply editor's per-page overrides on top of the computed defaults.
+const seo = resolvePageSettings(entry.data.pageSettings, {
+  name: pageTitle,
+  description: pageDescription,
+});
+const builtInSchema: Record<string, unknown>[] = [breadcrumbSchema];
+const combinedSchema = seo.schema
+  ? [...builtInSchema, ...(Array.isArray(seo.schema) ? seo.schema : [seo.schema])]
+  : builtInSchema;
+
 const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
 ---
 
 <Base
-  title={pageTitle}
-  description={pageDescription}
-  canonical={canonical}
-  schema={[breadcrumbSchema]}
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical ?? canonical}
+  noindex={seo.noindex}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={seo.ogImage ?? featuredImage}
+  headScript={seo.headScript}
+  footerScript={seo.footerScript}
+  schema={combinedSchema}
 >
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 

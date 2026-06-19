@@ -1,4 +1,6 @@
 ---
+import { richTextToHtml, richTextToHtmlInline, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
+
 interface Metric {
   /** Optional inline SVG markup for the card icon. Pass viewBox + path. */
   icon?: string;
@@ -7,11 +9,11 @@ interface Metric {
   /** The headline statement (e.g. "30% boost in operational efficiency"). */
   label: string;
   /** Optional supporting body text shown under the label. */
-  body?: string;
+  body?: RichTextValue;
 }
 
 interface Props {
-  heading: string;
+  heading: RichTextValue;
   metrics: Metric[];
 }
 
@@ -22,7 +24,7 @@ const { heading, metrics } = Astro.props;
   <div class="container">
     <div class="section-content">
       <div class="centered-title">
-        <h2 class="h3 text_center" set:html={heading}></h2>
+        <h2 class="h3 text_center" set:html={richTextToHtmlInline(heading)}></h2>
       </div>
       <div class="metrics-grid">
         {metrics.map(m => (
@@ -34,7 +36,9 @@ const { heading, metrics } = Astro.props;
             )}
             <div class="metric-card-content">
               <h3 class="h5 bold">{m.label}</h3>
-              {m.body && <p class="lead-text body-text">{m.body}</p>}
+              {!richTextIsEmpty(m.body) && (
+                <div class="lead-text body-text" set:html={richTextToHtml(m.body)}></div>
+              )}
             </div>
           </article>
         ))}

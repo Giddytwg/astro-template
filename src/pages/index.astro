@@ -1,26 +1,23 @@
 ---
 import { getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import Blocks from '../components/Blocks.astro';
 import heroImg from '../assets/images/Hero-image-optiized.avif';
 import { faqSchema, orgSchema } from '../data/schemas';
+import { resolvePageSettings } from '../lib/page-settings';
 
-import HeroSplit from '../components/sections/HeroSplit.astro';
-import AwardMarquee from '../components/sections/AwardMarquee.astro';
-import SectionIntro from '../components/sections/SectionIntro.astro';
-import ServiceCardGrid from '../components/sections/ServiceCardGrid.astro';
-import TiredOfWaiting from '../components/sections/TiredOfWaiting.astro';
-import StrategicSupport from '../components/sections/StrategicSupport.astro';
-import ItServicesSection from '../components/sections/ItServicesSection.astro';
-import TestimonialsSlider from '../components/sections/TestimonialsSlider.astro';
-import IncAward from '../components/sections/IncAward.astro';
-import IndustriesGrid from '../components/sections/IndustriesGrid.astro';
-import TrustChecklist from '../components/sections/TrustChecklist.astro';
-import BlogGrid from '../components/sections/BlogGrid.astro';
-import FaqSection from '../components/sections/FaqSection.astro';
-import EbookCta from '../components/sections/EbookCta.astro';
-import { HOME_FAQS } from '../data/faqs/home';
-import LocationCards from '../components/sections/LocationCards.astro';
-import ContactSection from '../components/sections/ContactSection.astro';
+const home = await getEntry('page', 'home');
+if (!home) throw new Error('Missing src/content/pages/home.json');
+const { title, description, canonical, blocks, pageSettings } = home.data;
+
+// Apply the Webflow-style fallback cascade (pageSettings → top-level → name).
+// Top-level canonical kept as the inner default if pageSettings.canonical is empty.
+const seo = resolvePageSettings(pageSettings, { name: title, description });
+// Combine site-wide structured data with any per-page JSON-LD the editor pasted.
+const combinedSchema = seo.schema
+  ? ([faqSchema, orgSchema, ...(Array.isArray(seo.schema) ? seo.schema : [seo.schema])] as Record<string, unknown>[])
+  : [faqSchema, orgSchema];
 
 const heroPreload = await getImage({
   src: heroImg,
@@ -30,10 +27,16 @@ const heroPreload = await getImage({
 ---
 
 <Base
-  title="Managed IT Services California | AllSafe IT"
-  description="7x CRN MSP 500 winner. AllSafe IT delivers managed IT services, cybersecurity & 24/7 support to California businesses. SOC 2 certified. Free IT assessment."
-  canonical="https://www.allsafeit.com"
-  schema={[faqSchema, orgSchema]}
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical ?? canonical}
+  noindex={seo.noindex}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={seo.ogImage}
+  headScript={seo.headScript}
+  footerScript={seo.footerScript}
+  schema={combinedSchema}
 >
   <Fragment slot="head">
     <link
@@ -46,35 +49,10 @@ const heroPreload = await getImage({
     />
   </Fragment>
 
-  <HeroSplit />
-  <AwardMarquee />
-
-  <SectionIntro heading="Proactive Managed IT Services in California">
-    <p class="lead-text">You're tired of talking about tech support. We hear that. It's time for tech to support you.</p>
-    <p class="lead-text">Many businesses across Southern California turn to our proactive managed IT services to escape reactive support and build technology that supports growth.</p>
-    <p class="lead-text">We align your business technology with your objectives. Your team gets empowered. Your business grows, and you win. We want you to win.</p>
-    <p class="lead-text"><a href="/locations/managed-it-services-los-angeles">Explore our managed IT services in Los Angeles</a></p>
-  </SectionIntro>
-
-  <ServiceCardGrid />
-  <TiredOfWaiting />
-  <StrategicSupport />
-  <ItServicesSection />
-  <TestimonialsSlider />
-  <IncAward />
-  <IndustriesGrid />
-  <EbookCta />
-  <LocationCards />
-  <TrustChecklist />
-  <BlogGrid />
-  <FaqSection faqs={HOME_FAQS} heading="Common Questions About Managed IT Services in California" />
-  <ContactSection />
+  <Blocks blocks={blocks} />
 </Base>
 
 <script>
   const ebookSourceUrl = document.getElementById('ebook-source_url') as HTMLInputElement | null;
   if (ebookSourceUrl) ebookSourceUrl.value = window.location.href;
 </script>
-
-<!-- `.button` and `.section-title` now live in src/styles/global.css so they
-     apply site-wide (they were previously trapped in this page's is:global). -->

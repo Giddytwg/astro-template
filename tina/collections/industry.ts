@@ -2,6 +2,7 @@ import type { Collection } from "tinacms";
 import { SEO_FIELDS } from "./shared/seo";
 import { FAQS_FIELD } from "./shared/faqs";
 import { STATUS_FIELD } from "./shared/status";
+import { PAGE_SETTINGS_FIELD } from "./shared/page-settings";
 
 /**
  * Industries — vertical-specific landing pages.
@@ -63,10 +64,10 @@ export const IndustryCollection: Collection = {
       ui: { description: "Extracted from the Webflow image's alt." },
     },
     {
-      type: "string",
+      type: "rich-text",
       name: "subHeading",
       label: "Sub Heading",
-      ui: { component: "textarea" },
+      description: "Hero subhead. Bold, italic, links supported.",
     },
     {
       type: "rich-text",
@@ -106,5 +107,6 @@ export const IndustryCollection: Collection = {
       label: "Link Description text",
       ui: { component: "textarea" },
     },
+    PAGE_SETTINGS_FIELD,
   ],
 };

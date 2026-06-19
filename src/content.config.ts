@@ -36,6 +36,38 @@ const faqsSchema = z
   .array(z.object({ q: z.string(), a: z.string() }))
   .optional();
 
+/**
+ * Tina rich-text content. The field type accepts either:
+ *   - a string (legacy, pre-rich-text migration) — rendered as markdown
+ *   - an object (TinaMarkdown JSON tree) — rendered via richTextToHtml()
+ * src/lib/rich-text.ts handles both shapes transparently.
+ */
+const richTextField = z.union([z.string(), z.record(z.string(), z.any())]);
+
+/**
+ * Page Settings — shared schema mirroring Webflow's per-page settings panel.
+ * Spread `pageSettings: pageSettingsSchema.optional()` into any collection
+ * whose entries map to a public URL. See tina/collections/shared/page-settings.ts
+ * for the matching Tina field group, and src/lib/page-settings.ts for the
+ * runtime resolver that applies fallbacks.
+ */
+export const pageSettingsSchema = z.object({
+  seoTitle: z.string().optional(),
+  seoDescription: z.string().optional(),
+  canonical: z.string().optional(),
+  noIndex: z.boolean().optional(),
+  sitemapInclude: z.boolean().optional(),
+  sitemapPriority: z.number().min(0).max(1).optional(),
+  ogTitle: z.string().optional(),
+  ogDescription: z.string().optional(),
+  ogImage: z.string().optional(),
+  schemaJson: z.string().optional(),
+  headScript: z.string().optional(),
+  footerScript: z.string().optional(),
+});
+
+export type PageSettings = z.infer<typeof pageSettingsSchema>;
+
 // ────────────────────────────────────────────────────────────────────────
 // Services (× 4 — managed-it superset)
 // ────────────────────────────────────────────────────────────────────────
@@ -47,9 +79,9 @@ const services = defineCollection({
     shortDescriptionForCards: z.string().optional(),
     featuredImage: z.string(),
     featuredImageAlt: z.string().optional(),
-    subHeading: z.string().optional(),
-    /** RichText — rendered HTML/markdown string. */
-    overviewOfContent: z.string().optional(),
+    subHeading: richTextField.optional(),
+    /** RichText — pre-rendered HTML string (Tina MDX serialization). */
+    overviewOfContent: richTextField.optional(),
     faqs: faqsSchema,
     metaTitle: z.string().optional(),
     metaDescription: z.string().optional(),
@@ -57,6 +89,7 @@ const services = defineCollection({
     projectNumber: z.number().optional(),
     cta: z.string().optional(),
     linkDescriptionText: z.string().optional(),
+    pageSettings: pageSettingsSchema.optional(),
   }),
 });
 
@@ -71,8 +104,8 @@ const industries = defineCollection({
     shortDescriptionForCards: z.string().optional(),
     featuredImage: z.string(),
     featuredImageAlt: z.string().optional(),
-    subHeading: z.string().optional(),
-    overviewOfContent: z.string().optional(),
+    subHeading: richTextField.optional(),
+    overviewOfContent: richTextField.optional(),
     faqs: faqsSchema,
     metaTitle: z.string().optional(),
     metaDescription: z.string().optional(),
@@ -85,6 +118,7 @@ const industries = defineCollection({
     orangeCounty: z.string().optional(),
     pasadena: z.string().optional(),
     buttonLabelText: z.string().optional(),
+    pageSettings: pageSettingsSchema.optional(),
   }),
 });
 
@@ -99,7 +133,7 @@ const blog = defineCollection({
     mainImage: z.string().optional(),
     mainImageAlt: z.string().optional(),
     thumbnailImage: z.string().optional(),
-    introductionParagraph: z.string().optional(),
+    introductionParagraph: richTextField.optional(),
     /** Reference: slug of an entry in `blogCategory`. */
     category: z.string().optional(),
     /** Reference: slug of an entry in `author`. */
@@ -109,6 +143,7 @@ const blog = defineCollection({
     metaTitleForBlogs: z.string().optional(),
     metaDescriptionForBlogs: z.string().optional(),
     faqSchemaJson: z.string().optional(),
+    pageSettings: pageSettingsSchema.optional(),
   }),
 });
 
@@ -122,6 +157,7 @@ const blogCategory = defineCollection({
     status: statusSchema,
     seoTitle: z.string().optional(),
     seoDescription: z.string().optional(),
+    pageSettings: pageSettingsSchema.optional(),
   }),
 });
 
@@ -138,6 +174,7 @@ const author = defineCollection({
     numberOrder: z.number().optional(),
     metaTitle: z.string().optional(),
     metaDescription: z.string().optional(),
+    pageSettings: pageSettingsSchema.optional(),
   }),
 });
 
@@ -180,9 +217,9 @@ const testimonial = defineCollection({
     subtitle: z.string().optional(),
     photo: z.string().optional(),
     /** Webflow `tetsimonial-new` — typo preserved verbatim. */
-    tetsimonialNew: z.string().optional(),
+    tetsimonialNew: richTextField.optional(),
     /** Webflow `testimonial-long` — long-form variant. */
-    testimonialLong: z.string().optional(),
+    testimonialLong: richTextField.optional(),
     hide: z.boolean().optional().default(false),
     showDarkLogo: z.boolean().optional().default(false),
     showLightLogo: z.boolean().optional().default(false),
@@ -261,6 +298,274 @@ const professionalService = defineCollection({
 });
 
 // ────────────────────────────────────────────────────────────────────────
+// Pages — block-based singletons (Home, About, …).
+// Each block uses a `_template` discriminator; see tina/collections/page.ts.
+// ────────────────────────────────────────────────────────────────────────
+const blockSchema = z.discriminatedUnion('_template', [
+  // Content blocks
+  z.object({
+    _template: z.literal('heroSplit'),
+    heading: richTextField.optional(),
+    headingAccent: richTextField.optional(),
+    subheading: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    ctaLabel: z.string().optional(),
+    ctaHref: z.string().optional(),
+    avatars: z
+      .array(z.object({ src: z.string(), name: z.string() }))
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('sectionIntro'),
+    heading: richTextField.optional(),
+    body: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('strategicSupport'),
+    heading: richTextField.optional(),
+    eyebrow: richTextField.optional(),
+    body: richTextField.optional(),
+    // Legacy fields — present in existing home.json entries until migrated.
+    // The component prefers `body` when present; otherwise falls back to
+    // reconstructing the layout from these.
+    lead: richTextField.optional(),
+    bulletsIntro: z.string().optional(),
+    bullets: z
+      .array(z.object({ title: z.string(), body: richTextField }))
+      .optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+  }),
+  z.object({
+    _template: z.literal('ebookCta'),
+    heading: richTextField.optional(),
+    body: richTextField.optional(),
+    redirectTo: z.string().optional(),
+    coverImage: z.string().optional(),
+    coverImageAlt: z.string().optional(),
+    submitText: z.string().optional(),
+  }),
+  z.object({
+    _template: z.literal('faqSection'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+    faqs: z.array(z.object({ q: z.string(), a: richTextField })).optional(),
+  }),
+  // ── Service-landing blocks ─────────────────────────────────
+  z.object({
+    _template: z.literal('heroService'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+  }),
+  z.object({
+    _template: z.literal('introSplit'),
+    heading: richTextField.optional(),
+    body: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+  }),
+  z.object({
+    _template: z.literal('valueMetrics'),
+    heading: richTextField.optional(),
+    metrics: z
+      .array(z.object({
+        label: z.string(),
+        body: richTextField.optional(),
+        icon: z.string().optional(),
+        iconClass: z.string().optional(),
+      }))
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('problemsGrid'),
+    heading: richTextField.optional(),
+    intro: richTextField.optional(),
+    problems: z
+      .array(z.object({
+        title: z.string(),
+        body: richTextField,
+        icon: z.string().optional(),
+      }))
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('numberedListSplit'),
+    heading: richTextField.optional(),
+    intro: richTextField.optional(),
+    items: z
+      .array(z.object({ term: z.string(), body: richTextField }))
+      .optional(),
+    outro: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    bg: z.enum(['gradient', 'plain']).optional(),
+  }),
+  z.object({
+    _template: z.literal('whyChooseAccordion'),
+    heading: richTextField.optional(),
+    intro: richTextField.optional(),
+    items: z
+      .array(z.object({
+        label: z.string(),
+        body: richTextField,
+        icon: z.string().optional(),
+        iconClass: z.string().optional(),
+      }))
+      .optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    imageLeft: z.boolean().optional(),
+    bg: z.enum(['gradient', 'plain']).optional(),
+  }),
+  z.object({
+    _template: z.literal('serviceAreas'),
+    heading: richTextField.optional(),
+    mapEmbedUrl: z.string().optional(),
+    addressLine: z.string().optional(),
+    pinLabel: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    bg: z.enum(['gradient', 'plain']).optional(),
+  }),
+  z.object({
+    _template: z.literal('accreditations'),
+    heading: richTextField.optional(),
+    body: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('awardsBanner'),
+    heading: richTextField.optional(),
+    body: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    bg: z.enum(['plain', 'gradient']).optional(),
+    showLogos: z.boolean().optional(),
+  }),
+  // ── Now-editable section blocks (formerly widget blocks) ────────────
+  z.object({
+    _template: z.literal('awardMarquee'),
+    label: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('serviceCardGrid'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+    cards: z
+      .array(z.object({
+        heading: z.string().optional(),
+        tagline: z.string().optional(),
+        body: richTextField.optional(),
+        icon: z.string().optional(),
+        href: z.string().optional(),
+        label: z.string().optional(),
+      }))
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('tiredOfWaiting'),
+    heading: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    items: z
+      .array(z.object({
+        heading: richTextField.optional(),
+        body: richTextField.optional(),
+        icon: z.string().optional(),
+      }))
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('itServices'),
+    heading: richTextField.optional(),
+    body: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    metrics: z
+      .array(z.object({
+        value: z.string().optional(),
+        explainer: richTextField.optional(),
+      }))
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('incAward'),
+    heading: richTextField.optional(),
+    body: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    badgeImage: z.string().optional(),
+    badgeAlt: z.string().optional(),
+    ctaLabel: z.string().optional(),
+    ctaHref: z.string().optional(),
+  }),
+  z.object({
+    _template: z.literal('locationCards'),
+    heading: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('trustChecklist'),
+    heading: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    items: z
+      .array(z.object({
+        label: z.string().optional(),
+        body: richTextField.optional(),
+      }))
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('contactSection'),
+    heading: richTextField.optional(),
+    body: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('legalContent'),
+    title: z.string().optional(),
+    lastUpdated: z.string().optional(),
+    body: richTextField.optional(),
+  }),
+  // ── CMS-driven sections — heading/lead editable, items from collections ────
+  z.object({
+    _template: z.literal('testimonials'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('industriesGrid'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('blogGrid'),
+    eyebrow: richTextField.optional(),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+  }),
+]);
+
+const page = defineCollection({
+  // Recursive glob: lets us nest pages in subfolders for organization
+  // (e.g. `services/*.json` for city/service-area landing pages) while
+  // keeping URLs flat — `src/pages/[slug].astro` strips the subfolder
+  // when generating routes. See that file for the slug-resolution rule.
+  loader: glob({ pattern: '**/*.json', base: './src/content/pages' }),
+  schema: z.object({
+    name: z.string(),
+    title: z.string(),
+    description: z.string().optional(),
+    canonical: z.string().optional(),
+    blocks: z.array(blockSchema),
+    pageSettings: pageSettingsSchema.optional(),
+  }),
+});
+
+export type PageBlock = z.infer<typeof blockSchema>;
+
+// ────────────────────────────────────────────────────────────────────────
 // Navigation — site-internal config, not from Webflow.
 // ────────────────────────────────────────────────────────────────────────
 const navigation = defineCollection({
@@ -299,4 +604,5 @@ export const collections = {
   career,
   professionalService,
   navigation,
+  page,
 };

@@ -10,11 +10,12 @@
  * `/co-managed-it-for-small-businesses-ebook` and
  * `/it-services-for-manufacturing-los-angeles` do exactly that.
  */
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
 interface Props {
-  heading?: string;
-  /** Plain text body. */
-  body?: string;
+  heading?: RichTextValue;
+  /** Body paragraph(s). Rich-text or legacy string. */
+  body?: RichTextValue;
   /**
    * Where to send the user AFTER successful submission. Mirrors Webflow's
    * `redirect` attribute on `email-book-download-form`.
@@ -40,6 +41,8 @@ const {
   formId = 'email-book-download-form',
 } = Astro.props;
 
+const bodyHtml = richTextToHtml(body);
+
 // Same Turnstile sitekey as every form on the site — public key, safe to commit.
 const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
 ---
@@ -51,8 +54,8 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
         <div class="large-quote-box-text">
           <div class="section-content">
             <div class="content">
-              <h2 class="h4 color__white-shade1">{heading}</h2>
-              <p class="lead-text color__white-shade1">{body}</p>
+              <h2 class="h4 color__white-shade1" set:html={richTextToHtmlInline(heading)}></h2>
+              <div class="lead-text color__white-shade1" set:html={bodyHtml}></div>
             </div>
             <form
               id={formId}

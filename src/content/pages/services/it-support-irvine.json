@@ -1,0 +1,183 @@
+{
+  "name": "Irvine",
+  "title": "Managed IT Services Irvine | Rapid IT Support",
+  "description": "Expert managed IT services Irvine companies depend on. 24/7 IT support, security, cloud infrastructure. Fast response. Schedule consultation today.",
+  "canonical": "https://www.allsafeit.com/it-support-irvine",
+  "blocks": [
+    {
+      "_template": "heroService",
+      "heading": "Fast, Reliable IT Support & Managed IT Services Irvine",
+      "lead": "You're tired of talking about tech support. We hear that. It's time for tech to support you.\n\nLooking for reliable IT support in Irvine? You need a partner that is close by and ready to respond. With our Orange County dispatch center located just 10 minutes away, we deliver proactive managed IT services Irvine, including 24/7 help desk support, cybersecurity, and AllSafe Intelligence. Everything your business needs from technology, under one roof.",
+      "image": "/images/IT-irvine.avif",
+      "imageAlt": "IT support and managed IT services for Irvine businesses"
+    },
+    {
+      "_template": "introSplit",
+      "heading": "Beyond IT Support: Proactive Managed IT Services in Irvine",
+      "body": "Traditional IT support is reactive. You only call when things break. But today's business environment moves too fast for that. Between rising ransomware threats, complex compliance laws like CCPA and HIPAA, and managing hybrid workforces, internal teams are overwhelmed. Irvine businesses need technology that acts as an asset, not a bottleneck.<br/><br/>By partnering with AllSafe IT, you shift from unpredictable costs and constant firefighting to a proactive approach with managed IT services. We deliver SOC 2 compliant security, automated workflows, and continuous monitoring around the clock. You get enterprise-grade IT infrastructure managed by a team that understands Orange County's competitive business landscape delivering managed IT services Irvine companies need.",
+      "image": "/images/allsafeitdreamteam.jpg",
+      "imageAlt": "Group photo of the Irvine Managed IT Services partners dedicated to your business growth."
+    },
+    {
+      "_template": "valueMetrics",
+      "heading": "Transform your IT support in Irvine with AllSafe IT",
+      "metrics": [
+        {
+          "label": "Local expertise, faster resolution",
+          "body": "Irvine managed IT services with nearby technicians, standardized processes, and SLAs that prioritize first-contact resolution."
+        },
+        {
+          "label": "Security built in",
+          "body": "As one of the experienced Irvine cybersecurity companies, we layer identity protection, endpoint defense, and continuous monitoring to stop threats before they spread."
+        },
+        {
+          "label": "Scalable costs",
+          "body": "Clear pricing plans, clear scopes, and quarterly roadmaps, so budgets stay on target as your team expands."
+        },
+        {
+          "label": "Documented outcomes",
+          "body": "Fewer tickets, tighter baselines, and measurable uptime improvements supported by dashboards and KPIs."
+        }
+      ]
+    },
+    {
+      "_template": "problemsGrid",
+      "heading": "Problems We Solve for Businesses in Irvine",
+      "intro": "We work with Irvine businesses every day. These are the problems we solve.",
+      "problems": [
+        {
+          "title": "Network downtime and system failures",
+          "body": "We deploy proactive monitoring catching issues before outages occur. Technology companies at Spectrum lose development time when IT systems crash. Healthcare firms can't access patient records. Medical device manufacturers halt production workflows. Financial services can't process transactions. We've watched operations hemorrhage thousands hourly on preventable failures. Proactive maintenance and continuous monitoring keep your business running smoothly preventing critical issues before they impact operations."
+        },
+        {
+          "title": "Cybersecurity threats and data breaches",
+          "body": "Real security requires 24/7 managed detection, not just antivirus. Healthcare companies handling sensitive data face HIPAA breach risks. Medical device manufacturers protecting intellectual property can't afford compromise. Technology firms securing client data need audited controls. Financial services processing transactions require layered defenses. We provide managed cybersecurity stopping cyber threats before they compromise your business protecting against attacks with proven expertise."
+        },
+        {
+          "title": "Compliance and industry regulations",
+          "body": "SOC2 certification proves we survive rigorous audits ourselves. Healthcare providers need HIPAA documentation. Retail operations need PCI DSS controls. Aerospace and defense contractors need CMMC compliance. We document controls and provide audit-ready evidence when you need it meeting industry requirements for Irvine organizations."
+        },
+        {
+          "title": "Unpredictable IT costs",
+          "body": "Flat-rate managed services eliminate surprise bills hitting budgets. Technology companies waste money on redundant cloud services. Healthcare facilities pay for unused licenses. Manufacturing firms duplicate security tools. Financial services overspend on platforms teams don't use. We optimize what you have, cut unused Microsoft 365 licenses, align spending with business value. This is cost effective planning letting you budget for growth supporting business goals."
+        }
+      ]
+    },
+    {
+      "_template": "serviceCardGrid",
+      "heading": "IT Support Irvine: Complete Coverage"
+    },
+    {
+      "_template": "numberedListSplit",
+      "heading": "Supporting Irvine's Top Industries",
+      "intro": "Irvine's economy is defined by cutting-edge technology, life-saving healthcare innovation, and advanced manufacturing. In this competitive landscape, generic IT support isn't enough to keep businesses ahead. We provide specialized technology strategies with tailored solutions and customized solutions calibrated to the unique challenges of Orange County's innovation economy. Whether you're scaling a biotech startup or securing a global manufacturing operation, we align your IT systems with your industry requirements.",
+      "items": [
+        {
+          "term": "Technology & Software Companies",
+          "body": "Scalable cloud infrastructure (Microsoft Azure and Private Cloud), SOC 2 preparation for SaaS platforms, and disaster recovery for mission-critical applications."
+        },
+        {
+          "term": "Medical Devices & Healthcare",
+          "body": "HIPAA-compliant data backup, secure network infrastructure for FDA-regulated environments, and business continuity planning for patient-critical systems.."
+        },
+        {
+          "term": "Advanced Manufacturing & Aerospace",
+          "body": "Network management for OT/IT convergence, CMMC compliance for defense contractors, and secure data exchange with supply chain partners."
+        },
+        {
+          "term": "Financial Services & Professional Services",
+          "body": "PCI DSS compliance for payment processing, cybersecurity protection against business email compromise, and support services for hybrid teams."
+        }
+      ],
+      "image": "/images/managedIThollywood.avif",
+      "imageAlt": "IT Support Irvine technician resolving a software issue via remote support."
+    },
+    {
+      "_template": "whyChooseAccordion",
+      "heading": "IT Managed Services Provider Irvine: Why AllSafe IT Delivers",
+      "intro": "Backed by Our <a href=\"/locations/managed-it-services-orange-county\">Orange County Headquarters</a>. You get the personal attention of a local IT partner backed by the enterprise-level resources of our main Southern California hub",
+      "items": [
+        {
+          "label": "SOC2 Compliant",
+          "body": "We prove our security standards through independent third-party audits as a trusted managed IT services provider. Your sensitive data and intellectual property are secure under documented controls meeting the highest industry standards."
+        },
+        {
+          "label": "Rapid onsite support",
+          "body": "Because our Orange County dispatch center is just 10 minutes from Irvine, we can be at your door in minutes when physical hardware emergencies strike. Hands on support when you need it most delivering quick response times across Orange County businesses."
+        },
+        {
+          "label": "AllSafe Intelligence Built In",
+          "body": "Our AI consulting helps you use technology to grow, not just operate. We automate your manual workflows and improve efficiency across your business operations leveraging cutting-edge solutions for competitive advantage."
+        },
+        {
+          "label": "97% Client Satisfaction.",
+          "body": "We measure our success by your success. This is how we know we're supporting Irvine businesses the right way building long term relationships with clients across diverse industries."
+        },
+        {
+          "label": "Co-managed options",
+          "body": "Already have IT professionals on staff? We provide the specialized backup around the clock and technical support they need so they can focus on big-picture strategy and business needs while we handle daily operations as your trusted partner."
+        }
+      ],
+      "image": "/images/Whisk_ccb50cadff38ba0a4e94c479a58da933dr.avif",
+      "imageAlt": "Engineer delivering onsite IT services for local businesses in Irvine.",
+      "imageLeft": true
+    },
+    {
+      "_template": "serviceAreas",
+      "heading": "Serving Irvine's Business Hubs",
+      "addressLine": "Our mobile engineers provide support to businesses throughout the city. Whether you're a technology company in the Spectrum, a healthcare firm in the Business Complex, or an aerospace contractor near Airport Area business parks, we understand the unique challenges, infrastructure needs, and connectivity requirements of your neighborhood. We've worked with diverse industries across every major business district delivering IT support Irvine companies trust that transforms operations.",
+      "image": "/images/DSC_1834DSC_1833.avif",
+      "imageAlt": "Engineer configuring a cloud server environment from our operations center.",
+      "bg": "plain"
+    },
+    {
+      "_template": "accreditations",
+      "heading": "Prestigious Recognitions",
+      "body": ""
+    },
+    {
+      "_template": "awardsBanner",
+      "heading": "Award-winning Managed IT Services in Irvine",
+      "body": "We take pride in our awards and recognition within the IT industry. Our <a href=\"/services/managed-it/proactive-maintenance\">IT services</a> in Irvine have been honored for excellence in service delivery, customer satisfaction, and innovation, reflecting our commitment to the city’s forward-thinking business community. <br/><br/>By choosing our IT support in Irvine, you’re partnering with a recognized leader dedicated to keeping your operations secure, efficient, and ready for growth. <br/><br/> <a href=\"/contact-us\">Contact us</a> today to learn how we can help your Irvine business thrive through reliable, award-winning technology solutions.",
+      "image": "/images/allsafeitdreamteam.jpg",
+      "imageAlt": "Our full team of cybersecurity and Managed IT Services experts."
+    },
+    {
+      "_template": "testimonials",
+      "heading": "Reviews from our customers"
+    },
+    {
+      "_template": "faqSection",
+      "heading": "Common Questions about IT Managed Services Irvine",
+      "faqs": [
+        {
+          "q": "How much do managed IT services cost in Irvine?",
+          "a": "Managed IT services in Irvine typically range from $100–$200 per user per month for fully managed support, depending on team size and compliance requirements. AllSafe IT offers transparent flat-rate pricing with no hidden fees."
+        },
+        {
+          "q": "Do you provide onsite IT support in Irvine?",
+          "a": "Yes. Our Newport Beach office is approximately 15 minutes from Irvine. We can dispatch a technician to your Irvine location quickly. Remote support handles 85–90% of issues without requiring a site visit."
+        },
+        {
+          "q": "Do you support technology companies in Irvine?",
+          "a": "Yes. We support tech startups, SaaS companies, and established technology firms throughout Irvine's business park. We understand cloud-first environments, fast-moving teams, and the security requirements of companies handling proprietary software and client data."
+        },
+        {
+          "q": "How quickly can you respond to IT emergencies in Irvine?",
+          "a": "Remote critical issues receive a 15-minute response, 24/7. For onsite emergencies in Irvine, we can typically dispatch from our Newport Beach office and reach your location within 20–30 minutes."
+        },
+        {
+          "q": "Do you support HIPAA compliance for Irvine healthcare organizations?",
+          "a": "Yes. We design and manage HIPAA-compliant IT infrastructure for healthcare organizations throughout Irvine. Our SOC 2 certification demonstrates the rigorous security standards we apply across all client environments."
+        }
+      ]
+    },
+    {
+      "_template": "contactSection"
+    }
+  ],
+  "pageSettings": {
+    "canonical": "https://www.allsafeit.com/it-support-irvine",
+    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"IT Support Services Irvine\",\"url\":\"https://www.allsafeit.com/it-support-irvine\",\"serviceType\":\"IT Support Services\",\"areaServed\":{\"@type\":\"City\",\"name\":\"Irvine\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://www.allsafeit.com#organization\"}},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"IT Services Irvine\",\"item\":\"https://www.allsafeit.com/it-support-irvine\"}]}]"
+  }
+}

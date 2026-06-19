@@ -10,12 +10,19 @@ import badgeBBB from '../../assets/images/badges/BBBrating.avif';
 import badgeAICPA from '../../assets/images/badges/AICPA-Logo-1.avif';
 import badgeInc124 from '../../assets/images/badges/american_fastest__growing__company-124.avif';
 import badgeIncFastest from '../../assets/images/badges/american_fastest__growing__company.avif';
+import { richTextToHtmlInline, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
+
+interface Props {
+  label?: RichTextValue;
+}
+const { label = 'Award winning MSP in CA' } = Astro.props;
+const labelHtml = richTextIsEmpty(label) ? '' : richTextToHtmlInline(label);
 ---
 
 <section class="section padding-small">
   <div class="marquee_container">
     <div class="logo-section">
-      <p class="h5">Award winning MSP in CA</p>
+      {labelHtml && <p class="h5" set:html={labelHtml}></p>}
       <div class="marquee">
         <div class="marquee-group">
           <div class="marquee-logos">

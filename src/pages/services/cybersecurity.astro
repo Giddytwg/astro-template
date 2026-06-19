@@ -11,40 +11,39 @@ import ContactSection from '../../components/sections/ContactSection.astro';
 import { CYBERSECURITY_FAQS } from '../../data/faqs/cybersecurity';
 import type { ServiceItem } from '../../components/sections/ServiceCardList.astro';
 
-// Hrefs point at the contact-us form anchor — Cybersecurity sub-service
-// detail pages don't exist yet as Tina entries; falling back to the contact
-// form keeps the CTA functional. Swap to slugs as content is added.
-const CYBER_HREF = '/contact-us#form';
+// Hrefs match Tina sub-service collection slugs in
+// `src/content/services/cybersecurity/*.mdx`. The 24/7 SIEM card has no
+// dedicated detail page yet — falls back to the contact form anchor.
 const coreServices: ServiceItem[] = [
   {
     title: 'Endpoint Protection (EDR)',
     description: 'Advanced detection and response on every device. Stops ransomware, malware, and zero-day threats before they spread across your network.',
-    href: CYBER_HREF,
+    href: '/services/cybersecurity/cybersecurity-and-antivirus',
   },
   {
     title: 'Email Security',
     description: 'Multi-layer protection against phishing, spam, and business email compromise — the #1 attack vector for small businesses.',
-    href: CYBER_HREF,
+    href: '/services/cybersecurity/email-security',
   },
   {
     title: 'Managed Firewall',
     description: 'Next-gen firewall configured and monitored by our security team. Controls what gets in and out of your network, around the clock.',
-    href: CYBER_HREF,
+    href: '/services/cybersecurity/managed-firewall',
   },
   {
     title: 'Penetration Testing',
     description: 'Ethical hackers test your defenses before real attackers do. Identify and fix vulnerabilities on your own terms.',
-    href: CYBER_HREF,
+    href: '/services/cybersecurity/penetration-testing',
   },
   {
     title: 'Security Awareness Training',
     description: 'Turn your team from a liability into a security asset. Simulated phishing, training modules, and compliance reporting included.',
-    href: CYBER_HREF,
+    href: '/services/cybersecurity/security-awareness-training',
   },
   {
     title: '24/7 Threat Monitoring (SIEM)',
     description: 'Centralized security monitoring across your entire IT environment. Threats detected and neutralized before they cause damage.',
-    href: CYBER_HREF,
+    href: '/contact-us#form',
   },
 ];
 

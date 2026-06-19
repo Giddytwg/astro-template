@@ -1,5 +1,6 @@
 import type { Collection } from "tinacms";
 import { STATUS_FIELD } from "./shared/status";
+import { PAGE_SETTINGS_FIELD } from "./shared/page-settings";
 
 /**
  * Blog Categories — referenced from Blog Posts.
@@ -42,5 +43,6 @@ export const BlogCategoryCollection: Collection = {
       label: "SEO Description",
       ui: { component: "textarea" },
     },
+    PAGE_SETTINGS_FIELD,
   ],
 };

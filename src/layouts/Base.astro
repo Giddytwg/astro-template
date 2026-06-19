@@ -17,6 +17,17 @@ interface Props {
   twitterCard?: 'summary' | 'summary_large_image';
   schema?: Record<string, unknown> | Record<string, unknown>[];
   noindex?: boolean;
+  /**
+   * Raw HTML injected just before </head>. Page-level custom code
+   * (tracking pixels, verification tags, preloads, etc).
+   * Editor-owned input — render with `set:html`.
+   */
+  headScript?: string;
+  /**
+   * Raw HTML injected just before </body>. Page-level late scripts
+   * (Calendly widgets, late analytics).
+   */
+  footerScript?: string;
 }
 
 const {
@@ -30,6 +41,8 @@ const {
   twitterCard = 'summary_large_image',
   schema,
   noindex = false,
+  headScript,
+  footerScript,
 } = Astro.props;
 
 const SITE_URL = 'https://www.allsafeit.com';
@@ -104,6 +117,9 @@ const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
     <!-- Page-specific head additions (preloads, etc.) -->
     <slot name="head" />
 
+    <!-- Page-level Custom Code — <head>. CMS-editable per page. -->
+    {headScript && <Fragment set:html={headScript} />}
+
     {/* Astro View Transitions — enables SPA-style cross-fades between
         pages. Animations are intentionally subtle (default fade) for a
         "clean" feel. `prefers-reduced-motion` users get an instant cut
@@ -147,5 +163,8 @@ const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
     <script>
       import '../scripts/init';
     </script>
+
+    <!-- Page-level Custom Code — before </body>. CMS-editable per page. -->
+    {footerScript && <Fragment set:html={footerScript} />}
   </body>
 </html>

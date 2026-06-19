@@ -1,6 +1,21 @@
 ---
 import Icon from '../primitives/Icon.astro';
 import { BLOGS } from '../../data/blogs';
+import { richTextToHtml, richTextToHtmlInline, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
+
+interface Props {
+  eyebrow?: RichTextValue;
+  heading?: RichTextValue;
+  lead?: RichTextValue;
+}
+
+const {
+  eyebrow = '[AllSafe IT Blog]',
+  heading = 'Insights on Managed IT Support & Cybersecurity',
+  lead,
+} = Astro.props;
+const hasEyebrow = !richTextIsEmpty(eyebrow);
+const hasLead = !richTextIsEmpty(lead);
 ---
 
 <section class="section">
@@ -8,8 +23,9 @@ import { BLOGS } from '../../data/blogs';
     <div class="section-content">
       <div class="content_grid centered-title">
         <div class="title">
-          <p class="badge-text text-center">[AllSafe IT Blog]</p>
-          <h2 class="h3 text_center">Insights on Managed IT Support &amp; Cybersecurity</h2>
+          {hasEyebrow && <p class="badge-text text-center" set:html={richTextToHtmlInline(eyebrow)}></p>}
+          <h2 class="h3 text_center" set:html={richTextToHtmlInline(heading)}></h2>
+          {hasLead && <div class="lead-text text_center" set:html={richTextToHtml(lead)}></div>}
         </div>
       </div>
       <div class="latest-blogs">

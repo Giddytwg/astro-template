@@ -8,10 +8,11 @@
  * green check icon sits before each title (matches Webflow's `widget__embed-icons.green-icon`).
  */
 import Icon from '../primitives/Icon.astro';
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
 interface Item {
   label: string;
-  body: string;
+  body: RichTextValue;
   /** Optional inline SVG markup for the item icon. Falls back to a green check. */
   icon?: string;
   /** Optional extra class on widget__embed-icons wrapper. */
@@ -19,8 +20,8 @@ interface Item {
 }
 
 interface Props {
-  heading: string;
-  intro: string;
+  heading: RichTextValue;
+  intro: RichTextValue;
   items: Item[];
   image: string;
   imageAlt: string;
@@ -53,8 +54,8 @@ const bgClass = bg === 'gradient' ? ' bg-gradient' : '';
 
         <div class="justify-vertical">
           <div class="content">
-            <h2 class="h3">{heading}</h2>
-            <p class="lead-text" set:html={intro}></p>
+            <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
+            <div class="lead-text" set:html={richTextToHtml(intro)}></div>
           </div>
           <div class="accordion">
             {items.map(item => (
@@ -71,7 +72,7 @@ const bgClass = bg === 'gradient' ? ' bg-gradient' : '';
                   <span class="why-chevron" aria-hidden="true"></span>
                 </summary>
                 <div class="why-content">
-                  <p class="body-text accordion-text" set:html={item.body}></p>
+                  <div class="body-text accordion-text" set:html={richTextToHtml(item.body)}></div>
                 </div>
               </details>
             ))}

@@ -1,6 +1,7 @@
 import type { Collection } from "tinacms";
 import { SEO_FIELDS } from "./shared/seo";
 import { STATUS_FIELD } from "./shared/status";
+import { PAGE_SETTINGS_FIELD } from "./shared/page-settings";
 
 /**
  * Authors — referenced from Blog Posts.
@@ -41,5 +42,6 @@ export const AuthorCollection: Collection = {
       label: "Number order",
       ui: { description: "Lower numbers appear first in author lists." },
     },
+    PAGE_SETTINGS_FIELD,
   ],
 };

@@ -10,6 +10,7 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
 import tinaClient from '../../../tina/__generated__/client';
+import { resolvePageSettings } from '../../lib/page-settings';
 
 export async function getStaticPaths() {
   const authors = await getCollection('author');
@@ -44,9 +45,25 @@ const pageTitle = author.data.metaTitle ?? `${author.data.name} — AllSafe IT`;
 const pageDescription =
   author.data.metaDescription ??
   `Posts and contributions by ${author.data.name} on the AllSafe IT blog.`;
+
+const seo = resolvePageSettings(author.data.pageSettings, {
+  name: pageTitle,
+  description: pageDescription,
+});
 ---
 
-<Base title={pageTitle} description={pageDescription}>
+<Base
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical}
+  noindex={seo.noindex}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={seo.ogImage ?? author.data.picture}
+  headScript={seo.headScript}
+  footerScript={seo.footerScript}
+  schema={seo.schema}
+>
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 
   <section class="section">

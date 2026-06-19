@@ -10,6 +10,8 @@ import ContactSection from '../../../components/sections/ContactSection.astro';
 import TinaEditableProvider from '../../../components/tina/TinaEditableProvider.tsx';
 import tinaClient from '../../../../tina/__generated__/client';
 import { mapWithConcurrency } from '../../../lib/tina-fetch';
+import { resolvePageSettings } from '../../../lib/page-settings';
+import { richTextToPlainText } from '../../../lib/rich-text';
 
 const VALID_CATEGORIES = [
   'managed-it',
@@ -87,8 +89,9 @@ const {
 } = entry.data;
 
 const pageTitle = metaTitle ?? `${name} | AllSafe IT`;
+const subHeadingPlain = richTextToPlainText(subHeading);
 const pageDescription =
-  metaDescription ?? `${name} — ${(subHeading ?? '').slice(0, 140)}`;
+  metaDescription ?? `${name} — ${subHeadingPlain.slice(0, 140)}`;
 
 const canonical = `https://www.allsafeit.com/services/${category}/${entry.id.split('/').slice(1).join('/')}`;
 
@@ -114,14 +117,30 @@ const breadcrumbSchema = {
   ],
 };
 
+// Apply editor's per-page overrides on top of the computed defaults.
+const seo = resolvePageSettings(entry.data.pageSettings, {
+  name: pageTitle,
+  description: pageDescription,
+});
+const builtInSchema: Record<string, unknown>[] = [breadcrumbSchema];
+const combinedSchema = seo.schema
+  ? [...builtInSchema, ...(Array.isArray(seo.schema) ? seo.schema : [seo.schema])]
+  : builtInSchema;
+
 const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
 ---
 
 <Base
-  title={pageTitle}
-  description={pageDescription}
-  canonical={canonical}
-  schema={[breadcrumbSchema]}
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical ?? canonical}
+  noindex={seo.noindex}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={seo.ogImage ?? featuredImage}
+  headScript={seo.headScript}
+  footerScript={seo.footerScript}
+  schema={combinedSchema}
 >
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 

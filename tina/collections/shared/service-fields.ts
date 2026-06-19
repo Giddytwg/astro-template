@@ -2,6 +2,7 @@ import type { TinaField } from "tinacms";
 import { SEO_FIELDS } from "./seo";
 import { FAQS_FIELD } from "./faqs";
 import { STATUS_FIELD } from "./status";
+import { PAGE_SETTINGS_FIELD } from "./page-settings";
 
 /**
  * Shared field schema applied to ALL four service category collections
@@ -89,14 +90,11 @@ export const SERVICE_FIELDS: TinaField[] = [
 
   // ── 4. Sub Heading ─────────────────────────────────────────────
   {
-    type: "string",
+    type: "rich-text",
     name: "subHeading",
     label: "Sub Heading",
-    ui: {
-      component: "textarea",
-      description:
-        "Webflow PlainText, multi-line allowed. Shown as the hero subhead.",
-    },
+    description:
+      "Shown as the hero subhead. Bold, italic, links supported.",
   },
 
   // ── 5. Overview of Content (RichText) ─────────────────────────
@@ -168,4 +166,5 @@ export const SERVICE_FIELDS: TinaField[] = [
         "have it empty until those Webflow fields are added.",
     },
   },
+  PAGE_SETTINGS_FIELD,
 ];

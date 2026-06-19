@@ -12,6 +12,35 @@ import cloudflare from "@astrojs/cloudflare";
 import { LEGACY_REDIRECTS } from './src/data/redirects.ts';
 
 // ─────────────────────────────────────────────────────────────
+// Sitemap overrides — read the manifest produced by
+// scripts/generate-sitemap-overrides.mjs (runs at the start of `npm run
+// build`). Cold checkouts that haven't run the script yet fall through
+// to empty overrides, so the sitemap still generates without errors.
+// ─────────────────────────────────────────────────────────────
+const SITEMAP_OVERRIDES_PATH = './src/data/sitemap-overrides.json';
+/** @type {{ exclude: string[]; priority: Record<string, number> }} */
+let sitemapOverrides = { exclude: [], priority: {} };
+try {
+  if (existsSync(SITEMAP_OVERRIDES_PATH)) {
+    sitemapOverrides = JSON.parse(readFileSync(SITEMAP_OVERRIDES_PATH, 'utf8'));
+  }
+} catch (err) {
+  console.warn('[astro.config] Failed to read sitemap overrides:', err);
+}
+const SITEMAP_EXCLUDE = new Set(sitemapOverrides.exclude);
+const SITEMAP_PRIORITY = sitemapOverrides.priority;
+
+/** Normalize a sitemap URL to a comparable pathname (no trailing slash). */
+function sitemapPath(fullUrl) {
+  try {
+    const p = new URL(fullUrl).pathname;
+    return p === '/' ? '/' : p.replace(/\/$/, '');
+  } catch {
+    return fullUrl;
+  }
+}
+
+// ─────────────────────────────────────────────────────────────
 // tinaAdminDevFix
 //
 // One dev-only Vite middleware that does TWO things:
@@ -103,7 +132,22 @@ export default defineConfig({
   // genuine 404s). Static prerendered pages never invoke the Worker —
   // they're served directly from edge cache.
   redirects: {},
-  integrations: [mdx(), sitemap(), react(), tinaDirective()],
+  integrations: [
+    mdx(),
+    sitemap({
+      // CMS-driven exclusions: pages where editor set `noIndex: true` or
+      // `sitemapInclude: false` in Tina Page Settings.
+      filter: (page) => !SITEMAP_EXCLUDE.has(sitemapPath(page)),
+      // Per-page priority overrides from `sitemapPriority`.
+      serialize(item) {
+        const p = SITEMAP_PRIORITY[sitemapPath(item.url)];
+        if (typeof p === 'number') item.priority = p;
+        return item;
+      },
+    }),
+    react(),
+    tinaDirective(),
+  ],
 
   vite: {
     // Force a SINGLE React instance across the CLIENT bundle. Without this,

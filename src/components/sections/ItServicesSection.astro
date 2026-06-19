@@ -2,6 +2,35 @@
 // Plain <img> (not astro:assets <Image>) — serve the pre-optimized Webflow
 // .avif as-is, no re-encode. See StrategicSupport for rationale.
 import photoCeo from '../../assets/images/DSC_1897DSC_1896.avif';
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
+interface Metric {
+  value?: string;
+  explainer?: RichTextValue;
+}
+
+interface Props {
+  heading?: RichTextValue;
+  body?: RichTextValue;
+  image?: string;
+  imageAlt?: string;
+  metrics?: Metric[];
+}
+
+const DEFAULT_METRICS: Metric[] = [
+  { value: '24/7', explainer: 'Round-the-clock remote IT support for all our clients.' },
+  { value: '99.999%', explainer: 'Uptime for all network infrastructure' },
+  { value: '99.999%', explainer: 'Our Average CSAT' },
+];
+
+const {
+  heading = 'We offer IT Services California businesses need',
+  body =
+    "We understand the critical nature of timely support, which is why our team is committed to providing rapid, efficient managed IT solutions California companies rely on. Imagine having enterprise-level support that is there exactly when you need it, minimizing disruption and keeping your operations moving forward.\n\nWe also provide the IT outsourcing California businesses deserve. With our IT support services, you gain access to strategic guidance and oversight that ensures your technology decisions are always aligned with where you want your business to go.",
+  image,
+  imageAlt = "CEO of AllSafe IT, California's Managed Services Provider",
+  metrics = DEFAULT_METRICS,
+} = Astro.props;
 ---
 
 <section class="section">
@@ -11,35 +40,25 @@ import photoCeo from '../../assets/images/DSC_1897DSC_1896.avif';
         <div class="square-image-wrap sticky">
           <img
             class="square-parallax-image"
-            src={photoCeo.src}
-            alt="CEO of AllSafe IT, California's Managed Services Provider"
+            src={image ?? photoCeo.src}
+            alt={imageAlt}
             loading="lazy"
           />
         </div>
         <div class="content">
-          <h2 class="h3">We offer IT Services California businesses need</h2>
-          <p class="body-text">We understand the critical nature of timely support, which is why our team is committed to providing rapid, efficient managed IT solutions California companies rely on. Imagine having enterprise-level support that is there exactly when you need it, minimizing disruption and keeping your operations moving forward.<br /><br />We also provide the IT outsourcing California businesses deserve. With our IT support services, you gain access to strategic guidance and oversight that ensures your technology decisions are always aligned with where you want your business to go.</p>
+          <h2 class="h3" set:html={richTextToHtmlInline(heading)}></h2>
+          <div class="body-text" set:html={richTextToHtml(body)}></div>
         </div>
       </div>
       <div class="metric-grid">
-        <div class="metric-box color__lightblue">
-          <div class="metric-box-top">
-            <p class="body-text metric-explainer">Round-the-clock remote IT support for all our clients.</p>
+        {metrics.map(m => (
+          <div class="metric-box color__lightblue">
+            <div class="metric-box-top">
+              <div class="body-text metric-explainer" set:html={richTextToHtml(m.explainer)}></div>
+            </div>
+            <div class="metric-text color__darkblue"><strong>{m.value}</strong></div>
           </div>
-          <div class="metric-text color__darkblue"><strong>24/7</strong></div>
-        </div>
-        <div class="metric-box color__lightblue">
-          <div class="metric-box-top">
-            <p class="body-text metric-explainer">Uptime for all network infrastructure</p>
-          </div>
-          <div class="metric-text color__darkblue"><strong>99.999%</strong></div>
-        </div>
-        <div class="metric-box color__lightblue">
-          <div class="metric-box-top">
-            <p class="body-text metric-explainer">Our Average CSAT</p>
-          </div>
-          <div class="metric-text color__darkblue"><strong>99.999%</strong></div>
-        </div>
+        ))}
       </div>
     </div>
   </div>

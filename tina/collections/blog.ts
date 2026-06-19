@@ -1,5 +1,6 @@
 import type { Collection } from "tinacms";
 import { STATUS_FIELD } from "./shared/status";
+import { PAGE_SETTINGS_FIELD } from "./shared/page-settings";
 
 /**
  * Blog Posts.
@@ -69,13 +70,10 @@ export const BlogCollection: Collection = {
     },
 
     {
-      type: "string",
+      type: "rich-text",
       name: "introductionParagraph",
       label: "Introduction Paragraph",
-      ui: {
-        component: "textarea",
-        description: "Webflow: Appears just before the Post Body.",
-      },
+      description: "Appears just before the Post Body. Bold, italic, links supported.",
     },
 
     {
@@ -125,5 +123,6 @@ export const BlogCollection: Collection = {
       label: "Meta Description for Blogs",
       ui: { component: "textarea", description: "~155 chars." },
     },
+    PAGE_SETTINGS_FIELD,
   ],
 };

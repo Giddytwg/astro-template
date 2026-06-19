@@ -1,21 +1,47 @@
 ---
+/**
+ * Two-column intro band: heading on the left, body on the right.
+ *
+ * Body source — pick ONE:
+ *   - Pass a `body` value (rich-text JSON tree OR legacy markdown string)
+ *     — used by CMS-driven pages. richTextToHtml handles both shapes.
+ *   - Pass children via <slot> — used by hand-authored .astro pages.
+ *
+ * When both are provided, `body` wins.
+ */
+import { richTextToHtml, richTextToHtmlInline, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
+
 interface Props {
-  heading: string;
+  heading?: RichTextValue;
+  body?: RichTextValue;
 }
-const { heading } = Astro.props;
+const { heading, body } = Astro.props;
+
+const hasBody = !richTextIsEmpty(body);
+const hasHeading = !richTextIsEmpty(heading);
+const bodyHtml = hasBody ? richTextToHtml(body) : '';
+const headingHtml = hasHeading ? richTextToHtmlInline(heading) : '';
+
+// Skip the entire section if the editor added the block but didn't fill
+// in anything. Avoids rendering an empty <h2> on freshly-created drafts.
+const hasContent = hasHeading || hasBody;
 ---
 
-<section class="section">
-  <div class="container">
-    <div class="section-content">
-      <div class="content_grid">
-        <div class="title">
-          <h2 class="h3 long-text">{heading}</h2>
-        </div>
-        <div class="content">
-          <slot />
+{hasContent && (
+  <section class="section">
+    <div class="container">
+      <div class="section-content">
+        <div class="content_grid">
+          <div class="title">
+            {hasHeading && <h2 class="h3 long-text" set:html={headingHtml}></h2>}
+          </div>
+          <div class="content lead-text">
+            {hasBody
+              ? <Fragment set:html={bodyHtml} />
+              : <slot />}
+          </div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+)}

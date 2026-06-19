@@ -12,10 +12,11 @@
  * 6-col, centered) per Webflow `.article-wrapper`.
  */
 import Breadcrumb from '../Breadcrumb.astro';
+import { richTextToHtml, type RichTextValue } from '../../lib/rich-text';
 
 interface Props {
   title: string;
-  lead: string;
+  lead: RichTextValue;
   featuredImage: string;
   featuredImageAlt: string;
   category: string;
@@ -78,7 +79,7 @@ const crumbs = [
       />
 
       <div class="article-wrapper article-richtext">
-        <p class="h5 article-intro">{lead}</p>
+        <div class="h5 article-intro" set:html={richTextToHtml(lead)}></div>
         <slot />
       </div>
     </div>
