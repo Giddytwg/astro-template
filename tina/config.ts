@@ -76,11 +76,20 @@ export default defineConfig({
   // industries, authors, etc.). Editors can find any entry by name,
   // title, or body content from one search box.
   //
+  // CONDITIONAL: search config is only included when TINA_SEARCH_TOKEN
+  // is set. Tina's index-upload step fails the whole build with
+  // "403 token does not allow access to this resource" if you provide
+  // `search: { tina: { indexerToken: undefined } }` — so we OMIT the
+  // search block entirely in environments without the token. Local dev
+  // and first-time Cloudflare deploys keep building; search just
+  // doesn't show up in the admin until the token is wired.
+  //
   // Setup (one-time, in Tina Cloud dashboard):
   //   1. Go to app.tina.io → your project → Tokens
   //   2. Create a "Search Indexer Token" (separate from TINA_TOKEN)
   //   3. Add to env as TINA_SEARCH_TOKEN (build-time only — never
-  //      shipped to the browser)
+  //      shipped to the browser). On Cloudflare: Workers & Pages →
+  //      project → Settings → Variables and Secrets → Secret type.
   //   4. Redeploy. Tina rebuilds the index on each deploy.
   //
   // Tuning:
@@ -91,14 +100,18 @@ export default defineConfig({
   //     the index. 100 keeps the index small; raise to 500 if
   //     editors complain that searches don't match deeper body text.
   // ─────────────────────────────────────────────────────────────
-  search: {
-    tina: {
-      indexerToken: process.env.TINA_SEARCH_TOKEN,
-      stopwordLanguages: ["eng"],
-    },
-    indexBatchSize: 100,
-    maxSearchIndexFieldLength: 100,
-  },
+  ...(process.env.TINA_SEARCH_TOKEN
+    ? {
+        search: {
+          tina: {
+            indexerToken: process.env.TINA_SEARCH_TOKEN,
+            stopwordLanguages: ["eng"],
+          },
+          indexBatchSize: 100,
+          maxSearchIndexFieldLength: 100,
+        },
+      }
+    : {}),
 
   schema: {
     collections: [

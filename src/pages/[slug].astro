@@ -25,6 +25,8 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Blocks from '../components/Blocks.astro';
 import { resolvePageSettings } from '../lib/page-settings';
+import TinaEditableProvider from '../components/tina/TinaEditableProvider.tsx';
+import tinaClient from '../../tina/__generated__/client';
 
 export async function getStaticPaths() {
   // Inline helper: Astro runs `getStaticPaths` in an isolated scope and
@@ -48,15 +50,46 @@ export async function getStaticPaths() {
     }
     slugs.set(slug, p.id);
   }
-  return pages
+  // return pages
+  //   .filter((p) => basename(p.id) !== 'home')
+  //   .map((page) => ({
+  //     params: { slug: basename(page.id) },
+  //     props: { page },
+  //   }));
+
+  const paths = await Promise.all(
+  pages
     .filter((p) => basename(p.id) !== 'home')
-    .map((page) => ({
-      params: { slug: basename(page.id) },
-      props: { page },
-    }));
+    .map(async (page) => {
+      const tinaProps = await tinaClient.queries.page({
+        relativePath: `${page.id}.json`,
+      }).catch(() => null);
+
+      return {
+        params: { slug: basename(page.id) },
+        props: {
+          page,
+          tinaProps,
+        },
+      };
+    })
+);
+
+return paths;
+
 }
 
-const { page } = Astro.props;
+// const { page } = Astro.props;
+const { page, tinaProps } = Astro.props as {
+  page: Awaited<ReturnType<typeof getCollection<'page'>>>[number];
+  tinaProps:
+    | {
+        data: Record<string, unknown>;
+        query: string;
+        variables: Record<string, unknown>;
+      }
+    | null;
+};
 const { title, description, canonical, blocks, pageSettings } = page.data;
 
 const seo = resolvePageSettings(pageSettings, { name: title, description });
@@ -74,5 +107,7 @@ const seo = resolvePageSettings(pageSettings, { name: title, description });
   footerScript={seo.footerScript}
   schema={seo.schema}
 >
+{tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
+
   <Blocks blocks={blocks} />
 </Base>

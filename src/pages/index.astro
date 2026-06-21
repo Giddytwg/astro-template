@@ -7,7 +7,16 @@ import heroImg from '../assets/images/Hero-image-optiized.avif';
 import { faqSchema, orgSchema } from '../data/schemas';
 import { resolvePageSettings } from '../lib/page-settings';
 
+import TinaEditableProvider from '../components/tina/TinaEditableProvider.tsx';
+import tinaClient from '../../tina/__generated__/client';
+
+const tinaProps = await tinaClient.queries.page({
+  relativePath: 'home.json',
+});
+
+// const home = tinaProps.data.page;
 const home = await getEntry('page', 'home');
+// const home = tinaSource ?? astroSource.data;
 if (!home) throw new Error('Missing src/content/pages/home.json');
 const { title, description, canonical, blocks, pageSettings } = home.data;
 
@@ -38,6 +47,8 @@ const heroPreload = await getImage({
   footerScript={seo.footerScript}
   schema={combinedSchema}
 >
+{tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
+
   <Fragment slot="head">
     <link
       rel="preload"

@@ -47,7 +47,8 @@ const CONTENT_BLOCKS: Template[] = [
         type: "rich-text",
         name: "headingAccent",
         label: "Heading — accent fragment",
-        description: "Optional prefix shown in dark color before the main heading.",
+        description:
+          "Optional prefix shown in dark color before the main heading.",
       },
       {
         type: "rich-text",
@@ -176,7 +177,8 @@ const CONTENT_BLOCKS: Template[] = [
         type: "rich-text",
         name: "lead",
         label: "Lead paragraph(s)",
-        description: "Paragraphs supported. Use paragraph breaks for pain/solution split.",
+        description:
+          "Paragraphs supported. Use paragraph breaks for pain/solution split.",
       },
       { type: "image", name: "image", label: "Hero image" },
       { type: "string", name: "imageAlt", label: "Hero image alt text" },
@@ -218,9 +220,17 @@ const CONTENT_BLOCKS: Template[] = [
             type: "string",
             name: "icon",
             label: "Icon (image path OR inline SVG markup)",
-            ui: { component: "textarea", description: "Optional. Editor: paste an SVG, or use `/images/icons/foo.svg`." },
+            ui: {
+              component: "textarea",
+              description:
+                "Optional. Editor: paste an SVG, or use `/images/icons/foo.svg`.",
+            },
           },
-          { type: "string", name: "iconClass", label: "Icon extra class (optional)" },
+          {
+            type: "string",
+            name: "iconClass",
+            label: "Icon extra class (optional)",
+          },
         ],
       },
     ],
@@ -248,7 +258,11 @@ const CONTENT_BLOCKS: Template[] = [
             type: "string",
             name: "icon",
             label: "Icon (image path OR inline SVG markup)",
-            ui: { component: "textarea", description: "Optional. Paste SVG markup or use `/images/icons/foo.svg`." },
+            ui: {
+              component: "textarea",
+              description:
+                "Optional. Paste SVG markup or use `/images/icons/foo.svg`.",
+            },
           },
         ],
       },
@@ -312,9 +326,16 @@ const CONTENT_BLOCKS: Template[] = [
             type: "string",
             name: "icon",
             label: "Icon (image path OR inline SVG markup)",
-            ui: { component: "textarea", description: "Optional. Falls back to a green check." },
+            ui: {
+              component: "textarea",
+              description: "Optional. Falls back to a green check.",
+            },
           },
-          { type: "string", name: "iconClass", label: "Icon extra class (optional)" },
+          {
+            type: "string",
+            name: "iconClass",
+            label: "Icon extra class (optional)",
+          },
         ],
       },
       { type: "image", name: "image", label: "Side image" },
@@ -340,7 +361,11 @@ const CONTENT_BLOCKS: Template[] = [
         name: "heading",
         label: "Heading",
       },
-      { type: "string", name: "mapEmbedUrl", label: "Map embed URL (optional)" },
+      {
+        type: "string",
+        name: "mapEmbedUrl",
+        label: "Map embed URL (optional)",
+      },
       { type: "string", name: "addressLine", label: "Address line (optional)" },
       { type: "string", name: "pinLabel", label: "Pin label (optional)" },
       { type: "image", name: "image", label: "Image (used when no map URL)" },
@@ -413,7 +438,8 @@ const EDITABLE_WIDGETS: Template[] = [
         type: "rich-text",
         name: "label",
         label: "Top label",
-        description: "Caption shown above the scrolling logo strip. Logos themselves are not editable in CMS.",
+        description:
+          "Caption shown above the scrolling logo strip. Logos themselves are not editable in CMS.",
       },
     ],
   },
@@ -431,7 +457,11 @@ const EDITABLE_WIDGETS: Template[] = [
         ui: { itemProps: (i) => ({ label: i?.heading ?? "Card" }) },
         fields: [
           { type: "string", name: "heading", label: "Card heading" },
-          { type: "string", name: "tagline", label: "Tagline (italic line under heading)" },
+          {
+            type: "string",
+            name: "tagline",
+            label: "Tagline (italic line under heading)",
+          },
           { type: "rich-text", name: "body", label: "Body" },
           { type: "image", name: "icon", label: "Icon (image — SVG/PNG)" },
           { type: "string", name: "href", label: "Link URL" },
@@ -476,8 +506,16 @@ const EDITABLE_WIDGETS: Template[] = [
         list: true,
         ui: { itemProps: (i) => ({ label: i?.value ?? "Metric" }) },
         fields: [
-          { type: "string", name: "value", label: "Big metric (e.g. 24/7, 99.999%)" },
-          { type: "rich-text", name: "explainer", label: "Explainer text above the metric" },
+          {
+            type: "string",
+            name: "value",
+            label: "Big metric (e.g. 24/7, 99.999%)",
+          },
+          {
+            type: "rich-text",
+            name: "explainer",
+            label: "Explainer text above the metric",
+          },
         ],
       },
     ],
@@ -504,7 +542,8 @@ const EDITABLE_WIDGETS: Template[] = [
         type: "rich-text",
         name: "heading",
         label: "Heading",
-        description: "Location data (cities, addresses, phones) is shared site-wide and edited in src/data/locations.ts.",
+        description:
+          "Location data (cities, addresses, phones) is shared site-wide and edited in src/data/locations.ts.",
       },
     ],
   },
@@ -541,7 +580,11 @@ const EDITABLE_WIDGETS: Template[] = [
     label: "Legal content (privacy / terms)",
     fields: [
       { type: "string", name: "title", label: "Page title (h1)" },
-      { type: "string", name: "lastUpdated", label: "Version / Last-updated line" },
+      {
+        type: "string",
+        name: "lastUpdated",
+        label: "Version / Last-updated line",
+      },
       {
         type: "rich-text",
         name: "body",
@@ -561,7 +604,8 @@ const EDITABLE_WIDGETS: Template[] = [
         type: "rich-text",
         name: "lead",
         label: "Lead paragraph",
-        description: "Editor controls heading + lead. Testimonial cards are managed in the Testimonials collection.",
+        description:
+          "Editor controls heading + lead. Testimonial cards are managed in the Testimonials collection.",
       },
     ],
   },
@@ -574,7 +618,8 @@ const EDITABLE_WIDGETS: Template[] = [
         type: "rich-text",
         name: "lead",
         label: "Lead paragraph",
-        description: "Editor controls heading + lead. Industry cards are pulled from the Industries collection.",
+        description:
+          "Editor controls heading + lead. Industry cards are pulled from the Industries collection.",
       },
     ],
   },
@@ -582,24 +627,39 @@ const EDITABLE_WIDGETS: Template[] = [
     name: "blogGrid",
     label: "Blog grid (CMS-driven)",
     fields: [
-      { type: "rich-text", name: "eyebrow", label: "Eyebrow (e.g. [AllSafe IT Blog])" },
+      {
+        type: "rich-text",
+        name: "eyebrow",
+        label: "Eyebrow (e.g. [AllSafe IT Blog])",
+      },
       { type: "rich-text", name: "heading", label: "Heading" },
       {
         type: "rich-text",
         name: "lead",
         label: "Lead paragraph",
-        description: "Editor controls eyebrow + heading + lead. Blog posts are pulled from the Blog collection.",
+        description:
+          "Editor controls eyebrow + heading + lead. Blog posts are pulled from the Blog collection.",
       },
     ],
   },
 ];
-
 
 export const PageCollection: Collection = {
   name: "page",
   label: "Pages",
   path: "src/content/pages",
   format: "json",
+  ui: {
+    router: ({ document }) => {
+      const filename = document._sys.filename;
+
+      if (filename === "home") return "/";
+      if (filename === "about") return "/about";
+      if (filename === "contact-us") return "/contact-us";
+
+      return `/${filename}`;
+    },
+  },
   defaultItem: () => ({ blocks: [] }),
   fields: [
     { type: "string", name: "name", label: "Internal name", required: true },
