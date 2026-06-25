@@ -1,4 +1,5 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import HeroCentered from '../components/sections/HeroCentered.astro';
@@ -6,6 +7,33 @@ import FaqSection from '../components/sections/FaqSection.astro';
 
 // Section images are served as plain <img> (pre-optimized Webflow assets,
 // no Astro re-encode) — same convention as the homepage.
+
+// ─────────────────────────────────────────────────────────────────────
+// CMS overrides — Path B pattern
+//
+// The page renders with full visual fidelity from the constants below.
+// `getEntry('page', 'about-us')` returns optional editor overrides
+// (the about-us entry uses the `aboutUs` Tina template, not blocks).
+// Any field left blank in Tina falls back to its hardcoded default
+// via the `pick()` helper, so the layout is guaranteed to look right
+// even if the JSON is missing or partially filled.
+// ─────────────────────────────────────────────────────────────────────
+const cms = await getEntry('page', 'about-us');
+// Only read fields if the entry is the aboutUs variant — defensive
+// against someone reseeding the file with the wrong template.
+const data = (cms?.data && cms.data._template === 'aboutUs')
+  ? (cms.data as Record<string, any>)
+  : ({} as Record<string, any>);
+
+function isBlank(v: unknown): boolean {
+  if (v == null) return true;
+  if (typeof v === 'string') return v.trim() === '';
+  return false;
+}
+/** Return the editor's value if it's non-blank, otherwise the default. */
+function pick<T>(value: T | undefined | null, fallback: T): T {
+  return isBlank(value as unknown) ? fallback : (value as T);
+}
 
 // "These are the standards we hold ourselves to..." — 5 value cards.
 // Copy + icons mirror the Webflow About page 1:1.
@@ -63,12 +91,15 @@ const flowSecurityIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
 ---
 
 <Base
-  title="About AllSafe IT | Managed IT Services California"
-  description="Learn about AllSafe IT — 20+ years serving California businesses with proactive managed IT services, cybersecurity, and strategic technology consulting. SOC 2 certified."
-  canonical="https://www.allsafeit.com/about-us"
+  title={pick(data.title, 'About AllSafe IT | Managed IT Services California')}
+  description={pick(data.description, 'Learn about AllSafe IT — 20+ years serving California businesses with proactive managed IT services, cybersecurity, and strategic technology consulting. SOC 2 certified.')}
+  canonical={pick(data.canonical, 'https://www.allsafeit.com/about-us')}
 >
   {/* ── Hero (dark, centered — shared HeroCentered component) ── */}
-  <HeroCentered badge="[About us]" title="Giving you the perfect experience through personalized IT support" />
+  <HeroCentered
+    badge={pick(data.hero?.badge, '[About us]')}
+    heading={pick(data.hero?.title, 'Giving you the perfect experience through personalized IT support')}
+  />
 
   {/* ── Breadcrumb ── */}
   <div class="container">
@@ -80,8 +111,8 @@ const flowSecurityIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
     <div class="container">
       <div class="parallax-wrap">
         <img
-          src="/images/allsafeitdreamteam.jpg"
-          alt="AllSafe IT dream team — a team of IT professionals"
+          src={pick(data.teamImage?.src, '/images/allsafeitdreamteam.jpg')}
+          alt={pick(data.teamImage?.alt, 'AllSafe IT dream team — a team of IT professionals')}
           class="parallax-image"
           loading="lazy"
         />
@@ -95,57 +126,61 @@ const flowSecurityIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
       <div class="section-content">
         <div class="content_grid">
           <div class="title">
-            <h2 class="h3">We empower businesses with proactive IT support</h2>
+            <h2 class="h3">{pick(data.weEmpower?.heading, 'We empower businesses with proactive IT support')}</h2>
           </div>
-          <div class="body-text">
-            Staying ahead with robust IT support is not just a necessity; it’s a lifeline for your business. Yet, many find themselves entangled with providers who are more reactive than proactive, facing issues like unresponsive support, inadequate solutions, and a lack of understanding of what businesses truly need.<br /><br />
-            You deserve a partner that not only addresses these challenges but anticipates them, ensuring your operations run smoothly without interruption. Enter AllSafe IT, where our mission is to transform your IT challenges into strengths. We understand the frustration of downtime, the complexity of compliance, and the need for a seamless IT strategy that supports your growth.<br /><br />
-            With our custom solutions, 24/7 support, and a commitment to excellence, we ensure that your IT infrastructure is not just a backdrop but a driving force behind your success.
-          </div>
+          <div class="body-text" set:html={pick(
+            data.weEmpower?.body,
+            "Staying ahead with robust IT support is not just a necessity; it’s a lifeline for your business. Yet, many find themselves entangled with providers who are more reactive than proactive, facing issues like unresponsive support, inadequate solutions, and a lack of understanding of what businesses truly need.<br /><br />\nYou deserve a partner that not only addresses these challenges but anticipates them, ensuring your operations run smoothly without interruption. Enter AllSafe IT, where our mission is to transform your IT challenges into strengths. We understand the frustration of downtime, the complexity of compliance, and the need for a seamless IT strategy that supports your growth.<br /><br />\nWith our custom solutions, 24/7 support, and a commitment to excellence, we ensure that your IT infrastructure is not just a backdrop but a driving force behind your success."
+          )} />
         </div>
 
         <div class="content_grid align-top">
           <div class="title">
-            <h2 class="h3">Two Decades of Doing the Work</h2>
-            <div class="body-text">
-              Since 2005 we’ve helped businesses across healthcare, financial services, legal, manufacturing, retail, entertainment, and professional services turn IT from an obstacle into an advantage.<br /><br />
-              We’ve seen what happens when businesses treat IT as an afterthought — and what happens when they get it right: sustainable growth, competitive advantage, and teams that actually enjoy their technology.<br /><br />
-              Our mission is to make downtime obsolete — to give you and your team your time back so you can focus on your business.
-            </div>
+            <h2 class="h3">{pick(data.twoDecades?.heading, 'Two Decades of Doing the Work')}</h2>
+            <div class="body-text" set:html={pick(
+              data.twoDecades?.body,
+              "Since 2005 we’ve helped businesses across healthcare, financial services, legal, manufacturing, retail, entertainment, and professional services turn IT from an obstacle into an advantage.<br /><br />\nWe’ve seen what happens when businesses treat IT as an afterthought — and what happens when they get it right: sustainable growth, competitive advantage, and teams that actually enjoy their technology.<br /><br />\nOur mission is to make downtime obsolete — to give you and your team your time back so you can focus on your business."
+            )} />
           </div>
           <div class="parallax-wrap">
             <img
-              src="/images/ITsupportworking.avif"
-              alt="AllSafe IT support experts at work"
+              src={pick(data.twoDecades?.image, '/images/ITsupportworking.avif')}
+              alt={pick(data.twoDecades?.imageAlt, 'AllSafe IT support experts at work')}
               class="parallax-image"
               loading="lazy"
             />
           </div>
         </div>
 
-        <div class="metric-grid">
-          <div class="metric-box color__lightblue">
-            <div class="metric-stack">
-              <div class="metric-text color__white-shade1">99.9%</div>
-              <h3 class="metric-heading color__white-shade1">Uptime for all network infrastructure</h3>
+        {/* 3 blue metric boxes. Editor list overrides the defaults; if
+            an entry is missing OR a field is blank, the matching
+            hardcoded value shows. */}
+        {(() => {
+          const defaults = [
+            { number: '99.9%', heading: 'Uptime for all network infrastructure', body: 'Our mission is to make downtime obsolete, to give you and your team your time back — so you can focus on your business.' },
+            { number: '24/7', heading: 'Remote IT support via phone and chat', body: 'Your business operations should never have to grind to a halt, and we ensure this by providing support when you need it.' },
+            { number: '94.9%', heading: 'Customer satisfaction rate for helpdesk support', body: 'We’ve kept our clients consistently satisfied with our IT helpdesk support services, which shows how much we value them.' },
+          ];
+          const cms: any[] = Array.isArray(data.metrics) ? data.metrics : [];
+          const metrics = defaults.map((d, i) => ({
+            number: pick(cms[i]?.number, d.number),
+            heading: pick(cms[i]?.heading, d.heading),
+            body: pick(cms[i]?.body, d.body),
+          }));
+          return (
+            <div class="metric-grid">
+              {metrics.map((m) => (
+                <div class="metric-box color__lightblue">
+                  <div class="metric-stack">
+                    <div class="metric-text color__white-shade1">{m.number}</div>
+                    <h3 class="metric-heading color__white-shade1">{m.heading}</h3>
+                  </div>
+                  <p class="body-text color__white-shade1">{m.body}</p>
+                </div>
+              ))}
             </div>
-            <p class="body-text color__white-shade1">Our mission is to make downtime obsolete, to give you and your team your time back — so you can focus on your business.</p>
-          </div>
-          <div class="metric-box color__lightblue">
-            <div class="metric-stack">
-              <div class="metric-text color__white-shade1">24/7</div>
-              <h3 class="metric-heading color__white-shade1">Remote IT support via phone and chat</h3>
-            </div>
-            <p class="body-text color__white-shade1">Your business operations should never have to grind to a halt, and we ensure this by providing support when you need it.</p>
-          </div>
-          <div class="metric-box color__lightblue">
-            <div class="metric-stack">
-              <div class="metric-text color__white-shade1">94.9%</div>
-              <h3 class="metric-heading color__white-shade1">Customer satisfaction rate for helpdesk support</h3>
-            </div>
-            <p class="body-text color__white-shade1">We’ve kept our clients consistently satisfied with our IT helpdesk support services, which shows how much we value them.</p>
-          </div>
-        </div>
+          );
+        })()}
       </div>
     </div>
   </section>
@@ -156,19 +191,18 @@ const flowSecurityIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
       <div class="grid align-top">
         <div class="content loose">
           <div class="title">
-            <h2 class="h3">Transform your business with our cybersecurity-focused IT solutions</h2>
+            <h2 class="h3">{pick(data.transform?.heading, 'Transform your business with our cybersecurity-focused IT solutions')}</h2>
           </div>
-          <div class="body-text">
-            We believe in the power of technology to transform businesses. Our approach is centered around understanding your specific needs and crafting strategic IT solutions that propel you forward.<br /><br />
-            We’ve helped countless clients navigate the complexities of IT infrastructure, cybersecurity, and strategic planning with our comprehensive suite of services. Our services have been a game-changer for many, offering not just technical expertise but strategic foresight that aligns IT with business goals.<br /><br />
-            From the heartwarming story of a non-profit we brought back from the brink of a cybersecurity disaster, to the small retail business we helped scale with strategic IT investments, our clients’ successes speak volumes.
-          </div>
+          <div class="body-text" set:html={pick(
+            data.transform?.body,
+            "We believe in the power of technology to transform businesses. Our approach is centered around understanding your specific needs and crafting strategic IT solutions that propel you forward.<br /><br />\nWe’ve helped countless clients navigate the complexities of IT infrastructure, cybersecurity, and strategic planning with our comprehensive suite of services. Our services have been a game-changer for many, offering not just technical expertise but strategic foresight that aligns IT with business goals.<br /><br />\nFrom the heartwarming story of a non-profit we brought back from the brink of a cybersecurity disaster, to the small retail business we helped scale with strategic IT investments, our clients’ successes speak volumes."
+          )} />
         </div>
         <div class="wide-flow-wrap">
           <div class="parallax-wrap">
             <img
-              src="/images/cybersecurity__allsafeit.jpg"
-              alt="AllSafe IT cybersecurity-focused IT solutions"
+              src={pick(data.transform?.image, '/images/cybersecurity__allsafeit.jpg')}
+              alt={pick(data.transform?.imageAlt, 'AllSafe IT cybersecurity-focused IT solutions')}
               class="parallax-image"
               loading="lazy"
             />
@@ -176,12 +210,12 @@ const flowSecurityIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
           <div class="wide-flow">
             <div class="flow-item">
               <div class="flow-icon"><div class="widget__embed-icons color__white-shade1" set:html={flowSupportIcon} /></div>
-              <div class="badge-text flow-item-text">IT support</div>
+              <div class="badge-text flow-item-text">{pick(data.transform?.leftBadge, 'IT support')}</div>
             </div>
             <div class="flow-wide-line" aria-hidden="true"></div>
             <div class="flow-item">
               <div class="flow-icon"><div class="widget__embed-icons color__white-shade1" set:html={flowSecurityIcon} /></div>
-              <div class="badge-text flow-item-text">cybersecurity-focused IT solutions</div>
+              <div class="badge-text flow-item-text">{pick(data.transform?.rightBadge, 'cybersecurity-focused IT solutions')}</div>
             </div>
           </div>
         </div>
@@ -189,29 +223,45 @@ const flowSecurityIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
     </div>
   </section>
 
-  {/* ── These are the standards we hold ourselves to... ── */}
-  <section class="section padding-top-small">
-    <div class="container">
-      <div class="section-content">
-        <div class="title">
-          <h2 class="h3 text_center">These are the standards<br />we hold ourselves to...</h2>
-        </div>
-        <div class="card-grid thirds">
-          {standards.map((s) => (
-            <div class="icon-card">
-              <div class="boxed-icon">
-                <div class="widget__embed-icons" set:html={s.icon} />
-              </div>
-              <div class="icon-card-content">
-                <h3 class="h5 bold">{s.heading}</h3>
-                <div class="lead-text body-text">{s.body}</div>
-              </div>
+  {/* ── These are the standards we hold ourselves to...
+      Editor's `standards` list overrides the defaults. Missing items
+      fall back to the matching default, blank fields per item also fall
+      back so the card is never broken. */}
+  {(() => {
+    const cms: any[] = Array.isArray(data.standards) ? data.standards : [];
+    const merged = standards.map((d, i) => ({
+      heading: pick(cms[i]?.heading, d.heading),
+      body: pick(cms[i]?.body, d.body),
+      icon: pick(cms[i]?.icon, d.icon),
+    }));
+    return (
+      <section class="section padding-top-small">
+        <div class="container">
+          <div class="section-content">
+            <div class="title">
+              <h2 class="h3 text_center" set:html={pick(
+                data.standardsHeading,
+                'These are the standards<br />we hold ourselves to...',
+              )}></h2>
             </div>
-          ))}
+            <div class="card-grid thirds">
+              {merged.map((s) => (
+                <div class="icon-card">
+                  <div class="boxed-icon">
+                    <div class="widget__embed-icons" set:html={s.icon} />
+                  </div>
+                  <div class="icon-card-content">
+                    <h3 class="h5 bold">{s.heading}</h3>
+                    <div class="lead-text body-text">{s.body}</div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
-      </div>
-    </div>
-  </section>
+      </section>
+    );
+  })()}
 
   {/* ── Recognized by the Industry ── */}
   <section class="section">
@@ -219,20 +269,30 @@ const flowSecurityIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
       <div class="section-content">
         <div class="content_grid">
           <div class="title">
-            <h2 class="h3">Recognized by the Industry. Accountable to You.</h2>
+            <h2 class="h3">{pick(data.recognized?.heading, 'Recognized by the Industry. Accountable to You.')}</h2>
           </div>
-          <div class="body-text">
-            Third-party recognition means you’re not taking our word for it alone. AllSafe IT has been named to CRN’s MSP 500 list seven times across multiple categories, most recently in 2026. We’ve also been recognized by the Los Angeles Business Journal’s The Lists 2026, named a top IT services company nationally by UpCity, and listed among the most-reviewed cybersecurity firms in Los Angeles by Clutch and The Manifest.<br /><br />
-            We’re also BBB Accredited. That means transparent service agreements, responsive communication, and a public record of how we operate. For businesses evaluating IT partners, it provides formal accountability if we ever fall short.<br /><br />
-            Consistent delivery over time, not a single good quarter, is what these recognitions reflect.
-          </div>
+          <div class="body-text" set:html={pick(
+            data.recognized?.body,
+            "Third-party recognition means you’re not taking our word for it alone. AllSafe IT has been named to CRN’s MSP 500 list seven times across multiple categories, most recently in 2026. We’ve also been recognized by the Los Angeles Business Journal’s The Lists 2026, named a top IT services company nationally by UpCity, and listed among the most-reviewed cybersecurity firms in Los Angeles by Clutch and The Manifest.<br /><br />\nWe’re also BBB Accredited. That means transparent service agreements, responsive communication, and a public record of how we operate. For businesses evaluating IT partners, it provides formal accountability if we ever fall short.<br /><br />\nConsistent delivery over time, not a single good quarter, is what these recognitions reflect.",
+          )} />
         </div>
       </div>
     </div>
   </section>
-
   {/* ── FAQ ── */}
-  <FaqSection heading="Frequently Asked Questions" faqs={ABOUT_FAQS} />
+  {(() => {
+    const cms: any[] = Array.isArray(data.faqs) ? data.faqs : [];
+    const merged = ABOUT_FAQS.map((d, i) => ({
+      q: pick(cms[i]?.q, d.q),
+      a: pick(cms[i]?.a, d.a),
+    }));
+    return (
+      <FaqSection
+        heading={pick(data.faqsHeading, 'Frequently Asked Questions')}
+        faqs={merged}
+      />
+    );
+  })()}
 </Base>
 
 <style>

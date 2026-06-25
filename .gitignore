@@ -159,4 +159,6 @@ dist
 WEBFLOW_MIGRATION_HANDOFF.md
 FORM_SETUP_PROGRESS.md
 LAUNCH_CHECKLIST.html
+LAUNCH_STATUS.html
+dev.log
 src/data/sitemap-overrides.json

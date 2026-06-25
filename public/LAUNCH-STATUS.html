@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>AllSafe IT — Migration Status & Launch Checklist</title>
+<style>
+  :root {
+    --bg: #0f1115;
+    --panel: #161a22;
+    --panel-2: #1e2330;
+    --text: #e6eaf2;
+    --muted: #97a1b3;
+    --accent: #4ea8ff;
+    --good: #36c781;
+    --warn: #f0b94a;
+    --crit: #ef5b6c;
+    --border: #2a3142;
+  }
+  *,*::before,*::after { box-sizing: border-box; }
+  html,body { margin: 0; padding: 0; background: var(--bg); color: var(--text); }
+  body { font: 14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 24px 80px; }
+  header { display:flex; flex-direction:column; gap: 6px; padding-bottom: 20px; border-bottom: 1px solid var(--border); margin-bottom: 28px; }
+  h1 { font-size: 24px; margin: 0; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); font-size: 13px; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(4, 1fr); margin-bottom: 28px; }
+  @media (max-width: 720px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+  .stat .num { font-size: 22px; font-weight: 600; line-height: 1; }
+  .stat .lbl { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .stat.good .num { color: var(--good); }
+  .stat.warn .num { color: var(--warn); }
+  .stat.crit .num { color: var(--crit); }
+  section { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px 6px; margin-bottom: 22px; }
+  section h2 { font-size: 16px; margin: 0 0 4px; display: flex; align-items: center; gap: 10px; }
+  section h2 .pill { font-size: 11px; padding: 3px 8px; border-radius: 999px; background: var(--panel-2); color: var(--muted); font-weight: 500; }
+  section .desc { color: var(--muted); font-size: 13px; margin: 0 0 12px; }
+  h3 { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; margin: 14px 0 8px; font-weight: 600; }
+  ul { list-style: none; padding: 0; margin: 0 0 14px; }
+  ul li { padding: 8px 0; border-bottom: 1px solid var(--border); display: flex; gap: 10px; align-items: flex-start; }
+  ul li:last-child { border-bottom: 0; }
+  .check { width: 18px; height: 18px; border-radius: 50%; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700; margin-top: 1px; }
+  .check.done { background: rgba(54,199,129,.15); color: var(--good); }
+  .check.todo { background: rgba(240,185,74,.15); color: var(--warn); }
+  .check.crit { background: rgba(239,91,108,.15); color: var(--crit); }
+  .item-body { flex: 1; }
+  .item-body strong { color: var(--text); font-weight: 600; }
+  .item-body .note { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .tag { display: inline-block; font-size: 11px; padding: 1px 6px; margin-left: 6px; border-radius: 4px; background: var(--panel-2); color: var(--muted); vertical-align: middle; }
+  .legend { color: var(--muted); font-size: 12px; margin: 0 0 28px; display: flex; gap: 16px; flex-wrap: wrap; }
+  .legend span { display: inline-flex; gap: 6px; align-items: center; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding-top: 24px; border-top: 1px solid var(--border); margin-top: 32px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <h1>AllSafe IT — Webflow → Astro + TinaCMS migration</h1>
+  <div class="sub">Status snapshot. Last updated by code agent in this session.</div>
+</header>
+
+<div class="grid">
+  <div class="stat good"><div class="num">~85%</div><div class="lbl">Migration complete</div></div>
+  <div class="stat good"><div class="num">29</div><div class="lbl">Block types in CMS</div></div>
+  <div class="stat warn"><div class="num">11</div><div class="lbl">Marketing pages pending</div></div>
+  <div class="stat crit"><div class="num">9</div><div class="lbl">Launch-blockers</div></div>
+</div>
+
+<p class="legend">
+  <span><span class="check done">✓</span> Done</span>
+  <span><span class="check todo">!</span> Pending</span>
+  <span><span class="check crit">✗</span> Launch-blocker</span>
+</p>
+
+<!-- ============================================================ -->
+<!-- DONE -->
+<!-- ============================================================ -->
+
+<section>
+  <h2>Foundation <span class="pill">Done</span></h2>
+  <ul>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Astro 5 + TinaCMS scaffold</strong><div class="note">Cloudflare Workers static-assets adapter, React for Tina editing islands.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Webflow MCP inventory + mapping tables</strong><div class="note">All 8 source collections mapped to Tina + Astro content-collection schemas.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Tina Cloud setup</strong><div class="note">TINA_TOKEN + PUBLIC_TINA_CLIENT_ID wired; visual-editing prototype live for blog posts.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Git-connected Cloudflare deploys</strong><div class="note">Wrangler disconnected; deploys via push. <code>wrangler</code> in devDependencies fixes build env.</div></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Content migrated to Tina <span class="pill">Done</span></h2>
+  <ul>
+    <li><span class="check done">✓</span><div class="item-body"><strong>203 blog posts</strong><div class="note">All MDX. Status field (published/draft/archived) enforced — drafts no longer leak.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>4 service collections</strong><div class="note">managed-it, cybersecurity, it-consulting, it-infrastructure-and-cloud — strict Webflow slug naming.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Industries, authors, blog categories, customers, testimonials, team-members, job openings, careers, professional services</strong><div class="note">All migrated via ETL script with --skip-assets pass.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>22 city service-area pages</strong><div class="note">JSON files under <code>src/content/pages/services/</code>; rendered by <code>[slug].astro</code>.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>3 main location pages</strong><div class="note">LA, Orange County, Pasadena. JSON + per-city defaults registry as safety net.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Privacy + Terms</strong><div class="note">JSON-driven via <code>legalContent</code> block.</div></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Block-based architecture <span class="pill">Done</span></h2>
+  <ul>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Home page block migration</strong><div class="note">16 sections converted to blocks; editor can edit each section via Tina admin.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>29 block types</strong><div class="note">heroSplit, sectionIntro, strategicSupport, ebookCta, faqSection, heroService, introSplit, valueMetrics, problemsGrid, numberedListSplit, whyChooseAccordion, serviceAreas, accreditations, awardsBanner, awardMarquee, serviceCardGrid, tiredOfWaiting, itServices, incAward, locationCards, trustChecklist, contactSection, legalContent, breadcrumb, onboardingProcess, coverageTabs, heroCentered, testimonials, industriesGrid, blogGrid.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Page Settings on every collection</strong><div class="note">SEO title/description, canonical, noIndex, sitemap include/priority, OG title/description/image, JSON-LD schema, head + footer script. Applied to all 10+ collections.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Sitemap.xml integration</strong><div class="note">Per-page noIndex / sitemapInclude / priority respected via build-time overrides script.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Tina visual side-preview</strong><div class="note">Router function maps every JSON to its public URL — admin shows live iframe alongside the editor.</div></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Forms + email <span class="pill">Done</span></h2>
+  <ul>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Email service (Resend)</strong><div class="note">sendEmail, sendContactFormEmail, sendNotificationEmail, sendEbookDownloadEmail, sendAssetTagReportEmail. Env-validated, staging override, attachment support.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>3 form endpoints live</strong><div class="note">/api/contact, /api/ebook-download, /api/asset-tag-report. Turnstile captcha integrated.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Webflow webhook fanout</strong><div class="note">Contact form re-emits to CRM webhook + 2 lead webhooks via Promise.allSettled.</div></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>SEO + accessibility <span class="pill">Done</span></h2>
+  <ul>
+    <li><span class="check done">✓</span><div class="item-body"><strong>115 missing alt attributes fixed</strong><div class="note">Auto-script across 27 MDX files; Webflow placeholders + empty alts resolved.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>119 anchorless links fixed</strong><div class="note">Footer logo + social icons + RelatedPosts cards now have sr-only labels.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Per-page JSON-LD schema</strong><div class="note">BreadcrumbList + Article + LocalBusiness emitted per page. Editor can paste custom schema via Page Settings.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Site-wide motion polish</strong><div class="note">Subtle slide-up on scroll for sections; smooth scrolling for anchors; mobile-Safari quirks handled.</div></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Bug fixes shipped this session <span class="pill">Done</span></h2>
+  <ul>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Hero content disappearing</strong><div class="note">Scroll-reveal was hiding above-fold sections momentarily.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Empty-string overrides</strong><div class="note">Tina-saved empty strings were overwriting component defaults — now filtered in Blocks dispatcher.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Markdown rendering for rich-text</strong><div class="note"><code>##</code> in heading fields was rendering literally; now parsed inline + block.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Service-pillar cards linked correctly</strong><div class="note">All 24 cards across 4 pillar pages now route to detail pages or contact-form fallback.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Service card styling matched to Webflow</strong><div class="note">height:100%, color__darkblue modifier on paragraphs, long-link wrap.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Mobile sub-services scroll-reveal</strong><div class="note">Removed negative rootMargin + added scroll-event safety net.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>Breadcrumbs on makeadifference + product-descriptions</strong><div class="note">Matched Webflow live coverage.</div></div></li>
+    <li><span class="check done">✓</span><div class="item-body"><strong>GraphQL <code>title</code> conflict</strong><div class="note">Renamed heroCentered.title → heroCentered.heading. Tina admin schema now builds clean.</div></div></li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- PENDING -->
+<!-- ============================================================ -->
+
+<section>
+  <h2>Pending — Path B marketing pages <span class="pill">Pending</span></h2>
+  <p class="desc">Hybrid pattern (keep <code>.astro</code> layout + add editable text/image fields via Tina). <strong>about-us is done</strong> as the pilot. The other 11 follow the same pattern, ~30 min per page.</p>
+  <ul>
+    <li><span class="check todo">!</span><div class="item-body"><strong>contact-us</strong> <span class="tag">~30 min</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>careers</strong> <span class="tag">~30 min</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>why-choose-us</strong> <span class="tag">~40 min — larger page (597 lines)</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>industries</strong> <span class="tag">~30 min</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>support</strong> <span class="tag">~30 min</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>testimonials</strong> <span class="tag">~25 min</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>areas-we-serve</strong> <span class="tag">~30 min</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>services/managed-it</strong> <span class="tag">~30 min — service pillar</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>services/cybersecurity</strong> <span class="tag">~30 min — service pillar</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>services/it-consulting</strong> <span class="tag">~30 min — service pillar</span></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>services/it-infrastructure-and-cloud</strong> <span class="tag">~30 min — service pillar</span></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Pending — minor polish <span class="pill">Pending</span></h2>
+  <ul>
+    <li><span class="check todo">!</span><div class="item-body"><strong>TINA_SEARCH_TOKEN on Cloudflare</strong><div class="note">Generate a Search Indexer token at app.tina.io, add as Secret in Cloudflare. Tina admin search bar will then return results.</div></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>Per-card SVG icons on city pages</strong><div class="note">22 city pages migrated without per-card icons (problems / why-choose / industries). Visual regression vs Webflow — cards have no icons. Add via editable <code>icon</code> field already in schema.</div></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>Polish alt text on top 8 image-dense blog posts</strong><div class="note">Auto-script generated functional alt; could be more descriptive. Optional.</div></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>Responsive spacing pass</strong><div class="note">Task #66. Audit gaps on tablet + mobile against Webflow live render.</div></div></li>
+    <li><span class="check todo">!</span><div class="item-body"><strong>Category 3 risks before public launch</strong><div class="note">Task #54 — risks from migration plan that need addressing.</div></div></li>
+  </ul>
+</section>
+
+<!-- ============================================================ -->
+<!-- LAUNCH-CRITICAL -->
+<!-- ============================================================ -->
+
+<section>
+  <h2>Launch-critical checklist <span class="pill">Must verify before cutover</span></h2>
+  <p class="desc">Each of these must be checked-off in production (Cloudflare Worker URL) before pointing the domain at it.</p>
+  <ul>
+    <li><span class="check crit">✗</span><div class="item-body"><strong>Cloudflare env vars set (10 total)</strong><div class="note">RESEND_API_KEY, EMAIL_FROM, APP_ENV, STAGING_EMAIL_OVERRIDE (only non-prod), NOTIFICATION_TO_EMAILS, TURNSTILE_SECRET, SITE_ID, WEBHOOK_CRM_URL, WEBHOOK_LEAD_URL_1, TINA_SEARCH_TOKEN. All Secret type for sensitive ones.</div></div></li>
+    <li><span class="check crit">✗</span><div class="item-body"><strong>Forms tested in production</strong><div class="note">Submit each of the 3 forms on the live Worker URL. Confirm emails land in info@allsafeit.com via Resend. Confirm Turnstile blocks bots.</div></div></li>
+    <li><span class="check crit">✗</span><div class="item-body"><strong>Email DNS records (SPF, DKIM, DMARC) for notifications@allsafeit.com</strong><div class="note">Resend dashboard should show all three TXT records as verified before sending begins.</div></div></li>
+    <li><span class="check crit">✗</span><div class="item-body"><strong>271 legacy redirects working</strong><div class="note">Spot-check 10–20 random old URLs from src/data/redirects.ts. Each should 301 to the new path.</div></div></li>
+    <li><span class="check crit">✗</span><div class="item-body"><strong>sitemap.xml served + valid</strong><div class="note">Hit /sitemap-index.xml on the Worker URL. Validate via Google Search Console.</div></div></li>
+    <li><span class="check crit">✗</span><div class="item-body"><strong>robots.txt + indexing rules</strong><div class="note">Confirm /robots.txt exists. Confirm no noIndex on production pages that should be indexed.</div></div></li>
+    <li><span class="check crit">✗</span><div class="item-body"><strong>Lighthouse + Core Web Vitals</strong><div class="note">Run on home, blog post, service detail, location page. LCP &lt; 2.5s, CLS &lt; 0.1.</div></div></li>
+    <li><span class="check crit">✗</span><div class="item-body"><strong>Webflow site backup</strong><div class="note">Export current allsafeit.com from Webflow before cutover. Keep the export until 30 days after launch.</div></div></li>
+    <li><span class="check crit">✗</span><div class="item-body"><strong>DNS cutover plan</strong><div class="note">Lower TTL on allsafeit.com 24h ahead. Coordinate window. Rollback plan: point DNS back at Webflow.</div></div></li>
+  </ul>
+</section>
+
+<section>
+  <h2>Architecture map (for posterity)</h2>
+  <ul>
+    <li><span class="check done">i</span><div class="item-body"><strong>Block-based pages</strong><div class="note">Home, locations, city services, privacy, terms. JSON in <code>src/content/pages/</code>. Dispatcher: <code>Blocks.astro</code>. Adding a section = new block.</div></div></li>
+    <li><span class="check done">i</span><div class="item-body"><strong>Path B (hybrid) pages</strong><div class="note">about-us (and the 11 pending). <code>.astro</code> stays intact for 100% visual fidelity. <code>marketingPage</code> collection holds editable fields per page; .astro reads via <code>getEntry</code> with <code>pick(value, fallback)</code> helper.</div></div></li>
+    <li><span class="check done">i</span><div class="item-body"><strong>Collection-driven pages</strong><div class="note">Blog post, blog category, author, industry, service detail. Dynamic routes (<code>[slug].astro</code>) read collection entries.</div></div></li>
+    <li><span class="check done">i</span><div class="item-body"><strong>Fully hardcoded (skip CMS)</strong><div class="note">404, thank-you, unsubscribed, form-not-received, lead-magnet pages, ebook download pages. Editors don't touch these.</div></div></li>
+  </ul>
+</section>
+
+<footer>
+  Open this file in a browser to read offline.  Snapshot only — refer to git history for changes after this point.
+</footer>
+
+</div>
+</body>
+</html>

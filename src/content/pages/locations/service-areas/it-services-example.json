@@ -1,4 +1,5 @@
 {
+  "_template": "blocks",
   "name": "Example service-area landing page",
   "title": "IT Services Example — AllSafe IT",
   "description": "Sample landing page to use as a starting template. Duplicate this file (or this page in Tina admin) when creating a new service-area page.",

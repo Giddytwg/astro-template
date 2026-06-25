@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 ---
 
 <Base
@@ -14,6 +15,11 @@ import Base from '../layouts/Base.astro';
       <h1 class="h2">2025 Make a Difference Grant</h1>
     </div>
   </section>
+
+  {/* Webflow parity — live site shows "Home > Make a Difference". */}
+  <div class="container">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Make a Difference' }]} />
+  </div>
 
   <section class="section">
     <div class="container">

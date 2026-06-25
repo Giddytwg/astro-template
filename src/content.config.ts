@@ -428,7 +428,57 @@ const blockSchema = z.discriminatedUnion('_template', [
     pinLabel: z.string().optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    body: richTextField.optional(),
     bg: z.enum(['gradient', 'plain']).optional(),
+  }),
+  z.object({
+    _template: z.literal('heroCentered'),
+    badge: z.string().optional(),
+    heading: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('breadcrumb'),
+    crumbs: z
+      .array(
+        z.object({
+          label: z.string(),
+          href: z.string().optional(),
+        }),
+      )
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('onboardingProcess'),
+    heading: richTextField.optional(),
+    stepLabel: z.string().optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    phases: z
+      .array(
+        z.object({
+          number: z.number().optional(),
+          title: z.string(),
+          body: z.string(),
+        }),
+      )
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('coverageTabs'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+    panels: z
+      .array(
+        z.object({
+          heading: z.string(),
+          intro: z.string().optional(),
+          table: z
+            .array(z.object({ label: z.string(), body: z.string() }))
+            .optional(),
+          paragraphs: z.array(z.string()).optional(),
+        }),
+      )
+      .optional(),
   }),
   z.object({
     _template: z.literal('accreditations'),
@@ -547,20 +597,112 @@ const blockSchema = z.discriminatedUnion('_template', [
   }),
 ]);
 
+/**
+ * The `page` collection holds two shapes:
+ *   • `_template: "blocks"`  — block-based pages (Home, Privacy, Terms,
+ *                              all 3 main-location pages, all 23
+ *                              service-area pages)
+ *   • `_template: "aboutUs"` — single named-section page (Path B)
+ *
+ * Tina records the discriminator into each JSON. The block schema
+ * (`blockSchema` above) is unchanged — it just lives inside the
+ * `blocks` page variant now.
+ */
+const blocksPageSchema = z.object({
+  _template: z.literal('blocks'),
+  name: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  canonical: z.string().optional(),
+  blocks: z.array(blockSchema),
+  pageSettings: pageSettingsSchema.optional(),
+});
+
+const aboutUsPageSchema = z.object({
+  _template: z.literal('aboutUs'),
+  name: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  canonical: z.string().optional(),
+  hero: z
+    .object({
+      badge: z.string().optional(),
+      title: z.string().optional(),
+    })
+    .optional(),
+  teamImage: z
+    .object({
+      src: z.string().optional(),
+      alt: z.string().optional(),
+    })
+    .optional(),
+  weEmpower: z
+    .object({
+      heading: z.string().optional(),
+      body: z.string().optional(),
+    })
+    .optional(),
+  twoDecades: z
+    .object({
+      heading: z.string().optional(),
+      body: z.string().optional(),
+      image: z.string().optional(),
+      imageAlt: z.string().optional(),
+    })
+    .optional(),
+  metrics: z
+    .array(
+      z.object({
+        number: z.string().optional(),
+        heading: z.string().optional(),
+        body: z.string().optional(),
+      }),
+    )
+    .optional(),
+  transform: z
+    .object({
+      heading: z.string().optional(),
+      body: z.string().optional(),
+      image: z.string().optional(),
+      imageAlt: z.string().optional(),
+      leftBadge: z.string().optional(),
+      rightBadge: z.string().optional(),
+    })
+    .optional(),
+  standardsHeading: z.string().optional(),
+  standards: z
+    .array(
+      z.object({
+        heading: z.string().optional(),
+        body: z.string().optional(),
+        icon: z.string().optional(),
+      }),
+    )
+    .optional(),
+  recognized: z
+    .object({
+      heading: z.string().optional(),
+      body: z.string().optional(),
+    })
+    .optional(),
+  faqsHeading: z.string().optional(),
+  faqs: z
+    .array(
+      z.object({
+        q: z.string().optional(),
+        a: z.string().optional(),
+      }),
+    )
+    .optional(),
+  pageSettings: pageSettingsSchema.optional(),
+});
+
 const page = defineCollection({
-  // Recursive glob: lets us nest pages in subfolders for organization
-  // (e.g. `services/*.json` for city/service-area landing pages) while
-  // keeping URLs flat — `src/pages/[slug].astro` strips the subfolder
-  // when generating routes. See that file for the slug-resolution rule.
+  // Recursive glob: pages live under nested folders for organization.
+  // Subfolders don't affect URLs — see tina/collections/page.ts `ui.router`
+  // and src/pages/[slug].astro for the routing rules.
   loader: glob({ pattern: '**/*.json', base: './src/content/pages' }),
-  schema: z.object({
-    name: z.string(),
-    title: z.string(),
-    description: z.string().optional(),
-    canonical: z.string().optional(),
-    blocks: z.array(blockSchema),
-    pageSettings: pageSettingsSchema.optional(),
-  }),
+  schema: z.discriminatedUnion('_template', [blocksPageSchema, aboutUsPageSchema]),
 });
 
 export type PageBlock = z.infer<typeof blockSchema>;

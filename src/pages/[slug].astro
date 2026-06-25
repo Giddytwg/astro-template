@@ -1,25 +1,25 @@
 ---
 /**
- * Generic CMS page route.
+ * Generic CMS page route — flat URL (`/<slug>`).
  *
- * Generates a static route for every file under `src/content/pages/`
- * EXCEPT `home.json` (rendered by `src/pages/index.astro`).
+ * Reads from the `page` collection and serves every entry at a flat URL
+ * EXCEPT:
+ *   • home.json                                → rendered by index.astro
+ *   • locations/main-locations/*.json          → routed by /locations/[slug].astro
+ *   • about-us.json                            → rendered by about-us.astro (Path B)
  *
- * URL = the file's BASENAME (subfolders are stripped). So a page at
- * `src/content/pages/services/it-services-glendale.json` becomes
- * `/it-services-glendale`. Subfolders exist purely for Tina-admin
- * grouping — they don't affect the public URL.
+ * Other nested entries (e.g. `locations/service-areas/it-services-glendale.json`)
+ * still render at the flat URL (`/it-services-glendale`) — the nesting is
+ * organizational only.
  *
  * Routing precedence: Astro picks explicit routes over dynamic `[slug]`,
- * so existing hand-coded pages (e.g. `about-us.astro`) keep their current
- * routes untouched. To migrate one to the CMS, delete its `.astro` file
- * and create a same-named JSON under `src/content/pages/` (or any
- * subfolder of it).
+ * so hand-coded pages (like about-us.astro) keep their routes regardless
+ * of what's in the JSON.
  *
  * Editor workflow:
- *   1. Open Tina admin → "Pages" → "+ Add new"
+ *   1. Tina admin → "Pages" → "+ Add new"
  *   2. Filename becomes the URL slug
- *   3. Add blocks, save → page is live at `/<slug>`
+ *   3. Save → live at `/<slug>`
  */
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
@@ -34,12 +34,23 @@ export async function getStaticPaths() {
   const basename = (id: string): string =>
     id.split(/[\\/]/).pop() ?? id;
 
+  // Files that have their own dedicated route — exclude them here so we
+  // don't generate a duplicate route at `/<basename>`.
+  //   • locations/main-locations/<slug>  → served at /locations/<slug>
+  //   • about-us                         → served by about-us.astro (Path B)
+  const isExcluded = (id: string): boolean => {
+    if (id.startsWith('locations/main-locations/')) return true;
+    if (basename(id) === 'home') return true;
+    if (basename(id) === 'about-us') return true;
+    return false;
+  };
+
   const pages = await getCollection('page');
   // Detect duplicate basenames early — they'd silently collide at the
   // URL level and Astro would pick one entry over the other.
   const slugs = new Map<string, string>();
   for (const p of pages) {
-    if (basename(p.id) === 'home') continue;
+    if (isExcluded(p.id)) continue;
     const slug = basename(p.id);
     const prior = slugs.get(slug);
     if (prior) {
@@ -58,28 +69,26 @@ export async function getStaticPaths() {
   //   }));
 
   const paths = await Promise.all(
-  pages
-    .filter((p) => basename(p.id) !== 'home')
-    .map(async (page) => {
-      const tinaProps = await tinaClient.queries.page({
-        relativePath: `${page.id}.json`,
-      }).catch(() => null);
+    pages
+      .filter((p) => !isExcluded(p.id))
+      .map(async (page) => {
+        const tinaProps = await tinaClient.queries.page({
+          relativePath: `${page.id}.json`,
+        }).catch(() => null);
 
-      return {
-        params: { slug: basename(page.id) },
-        props: {
-          page,
-          tinaProps,
-        },
-      };
-    })
-);
+        return {
+          params: { slug: basename(page.id) },
+          props: {
+            page,
+            tinaProps,
+          },
+        };
+      })
+  );
 
-return paths;
-
+  return paths;
 }
 
-// const { page } = Astro.props;
 const { page, tinaProps } = Astro.props as {
   page: Awaited<ReturnType<typeof getCollection<'page'>>>[number];
   tinaProps:
@@ -90,6 +99,13 @@ const { page, tinaProps } = Astro.props as {
       }
     | null;
 };
+
+// Discriminated union narrowing — this route only serves block-based
+// pages. About-us has its own route, and the filter above already
+// excludes it, so this is a defensive check.
+if (page.data._template !== 'blocks') {
+  throw new Error(`[slug].astro received non-blocks page: ${page.id} (_template=${page.data._template})`);
+}
 const { title, description, canonical, blocks, pageSettings } = page.data;
 
 const seo = resolvePageSettings(pageSettings, { name: title, description });

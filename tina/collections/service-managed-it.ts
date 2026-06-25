@@ -9,7 +9,7 @@ import { SERVICE_FIELDS } from "./shared/service-fields";
  */
 export const ServiceManagedItCollection: Collection = {
   name: "serviceManagedIt",
-  label: "Services — Managed IT",
+  label: "IT Services · Managed IT",
   path: "src/content/services/managed-it",
   format: "mdx",
   ui: {

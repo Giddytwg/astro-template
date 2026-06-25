@@ -1,0 +1,36 @@
+---
+/**
+ * BreadcrumbSection — page-level breadcrumb block.
+ *
+ * Wraps the existing global `Breadcrumb` primitive in the layout
+ * container used on the original location pages (full-width container
+ * between hero and intro). Matches the architecture pattern of every
+ * other section block: a `<section>`-level root with a `container`
+ * inside.
+ *
+ * Editor surface (in Tina): a single `crumbs` list of `{ label, href }`.
+ * The last crumb's `href` is optional; the underlying Breadcrumb
+ * component fills it in from the current URL when omitted.
+ */
+import Breadcrumb from '../Breadcrumb.astro';
+
+interface Crumb {
+  label: string;
+  href?: string;
+}
+
+interface Props {
+  crumbs?: Crumb[];
+}
+
+const { crumbs = [] } = Astro.props;
+const hasCrumbs = Array.isArray(crumbs) && crumbs.length > 0;
+---
+
+{hasCrumbs && (
+  <section>
+    <div class="container">
+      <Breadcrumb crumbs={crumbs} />
+    </div>
+  </section>
+)}

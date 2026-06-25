@@ -10,14 +10,18 @@ import { resolvePageSettings } from '../lib/page-settings';
 import TinaEditableProvider from '../components/tina/TinaEditableProvider.tsx';
 import tinaClient from '../../tina/__generated__/client';
 
-const tinaProps = await tinaClient.queries.page({
-  relativePath: 'home.json',
-});
+// Tina query is best-effort: if the cloud schema is still on the older
+// shape (e.g. before this branch redeploys), swallow the error so the
+// build completes — the page still renders from the local content collection.
+const tinaProps = await tinaClient.queries
+  .page({ relativePath: 'home.json' })
+  .catch(() => null);
 
-// const home = tinaProps.data.page;
 const home = await getEntry('page', 'home');
-// const home = tinaSource ?? astroSource.data;
 if (!home) throw new Error('Missing src/content/pages/home.json');
+if (home.data._template !== 'blocks') {
+  throw new Error(`home.json must use _template: "blocks" (got "${home.data._template}")`);
+}
 const { title, description, canonical, blocks, pageSettings } = home.data;
 
 // Apply the Webflow-style fallback cascade (pageSettings → top-level → name).

@@ -15,6 +15,7 @@
 import Base from '../layouts/Base.astro';
 import TocSidebar from '../components/sections/TocSidebar.astro';
 import TalkToExpertCta from '../components/sections/TalkToExpertCta.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
 
 const toc = [
   { id: 'allsafe-services', label: 'AllSafe IT Services & Products' },
@@ -90,6 +91,11 @@ const valueProps = [
   description="Service categories, license catalogs, and security stack reference for AllSafe IT clients and partners."
   noindex={true}
 >
+  {/* Webflow parity — live site shows "Home > Product Descriptions". */}
+  <div class="container">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Product Descriptions' }]} />
+  </div>
+
   <section class="section padding-small">
     <div class="container">
       <div class="centered-title">

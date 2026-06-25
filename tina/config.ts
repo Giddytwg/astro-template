@@ -1,4 +1,5 @@
 import { defineConfig } from "tinacms";
+// ── CMS collections (dynamic content lists) ──
 import { BlogCollection } from "./collections/blog";
 import { BlogCategoryCollection } from "./collections/blog-category";
 import { AuthorCollection } from "./collections/author";
@@ -7,16 +8,15 @@ import { ServiceManagedItCollection } from "./collections/service-managed-it";
 import { ServiceCybersecurityCollection } from "./collections/service-cybersecurity";
 import { ServiceItConsultingCollection } from "./collections/service-it-consulting";
 import { ServiceItInfrastructureCollection } from "./collections/service-it-infrastructure-and-cloud";
-// Phase 2 collections
-import { CustomerCollection } from "./collections/customer";
-import { TestimonialCollection } from "./collections/testimonial";
-import { TeamMemberCollection } from "./collections/team-member";
 import { JobOpeningCollection } from "./collections/job-opening";
 import { CareerCollection } from "./collections/career";
+import { TeamMemberCollection } from "./collections/team-member";
+import { CustomerCollection } from "./collections/customer";
+import { TestimonialCollection } from "./collections/testimonial";
 import { ProfessionalServiceCollection } from "./collections/professional-service";
-// Site config
-import { NavigationCollection } from "./collections/navigation";
+// ── Pages (static editable pages + navigation) ──
 import { PageCollection } from "./collections/page";
+import { NavigationCollection } from "./collections/navigation";
 
 // ─────────────────────────────────────────────────────────────
 // GlobalConfigCollection — DISABLED for now.
@@ -114,34 +114,35 @@ export default defineConfig({
     : {}),
 
   schema: {
+    // ─────────────────────────────────────────────────────────────
+    // Sidebar order — CMS collections first, then Pages.
+    // Tina renders collections flat; consistent label prefixes
+    // ("IT Services · …") group the 4 service collections visually.
+    // ─────────────────────────────────────────────────────────────
     collections: [
-      // Editorial
+      // ── CMS ───────────────────────────────────────────────────
       BlogCollection,
       BlogCategoryCollection,
       AuthorCollection,
-
-      // Industry verticals
       IndustryCollection,
-
-      // Services — one collection per category folder
+      // IT Services (4)
       ServiceManagedItCollection,
       ServiceCybersecurityCollection,
       ServiceItConsultingCollection,
       ServiceItInfrastructureCollection,
-
-      // Phase 2 — social proof + recruitment + secondary services
-      CustomerCollection,
-      TestimonialCollection,
-      TeamMemberCollection,
+      // Recruitment
       JobOpeningCollection,
       CareerCollection,
+      TeamMemberCollection,
+      // Social proof
+      CustomerCollection,
+      TestimonialCollection,
+      // Secondary services
       ProfessionalServiceCollection,
 
-      // Site navigation (hybrid: editable + auto-populated dropdowns)
-      NavigationCollection,
-
-      // Block-based editable pages (Home, About, ...)
+      // ── Pages ─────────────────────────────────────────────────
       PageCollection,
+      NavigationCollection,
 
       // Disabled until footer editing is wanted:
       // GlobalConfigCollection,

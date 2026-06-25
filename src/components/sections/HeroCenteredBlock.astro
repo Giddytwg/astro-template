@@ -1,0 +1,31 @@
+---
+/**
+ * HeroCenteredBlock — block-level wrapper around the existing
+ * `HeroCentered` primitive so it can be used from CMS-driven pages.
+ *
+ * The primitive renders a dark, full-bleed centered hero (80vh) with an
+ * optional badge above the title. Used on the About / Why Choose Us /
+ * Testimonials pages.
+ *
+ * Input shape from Tina:
+ *   badge — plain string (e.g. "[About us]")
+ *   title — rich-text; rendered inline (no block wrappers) so editor
+ *           bold/italic work inside the <h1>.
+ */
+import HeroCentered from './HeroCentered.astro';
+import {
+  richTextToHtmlInline,
+  richTextIsEmpty,
+  type RichTextValue,
+} from '../../lib/rich-text';
+
+interface Props {
+  badge?: string;
+  title?: RichTextValue;
+}
+
+const { badge, title } = Astro.props;
+const titleHtml = richTextIsEmpty(title) ? '' : richTextToHtmlInline(title);
+---
+
+<HeroCentered badge={badge} title={titleHtml} />

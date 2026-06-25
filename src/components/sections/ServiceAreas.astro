@@ -1,4 +1,6 @@
 ---
+import { richTextToHtml, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
+
 interface Props {
   heading: string;
   /** When provided, shows map iframe + pin label on right (primary variant). */
@@ -12,6 +14,9 @@ interface Props {
   imageAlt?: string;
   /** Background style. Primary pages use gradient, secondary pages use no-bg. */
   bg?: 'gradient' | 'plain';
+  /** Body paragraphs (CMS-driven alternative to <slot />). When set, the
+   *  slot is ignored. Accepts rich-text JSON or markdown / HTML string. */
+  body?: RichTextValue;
 }
 
 const {
@@ -22,10 +27,12 @@ const {
   image,
   imageAlt = '',
   bg = 'plain',
+  body,
 } = Astro.props;
 
 const hasMap = Boolean(mapEmbedUrl);
 const hasImage = !hasMap && Boolean(image);
+const hasBody = !richTextIsEmpty(body);
 const sectionClass = `section${bg === 'gradient' ? ' bg-gradient' : ''}`;
 ---
 
@@ -35,7 +42,9 @@ const sectionClass = `section${bg === 'gradient' ? ' bg-gradient' : ''}`;
       <div class={hasMap || hasImage ? 'service-areas-grid' : 'service-areas-single'}>
         <div class="service-areas-content">
           <h2 class={hasMap ? 'h3' : 'h4'}>{heading}</h2>
-          <div class="lead-text body-text"><slot /></div>
+          <div class="lead-text body-text">
+            {hasBody ? <Fragment set:html={richTextToHtml(body)} /> : <slot />}
+          </div>
         </div>
 
         {hasMap && (

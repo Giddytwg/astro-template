@@ -1,0 +1,93 @@
+---
+/**
+ * Coverage tabs — section with a centered heading + lead and a 4-pane
+ * tabbed coverage panel below. The tabs reuse the slim no-framework
+ * `Tabs` component (lazy-loaded via init.ts).
+ *
+ * Structured input (no HTML required in the JSON):
+ *   panels: [{ heading, intro?, table?, paragraphs? }]
+ *     - heading      → tab label
+ *     - intro        → first paragraph inside the panel
+ *     - table[]      → 2-col Solution / What-it-does grid (optional)
+ *     - paragraphs[] → remaining body paragraphs
+ */
+import Tabs from './Tabs.astro';
+import {
+  richTextToHtmlInline,
+  richTextToHtml,
+  richTextIsEmpty,
+  type RichTextValue,
+} from '../../lib/rich-text';
+
+interface TableRow {
+  label: string;
+  body: string;
+}
+
+interface Panel {
+  heading: string;
+  intro?: string;
+  table?: TableRow[];
+  paragraphs?: string[];
+}
+
+interface Props {
+  heading?: RichTextValue;
+  lead?: RichTextValue;
+  panels?: Panel[];
+}
+
+const {
+  heading = 'Complete IT Coverage, One Trusted Partner',
+  lead =
+    'Technology performs best as integrated systems. Managed IT keeps you operational. Cybersecurity keeps you protected. AI multiplies what teams achieve daily.',
+  panels = [],
+} = Astro.props;
+
+const hasHeading = !richTextIsEmpty(heading);
+const hasLead = !richTextIsEmpty(lead);
+
+const esc = (s: string): string =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// Build the panel HTML the existing Tabs component expects.
+const tabItems = panels.map((p) => {
+  const intro = p.intro ? `<p class="panel-intro">${esc(p.intro)}</p>` : '';
+  const table =
+    p.table && p.table.length
+      ? `<div class="coverage-table">
+           <div class="coverage-row coverage-row__head">
+             <div>Solution</div><div>What it does</div>
+           </div>
+           ${p.table
+             .map(
+               (r) =>
+                 `<div class="coverage-row"><div class="coverage-label">${esc(r.label)}</div><div>${esc(r.body)}</div></div>`,
+             )
+             .join('')}
+         </div>`
+      : '';
+  const paragraphs = (p.paragraphs ?? [])
+    .map((s) => `<p>${esc(s)}</p>`)
+    .join('');
+  return { label: p.heading, content: `${intro}${table}${paragraphs}` };
+});
+---
+
+{tabItems.length > 0 && (
+  <section class="section bg-gradient">
+    <div class="container">
+      <div class="section-content">
+        <div class="centered-title">
+          {hasHeading && (
+            <h2 class="h3 text_center" set:html={richTextToHtmlInline(heading)}></h2>
+          )}
+          {hasLead && (
+            <div class="lead-text text_center" set:html={richTextToHtml(lead)}></div>
+          )}
+        </div>
+        <Tabs tabs={tabItems} initial={0} />
+      </div>
+    </div>
+  </section>
+)}

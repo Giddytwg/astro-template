@@ -1,0 +1,85 @@
+---
+/**
+ * Main-location pages route — served at `/locations/<slug>`.
+ *
+ * Generates a static path for every JSON file under
+ * `src/content/pages/locations/main-locations/`. Each file is a block
+ * list managed in Tina admin under "Pages → locations → main-locations".
+ *
+ * Service-area pages (city/IT-support pages) live in a sibling folder
+ * `locations/service-areas/` and route at flat URLs via [slug].astro.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Blocks from '../../components/Blocks.astro';
+import { resolvePageSettings } from '../../lib/page-settings';
+import { LOCATION_DEFAULTS, type LocationBlock } from '../../data/location-defaults';
+
+export async function getStaticPaths() {
+  const basename = (id: string): string =>
+    id.split(/[\\/]/).pop() ?? id;
+
+  const pages = await getCollection('page');
+  return pages
+    .filter((p) => p.id.startsWith('locations/main-locations/'))
+    .map((page) => ({
+      params: { slug: basename(page.id) },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+if (page.data._template !== 'blocks') {
+  throw new Error(`locations/[slug].astro received non-blocks page: ${page.id}`);
+}
+const { title, description, canonical, blocks, pageSettings } = page.data;
+
+const seo = resolvePageSettings(pageSettings, { name: title, description });
+
+// "Keep original content until edited in Tina":
+// Each location has a tiny `LOCATION_DEFAULTS` registry in
+// `src/data/location-defaults.ts` pinning the city-specific copy that
+// only the editor would notice if cleared (hero heading/lead/image,
+// intro body, breadcrumb labels, onboarding phases). We field-merge:
+// the CMS value wins when it's non-empty; defaults fill in when it's
+// blank. Blocks that don't appear in the defaults registry render
+// straight from the JSON unchanged.
+const slug = page.id.split('/').pop() ?? page.id;
+const defaults: LocationBlock[] = LOCATION_DEFAULTS[slug] ?? [];
+
+function isFieldEmpty(v: unknown): boolean {
+  if (v == null) return true;
+  if (typeof v === 'string') return v.trim() === '';
+  if (Array.isArray(v)) return v.length === 0;
+  if (typeof v === 'object') return Object.keys(v as object).length === 0;
+  return false;
+}
+
+function mergeWithDefaults(cms: { _template: string } & Record<string, unknown>) {
+  const def = defaults.find((d) => d._template === cms._template);
+  if (!def) return cms;
+  const merged: Record<string, unknown> = { ...cms };
+  for (const [k, v] of Object.entries(def)) {
+    if (k === '_template') continue;
+    if (isFieldEmpty(merged[k])) merged[k] = v;
+  }
+  return merged as typeof cms;
+}
+
+const mergedBlocks = blocks.map(mergeWithDefaults);
+---
+
+<Base
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical ?? canonical}
+  noindex={seo.noindex}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={seo.ogImage}
+  headScript={seo.headScript}
+  footerScript={seo.footerScript}
+  schema={seo.schema}
+>
+  <Blocks blocks={mergedBlocks} />
+</Base>

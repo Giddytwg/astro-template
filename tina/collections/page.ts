@@ -366,10 +366,20 @@ const CONTENT_BLOCKS: Template[] = [
         name: "mapEmbedUrl",
         label: "Map embed URL (optional)",
       },
-      { type: "string", name: "addressLine", label: "Address line (optional)" },
+      {
+        type: "string",
+        name: "addressLine",
+        label: "Address line (optional)",
+        ui: { component: "textarea", description: "Above the map. Inline HTML allowed for anchors." },
+      },
       { type: "string", name: "pinLabel", label: "Pin label (optional)" },
       { type: "image", name: "image", label: "Image (used when no map URL)" },
       { type: "string", name: "imageAlt", label: "Image alt text" },
+      {
+        type: "rich-text",
+        name: "body",
+        label: "Body paragraphs (left column under heading)",
+      },
       {
         type: "string",
         name: "bg",
@@ -377,6 +387,129 @@ const CONTENT_BLOCKS: Template[] = [
         options: [
           { value: "gradient", label: "Gradient" },
           { value: "plain", label: "Plain" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "heroCentered",
+    label: "Hero — Centered (dark, badge + heading)",
+    fields: [
+      {
+        type: "string",
+        name: "badge",
+        label: "Badge (eyebrow)",
+        ui: { description: "Optional monospace eyebrow above the heading, e.g. \"[About us]\"." },
+      },
+      {
+        type: "rich-text",
+        name: "heading",
+        label: "Heading",
+        description: "HTML allowed via the editor toolbar — line breaks become <br>.",
+      },
+    ],
+  },
+  {
+    name: "breadcrumb",
+    label: "Breadcrumb",
+    fields: [
+      {
+        type: "object",
+        name: "crumbs",
+        label: "Crumbs (in order)",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.label ?? "Crumb" }) },
+        fields: [
+          { type: "string", name: "label", label: "Label" },
+          {
+            type: "string",
+            name: "href",
+            label: "Link (optional)",
+            ui: { description: "Leave blank on the last crumb to auto-link to the current page." },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    name: "onboardingProcess",
+    label: "Onboarding process (sticky phase cards)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      {
+        type: "string",
+        name: "stepLabel",
+        label: "Step word (default: 'Phase')",
+        ui: { description: "Word shown before each phase number — e.g. 'Phase' or 'Step'." },
+      },
+      { type: "image", name: "image", label: "Side image" },
+      { type: "string", name: "imageAlt", label: "Side image alt text" },
+      {
+        type: "object",
+        name: "phases",
+        label: "Phases",
+        list: true,
+        ui: {
+          itemProps: (i) => ({
+            label: i?.title ? `${i?.number ?? "?"}. ${i.title}` : "Phase",
+          }),
+        },
+        fields: [
+          { type: "number", name: "number", label: "Number" },
+          { type: "string", name: "title", label: "Title" },
+          {
+            type: "string",
+            name: "body",
+            label: "Body",
+            ui: { component: "textarea" },
+          },
+        ],
+      },
+    ],
+  },
+  {
+    name: "coverageTabs",
+    label: "Coverage tabs (4-pane tabbed coverage)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "lead", label: "Lead paragraph" },
+      {
+        type: "object",
+        name: "panels",
+        label: "Tab panels",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.heading ?? "Panel" }) },
+        fields: [
+          { type: "string", name: "heading", label: "Tab label / panel heading" },
+          {
+            type: "string",
+            name: "intro",
+            label: "Intro paragraph",
+            ui: { component: "textarea" },
+          },
+          {
+            type: "object",
+            name: "table",
+            label: "Solution table (optional)",
+            list: true,
+            ui: { itemProps: (i) => ({ label: i?.label ?? "Row" }) },
+            fields: [
+              { type: "string", name: "label", label: "Solution name" },
+              {
+                type: "string",
+                name: "body",
+                label: "What it does",
+                ui: { component: "textarea" },
+              },
+            ],
+          },
+          {
+            type: "string",
+            name: "paragraphs",
+            label: "Body paragraphs",
+            list: true,
+            ui: { component: "textarea" },
+          },
         ],
       },
     ],
@@ -644,23 +777,14 @@ const EDITABLE_WIDGETS: Template[] = [
   },
 ];
 
-export const PageCollection: Collection = {
-  name: "page",
-  label: "Pages",
-  path: "src/content/pages",
-  format: "json",
-  ui: {
-    router: ({ document }) => {
-      const filename = document._sys.filename;
-
-      if (filename === "home") return "/";
-      if (filename === "about") return "/about";
-      if (filename === "contact-us") return "/contact-us";
-
-      return `/${filename}`;
-    },
-  },
-  defaultItem: () => ({ blocks: [] }),
+// ─────────────────────────────────────────────────────────────
+// Block-based page template — current shape used by Home, Privacy,
+// Terms, all 3 main-location pages, and all 23 service-area pages.
+// Files store `_template: "blocks"` so Tina knows which form to show.
+// ─────────────────────────────────────────────────────────────
+const BlocksPageTemplate: Template = {
+  name: "blocks",
+  label: "Block-based Page",
   fields: [
     { type: "string", name: "name", label: "Internal name", required: true },
     { type: "string", name: "title", label: "SEO title", required: true },
@@ -680,4 +804,215 @@ export const PageCollection: Collection = {
     },
     PAGE_SETTINGS_FIELD,
   ],
+};
+
+// ─────────────────────────────────────────────────────────────
+// About Us template — single named-section page (Path B pattern).
+// `.astro` keeps the hand-coded layout; every named field has a
+// hardcoded fallback so visual fidelity is guaranteed when blank.
+// ─────────────────────────────────────────────────────────────
+const AboutUsTemplate: Template = {
+  name: "aboutUs",
+  label: "About Us",
+  fields: [
+    { type: "string", name: "name", label: "Internal name", required: true },
+    { type: "string", name: "title", label: "SEO title", required: true },
+    {
+      type: "string",
+      name: "description",
+      label: "SEO description",
+      ui: { component: "textarea" },
+    },
+    { type: "string", name: "canonical", label: "Canonical URL" },
+
+    {
+      type: "object",
+      name: "hero",
+      label: "Hero (dark, centered)",
+      fields: [
+        { type: "string", name: "badge", label: "Badge (eyebrow)" },
+        {
+          type: "string",
+          name: "title",
+          label: "Hero heading",
+          ui: { component: "textarea" },
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "teamImage",
+      label: "Team image banner",
+      fields: [
+        { type: "image", name: "src", label: "Image" },
+        { type: "string", name: "alt", label: "Alt text" },
+      ],
+    },
+    {
+      type: "object",
+      name: "weEmpower",
+      label: '"We empower businesses..." section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body (HTML allowed — use <br /> for line breaks)",
+          ui: { component: "textarea" },
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "twoDecades",
+      label: '"Two Decades..." section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body",
+          ui: { component: "textarea" },
+        },
+        { type: "image", name: "image", label: "Side image" },
+        { type: "string", name: "imageAlt", label: "Side image alt text" },
+      ],
+    },
+    {
+      type: "object",
+      name: "metrics",
+      label: "Metric boxes (3 — blue)",
+      list: true,
+      ui: { itemProps: (i) => ({ label: i?.heading ?? "Metric" }) },
+      fields: [
+        { type: "string", name: "number", label: "Big number (e.g. 99.9%)" },
+        { type: "string", name: "heading", label: "Heading under number" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body",
+          ui: { component: "textarea" },
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "transform",
+      label: '"Transform your business..." section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body",
+          ui: { component: "textarea" },
+        },
+        { type: "image", name: "image", label: "Side image" },
+        { type: "string", name: "imageAlt", label: "Side image alt text" },
+        { type: "string", name: "leftBadge", label: "Left badge label" },
+        { type: "string", name: "rightBadge", label: "Right badge label" },
+      ],
+    },
+    {
+      type: "string",
+      name: "standardsHeading",
+      label: "Standards section heading",
+      ui: { component: "textarea" },
+    },
+    {
+      type: "object",
+      name: "standards",
+      label: "Standards cards",
+      list: true,
+      ui: { itemProps: (i) => ({ label: i?.heading ?? "Standard" }) },
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body",
+          ui: { component: "textarea" },
+        },
+        {
+          type: "string",
+          name: "icon",
+          label: "Icon (inline SVG markup)",
+          ui: { component: "textarea" },
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "recognized",
+      label: '"Recognized by the Industry" section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body",
+          ui: { component: "textarea" },
+        },
+      ],
+    },
+    { type: "string", name: "faqsHeading", label: "FAQs heading" },
+    {
+      type: "object",
+      name: "faqs",
+      label: "FAQs",
+      list: true,
+      ui: { itemProps: (i) => ({ label: i?.q ?? "Question" }) },
+      fields: [
+        { type: "string", name: "q", label: "Question" },
+        {
+          type: "string",
+          name: "a",
+          label: "Answer",
+          ui: { component: "textarea" },
+        },
+      ],
+    },
+
+    PAGE_SETTINGS_FIELD,
+  ],
+};
+
+export const PageCollection: Collection = {
+  name: "page",
+  label: "Pages",
+  path: "src/content/pages",
+  format: "json",
+  // Visual preview: Tina admin shows a live iframe of the page next
+  // to the editor. The router maps each JSON file's location on disk
+  // to its public URL.
+  //
+  //   src/content/pages/home.json                                          → /
+  //   src/content/pages/about-us.json                                      → /about-us
+  //   src/content/pages/privacy-policy.json                                → /privacy-policy
+  //   src/content/pages/locations/main-locations/managed-it-...-la.json    → /locations/managed-it-services-los-angeles
+  //   src/content/pages/locations/service-areas/it-services-glendale.json  → /it-services-glendale
+  //
+  // Top-level files map by basename. Files under `locations/main-locations/`
+  // keep the `/locations/` URL prefix (handled by src/pages/locations/[slug].astro).
+  // Files under `locations/service-areas/` render at a flat URL — they're
+  // city-targeted city/IT-support pages that have always lived at the root.
+  ui: {
+    router({ document }) {
+      const rel = (document as { _sys: { relativePath: string } })._sys
+        .relativePath;
+      const noExt = rel.replace(/\.json$/, "");
+      const parts = noExt.split("/");
+      const base = parts[parts.length - 1];
+
+      if (parts.length === 1 && base === "home") return "/";
+
+      if (parts[0] === "locations" && parts[1] === "main-locations") {
+        return `/locations/${base}`;
+      }
+
+      // service-areas/* and any other nested file → flat URL
+      return `/${base}`;
+    },
+  },
+  templates: [BlocksPageTemplate, AboutUsTemplate],
 };

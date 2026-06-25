@@ -9,7 +9,7 @@ import { SERVICE_FIELDS } from "./shared/service-fields";
  */
 export const ServiceCybersecurityCollection: Collection = {
   name: "serviceCybersecurity",
-  label: "Services — Cybersecurity",
+  label: "IT Services · Cybersecurity",
   path: "src/content/services/cybersecurity",
   format: "mdx",
   ui: {
