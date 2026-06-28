@@ -133,7 +133,7 @@ export default defineConfig({
   // overhead is identical for the only paths it sees (legacy URL hits +
   // genuine 404s). Static prerendered pages never invoke the Worker —
   // they're served directly from edge cache.
-
+  trailingSlash: "never",
   redirects: {},
   integrations: [
     mdx(),

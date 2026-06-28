@@ -9,8 +9,9 @@
   "compatibility_flags": ["global_fetch_strictly_public", "nodejs_compat"],
   "assets": {
     "binding": "ASSETS",
-    "directory": "dist"
-  },
+    "directory": "dist",
+    "html_handling": "drop-trailing-slash"
+  }
   // All runtime env vars + secrets are managed in the Cloudflare
   // dashboard so production and preview can diverge without touching
   // git, and so non-devs can rotate values without a deploy:
