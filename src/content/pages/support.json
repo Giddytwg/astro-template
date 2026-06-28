@@ -1,0 +1,60 @@
+{
+  "_template": "support",
+  "name": "Remote Support",
+  "title": "Remote Business Support by AllSafe IT",
+  "description": "Remote IT support, IT assistance, AllSafe App, billing portal, IT helpdesk, technical support services with AllSafe IT.",
+  "canonical": "https://www.allsafeit.com/support",
+  "hero": {
+    "badge": "[Remote support]",
+    "heading": "AllSafe IT Remote Support: App, Billing Portal & Resources"
+  },
+  "portalCards": [
+    {
+      "heading": "AllSafe App",
+      "body": "Enjoy seamless access to your services, resources, and support here.",
+      "ctaText": "Visit the AllSafe App →",
+      "href": "https://app.allsafeit.com"
+    },
+    {
+      "heading": "Billing portal",
+      "body": "View your invoices and manage your billing preferences here.",
+      "ctaText": "Visit Billing Portal →",
+      "href": "https://pay.allsafeit.com/"
+    }
+  ],
+  "helpfulLinks": {
+    "sectionHeading": "Helpful links",
+    "links": [
+      {
+        "title": "AllSafe App — Windows",
+        "description": "Download the AllSafe remote support app for Windows.",
+        "href": "https://forms.allsafeit.com/wp-content/downloads/AllSafeApp-v4-6-0-0.zip",
+        "label": "Download ZIP"
+      },
+      {
+        "title": "AllSafe App — MacOS",
+        "description": "Download the AllSafe remote support app for macOS.",
+        "href": "https://forms.allsafeit.com/wp-content/uploads/2024/05/AllSafeAppMac_v6.zip",
+        "label": "Download ZIP"
+      },
+      {
+        "title": "SOS Instant Remote Support",
+        "description": "One-click remote session for urgent support.",
+        "href": "https://sos.allsafeit.com/",
+        "label": "Go to SOS Support"
+      },
+      {
+        "title": "New Clients Welcome Page",
+        "description": "Onboarding resources and setup guides for new clients.",
+        "href": "/new-client-page",
+        "label": "Go to Welcome Page"
+      }
+    ]
+  },
+  "contact": {
+    "heading": "Ready to transform your IT? Contact us today!"
+  },
+  "pageSettings": {
+    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Remote Support\",\"item\":\"https://www.allsafeit.com/support\"}]}]"
+  }
+}

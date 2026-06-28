@@ -1,14 +1,40 @@
 ---
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
 interface Props {
-  heading: string;
+  /**
+   * Plain string (from existing .astro callers) OR Tina rich-text JSON
+   * (from the `splitContent` CMS block). richTextToHtmlInline handles both.
+   */
+  heading: RichTextValue;
   image: string;
   imageAlt: string;
   imageRight?: boolean;
-  bg?: 'gradient' | 'white';
+  /**
+   * `'plain'` and `'white'` both render with no background tint (preserves
+   * back-compat with the .astro pages that pass `bg="white"`).
+   */
+  bg?: 'gradient' | 'plain' | 'white';
+  /**
+   * Optional rich-text body. When provided, replaces the default <slot />.
+   * Used by the CMS `splitContent` block — JSON-driven pages can't pass a
+   * slot, so they pass body as a prop and the renderer converts the
+   * Tina rich-text JSON tree to HTML inline.
+   */
+  body?: RichTextValue;
 }
 
-const { heading, image, imageAlt, imageRight = false, bg = 'white' } = Astro.props;
+const {
+  heading,
+  image,
+  imageAlt,
+  imageRight = false,
+  bg = 'plain',
+  body,
+} = Astro.props;
 const bgClass = bg === 'gradient' ? 'bg-gradient' : '';
+const bodyHtml = body !== undefined ? richTextToHtml(body) : null;
+const headingHtml = richTextToHtmlInline(heading);
 ---
 
 <div class={`section ${bgClass}`}>
@@ -26,8 +52,8 @@ const bgClass = bg === 'gradient' ? 'bg-gradient' : '';
           />
         </div>
         <div class="content">
-          <h2 class="h3">{heading}</h2>
-          <slot />
+          <h2 class="h3" set:html={headingHtml}></h2>
+          {bodyHtml !== null ? <div class="body-text split-body" set:html={bodyHtml} /> : <slot />}
         </div>
       </div>
     </div>
@@ -63,6 +89,18 @@ const bgClass = bg === 'gradient' ? 'bg-gradient' : '';
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+  }
+
+  /* When body comes from CMS (rich-text → HTML), the wrapper has both
+     `.body-text` (typography) and `.split-body` (paragraph stacking). The
+     `<p>` tags coming from richTextToHtml are unclassed — these rules give
+     them the same look the .astro pages produced with hand-coded
+     <p class="body-text">. */
+  .split-body p {
+    margin: 0;
+  }
+  .split-body p + p {
+    margin-top: 1rem;
   }
 
   @media (max-width: 991px) {

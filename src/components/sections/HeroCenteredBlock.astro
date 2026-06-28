@@ -8,9 +8,10 @@
  * Testimonials pages.
  *
  * Input shape from Tina:
- *   badge — plain string (e.g. "[About us]")
- *   title — rich-text; rendered inline (no block wrappers) so editor
- *           bold/italic work inside the <h1>.
+ *   badge   — plain string (e.g. "[About us]")
+ *   heading — rich-text; rendered inline (no block wrappers) so editor
+ *             bold/italic work inside the <h1>. (The Tina schema field
+ *             is `heading`; `title` is accepted as a legacy alias.)
  */
 import HeroCentered from './HeroCentered.astro';
 import {
@@ -21,11 +22,14 @@ import {
 
 interface Props {
   badge?: string;
+  heading?: RichTextValue;
+  /** Legacy alias for `heading`. Kept for back-compat. */
   title?: RichTextValue;
 }
 
-const { badge, title } = Astro.props;
-const titleHtml = richTextIsEmpty(title) ? '' : richTextToHtmlInline(title);
+const { badge, heading, title } = Astro.props;
+const source = heading ?? title;
+const titleHtml = richTextIsEmpty(source) ? '' : richTextToHtmlInline(source);
 ---
 
-<HeroCentered badge={badge} title={titleHtml} />
+<HeroCentered badge={badge} heading={titleHtml} />

@@ -1,0 +1,56 @@
+---
+/**
+ * CtaBanner — mini call-to-action section: heading + lead + button.
+ * Used on the industries page for the "Serving manufacturing companies"
+ * ebook download CTA. Stays inside the standard section/container wrapper
+ * so it sits cleanly between other blocks.
+ */
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
+interface Props {
+  heading?: RichTextValue;
+  lead?: RichTextValue;
+  ctaLabel?: string;
+  ctaHref?: string;
+}
+
+const {
+  heading = '',
+  lead = '',
+  ctaLabel = 'Learn more',
+  ctaHref = '/contact-us',
+} = Astro.props;
+const headingHtml = richTextToHtmlInline(heading);
+const leadHtml = richTextToHtml(lead);
+---
+
+<section class="section">
+  <div class="container">
+    <div class="section-content">
+      <div class="cta-banner">
+        <h2 class="h3" set:html={headingHtml}></h2>
+        <div class="lead-text" set:html={leadHtml}></div>
+        <a href={ctaHref} class="button small">
+          <div class="button-text-wrapper">
+            <span class="button-text">{ctaLabel}</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cta-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    max-width: var(--container-6col);
+  }
+  .cta-banner > .h3 { margin: 0; }
+  .cta-banner .lead-text p { margin: 0; }
+  .cta-banner .lead-text p + p { margin-top: 0.5rem; }
+  .cta-banner > .button {
+    align-self: flex-start;
+  }
+</style>

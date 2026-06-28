@@ -1,0 +1,36 @@
+{
+  "_template": "careers",
+  "name": "Careers",
+  "title": "Join Our Team at AllSafe IT | Careers in IT Services",
+  "description": "Explore exciting career opportunities in the field of IT at AllSafe IT. Join a dynamic team today dedicated to innovation and excellence.",
+  "canonical": "https://www.allsafeit.com/careers",
+  "hero": {
+    "heading": "<span>Join our team</span> to learn as fast as you can",
+    "lead": "Everyone who works with us is qualified to think alongside us. To contribute. To make systems secure, robust, elegant.<br /><br />We give you enough responsibility to accelerate your learning. Now, the question remains; do you love IT as much as us?",
+    "ctaLabel": "Join our team",
+    "ctaHref": "https://allsafeit.hrpartner.io/jobs",
+    "imageSrc": "/images/image-careers-hero-saas-x-template_1image-careers-hero-saas-x-template.avif",
+    "imageAlt": "Pixelated world map with four circular portraits of diverse people placed over different continents."
+  },
+  "mission": {
+    "badge": "[Our Mission]",
+    "heading": "Our mission is to turn managed IT services into a fine art",
+    "body": "Are you ready to think alongside us? To contribute ideas and to support the rest of the team with your IT skills? We are always innovating within our business, to make managed IT services even better. IT services are an art, with high stakes at hand! Every single working day is a dive into new systems and thus, excitement!",
+    "image1Src": "/images/DSC_2042DSC_2041.avif",
+    "image1Alt": "AllSafe IT experts having a conference",
+    "image2Src": "/images/DSC_2148-mission.avif",
+    "image2Alt": "An AllSafe IT expert",
+    "image3Src": "/images/DSC_2057DSC_2056.avif",
+    "image3Alt": "AllSafe IT team at work"
+  },
+  "openings": {
+    "badge": "[job openings]",
+    "heading": "Current job openings",
+    "lead": "We are always excited to hear from anyone motivated to provide the best possible service to our clients. If no positions are available, please feel free to send an open application.",
+    "ctaLabel": "Join our team",
+    "ctaHref": "https://allsafeit.hrpartner.io/jobs"
+  },
+  "pageSettings": {
+    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Careers\",\"item\":\"https://www.allsafeit.com/careers\"}]}]"
+  }
+}

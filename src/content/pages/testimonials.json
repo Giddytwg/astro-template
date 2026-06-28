@@ -1,0 +1,16 @@
+{
+  "_template": "testimonialsPage",
+  "name": "Testimonials Page",
+  "title": "Hear from Our Clients | AllSafe IT Positive Testimonials",
+  "description": "Discover what clients are saying about AllSafe IT. Read our positive testimonials highlighting our commitment to delivering exceptional IT services.",
+  "canonical": "https://www.allsafeit.com/testimonials",
+  "hero": {
+    "badge": "[Testimonials]",
+    "heading": "Don't take our word for it. See what our clients say.",
+    "ratingPrefix": "4.8",
+    "ratingSuffix": "({count} reviews)"
+  },
+  "reviews": {
+    "heading": "Reviews from Our Customers"
+  }
+}

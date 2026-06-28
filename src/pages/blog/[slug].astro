@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import HeroBlogPost from '../../components/sections/HeroBlogPost.astro';
 import RelatedPosts, { type RelatedPost } from '../../components/sections/RelatedPosts.astro';
@@ -39,10 +39,18 @@ const {
   mainImage,
   mainImageAlt,
   category,
+  author,
   firstPublishedDate,
   metaTitleForBlogs,
   metaDescriptionForBlogs,
 } = entry.data;
+
+// Resolve author display name from the `author` collection so the byline
+// can link to /author/<slug> with the human-readable name.
+// `getEntry` returns undefined if the slug is missing or the author is
+// archived — in that case the byline is silently skipped.
+const authorEntry = author ? await getEntry('author', author) : undefined;
+const authorName = authorEntry?.data?.name;
 
 const pageTitle = metaTitleForBlogs ?? `${name} | AllSafe IT Blog`;
 const introPlain = richTextToPlainText(introductionParagraph);
@@ -97,6 +105,16 @@ if (mainImage) {
   articleSchema.image = mainImage.startsWith('http')
     ? mainImage
     : `https://www.allsafeit.com${mainImage}`;
+}
+if (authorName) {
+  // Add Person author + a canonical URL so the BlogPosting Article schema
+  // resolves to the author profile page (helps search engines build
+  // author E-E-A-T signals).
+  articleSchema.author = {
+    '@type': 'Person',
+    name: authorName,
+    ...(author ? { url: `https://www.allsafeit.com/author/${author}` } : {}),
+  };
 }
 
 // Apply editor's per-page overrides on top of the computed defaults.

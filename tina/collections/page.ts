@@ -182,11 +182,23 @@ const CONTENT_BLOCKS: Template[] = [
       },
       { type: "image", name: "image", label: "Hero image" },
       { type: "string", name: "imageAlt", label: "Hero image alt text" },
+      {
+        type: "object",
+        name: "video",
+        label: "Hero background video (optional)",
+        description:
+          "Autoplay/muted/loop video used by the four service pillar pages. Takes precedence over the image when provided.",
+        fields: [
+          { type: "image", name: "poster", label: "Poster image (shown while video loads)" },
+          { type: "string", name: "mp4", label: "MP4 source URL" },
+          { type: "string", name: "webm", label: "WebM source URL (optional)" },
+        ],
+      },
     ],
   },
   {
     name: "introSplit",
-    label: "Intro — split (heading + body + image)",
+    label: "Intro — split (heading + body + wide image)",
     fields: [
       {
         type: "rich-text",
@@ -196,6 +208,80 @@ const CONTENT_BLOCKS: Template[] = [
       { type: "rich-text", name: "body", label: "Body" },
       { type: "image", name: "image", label: "Image (optional)" },
       { type: "string", name: "imageAlt", label: "Image alt text" },
+    ],
+  },
+  {
+    name: "splitContent",
+    label: "Split content (heading + body + square image, alternating sides)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "body", label: "Body" },
+      { type: "image", name: "image", label: "Side image" },
+      { type: "string", name: "imageAlt", label: "Side image alt text" },
+      {
+        type: "boolean",
+        name: "imageRight",
+        label: "Image on the right",
+        description: "Off = image left + content right. On = image right + content left.",
+      },
+      {
+        type: "string",
+        name: "bg",
+        label: "Background",
+        options: [
+          { value: "plain", label: "Plain" },
+          { value: "gradient", label: "Gradient" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "linkList",
+    label: "Link list (heading + grouped links — used for sitemap, footer sections)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Section heading" },
+      {
+        type: "object",
+        name: "items",
+        label: "Links",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.label ?? "Link" }) },
+        fields: [
+          { type: "string", name: "label", label: "Link label" },
+          { type: "string", name: "href", label: "Link URL" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "serviceCardList",
+    label: "Service card list (3-up, title + body + 'Learn more →')",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "lead", label: "Lead paragraph" },
+      {
+        type: "object",
+        name: "items",
+        label: "Service cards",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.title ?? "Service card" }) },
+        fields: [
+          { type: "string", name: "title", label: "Title" },
+          {
+            type: "string",
+            name: "description",
+            label: "Description",
+            ui: { component: "textarea" },
+          },
+          { type: "string", name: "href", label: "Link URL" },
+          { type: "string", name: "cta", label: "CTA label (default: \"Learn more\")" },
+        ],
+      },
+      {
+        type: "string",
+        name: "defaultHref",
+        label: "Fallback URL for items without a link",
+      },
     ],
   },
   {
@@ -529,6 +615,46 @@ const CONTENT_BLOCKS: Template[] = [
         label: "Body",
         description: "Paragraphs supported. Inline links via the toolbar.",
       },
+    ],
+  },
+  // ─── Industries page blocks ───────────────────────────────
+  {
+    name: "heroGrid",
+    label: "Hero — Grid (heading + lead + image + metric badge + portrait)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "lead", label: "Lead paragraph" },
+      { type: "image", name: "image", label: "Square image (left)" },
+      { type: "string", name: "imageAlt", label: "Square image alt text" },
+      { type: "image", name: "portrait", label: "Portrait image (right)" },
+      { type: "string", name: "portraitAlt", label: "Portrait image alt text" },
+      { type: "string", name: "metricBadge", label: "Metric badge text" },
+      { type: "string", name: "metricNumber", label: "Big metric number (e.g. 100+)" },
+      { type: "string", name: "metricLabel", label: "Metric label (e.g. \"Across 8+ industries\")" },
+      { type: "string", name: "ctaText", label: "CTA button label" },
+      { type: "string", name: "ctaHref", label: "CTA button URL" },
+    ],
+  },
+  {
+    name: "partnerMarquee",
+    label: "Partner marquee (scrolling logo strip)",
+    fields: [
+      {
+        type: "rich-text",
+        name: "label",
+        label: "Top label",
+        description: "Caption above the scrolling logos. Logo list is hardcoded site-wide.",
+      },
+    ],
+  },
+  {
+    name: "ctaBanner",
+    label: "CTA banner (heading + lead + button)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "lead", label: "Lead paragraph" },
+      { type: "string", name: "ctaLabel", label: "CTA button label" },
+      { type: "string", name: "ctaHref", label: "CTA button URL" },
     ],
   },
   {
@@ -977,6 +1103,614 @@ const AboutUsTemplate: Template = {
   ],
 };
 
+// ─────────────────────────────────────────────────────────────
+// Contact Us template (Path B) — single named-section page.
+// .astro keeps the hand-coded layout; named fields override
+// the hardcoded defaults via the `pick()` helper.
+// ─────────────────────────────────────────────────────────────
+const ContactUsTemplate: Template = {
+  name: "contactUs",
+  label: "Contact Us",
+  fields: [
+    { type: "string", name: "name", label: "Internal name", required: true },
+    { type: "string", name: "title", label: "SEO title", required: true },
+    {
+      type: "string",
+      name: "description",
+      label: "SEO description",
+      ui: { component: "textarea" },
+    },
+    { type: "string", name: "canonical", label: "Canonical URL" },
+
+    {
+      type: "object",
+      name: "hero",
+      label: "Hero",
+      fields: [
+        { type: "string", name: "badge", label: "Badge text" },
+        { type: "string", name: "heading", label: "H1 heading" },
+      ],
+    },
+    { type: "string", name: "conversationHeading", label: "Conversation heading" },
+
+    {
+      type: "object",
+      name: "contactBox",
+      label: "Contact box (dark)",
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        { type: "string", name: "salesLabel", label: "Sales label" },
+        { type: "string", name: "salesPhone", label: "Sales phone (display)" },
+        { type: "string", name: "supportLabel", label: "Support label" },
+        { type: "string", name: "supportPhone", label: "Support phone (display)" },
+      ],
+    },
+    {
+      type: "object",
+      name: "locationCards",
+      label: "Location cards",
+      list: true,
+      ui: { itemProps: (i) => ({ label: i?.city ?? "Location" }) },
+      fields: [
+        { type: "string", name: "city", label: "City" },
+        { type: "string", name: "address", label: "Street address" },
+        { type: "string", name: "cityLine", label: "City + ZIP line" },
+      ],
+    },
+
+    PAGE_SETTINGS_FIELD,
+  ],
+};
+
+// ─────────────────────────────────────────────────────────────
+// Careers template (Path B).
+// ─────────────────────────────────────────────────────────────
+const CareersTemplate: Template = {
+  name: "careers",
+  label: "Careers",
+  fields: [
+    { type: "string", name: "name", label: "Internal name", required: true },
+    { type: "string", name: "title", label: "SEO title", required: true },
+    {
+      type: "string",
+      name: "description",
+      label: "SEO description",
+      ui: { component: "textarea" },
+    },
+    { type: "string", name: "canonical", label: "Canonical URL" },
+
+    {
+      type: "object",
+      name: "hero",
+      label: "Hero (dark, split)",
+      fields: [
+        {
+          type: "string",
+          name: "heading",
+          label: "H1 heading (HTML allowed for <span>)",
+          ui: { component: "textarea" },
+        },
+        {
+          type: "string",
+          name: "lead",
+          label: "Lead paragraph (HTML allowed — <br /> for line breaks)",
+          ui: { component: "textarea" },
+        },
+        { type: "string", name: "ctaLabel", label: "CTA button label" },
+        { type: "string", name: "ctaHref", label: "CTA button URL" },
+        { type: "image", name: "imageSrc", label: "Hero image" },
+        { type: "string", name: "imageAlt", label: "Hero image alt text" },
+      ],
+    },
+    {
+      type: "object",
+      name: "mission",
+      label: "Our Mission section",
+      fields: [
+        { type: "string", name: "badge", label: "Badge text" },
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body",
+          ui: { component: "textarea" },
+        },
+        { type: "image", name: "image1Src", label: "Mission image 1 (large left)" },
+        { type: "string", name: "image1Alt", label: "Mission image 1 alt text" },
+        { type: "image", name: "image2Src", label: "Mission image 2 (top right)" },
+        { type: "string", name: "image2Alt", label: "Mission image 2 alt text" },
+        { type: "image", name: "image3Src", label: "Mission image 3 (bottom right)" },
+        { type: "string", name: "image3Alt", label: "Mission image 3 alt text" },
+      ],
+    },
+    {
+      type: "object",
+      name: "openings",
+      label: "Current job openings section",
+      fields: [
+        { type: "string", name: "badge", label: "Badge text" },
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "lead",
+          label: "Lead paragraph",
+          ui: { component: "textarea" },
+        },
+        { type: "string", name: "ctaLabel", label: "CTA button label" },
+        { type: "string", name: "ctaHref", label: "CTA button URL" },
+      ],
+    },
+
+    PAGE_SETTINGS_FIELD,
+  ],
+};
+
+// ─────────────────────────────────────────────────────────────
+// Support template (Path B).
+// ─────────────────────────────────────────────────────────────
+const SupportTemplate: Template = {
+  name: "support",
+  label: "Remote Support",
+  fields: [
+    { type: "string", name: "name", label: "Internal name", required: true },
+    { type: "string", name: "title", label: "SEO title", required: true },
+    {
+      type: "string",
+      name: "description",
+      label: "SEO description",
+      ui: { component: "textarea" },
+    },
+    { type: "string", name: "canonical", label: "Canonical URL" },
+
+    {
+      type: "object",
+      name: "hero",
+      label: "Centered hero (light gradient)",
+      fields: [
+        { type: "string", name: "badge", label: "Badge text" },
+        { type: "string", name: "heading", label: "H1 heading" },
+      ],
+    },
+    {
+      type: "object",
+      name: "portalCards",
+      label: "Portal cards (dark, 2-up)",
+      list: true,
+      ui: { itemProps: (i) => ({ label: i?.heading ?? "Portal card" }) },
+      fields: [
+        { type: "string", name: "heading", label: "Card heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Card body",
+          ui: { component: "textarea" },
+        },
+        { type: "string", name: "ctaText", label: "CTA text (e.g. \"Visit the X →\")" },
+        { type: "string", name: "href", label: "Link URL" },
+      ],
+    },
+    {
+      type: "object",
+      name: "helpfulLinks",
+      label: "Helpful links section",
+      fields: [
+        { type: "string", name: "sectionHeading", label: "Section heading" },
+        {
+          type: "object",
+          name: "links",
+          label: "Links",
+          list: true,
+          ui: { itemProps: (i) => ({ label: i?.title ?? "Link" }) },
+          fields: [
+            { type: "string", name: "title", label: "Link title" },
+            {
+              type: "string",
+              name: "description",
+              label: "Link description",
+              ui: { component: "textarea" },
+            },
+            { type: "string", name: "href", label: "Link URL" },
+            { type: "string", name: "label", label: "CTA label (e.g. \"Download ZIP\")" },
+          ],
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "contact",
+      label: "Contact section",
+      fields: [
+        { type: "string", name: "heading", label: "Contact heading" },
+      ],
+    },
+
+    PAGE_SETTINGS_FIELD,
+  ],
+};
+
+// ─────────────────────────────────────────────────────────────
+// Areas We Serve template (Path B).
+// ─────────────────────────────────────────────────────────────
+const AreasWeServeTemplate: Template = {
+  name: "areasWeServe",
+  label: "Areas We Serve",
+  fields: [
+    { type: "string", name: "name", label: "Internal name", required: true },
+    { type: "string", name: "title", label: "SEO title", required: true },
+    {
+      type: "string",
+      name: "description",
+      label: "SEO description",
+      ui: { component: "textarea" },
+    },
+    { type: "string", name: "canonical", label: "Canonical URL" },
+
+    {
+      type: "object",
+      name: "hero",
+      label: "Hero",
+      fields: [
+        { type: "string", name: "heading", label: "H1 heading" },
+        {
+          type: "string",
+          name: "lead",
+          label: "Lead paragraph",
+          ui: { component: "textarea" },
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "california",
+      label: "California region",
+      fields: [
+        { type: "string", name: "heading", label: "Region heading" },
+        {
+          type: "object",
+          name: "locations",
+          label: "California locations",
+          list: true,
+          ui: { itemProps: (i) => ({ label: i?.name ?? "Location" }) },
+          fields: [
+            { type: "string", name: "name", label: "City name" },
+            { type: "string", name: "href", label: "Link (leave blank for plain text)" },
+          ],
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "arizona",
+      label: "Arizona region",
+      fields: [
+        { type: "string", name: "heading", label: "Region heading" },
+        {
+          type: "object",
+          name: "locations",
+          label: "Arizona locations",
+          list: true,
+          ui: { itemProps: (i) => ({ label: i?.name ?? "Location" }) },
+          fields: [
+            { type: "string", name: "name", label: "City name" },
+          ],
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "offices",
+      label: "Our offices section",
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "lead",
+          label: "Lead paragraph",
+          ui: { component: "textarea" },
+        },
+        {
+          type: "object",
+          name: "maps",
+          label: "Office maps",
+          list: true,
+          ui: { itemProps: (i) => ({ label: i?.label ?? "Office" }) },
+          fields: [
+            { type: "string", name: "label", label: "Label (e.g. \"Pasadena, California\")" },
+            { type: "string", name: "src", label: "Google Maps embed src URL" },
+            { type: "string", name: "address", label: "Address line (optional)" },
+          ],
+        },
+      ],
+    },
+
+    PAGE_SETTINGS_FIELD,
+  ],
+};
+
+// ─────────────────────────────────────────────────────────────
+// Testimonials page template (Path B).
+// Card content comes from the `testimonial` collection; this
+// template only covers the wrapper text (hero badge, headings).
+// ─────────────────────────────────────────────────────────────
+const TestimonialsPageTemplate: Template = {
+  name: "testimonialsPage",
+  label: "Testimonials Page",
+  fields: [
+    { type: "string", name: "name", label: "Internal name", required: true },
+    { type: "string", name: "title", label: "SEO title", required: true },
+    {
+      type: "string",
+      name: "description",
+      label: "SEO description",
+      ui: { component: "textarea" },
+    },
+    { type: "string", name: "canonical", label: "Canonical URL" },
+
+    {
+      type: "object",
+      name: "hero",
+      label: "Hero (dark, centered)",
+      fields: [
+        { type: "string", name: "badge", label: "Badge text" },
+        { type: "string", name: "heading", label: "H1 heading" },
+        {
+          type: "string",
+          name: "ratingPrefix",
+          label: "Rating prefix (e.g. \"4.8\")",
+        },
+        {
+          type: "string",
+          name: "ratingSuffix",
+          label: "Rating suffix template — `{count}` is replaced with the testimonial count",
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "reviews",
+      label: "Reviews from Our Customers section",
+      fields: [
+        { type: "string", name: "heading", label: "Section heading" },
+      ],
+    },
+
+    PAGE_SETTINGS_FIELD,
+  ],
+};
+
+// ─────────────────────────────────────────────────────────────
+// Why Choose Us template (Path B) — the heaviest page.
+// Sectors row pulls from the `industries` collection; templates
+// here cover wrapper text, content blocks, and the lists.
+// ─────────────────────────────────────────────────────────────
+const WhyChooseUsTemplate: Template = {
+  name: "whyChooseUs",
+  label: "Why Choose Us",
+  fields: [
+    { type: "string", name: "name", label: "Internal name", required: true },
+    { type: "string", name: "title", label: "SEO title", required: true },
+    {
+      type: "string",
+      name: "description",
+      label: "SEO description",
+      ui: { component: "textarea" },
+    },
+    { type: "string", name: "canonical", label: "Canonical URL" },
+
+    {
+      type: "object",
+      name: "hero",
+      label: "Hero (dark, centered)",
+      fields: [
+        { type: "string", name: "badge", label: "Badge text" },
+        { type: "string", name: "heading", label: "H1 heading" },
+      ],
+    },
+    {
+      type: "object",
+      name: "preventsDowntime",
+      label: '"Prevents downtime" section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body (HTML allowed — <strong>, <br />)",
+          ui: { component: "textarea" },
+        },
+        { type: "image", name: "image", label: "Side image" },
+        { type: "string", name: "imageAlt", label: "Side image alt text" },
+        { type: "image", name: "flowItem1Image", label: "Flow item 1 image" },
+        { type: "string", name: "flowItem1Label", label: "Flow item 1 label" },
+        { type: "string", name: "flowItem2Label", label: "Flow item 2 label" },
+      ],
+    },
+    {
+      type: "object",
+      name: "transform",
+      label: '"Transform" section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body (HTML allowed)",
+          ui: { component: "textarea" },
+        },
+        { type: "image", name: "image", label: "Side image" },
+        { type: "string", name: "imageAlt", label: "Side image alt text" },
+      ],
+    },
+    {
+      type: "object",
+      name: "built",
+      label: '"Built to support growing businesses" section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "object",
+          name: "cards",
+          label: "Service cards (4)",
+          list: true,
+          ui: { itemProps: (i) => ({ label: i?.heading ?? "Card" }) },
+          fields: [
+            { type: "string", name: "heading", label: "Card heading" },
+            { type: "image", name: "image", label: "Card image" },
+            { type: "string", name: "alt", label: "Card image alt text" },
+            {
+              type: "string",
+              name: "items",
+              label: "Bullet list (one item per line)",
+              list: true,
+            },
+          ],
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "problems",
+      label: '"The problems we solve" tabs section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "lead",
+          label: "Lead paragraph",
+          ui: { component: "textarea" },
+        },
+        {
+          type: "object",
+          name: "tabs",
+          label: "Problem tabs",
+          list: true,
+          ui: { itemProps: (i) => ({ label: i?.label ?? "Tab" }) },
+          fields: [
+            { type: "string", name: "label", label: "Tab label" },
+            {
+              type: "string",
+              name: "content",
+              label: "Tab content (HTML allowed)",
+              ui: { component: "textarea" },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "ai",
+      label: '"AI enhancement" section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body (HTML allowed)",
+          ui: { component: "textarea" },
+        },
+        {
+          type: "object",
+          name: "cards",
+          label: "AI cards (4)",
+          list: true,
+          ui: { itemProps: (i) => ({ label: i?.heading ?? "Card" }) },
+          fields: [
+            { type: "string", name: "heading", label: "Card heading" },
+            {
+              type: "string",
+              name: "body",
+              label: "Card body",
+              ui: { component: "textarea" },
+            },
+            {
+              type: "string",
+              name: "icon",
+              label: "Icon (inline SVG markup)",
+              ui: { component: "textarea" },
+            },
+          ],
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "sectors",
+      label: '"Comprehensive technology services for every sector" — wrapper text only (cards are CMS-driven)',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+      ],
+    },
+    {
+      type: "object",
+      name: "smallBusiness",
+      label: '"Managed services for small business" section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body (HTML allowed)",
+          ui: { component: "textarea" },
+        },
+        { type: "image", name: "image", label: "Side image" },
+        { type: "string", name: "imageAlt", label: "Side image alt text" },
+      ],
+    },
+    {
+      type: "object",
+      name: "locationsSection",
+      label: "Locations / map cards section",
+      fields: [
+        {
+          type: "string",
+          name: "heading",
+          label: "Heading (HTML allowed — <br />)",
+          ui: { component: "textarea" },
+        },
+        {
+          type: "object",
+          name: "maps",
+          label: "Map cards",
+          list: true,
+          ui: { itemProps: (i) => ({ label: i?.label ?? "Map" }) },
+          fields: [
+            { type: "string", name: "label", label: "Map label" },
+            { type: "string", name: "src", label: "Google Maps embed src URL" },
+          ],
+        },
+      ],
+    },
+    {
+      type: "object",
+      name: "awards",
+      label: '"Awards, certifications & industry trust" section',
+      fields: [
+        { type: "string", name: "heading", label: "Heading" },
+        {
+          type: "string",
+          name: "body",
+          label: "Body (HTML allowed)",
+          ui: { component: "textarea" },
+        },
+        {
+          type: "object",
+          name: "badges",
+          label: "Award badges",
+          list: true,
+          ui: { itemProps: (i) => ({ label: i?.alt ?? "Badge" }) },
+          fields: [
+            { type: "image", name: "src", label: "Badge image" },
+            { type: "string", name: "alt", label: "Badge alt text" },
+          ],
+        },
+      ],
+    },
+
+    PAGE_SETTINGS_FIELD,
+  ],
+};
+
 export const PageCollection: Collection = {
   name: "page",
   label: "Pages",
@@ -991,11 +1725,15 @@ export const PageCollection: Collection = {
   //   src/content/pages/privacy-policy.json                                → /privacy-policy
   //   src/content/pages/locations/main-locations/managed-it-...-la.json    → /locations/managed-it-services-los-angeles
   //   src/content/pages/locations/service-areas/it-services-glendale.json  → /it-services-glendale
+  //   src/content/pages/services/managed-it.json                           → /services/managed-it
   //
   // Top-level files map by basename. Files under `locations/main-locations/`
   // keep the `/locations/` URL prefix (handled by src/pages/locations/[slug].astro).
   // Files under `locations/service-areas/` render at a flat URL — they're
   // city-targeted city/IT-support pages that have always lived at the root.
+  // Files under `services/` keep the `/services/` URL prefix (the four
+  // pillar pages: managed-it, cybersecurity, it-consulting,
+  // it-infrastructure-and-cloud) — handled by src/pages/services/[pillar].astro.
   ui: {
     router({ document }) {
       const rel = (document as { _sys: { relativePath: string } })._sys
@@ -1010,9 +1748,22 @@ export const PageCollection: Collection = {
         return `/locations/${base}`;
       }
 
+      if (parts[0] === "services") {
+        return `/services/${base}`;
+      }
+
       // service-areas/* and any other nested file → flat URL
       return `/${base}`;
     },
   },
-  templates: [BlocksPageTemplate, AboutUsTemplate],
+  templates: [
+    BlocksPageTemplate,
+    AboutUsTemplate,
+    ContactUsTemplate,
+    CareersTemplate,
+    SupportTemplate,
+    AreasWeServeTemplate,
+    TestimonialsPageTemplate,
+    WhyChooseUsTemplate,
+  ],
 };

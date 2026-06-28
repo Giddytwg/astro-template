@@ -1,5 +1,19 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
+
+// ─── Path B — Tina overrides + hardcoded fallbacks ───
+const cms = await getEntry('page', 'careers');
+const data = cms?.data._template === 'careers' ? cms.data : ({} as any);
+
+function isBlank(v: unknown): boolean {
+  if (v == null) return true;
+  if (typeof v === 'string') return v.trim() === '';
+  return false;
+}
+function pick<T>(value: T | undefined | null, fallback: T): T {
+  return isBlank(value as unknown) ? fallback : (value as T);
+}
 
 const schema = [
   {
@@ -11,11 +25,16 @@ const schema = [
     ],
   },
 ];
+
+const heroLeadHtml = pick(
+  data.hero?.lead,
+  "Everyone who works with us is qualified to think alongside us. To contribute. To make systems secure, robust, elegant.<br /><br />We give you enough responsibility to accelerate your learning. Now, the question remains; do you love IT as much as us?",
+);
 ---
 
 <Base
-  title="Join Our Team at AllSafe IT | Careers in IT Services"
-  description="Explore exciting career opportunities in the field of IT at AllSafe IT. Join a dynamic team today dedicated to innovation and excellence."
+  title={pick(data.title, 'Join Our Team at AllSafe IT | Careers in IT Services')}
+  description={pick(data.description, 'Explore exciting career opportunities in the field of IT at AllSafe IT. Join a dynamic team today dedicated to innovation and excellence.')}
   canonical="https://www.allsafeit.com/careers"
   schema={schema}
 >
@@ -26,16 +45,13 @@ const schema = [
       <div class="container">
         <div class="careers-hero-grid">
           <div class="content">
-            <h1 class="h2 color__white-shade1"><span>Join our team</span> to learn as fast as you can</h1>
-            <p class="lead-text color__white-shade1">
-              Everyone who works with us is qualified to think alongside us. To contribute. To make systems secure, robust, elegant.<br /><br />
-              We give you enough responsibility to accelerate your learning. Now, the question remains; do you love IT as much as us?
-            </p>
-            <a href="https://allsafeit.hrpartner.io/jobs" class="button small" target="_blank" rel="noopener noreferrer">Join our team</a>
+            <h1 class="h2 color__white-shade1" set:html={pick(data.hero?.heading, '<span>Join our team</span> to learn as fast as you can')}></h1>
+            <div class="lead-text color__white-shade1" set:html={heroLeadHtml}></div>
+            <a href={pick(data.hero?.ctaHref, 'https://allsafeit.hrpartner.io/jobs')} class="button small" target="_blank" rel="noopener noreferrer">{pick(data.hero?.ctaLabel, 'Join our team')}</a>
           </div>
           <img
-            src="/images/image-careers-hero-saas-x-template_1image-careers-hero-saas-x-template.avif"
-            alt="Pixelated world map with four circular portraits of diverse people placed over different continents."
+            src={pick(data.hero?.imageSrc, '/images/image-careers-hero-saas-x-template_1image-careers-hero-saas-x-template.avif')}
+            alt={pick(data.hero?.imageAlt, 'Pixelated world map with four circular portraits of diverse people placed over different continents.')}
             class="careers-hero-image"
             loading="eager"
           />
@@ -49,17 +65,17 @@ const schema = [
     <div class="container">
       <div class="grid">
         <div class="mission-images">
-          <img src="/images/DSC_2042DSC_2041.avif" alt="AllSafe IT experts having a conference" loading="lazy" />
-          <img src="/images/DSC_2148-mission.avif" alt="An AllSafe IT expert" loading="lazy" />
-          <img src="/images/DSC_2057DSC_2056.avif" alt="AllSafe IT team at work" loading="lazy" />
+          <img src={pick(data.mission?.image1Src, '/images/DSC_2042DSC_2041.avif')} alt={pick(data.mission?.image1Alt, 'AllSafe IT experts having a conference')} loading="lazy" />
+          <img src={pick(data.mission?.image2Src, '/images/DSC_2148-mission.avif')} alt={pick(data.mission?.image2Alt, 'An AllSafe IT expert')} loading="lazy" />
+          <img src={pick(data.mission?.image3Src, '/images/DSC_2057DSC_2056.avif')} alt={pick(data.mission?.image3Alt, 'AllSafe IT team at work')} loading="lazy" />
         </div>
         <div class="content">
           <div class="title">
-            <div class="badge-text">[Our Mission]</div>
-            <h2 class="h4">Our mission is to turn managed IT services into a fine art</h2>
+            <div class="badge-text">{pick(data.mission?.badge, '[Our Mission]')}</div>
+            <h2 class="h4">{pick(data.mission?.heading, 'Our mission is to turn managed IT services into a fine art')}</h2>
           </div>
           <p class="body-text">
-            Are you ready to think alongside us? To contribute ideas and to support the rest of the team with your IT skills? We are always innovating within our business, to make managed IT services even better. IT services are an art, with high stakes at hand! Every single working day is a dive into new systems and thus, excitement!
+            {pick(data.mission?.body, 'Are you ready to think alongside us? To contribute ideas and to support the rest of the team with your IT skills? We are always innovating within our business, to make managed IT services even better. IT services are an art, with high stakes at hand! Every single working day is a dive into new systems and thus, excitement!')}
           </p>
         </div>
       </div>
@@ -70,12 +86,12 @@ const schema = [
   <section class="section bg-gradient">
     <div class="container">
       <div class="centered-title">
-        <div class="badge-text">[job openings]</div>
-        <h2 class="h2 text_center">Current job openings</h2>
+        <div class="badge-text">{pick(data.openings?.badge, '[job openings]')}</div>
+        <h2 class="h2 text_center">{pick(data.openings?.heading, 'Current job openings')}</h2>
         <p class="lead-text text_center">
-          We are always excited to hear from anyone motivated to provide the best possible service to our clients. If no positions are available, please feel free to send an open application.
+          {pick(data.openings?.lead, 'We are always excited to hear from anyone motivated to provide the best possible service to our clients. If no positions are available, please feel free to send an open application.')}
         </p>
-        <a href="https://allsafeit.hrpartner.io/jobs" class="button" target="_blank" rel="noopener noreferrer">Join our team</a>
+        <a href={pick(data.openings?.ctaHref, 'https://allsafeit.hrpartner.io/jobs')} class="button" target="_blank" rel="noopener noreferrer">{pick(data.openings?.ctaLabel, 'Join our team')}</a>
       </div>
     </div>
   </section>

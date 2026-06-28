@@ -2,21 +2,29 @@
 /**
  * Remote Support — `/support`.
  *
- * Webflow reference: `support.html` — centered hero with badge + H2 heading,
- * 2-up "portal" cards (AllSafe App + Billing portal), then a "Helpful links"
- * grid (4 download/welcome cards), then the standard Contact CTA.
- *
- * Content + SEO are copied verbatim from the Webflow source. The hero
- * background is the light `bg-gradient`, so headings render in dark brand
- * type (not `color__white-shade1` like our earlier version which made the
- * H1 unreadable against the pale gradient).
- *
- * The shared `Breadcrumb` component replaces the inline breadcrumb markup
- * that previously duplicated the design system's crumb styling.
+ * Path B (hybrid) — layout is hand-coded for 100% visual fidelity;
+ * text + link fields are editable via Tina under the "Remote Support"
+ * page entry. Each editor field falls back to the original hardcoded
+ * value via the `pick()` helper, so the page renders identically when
+ * nothing is filled in.
  */
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
+
+const cms = await getEntry('page', 'support');
+const data = cms?.data._template === 'support' ? cms.data : ({} as any);
+
+function isBlank(v: unknown): boolean {
+  if (v == null) return true;
+  if (typeof v === 'string') return v.trim() === '';
+  if (Array.isArray(v)) return v.length === 0;
+  return false;
+}
+function pick<T>(value: T | undefined | null, fallback: T): T {
+  return isBlank(value as unknown) ? fallback : (value as T);
+}
 
 const schema = [
   {
@@ -29,7 +37,31 @@ const schema = [
   },
 ];
 
-const helpfulLinks = [
+// Portal cards (2-up). Defaults match the original .astro verbatim;
+// editor entries override slot-by-slot.
+const portalDefaults = [
+  {
+    heading: 'AllSafe App',
+    body: 'Enjoy seamless access to your services, resources, and support here.',
+    ctaText: 'Visit the AllSafe App →',
+    href: 'https://app.allsafeit.com',
+  },
+  {
+    heading: 'Billing portal',
+    body: 'View your invoices and manage your billing preferences here.',
+    ctaText: 'Visit Billing Portal →',
+    href: 'https://pay.allsafeit.com/',
+  },
+];
+const cmsPortal: any[] = Array.isArray(data.portalCards) ? data.portalCards : [];
+const portalCards = portalDefaults.map((d, i) => ({
+  heading: pick(cmsPortal[i]?.heading, d.heading),
+  body: pick(cmsPortal[i]?.body, d.body),
+  ctaText: pick(cmsPortal[i]?.ctaText, d.ctaText),
+  href: pick(cmsPortal[i]?.href, d.href),
+}));
+
+const linkDefaults = [
   {
     title: 'AllSafe App — Windows',
     description: 'Download the AllSafe remote support app for Windows.',
@@ -55,11 +87,18 @@ const helpfulLinks = [
     label: 'Go to Welcome Page',
   },
 ];
+const cmsLinks: any[] = Array.isArray(data.helpfulLinks?.links) ? data.helpfulLinks.links : [];
+const helpfulLinks = linkDefaults.map((d, i) => ({
+  title: pick(cmsLinks[i]?.title, d.title),
+  description: pick(cmsLinks[i]?.description, d.description),
+  href: pick(cmsLinks[i]?.href, d.href),
+  label: pick(cmsLinks[i]?.label, d.label),
+}));
 ---
 
 <Base
-  title="Remote Business Support by AllSafe IT"
-  description="Remote IT support, IT assistance, AllSafe App, billing portal, IT helpdesk, technical support services with AllSafe IT."
+  title={pick(data.title, 'Remote Business Support by AllSafe IT')}
+  description={pick(data.description, 'Remote IT support, IT assistance, AllSafe App, billing portal, IT helpdesk, technical support services with AllSafe IT.')}
   canonical="https://www.allsafeit.com/support"
   schema={schema}
 >
@@ -70,8 +109,8 @@ const helpfulLinks = [
     <div class="container">
       <div class="support-hero-inner">
         <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Remote Support' }]} />
-        <p class="badge-text">[Remote support]</p>
-        <h1 class="h2 text_center">AllSafe IT Remote Support: App, Billing Portal &amp; Resources</h1>
+        <p class="badge-text">{pick(data.hero?.badge, '[Remote support]')}</p>
+        <h1 class="h2 text_center">{pick(data.hero?.heading, 'AllSafe IT Remote Support: App, Billing Portal & Resources')}</h1>
       </div>
     </div>
   </section>
@@ -80,21 +119,15 @@ const helpfulLinks = [
   <section class="section">
     <div class="container">
       <div class="portal-grid">
-        <a href="https://app.allsafeit.com" target="_blank" rel="noopener noreferrer" class="portal-card">
-          <div class="portal-card-inner">
-            <h2 class="h4 color__white-shade1">AllSafe App</h2>
-            <p class="lead-text color__white-shade1">Enjoy seamless access to your services, resources, and support here.</p>
-            <span class="portal-cta">Visit the AllSafe App &rarr;</span>
-          </div>
-        </a>
-        <a href="https://pay.allsafeit.com/" target="_blank" rel="noopener noreferrer" class="portal-card">
-          <div class="portal-card-inner">
-            {/* Webflow uses "Billing portal" (lowercase p) — match exactly. */}
-            <h2 class="h4 color__white-shade1">Billing portal</h2>
-            <p class="lead-text color__white-shade1">View your invoices and manage your billing preferences here.</p>
-            <span class="portal-cta">Visit Billing Portal &rarr;</span>
-          </div>
-        </a>
+        {portalCards.map((p) => (
+          <a href={p.href} target="_blank" rel="noopener noreferrer" class="portal-card">
+            <div class="portal-card-inner">
+              <h2 class="h4 color__white-shade1">{p.heading}</h2>
+              <p class="lead-text color__white-shade1">{p.body}</p>
+              <span class="portal-cta">{p.ctaText}</span>
+            </div>
+          </a>
+        ))}
       </div>
     </div>
   </section>
@@ -105,7 +138,7 @@ const helpfulLinks = [
       <div class="section-content">
         <div class="content_grid">
           <div class="title">
-            <h2 class="h3">Helpful links</h2>
+            <h2 class="h3">{pick(data.helpfulLinks?.sectionHeading, 'Helpful links')}</h2>
           </div>
         </div>
         <div class="links-grid">
@@ -126,7 +159,7 @@ const helpfulLinks = [
     </div>
   </section>
 
-  <ContactSection heading="Ready to transform your IT? Contact us today!" />
+  <ContactSection heading={pick(data.contact?.heading, 'Ready to transform your IT? Contact us today!')} />
 </Base>
 
 <style>

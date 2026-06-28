@@ -1,7 +1,25 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import ContactForm from '../components/ContactForm.astro';
+
+// ─────────────────────────────────────────────────────────────
+// Path B — Tina overrides + hardcoded fallbacks. Visual fidelity
+// stays intact if any field is left blank in the editor.
+// ─────────────────────────────────────────────────────────────
+const cms = await getEntry('page', 'contact-us');
+const data = cms?.data._template === 'contactUs' ? cms.data : ({} as any);
+
+function isBlank(v: unknown): boolean {
+  if (v == null) return true;
+  if (typeof v === 'string') return v.trim() === '';
+  if (Array.isArray(v)) return v.length === 0;
+  return false;
+}
+function pick<T>(value: T | undefined | null, fallback: T): T {
+  return isBlank(value as unknown) ? fallback : (value as T);
+}
 
 const schema = [
   {
@@ -14,16 +32,22 @@ const schema = [
   },
 ];
 
-const locations = [
+const defaultLocations = [
   { city: 'Pasadena', address: '70 South Lake Ave, Suite 690', cityLine: 'Pasadena, CA 91101' },
   { city: 'Los Angeles', address: '1800 N. Vine St', cityLine: 'Los Angeles, CA 90028' },
   { city: 'Newport Beach', address: '4695 MacArthur Ct, 11th Floor', cityLine: 'Newport Beach, CA 92660' },
 ];
+const cmsLocs: any[] = Array.isArray(data.locationCards) ? data.locationCards : [];
+const locations = defaultLocations.map((d, i) => ({
+  city: pick(cmsLocs[i]?.city, d.city),
+  address: pick(cmsLocs[i]?.address, d.address),
+  cityLine: pick(cmsLocs[i]?.cityLine, d.cityLine),
+}));
 ---
 
 <Base
-  title="Contact AllSafe IT | IT Support & Managed Services Provider"
-  description="Get in touch with AllSafe IT to discuss Managed IT Services, Cybersecurity, or IT Support for your business. Our team is ready to help you plan next steps."
+  title={pick(data.title, 'Contact AllSafe IT | IT Support & Managed Services Provider')}
+  description={pick(data.description, 'Get in touch with AllSafe IT to discuss Managed IT Services, Cybersecurity, or IT Support for your business. Our team is ready to help you plan next steps.')}
   canonical="https://www.allsafeit.com/contact-us"
   schema={schema}
 >
@@ -36,10 +60,10 @@ const locations = [
     <div class="container">
       <div class="form-container">
         <div class="title">
-          <div class="badge-text">[leave a message for us]</div>
-          <h1 class="h3">Contact AllSafe IT for Reliable Business IT Solutions</h1>
+          <div class="badge-text">{pick(data.hero?.badge, '[leave a message for us]')}</div>
+          <h1 class="h3">{pick(data.hero?.heading, 'Contact AllSafe IT for Reliable Business IT Solutions')}</h1>
         </div>
-        <p class="h5 conversation-heading">Start the Conversation</p>
+        <p class="h5 conversation-heading">{pick(data.conversationHeading, 'Start the Conversation')}</p>
         <ContactForm />
       </div>
     </div>
@@ -49,16 +73,16 @@ const locations = [
   <section class="section">
     <div class="container">
       <div class="contact-box">
-        <h2 class="h4 color__white-shade1">Reach out to our team and we’ll respond ASAP.</h2>
+        <h2 class="h4 color__white-shade1">{pick(data.contactBox?.heading, 'Reach out to our team and we’ll respond ASAP.')}</h2>
 
         <div class="contact-phones">
           <div class="contact-phone">
-            <div class="badge-text color__white-shade1">sales</div>
-            <a href="tel:8884002748" class="lead-text strong color__white-shade1">(888) 400-2748</a>
+            <div class="badge-text color__white-shade1">{pick(data.contactBox?.salesLabel, 'sales')}</div>
+            <a href="tel:8884002748" class="lead-text strong color__white-shade1">{pick(data.contactBox?.salesPhone, '(888) 400-2748')}</a>
           </div>
           <div class="contact-phone">
-            <div class="badge-text color__white-shade1">support</div>
-            <a href="tel:2137841959" class="lead-text strong color__white-shade1">(213) 784-1959</a>
+            <div class="badge-text color__white-shade1">{pick(data.contactBox?.supportLabel, 'support')}</div>
+            <a href="tel:2137841959" class="lead-text strong color__white-shade1">{pick(data.contactBox?.supportPhone, '(213) 784-1959')}</a>
           </div>
         </div>
 

@@ -1,0 +1,204 @@
+---
+/**
+ * HTML sitemap — `/sitemap`.
+ *
+ * Hand-coded list of every public URL grouped by section. Kept as a
+ * single `.astro` file (not a CMS-driven JSON) because the link
+ * inventory rarely changes and there's no upside to editor control:
+ * any new service / location / industry page already gets a flat URL
+ * via the [slug].astro router, so this page only needs occasional
+ * updates as we add sections.
+ *
+ * The complementary machine-readable sitemap.xml is generated at
+ * build time by @astrojs/sitemap.
+ */
+import Base from '../layouts/Base.astro';
+import HeroCentered from '../components/sections/HeroCentered.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import ContactSection from '../components/sections/ContactSection.astro';
+
+const groups: { heading: string; items: { label: string; href: string }[] }[] = [
+  {
+    heading: 'Infrastructure & Cloud',
+    items: [
+      { label: 'Infrastructure as a Service', href: '/services/it-infrastructure-and-cloud/infrastructure-as-a-service' },
+      { label: 'Cloud Migration', href: '/services/it-infrastructure-and-cloud/cloud-migration' },
+      { label: 'Network Cabling', href: '/services/it-infrastructure-and-cloud/network-cabling' },
+      { label: 'VoIP Solutions', href: '/services/it-infrastructure-and-cloud/voip-solutions' },
+      { label: 'Surveillance and DVR', href: '/services/it-infrastructure-and-cloud/surveillance-systems' },
+      { label: 'Server Management', href: '/services/it-infrastructure-and-cloud/server-management' },
+      { label: 'Office 365 Optimization', href: '/services/it-infrastructure-and-cloud/office-365' },
+    ],
+  },
+  {
+    heading: 'Managed IT',
+    items: [
+      { label: 'Advanced Endpoint Management', href: '/services/managed-it/endpoint-management' },
+      { label: 'Proactive IT Services', href: '/services/managed-it/proactive-maintenance' },
+      { label: '24/7/365 IT helpdesk', href: '/services/managed-it/24-7-365-it-helpdesk' },
+      { label: 'Co-managed IT', href: '/services/managed-it/co-managed' },
+      { label: 'Helpdesk', href: '/services/managed-it/help-desk' },
+      { label: 'Data recovery and backup', href: '/services/managed-it/data-backup-and-recovery' },
+    ],
+  },
+  {
+    heading: 'IT Consulting',
+    items: [
+      { label: 'IT Compliance Services', href: '/services/it-consulting/it-audit-compliance' },
+      { label: 'Virtual CIO Services', href: '/services/it-consulting/vcio-services' },
+      { label: 'IT Strategy Consulting — Technology Alignment', href: '/services/it-consulting/technology-alignment' },
+      { label: 'AI Automation Services', href: '/services/it-consulting/artificial-intelligence' },
+      { label: 'Application Development Services', href: '/services/it-consulting/application-development' },
+      { label: 'Robotic Process Automation Consulting', href: '/services/it-consulting/robotic-process-automation' },
+      { label: 'HIPAA IT Compliance', href: '/services/it-consulting/hipaa-security-overview' },
+    ],
+  },
+  {
+    heading: 'Cybersecurity',
+    items: [
+      { label: 'Penetration Testing', href: '/services/cybersecurity/penetration-testing' },
+      { label: 'Cybersecurity and Antivirus', href: '/services/cybersecurity/cybersecurity-and-antivirus' },
+      { label: 'Security Awareness Training', href: '/services/cybersecurity/security-awareness-training' },
+      { label: 'Managed Firewall', href: '/services/cybersecurity/managed-firewall' },
+      { label: 'Email Security', href: '/services/cybersecurity/email-security' },
+    ],
+  },
+  {
+    heading: 'Industries',
+    items: [
+      { label: 'Manufacturing', href: '/industries/it-services-for-manufacturing-los-angeles' },
+      { label: 'Entertainment & Media', href: '/industries/it-services-for-media-industry-los-angeles' },
+      { label: 'Construction', href: '/industries/it-services-for-construction-los-angeles' },
+      { label: 'Retail', href: '/industries/retail-it-services-los-angeles' },
+      { label: 'Nonprofit', href: '/industries/it-services-for-non-profit-los-angeles' },
+      { label: 'Hospitality', href: '/industries/hospitality-it-services-los-angeles' },
+      { label: 'Healthcare', href: '/industries/healthcare-it-services-los-angeles' },
+      { label: 'Professional Services', href: '/industries/it-services-for-business-management-los-angeles' },
+    ],
+  },
+  {
+    heading: 'Other Pages',
+    items: [
+      { label: 'About Us', href: '/about-us' },
+      { label: 'Careers', href: '/careers' },
+      { label: 'Testimonials', href: '/testimonials' },
+      { label: 'Blog', href: '/blog' },
+      { label: 'Contact', href: '/contact-us' },
+      { label: 'Why Choose Us', href: '/why-choose-us' },
+      { label: 'AllSafe app clear login authorization', href: '/allsafe-app-clear-login-authorization' },
+      { label: 'Client asset tag reporting', href: '/client-asset-tag-reporting' },
+      { label: 'Positive experience program google', href: '/positive-experience-program-google' },
+      { label: 'Co-Managed IT for Small Businesses (Ebook)', href: '/co-managed-it-for-small-businesses-ebook' },
+    ],
+  },
+  {
+    heading: 'Areas We Serve',
+    items: [
+      { label: 'IT services Pasadena', href: '/locations/managed-it-services-pasadena' },
+      { label: 'Managed IT Services Los Angeles', href: '/locations/managed-it-services-los-angeles' },
+      { label: 'Managed IT Services Orange County', href: '/locations/managed-it-services-orange-county' },
+      { label: 'Cybersecurity Services Los Angeles', href: '/locations/cybersecurity-services-los-angeles' },
+      { label: 'IT Consulting Los Angeles', href: '/locations/it-consulting-los-angeles' },
+      { label: 'Cloud Services Los Angeles', href: '/locations/cloud-services-los-angeles' },
+      { label: 'IT support Pasadena', href: '/it-support-pasadena' },
+      { label: 'IT services Glendale', href: '/it-services-glendale' },
+      { label: 'IT support San Fernando', href: '/it-support-san-fernando' },
+      { label: 'Areas We Serve (Full list)', href: '/areas-we-serve' },
+    ],
+  },
+];
+
+const schema = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
+      { '@type': 'ListItem', position: 2, name: 'Sitemap', item: 'https://www.allsafeit.com/sitemap' },
+    ],
+  },
+];
+---
+
+<Base
+  title="Managed Service Provider | Sitemap | AllSafe IT"
+  description="This AllSafe IT sitemap lists all resources including service landing pages, blogs, industries, locations, and contact information."
+  canonical="https://www.allsafeit.com/sitemap"
+  schema={schema}
+>
+  <HeroCentered badge="[Sitemap]" heading="Sitemap" />
+
+  <div class="container">
+    <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Sitemap' }]} />
+  </div>
+
+  <section class="section padding-small">
+    <div class="container">
+      <div class="centered-title">
+        <h2 class="h3 text_center">All AllSafe IT resources in one place</h2>
+        <p class="lead-text text_center">Find useful links to navigate around our website here.</p>
+      </div>
+    </div>
+  </section>
+
+  {groups.map((g) => (
+    <section class="section padding-small">
+      <div class="container">
+        <div class="link-list-wrap">
+          <h2 class="h4 link-list-heading">{g.heading}</h2>
+          <ul class="link-list">
+            {g.items.map((it) => (
+              <li class="link-list-item">
+                <a href={it.href} class="link-list-link">{it.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <ContactSection
+    heading="Can't find what you're looking for?"
+    body="Reach out to our team and we'll point you to the right resource."
+  />
+</Base>
+
+<style>
+  .link-list-wrap {
+    max-width: var(--container-10col);
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .link-list-heading {
+    margin: 0;
+    color: var(--color-brand-dark);
+  }
+  .link-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem 2rem;
+  }
+  .link-list-item {
+    display: flex;
+    align-items: center;
+  }
+  .link-list-link {
+    color: var(--color-brand-dark);
+    text-decoration: none;
+    font-size: var(--text-lead);
+    transition: color 0.15s ease;
+  }
+  .link-list-link:hover {
+    color: var(--color-accent);
+  }
+  @media (max-width: 767px) {
+    .link-list { grid-template-columns: 1fr; }
+  }
+</style>

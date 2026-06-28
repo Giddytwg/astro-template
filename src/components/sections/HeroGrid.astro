@@ -1,7 +1,10 @@
 ---
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
 interface Props {
-  heading: string;
-  lead: string;
+  /** Plain string OR Tina rich-text JSON. richTextToHtmlInline handles both. */
+  heading: RichTextValue;
+  lead: RichTextValue;
   image: string;
   imageAlt: string;
   portrait: string;
@@ -26,6 +29,8 @@ const {
   ctaText = 'Talk to an Expert',
   ctaHref = '#form',
 } = Astro.props;
+const headingHtml = richTextToHtmlInline(heading);
+const leadHtml = richTextToHtml(lead);
 ---
 
 <div class="hgrid-wrap">
@@ -37,10 +42,10 @@ const {
         <!-- Heading row -->
         <div class="content_grid">
           <div class="title">
-            <h1 class="h3">{heading}</h1>
+            <h1 class="h3" set:html={headingHtml}></h1>
           </div>
           <div class="content hgrid-lead">
-            <p class="lead-text">{lead}</p>
+            <div class="lead-text" set:html={leadHtml}></div>
             <a href={ctaHref} class="button small hgrid-cta">
               <div class="button-text-wrapper">
                 <span class="button-text">{ctaText}</span>

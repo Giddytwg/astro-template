@@ -1,10 +1,25 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import HeroService from '../components/sections/HeroService.astro';
 import Icon from '../components/primitives/Icon.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
 
-const californiaLocations = [
+// ─── Path B — Tina overrides + hardcoded fallbacks ───
+const cms = await getEntry('page', 'areas-we-serve');
+const data = cms?.data._template === 'areasWeServe' ? cms.data : ({} as any);
+
+function isBlank(v: unknown): boolean {
+  if (v == null) return true;
+  if (typeof v === 'string') return v.trim() === '';
+  if (Array.isArray(v)) return v.length === 0;
+  return false;
+}
+function pick<T>(value: T | undefined | null, fallback: T): T {
+  return isBlank(value as unknown) ? fallback : (value as T);
+}
+
+const defaultCAList = [
   { name: 'Pasadena', href: '/locations/managed-it-services-pasadena' },
   { name: 'Los Angeles', href: '/locations/managed-it-services-los-angeles' },
   { name: 'Glendale', href: '/it-services-glendale' },
@@ -38,15 +53,44 @@ const californiaLocations = [
   { name: 'Santa Ana', href: null },
   { name: 'Monrovia', href: null },
 ];
+const cmsCA: any[] = Array.isArray(data.california?.locations) ? data.california.locations : [];
+// Per-slot merge: editor's array overrides; gaps fall back to defaults.
+const californiaLocations = cmsCA.length > 0
+  ? cmsCA.map((c, i) => ({
+      name: pick(c?.name, defaultCAList[i]?.name ?? ''),
+      href: c?.href && c.href.trim() !== '' ? c.href : (defaultCAList[i]?.href ?? null),
+    }))
+  : defaultCAList;
 
-const arizonaLocations = [
-  'Phoenix',
-  'Chandler',
-  'Scottsdale',
-  'Tempe',
-  'Mesa',
-  'Glendale',
+const defaultAZ = ['Phoenix', 'Chandler', 'Scottsdale', 'Tempe', 'Mesa', 'Glendale'];
+const cmsAZ: any[] = Array.isArray(data.arizona?.locations) ? data.arizona.locations : [];
+const arizonaLocations = cmsAZ.length > 0
+  ? cmsAZ.map((c, i) => pick(c?.name, defaultAZ[i] ?? ''))
+  : defaultAZ;
+
+const defaultMaps = [
+  {
+    label: 'Pasadena, California',
+    src: 'https://maps.google.com/maps?q=70+S+Lake+Ave+Suite+690+Pasadena+CA+91101&output=embed',
+    address: '70 South Lake Ave, Suite 690, Pasadena CA 91101',
+  },
+  {
+    label: 'Los Angeles, California',
+    src: 'https://maps.google.com/maps?q=AllSafe+IT+Los+Angeles+CA&output=embed',
+    address: '',
+  },
+  {
+    label: 'Newport Beach, California',
+    src: 'https://maps.google.com/maps?q=AllSafe+IT+Newport+Beach+CA&output=embed',
+    address: '',
+  },
 ];
+const cmsMaps: any[] = Array.isArray(data.offices?.maps) ? data.offices.maps : [];
+const officeMaps = defaultMaps.map((d, i) => ({
+  label: pick(cmsMaps[i]?.label, d.label),
+  src: pick(cmsMaps[i]?.src, d.src),
+  address: pick(cmsMaps[i]?.address, d.address),
+}));
 
 const schema = [
   {
@@ -61,14 +105,14 @@ const schema = [
 ---
 
 <Base
-  title="Areas We Serve | Managed IT Services Across Southern California & Arizona"
-  description="AllSafe IT provides managed IT services and IT support across Southern California and Arizona, including Los Angeles, Orange County, Pasadena, and Phoenix."
+  title={pick(data.title, 'Areas We Serve | Managed IT Services Across Southern California & Arizona')}
+  description={pick(data.description, 'AllSafe IT provides managed IT services and IT support across Southern California and Arizona, including Los Angeles, Orange County, Pasadena, and Phoenix.')}
   canonical="https://www.allsafeit.com/areas-we-serve"
   schema={schema}
 >
   <HeroService
-    heading="Areas we serve"
-    lead="AllSafe IT delivers managed IT services, cybersecurity, and strategic IT consulting across Southern California and Arizona. With offices in Pasadena, Los Angeles, and Newport Beach, we're close to the businesses we support."
+    heading={pick(data.hero?.heading, 'Areas we serve')}
+    lead={pick(data.hero?.lead, "AllSafe IT delivers managed IT services, cybersecurity, and strategic IT consulting across Southern California and Arizona. With offices in Pasadena, Los Angeles, and Newport Beach, we're close to the businesses we support.")}
   />
 
   <!-- Location lists -->
@@ -78,7 +122,7 @@ const schema = [
         <div class="regions-grid">
 
           <div class="region">
-            <h2 class="h4 region-heading">California</h2>
+            <h2 class="h4 region-heading">{pick(data.california?.heading, 'California')}</h2>
             <ul class="location-list">
               {californiaLocations.map(loc => (
                 <li class="location-item">
@@ -93,7 +137,7 @@ const schema = [
           </div>
 
           <div class="region">
-            <h2 class="h4 region-heading">Arizona</h2>
+            <h2 class="h4 region-heading">{pick(data.arizona?.heading, 'Arizona')}</h2>
             <ul class="location-list">
               {arizonaLocations.map(city => (
                 <li class="location-item">
@@ -115,56 +159,30 @@ const schema = [
       <div class="section-content">
         <div class="content_grid">
           <div class="title">
-            <h2 class="h3">Our offices</h2>
+            <h2 class="h3">{pick(data.offices?.heading, 'Our offices')}</h2>
           </div>
           <div class="content">
-            <p class="lead-text">Three Southern California offices means we're always close to the businesses we serve. Response times stay fast and onsite visits stay practical.</p>
+            <p class="lead-text">{pick(data.offices?.lead, "Three Southern California offices means we're always close to the businesses we serve. Response times stay fast and onsite visits stay practical.")}</p>
           </div>
         </div>
         <div class="map-grid">
-          <div class="map-card">
-            <div class="map-frame">
-              <iframe
-                src="https://maps.google.com/maps?q=70+S+Lake+Ave+Suite+690+Pasadena+CA+91101&output=embed"
-                width="100%"
-                height="280"
-                style="border:0;"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="AllSafe IT Pasadena office — 70 South Lake Ave"
-              ></iframe>
+          {officeMaps.map(m => (
+            <div class="map-card">
+              <div class="map-frame">
+                <iframe
+                  src={m.src}
+                  width="100%"
+                  height="280"
+                  style="border:0;"
+                  loading="lazy"
+                  referrerpolicy="no-referrer-when-downgrade"
+                  title={`AllSafe IT ${m.label} office`}
+                ></iframe>
+              </div>
+              <p class="map-label">{m.label}</p>
+              {m.address && <p class="map-address body-text">{m.address}</p>}
             </div>
-            <p class="map-label">Pasadena, California</p>
-            <p class="map-address body-text">70 South Lake Ave, Suite 690, Pasadena CA 91101</p>
-          </div>
-          <div class="map-card">
-            <div class="map-frame">
-              <iframe
-                src="https://maps.google.com/maps?q=AllSafe+IT+Los+Angeles+CA&output=embed"
-                width="100%"
-                height="280"
-                style="border:0;"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="AllSafe IT Los Angeles office"
-              ></iframe>
-            </div>
-            <p class="map-label">Los Angeles, California</p>
-          </div>
-          <div class="map-card">
-            <div class="map-frame">
-              <iframe
-                src="https://maps.google.com/maps?q=AllSafe+IT+Newport+Beach+CA&output=embed"
-                width="100%"
-                height="280"
-                style="border:0;"
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="AllSafe IT Newport Beach office"
-              ></iframe>
-            </div>
-            <p class="map-label">Newport Beach, California</p>
-          </div>
+          ))}
         </div>
       </div>
     </div>

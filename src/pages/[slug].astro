@@ -6,7 +6,8 @@
  * EXCEPT:
  *   • home.json                                → rendered by index.astro
  *   • locations/main-locations/*.json          → routed by /locations/[slug].astro
- *   • about-us.json                            → rendered by about-us.astro (Path B)
+ *   • services/*.json                          → routed by /services/[pillar].astro
+ *   • about-us.json                            → rendered by about-us.astro
  *
  * Other nested entries (e.g. `locations/service-areas/it-services-glendale.json`)
  * still render at the flat URL (`/it-services-glendale`) — the nesting is
@@ -37,20 +38,29 @@ export async function getStaticPaths() {
   // Files that have their own dedicated route — exclude them here so we
   // don't generate a duplicate route at `/<basename>`.
   //   • locations/main-locations/<slug>  → served at /locations/<slug>
-  //   • about-us                         → served by about-us.astro (Path B)
-  const isExcluded = (id: string): boolean => {
+  //   • services/<pillar>                → served at /services/<pillar>
+  //   • home                             → served by index.astro
+  const isExcludedPath = (id: string): boolean => {
     if (id.startsWith('locations/main-locations/')) return true;
+    if (id.startsWith('services/')) return true;
     if (basename(id) === 'home') return true;
-    if (basename(id) === 'about-us') return true;
     return false;
   };
 
   const pages = await getCollection('page');
+  // Path B pages (about-us, contact-us, careers, support, …) have their own
+  // hardcoded `.astro` rendering the layout — Tina just stores editable
+  // text/image overrides. The .astro reads them via `getEntry` and falls
+  // back to defaults via `pick()`. We skip them here so this dynamic route
+  // doesn't generate a duplicate page; the explicit `.astro` route wins
+  // even if we did, but the duplicate would still be a confusing error.
+  const isExcluded = (p: typeof pages[number]): boolean =>
+    isExcludedPath(p.id) || p.data._template !== 'blocks';
   // Detect duplicate basenames early — they'd silently collide at the
   // URL level and Astro would pick one entry over the other.
   const slugs = new Map<string, string>();
   for (const p of pages) {
-    if (isExcluded(p.id)) continue;
+    if (isExcluded(p)) continue;
     const slug = basename(p.id);
     const prior = slugs.get(slug);
     if (prior) {
@@ -70,7 +80,7 @@ export async function getStaticPaths() {
 
   const paths = await Promise.all(
     pages
-      .filter((p) => !isExcluded(p.id))
+      .filter((p) => !isExcluded(p))
       .map(async (page) => {
         const tinaProps = await tinaClient.queries.page({
           relativePath: `${page.id}.json`,

@@ -1,0 +1,107 @@
+---
+/**
+ * Partner logos marquee — the strip used on the industries page between
+ * the hero and the first SplitContent. Two `.partner-marquee-group`s
+ * scroll left in lockstep so the row never appears empty.
+ *
+ * Logos are kept hardcoded site-wide for now. Only the top label is
+ * editable through the `partnerMarquee` block.
+ */
+import { richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
+interface Props {
+  /** Plain string OR Tina rich-text JSON (richTextToHtmlInline handles both). */
+  label?: RichTextValue;
+}
+
+const { label = 'Some of our multi-national partners' } = Astro.props;
+const labelHtml = richTextToHtmlInline(label);
+
+const logos = [
+  { src: '/images/Sophos_logo_colored.avif', alt: 'Sophos' },
+  { src: '/images/Veeam-Logo.png', alt: 'Veeam' },
+  { src: '/images/microsoft-logo-png-13.avif', alt: 'Microsoft' },
+  { src: '/images/ring-central-colored-logo.avif', alt: 'RingCentral' },
+  { src: '/images/Datto_logo_colored.avif', alt: 'Datto' },
+  { src: '/images/Open-AI-White-Logo-PNG.avif', alt: 'OpenAI' },
+  { src: '/images/anthropic-text.avif', alt: 'Anthropic' },
+  { src: '/images/Apple_logo_with_text_white.avif', alt: 'Apple' },
+];
+---
+
+<div class="partner-section">
+  <div class="container">
+    <p class="partner-label badge-text" set:html={labelHtml}></p>
+    <div class="partner-marquee">
+      <div class="partner-marquee-group">
+        <div class="partner-logos">
+          {logos.map((l) => (
+            <div class="plogo"><img src={l.src} alt={l.alt} width="80" loading="lazy" /></div>
+          ))}
+        </div>
+      </div>
+      <div class="partner-marquee-group" aria-hidden="true">
+        <div class="partner-logos">
+          {logos.map((l) => (
+            <div class="plogo"><img src={l.src} alt="" width="80" loading="lazy" /></div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .partner-section {
+    padding: 2rem 0;
+    border-top: 1px solid var(--color-light-2, #eef0f3);
+    border-bottom: 1px solid var(--color-light-2, #eef0f3);
+  }
+
+  .partner-label {
+    text-align: center;
+    opacity: 0.5;
+    margin-bottom: 1.25rem;
+    display: block;
+  }
+
+  .partner-marquee {
+    display: flex;
+    overflow: hidden;
+  }
+
+  .partner-marquee-group {
+    flex: none;
+    animation: ind-scroll 30s linear infinite;
+  }
+
+  .partner-logos {
+    display: flex;
+    gap: 2.5rem;
+    align-items: center;
+    padding-right: 72px;
+  }
+
+  .plogo {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    opacity: 0.6;
+    filter: grayscale(1);
+  }
+
+  .plogo img {
+    height: 24px;
+    width: auto;
+    object-fit: contain;
+  }
+
+  @keyframes ind-scroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-100%); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .partner-marquee-group { animation: none; }
+  }
+</style>

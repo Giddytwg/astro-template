@@ -34,7 +34,7 @@ import { NavigationCollection } from "./collections/navigation";
 // ─────────────────────────────────────────────────────────────
 // import { GlobalConfigCollection } from "./collections/global-config";
 
-// Your hosting provider likely exposes this as an environment variable
+// hosting provider likely exposes this as an environment variable
 const branch =
   process.env.GITHUB_BRANCH ||
   process.env.VERCEL_GIT_COMMIT_REF ||
@@ -100,6 +100,7 @@ export default defineConfig({
   //     the index. 100 keeps the index small; raise to 500 if
   //     editors complain that searches don't match deeper body text.
   // ─────────────────────────────────────────────────────────────
+
   ...(process.env.TINA_SEARCH_TOKEN
     ? {
         search: {

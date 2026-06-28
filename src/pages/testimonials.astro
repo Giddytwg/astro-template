@@ -1,9 +1,23 @@
 ---
+import { getEntry } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { getCollection } from 'astro:content';
 import HeroCentered from '../components/sections/HeroCentered.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 import ContactSection from '../components/sections/ContactSection.astro';
+
+// ─── Path B — Tina overrides + hardcoded fallbacks ───
+const cms = await getEntry('page', 'testimonials');
+const data = cms?.data._template === 'testimonialsPage' ? cms.data : ({} as any);
+
+function isBlank(v: unknown): boolean {
+  if (v == null) return true;
+  if (typeof v === 'string') return v.trim() === '';
+  return false;
+}
+function pick<T>(value: T | undefined | null, fallback: T): T {
+  return isBlank(value as unknown) ? fallback : (value as T);
+}
 
 // All testimonials from TinaCMS, ordered. First one is the featured quote;
 // the rest fill the "Reviews from Our Customers" grid.
@@ -25,18 +39,25 @@ const testimonials = entries
   .sort((a, b) => a.order - b.order);
 
 const [featured, ...rest] = testimonials;
+
+const ratingPrefix = pick(data.hero?.ratingPrefix, '4.8');
+const ratingSuffixTemplate = pick(data.hero?.ratingSuffix, '({count} reviews)');
+const ratingSuffix = ratingSuffixTemplate.replace('{count}', String(testimonials.length));
 ---
 
 <Base
-  title="Hear from Our Clients | AllSafe IT Positive Testimonials"
-  description="Discover what clients are saying about AllSafe IT. Read our positive testimonials highlighting our commitment to delivering exceptional IT services."
+  title={pick(data.title, 'Hear from Our Clients | AllSafe IT Positive Testimonials')}
+  description={pick(data.description, 'Discover what clients are saying about AllSafe IT. Read our positive testimonials highlighting our commitment to delivering exceptional IT services.')}
   canonical="https://www.allsafeit.com/testimonials"
 >
-  <HeroCentered badge="[Testimonials]" heading="Don’t take our word for it. See what our clients say.">
+  <HeroCentered
+    badge={pick(data.hero?.badge, '[Testimonials]')}
+    heading={pick(data.hero?.heading, "Don't take our word for it. See what our clients say.")}
+  >
     <div class="rating-testimonial-wrppaer">
       <img src="/images/Google__G__Logo.svg_1Google__G__Logo.svg.avif" alt="" class="google-logo" width="30" height="30" loading="lazy" />
       <img src="/images/stars-ratings-saas-x-template.svg" alt="5 star rating" class="rating-stars" width="120" height="24" loading="lazy" />
-      <h4 class="lead-text color__white-shade1">4.8 ({testimonials.length} reviews)</h4>
+      <h4 class="lead-text color__white-shade1">{ratingPrefix} {ratingSuffix}</h4>
     </div>
   </HeroCentered>
 
@@ -68,7 +89,7 @@ const [featured, ...rest] = testimonials;
     <div class="container">
       <div class="section-content">
         <div class="title">
-          <h2 class="h3">Reviews from Our Customers</h2>
+          <h2 class="h3">{pick(data.reviews?.heading, 'Reviews from Our Customers')}</h2>
         </div>
         <div class="reviews-grid">
           {rest.map((t) => (

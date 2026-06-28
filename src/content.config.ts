@@ -359,6 +359,13 @@ const blockSchema = z.discriminatedUnion('_template', [
     lead: richTextField.optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    video: z
+      .object({
+        poster: z.string().optional(),
+        mp4: z.string().optional(),
+        webm: z.string().optional(),
+      })
+      .optional(),
   }),
   z.object({
     _template: z.literal('introSplit'),
@@ -366,6 +373,43 @@ const blockSchema = z.discriminatedUnion('_template', [
     body: richTextField.optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+  }),
+  z.object({
+    _template: z.literal('splitContent'),
+    heading: richTextField.optional(),
+    body: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    imageRight: z.boolean().optional(),
+    bg: z.enum(['plain', 'gradient']).optional(),
+  }),
+  z.object({
+    _template: z.literal('serviceCardList'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+    items: z
+      .array(
+        z.object({
+          title: z.string().optional(),
+          description: z.string().optional(),
+          href: z.string().optional(),
+          cta: z.string().optional(),
+        }),
+      )
+      .optional(),
+    defaultHref: z.string().optional(),
+  }),
+  z.object({
+    _template: z.literal('linkList'),
+    heading: richTextField.optional(),
+    items: z
+      .array(
+        z.object({
+          label: z.string().optional(),
+          href: z.string().optional(),
+        }),
+      )
+      .optional(),
   }),
   z.object({
     _template: z.literal('valueMetrics'),
@@ -484,6 +528,32 @@ const blockSchema = z.discriminatedUnion('_template', [
     _template: z.literal('accreditations'),
     heading: richTextField.optional(),
     body: richTextField.optional(),
+  }),
+  // ── Industries page blocks ──
+  z.object({
+    _template: z.literal('heroGrid'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    portrait: z.string().optional(),
+    portraitAlt: z.string().optional(),
+    metricBadge: z.string().optional(),
+    metricNumber: z.string().optional(),
+    metricLabel: z.string().optional(),
+    ctaText: z.string().optional(),
+    ctaHref: z.string().optional(),
+  }),
+  z.object({
+    _template: z.literal('partnerMarquee'),
+    label: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('ctaBanner'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+    ctaLabel: z.string().optional(),
+    ctaHref: z.string().optional(),
   }),
   z.object({
     _template: z.literal('awardsBanner'),
@@ -697,12 +767,342 @@ const aboutUsPageSchema = z.object({
   pageSettings: pageSettingsSchema.optional(),
 });
 
+// ── Contact Us (Path B) ──
+const contactUsPageSchema = z.object({
+  _template: z.literal('contactUs'),
+  name: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  canonical: z.string().optional(),
+  hero: z
+    .object({
+      badge: z.string().optional(),
+      heading: z.string().optional(),
+    })
+    .optional(),
+  conversationHeading: z.string().optional(),
+  contactBox: z
+    .object({
+      heading: z.string().optional(),
+      salesLabel: z.string().optional(),
+      salesPhone: z.string().optional(),
+      supportLabel: z.string().optional(),
+      supportPhone: z.string().optional(),
+    })
+    .optional(),
+  locationCards: z
+    .array(
+      z.object({
+        city: z.string().optional(),
+        address: z.string().optional(),
+        cityLine: z.string().optional(),
+      }),
+    )
+    .optional(),
+  pageSettings: pageSettingsSchema.optional(),
+});
+
+// ── Careers (Path B) ──
+const careersPageSchema = z.object({
+  _template: z.literal('careers'),
+  name: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  canonical: z.string().optional(),
+  hero: z
+    .object({
+      heading: z.string().optional(),
+      lead: z.string().optional(),
+      ctaLabel: z.string().optional(),
+      ctaHref: z.string().optional(),
+      imageSrc: z.string().optional(),
+      imageAlt: z.string().optional(),
+    })
+    .optional(),
+  mission: z
+    .object({
+      badge: z.string().optional(),
+      heading: z.string().optional(),
+      body: z.string().optional(),
+      image1Src: z.string().optional(),
+      image1Alt: z.string().optional(),
+      image2Src: z.string().optional(),
+      image2Alt: z.string().optional(),
+      image3Src: z.string().optional(),
+      image3Alt: z.string().optional(),
+    })
+    .optional(),
+  openings: z
+    .object({
+      badge: z.string().optional(),
+      heading: z.string().optional(),
+      lead: z.string().optional(),
+      ctaLabel: z.string().optional(),
+      ctaHref: z.string().optional(),
+    })
+    .optional(),
+  pageSettings: pageSettingsSchema.optional(),
+});
+
+// ── Support (Path B) ──
+const supportPageSchema = z.object({
+  _template: z.literal('support'),
+  name: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  canonical: z.string().optional(),
+  hero: z
+    .object({
+      badge: z.string().optional(),
+      heading: z.string().optional(),
+    })
+    .optional(),
+  portalCards: z
+    .array(
+      z.object({
+        heading: z.string().optional(),
+        body: z.string().optional(),
+        ctaText: z.string().optional(),
+        href: z.string().optional(),
+      }),
+    )
+    .optional(),
+  helpfulLinks: z
+    .object({
+      sectionHeading: z.string().optional(),
+      links: z
+        .array(
+          z.object({
+            title: z.string().optional(),
+            description: z.string().optional(),
+            href: z.string().optional(),
+            label: z.string().optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+  contact: z
+    .object({
+      heading: z.string().optional(),
+    })
+    .optional(),
+  pageSettings: pageSettingsSchema.optional(),
+});
+
+// ── Areas We Serve (Path B) ──
+const areasWeServePageSchema = z.object({
+  _template: z.literal('areasWeServe'),
+  name: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  canonical: z.string().optional(),
+  hero: z
+    .object({
+      heading: z.string().optional(),
+      lead: z.string().optional(),
+    })
+    .optional(),
+  california: z
+    .object({
+      heading: z.string().optional(),
+      locations: z
+        .array(
+          z.object({
+            name: z.string().optional(),
+            href: z.string().optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+  arizona: z
+    .object({
+      heading: z.string().optional(),
+      locations: z
+        .array(
+          z.object({
+            name: z.string().optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+  offices: z
+    .object({
+      heading: z.string().optional(),
+      lead: z.string().optional(),
+      maps: z
+        .array(
+          z.object({
+            label: z.string().optional(),
+            src: z.string().optional(),
+            address: z.string().optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+  pageSettings: pageSettingsSchema.optional(),
+});
+
+// ── Testimonials Page (Path B) ──
+const testimonialsPageSchema = z.object({
+  _template: z.literal('testimonialsPage'),
+  name: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  canonical: z.string().optional(),
+  hero: z
+    .object({
+      badge: z.string().optional(),
+      heading: z.string().optional(),
+      ratingPrefix: z.string().optional(),
+      ratingSuffix: z.string().optional(),
+    })
+    .optional(),
+  reviews: z
+    .object({
+      heading: z.string().optional(),
+    })
+    .optional(),
+  pageSettings: pageSettingsSchema.optional(),
+});
+
+// ── Why Choose Us (Path B) ──
+const whyChooseUsPageSchema = z.object({
+  _template: z.literal('whyChooseUs'),
+  name: z.string(),
+  title: z.string(),
+  description: z.string().optional(),
+  canonical: z.string().optional(),
+  hero: z
+    .object({
+      badge: z.string().optional(),
+      heading: z.string().optional(),
+    })
+    .optional(),
+  preventsDowntime: z
+    .object({
+      heading: z.string().optional(),
+      body: z.string().optional(),
+      image: z.string().optional(),
+      imageAlt: z.string().optional(),
+      flowItem1Image: z.string().optional(),
+      flowItem1Label: z.string().optional(),
+      flowItem2Label: z.string().optional(),
+    })
+    .optional(),
+  transform: z
+    .object({
+      heading: z.string().optional(),
+      body: z.string().optional(),
+      image: z.string().optional(),
+      imageAlt: z.string().optional(),
+    })
+    .optional(),
+  built: z
+    .object({
+      heading: z.string().optional(),
+      cards: z
+        .array(
+          z.object({
+            heading: z.string().optional(),
+            image: z.string().optional(),
+            alt: z.string().optional(),
+            items: z.array(z.string()).optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+  problems: z
+    .object({
+      heading: z.string().optional(),
+      lead: z.string().optional(),
+      tabs: z
+        .array(
+          z.object({
+            label: z.string().optional(),
+            content: z.string().optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+  ai: z
+    .object({
+      heading: z.string().optional(),
+      body: z.string().optional(),
+      cards: z
+        .array(
+          z.object({
+            heading: z.string().optional(),
+            body: z.string().optional(),
+            icon: z.string().optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+  sectors: z
+    .object({
+      heading: z.string().optional(),
+    })
+    .optional(),
+  smallBusiness: z
+    .object({
+      heading: z.string().optional(),
+      body: z.string().optional(),
+      image: z.string().optional(),
+      imageAlt: z.string().optional(),
+    })
+    .optional(),
+  locationsSection: z
+    .object({
+      heading: z.string().optional(),
+      maps: z
+        .array(
+          z.object({
+            label: z.string().optional(),
+            src: z.string().optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+  awards: z
+    .object({
+      heading: z.string().optional(),
+      body: z.string().optional(),
+      badges: z
+        .array(
+          z.object({
+            src: z.string().optional(),
+            alt: z.string().optional(),
+          }),
+        )
+        .optional(),
+    })
+    .optional(),
+  pageSettings: pageSettingsSchema.optional(),
+});
+
 const page = defineCollection({
   // Recursive glob: pages live under nested folders for organization.
   // Subfolders don't affect URLs — see tina/collections/page.ts `ui.router`
   // and src/pages/[slug].astro for the routing rules.
   loader: glob({ pattern: '**/*.json', base: './src/content/pages' }),
-  schema: z.discriminatedUnion('_template', [blocksPageSchema, aboutUsPageSchema]),
+  schema: z.discriminatedUnion('_template', [
+    blocksPageSchema,
+    aboutUsPageSchema,
+    contactUsPageSchema,
+    careersPageSchema,
+    supportPageSchema,
+    areasWeServePageSchema,
+    testimonialsPageSchema,
+    whyChooseUsPageSchema,
+  ]),
 });
 
 export type PageBlock = z.infer<typeof blockSchema>;

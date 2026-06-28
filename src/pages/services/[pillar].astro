@@ -1,0 +1,61 @@
+---
+/**
+ * Service pillar route — served at `/services/<pillar>`.
+ *
+ * Generates a static path for every JSON file under
+ * `src/content/pages/services/` (managed-it, cybersecurity, it-consulting,
+ * it-infrastructure-and-cloud). Each file is a block list managed in
+ * Tina admin under "Pages → services".
+ *
+ * Routing context:
+ *   - This file matches single-segment URLs like `/services/managed-it`.
+ *   - The `src/pages/services/[category]/` folder route handles
+ *     2-segment sub-service URLs like `/services/managed-it/co-managed`.
+ *     File-routing vs folder-routing don't collide because they match
+ *     different URL depths.
+ *   - The top-level `[slug].astro` explicitly excludes `services/` files
+ *     so we never accidentally serve a pillar at `/<pillar>`.
+ */
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Blocks from '../../components/Blocks.astro';
+import { resolvePageSettings } from '../../lib/page-settings';
+
+export async function getStaticPaths() {
+  const basename = (id: string): string =>
+    id.split(/[\\/]/).pop() ?? id;
+
+  const pages = await getCollection('page');
+  return pages
+    .filter((p) => p.id.startsWith('services/') && p.data._template === 'blocks')
+    .map((page) => ({
+      params: { pillar: basename(page.id) },
+      props: { page },
+    }));
+}
+
+const { page } = Astro.props;
+// The filter above guarantees this is a blocks-shape entry, but TS doesn't
+// know that — narrow explicitly so `blocks` / `pageSettings` are accessible.
+if (page.data._template !== 'blocks') {
+  throw new Error(`Unexpected page template for ${page.id}`);
+}
+const { title, description, canonical, blocks, pageSettings } = page.data;
+
+const seo = resolvePageSettings(pageSettings, { name: title, description });
+---
+
+<Base
+  title={seo.title}
+  description={seo.description}
+  canonical={seo.canonical ?? canonical}
+  noindex={seo.noindex}
+  ogTitle={seo.ogTitle}
+  ogDescription={seo.ogDescription}
+  ogImage={seo.ogImage}
+  headScript={seo.headScript}
+  footerScript={seo.footerScript}
+  schema={seo.schema}
+>
+  <Blocks blocks={blocks} />
+</Base>

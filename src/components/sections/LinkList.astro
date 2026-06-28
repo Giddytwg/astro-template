@@ -1,0 +1,81 @@
+---
+/**
+ * LinkList — heading + a list of labelled links.
+ *
+ * Used by the sitemap page to render grouped sections (Infrastructure & Cloud,
+ * Managed IT, etc). Reusable on any page that needs a flat list of links
+ * under a heading. Each item is rendered as a list item containing a single
+ * anchor.
+ */
+import { richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
+interface Item {
+  label?: string;
+  href?: string;
+}
+
+interface Props {
+  heading?: RichTextValue;
+  items?: Item[];
+}
+
+const { heading, items = [] } = Astro.props;
+const safeItems = items.filter((i): i is { label: string; href: string } =>
+  !!i?.label?.trim() && !!i?.href?.trim(),
+);
+---
+
+<section class="section padding-small link-list-section">
+  <div class="container">
+    <div class="section-content">
+      {heading && (
+        <h2 class="h4 link-list-heading" set:html={richTextToHtmlInline(heading)}></h2>
+      )}
+      <ul class="link-list">
+        {safeItems.map((item) => (
+          <li>
+            <a href={item.href} class="link-list-link">{item.label}</a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .link-list-heading {
+    margin: 0 0 1.25rem;
+    color: var(--color-brand-dark);
+  }
+
+  /* Two-column flowed list at desktop, single column on mobile. */
+  .link-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem 2rem;
+  }
+
+  .link-list li {
+    line-height: 1.6;
+  }
+
+  .link-list-link {
+    color: var(--color-brand-dark);
+    text-decoration: none;
+    font-size: var(--text-lead);
+    transition: color 0.15s ease;
+  }
+  .link-list-link:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+
+  @media (max-width: 767px) {
+    .link-list {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

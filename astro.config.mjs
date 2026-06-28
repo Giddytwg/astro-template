@@ -1,15 +1,15 @@
 // @ts-check
-import { defineConfig } from 'astro/config';
-import mdx from '@astrojs/mdx';
-import sitemap from '@astrojs/sitemap';
-import react from '@astrojs/react';
-import tailwindcss from '@tailwindcss/vite';
-import { readFileSync, existsSync } from 'node:fs';
-import { resolve } from 'node:path';
-import tinaDirective from './astro-tina-directive/register';
+import { defineConfig } from "astro/config";
+import mdx from "@astrojs/mdx";
+import sitemap from "@astrojs/sitemap";
+import react from "@astrojs/react";
+import tailwindcss from "@tailwindcss/vite";
+import { readFileSync, existsSync } from "node:fs";
+import { resolve } from "node:path";
+import tinaDirective from "./astro-tina-directive/register";
 
 import cloudflare from "@astrojs/cloudflare";
-import { LEGACY_REDIRECTS } from './src/data/redirects.ts';
+import { LEGACY_REDIRECTS } from "./src/data/redirects.ts";
 
 // ─────────────────────────────────────────────────────────────
 // Sitemap overrides — read the manifest produced by
@@ -17,15 +17,15 @@ import { LEGACY_REDIRECTS } from './src/data/redirects.ts';
 // build`). Cold checkouts that haven't run the script yet fall through
 // to empty overrides, so the sitemap still generates without errors.
 // ─────────────────────────────────────────────────────────────
-const SITEMAP_OVERRIDES_PATH = './src/data/sitemap-overrides.json';
+const SITEMAP_OVERRIDES_PATH = "./src/data/sitemap-overrides.json";
 /** @type {{ exclude: string[]; priority: Record<string, number> }} */
 let sitemapOverrides = { exclude: [], priority: {} };
 try {
   if (existsSync(SITEMAP_OVERRIDES_PATH)) {
-    sitemapOverrides = JSON.parse(readFileSync(SITEMAP_OVERRIDES_PATH, 'utf8'));
+    sitemapOverrides = JSON.parse(readFileSync(SITEMAP_OVERRIDES_PATH, "utf8"));
   }
 } catch (err) {
-  console.warn('[astro.config] Failed to read sitemap overrides:', err);
+  console.warn("[astro.config] Failed to read sitemap overrides:", err);
 }
 const SITEMAP_EXCLUDE = new Set(sitemapOverrides.exclude);
 const SITEMAP_PRIORITY = sitemapOverrides.priority;
@@ -34,7 +34,7 @@ const SITEMAP_PRIORITY = sitemapOverrides.priority;
 function sitemapPath(fullUrl) {
   try {
     const p = new URL(fullUrl).pathname;
-    return p === '/' ? '/' : p.replace(/\/$/, '');
+    return p === "/" ? "/" : p.replace(/\/$/, "");
   } catch {
     return fullUrl;
   }
@@ -72,37 +72,37 @@ function sitemapPath(fullUrl) {
 // ─────────────────────────────────────────────────────────────
 function tinaAdminDevFix() {
   return {
-    name: 'tina-admin-dev-fix',
-    apply: 'serve',
+    name: "tina-admin-dev-fix",
+    apply: "serve",
     configureServer(server) {
       // Registering with `use` here runs BEFORE Vite's internal
       // static-file middleware — important so we get a chance to
       // intercept `/admin/index.html` before Vite serves it raw.
       server.middlewares.use((req, res, next) => {
-        const reqPath = (req.url || '').split('?')[0];
+        const reqPath = (req.url || "").split("?")[0];
 
         // (1) /admin → /admin/index.html
-        if (reqPath === '/admin' || reqPath === '/admin/') {
+        if (reqPath === "/admin" || reqPath === "/admin/") {
           res.statusCode = 302;
-          res.setHeader('Location', '/admin/index.html');
+          res.setHeader("Location", "/admin/index.html");
           res.end();
           return;
         }
 
         // (2) Serve a patched version of the Tina admin stub HTML.
-        if (reqPath === '/admin/index.html') {
-          const filePath = resolve('./public/admin/index.html');
+        if (reqPath === "/admin/index.html") {
+          const filePath = resolve("./public/admin/index.html");
           if (existsSync(filePath)) {
-            let html = readFileSync(filePath, 'utf-8');
+            let html = readFileSync(filePath, "utf-8");
             // Add the missing `/admin/` segment to any localhost asset
             // URL that doesn't already have it. Negative lookahead
             // ensures we never double-prefix.
             html = html.replace(
               /(http:\/\/localhost:\d+)\/(?!admin\/)/g,
-              '$1/admin/',
+              "$1/admin/",
             );
             res.statusCode = 200;
-            res.setHeader('Content-Type', 'text/html; charset=utf-8');
+            res.setHeader("Content-Type", "text/html; charset=utf-8");
             res.end(html);
             return;
           }
@@ -116,7 +116,9 @@ function tinaAdminDevFix() {
 
 // https://astro.build/config
 export default defineConfig({
-  site: process.env.SITE_URL || `https://${process.env.VERCEL_URL || 'www.allsafeit.com'}`,
+  site:
+    process.env.SITE_URL ||
+    `https://${process.env.VERCEL_URL || "www.allsafeit.com"}`,
   // Default `output: 'static'` (omitted). With the Cloudflare adapter
   // installed, individual routes can opt INTO on-demand SSR by setting
   // `export const prerender = false` — only `/api/contact.ts` does so.
@@ -131,6 +133,7 @@ export default defineConfig({
   // overhead is identical for the only paths it sees (legacy URL hits +
   // genuine 404s). Static prerendered pages never invoke the Worker —
   // they're served directly from edge cache.
+
   redirects: {},
   integrations: [
     mdx(),
@@ -141,7 +144,7 @@ export default defineConfig({
       // Per-page priority overrides from `sitemapPriority`.
       serialize(item) {
         const p = SITEMAP_PRIORITY[sitemapPath(item.url)];
-        if (typeof p === 'number') item.priority = p;
+        if (typeof p === "number") item.priority = p;
         return item;
       },
     }),
@@ -161,7 +164,7 @@ export default defineConfig({
     // bundle tinacms through SSR (`ssr.noExternal`) because it didn't fix the
     // warning and only adds SSR bundling overhead.
     resolve: {
-      dedupe: ['react', 'react-dom', 'tinacms', '@tinacms/toolkit'],
+      dedupe: ["react", "react-dom", "tinacms", "@tinacms/toolkit"],
     },
     plugins: [
       tailwindcss(),
@@ -173,8 +176,8 @@ export default defineConfig({
           // Suppress noisy TinaCMS generated-file warning during build.
           // Tracking issue: https://github.com/tinacms/tinacms/issues/6386
           if (
-            warning.code === 'UNUSED_EXTERNAL_IMPORT' &&
-            warning.exporter === 'tinacms/dist/client'
+            warning.code === "UNUSED_EXTERNAL_IMPORT" &&
+            warning.exporter === "tinacms/dist/client"
           ) {
             return;
           }
@@ -184,5 +187,5 @@ export default defineConfig({
     },
   },
 
-  adapter: cloudflare()
+  adapter: cloudflare(),
 });

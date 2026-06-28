@@ -55,18 +55,38 @@ import astroEntry from './astro-entry.mjs';
 
 const LEGACY_REDIRECTS = ${LEGACY_JSON};
 
+// No trailing slashes here either — the prefixes are matched as either
+// the exact path (\`/managed-it\`) or with a slash separator and a tail
+// (\`/managed-it/foo\` → \`/services/managed-it/foo\`).
 const SERVICE_WILDCARDS = [
-  ['/managed-it/', '/services/managed-it/'],
-  ['/cybersecurity/', '/services/cybersecurity/'],
-  ['/it-consulting/', '/services/it-consulting/'],
-  ['/it-infrastructure-and-cloud/', '/services/it-infrastructure-and-cloud/'],
+  ['/managed-it', '/services/managed-it'],
+  ['/cybersecurity', '/services/cybersecurity'],
+  ['/it-consulting', '/services/it-consulting'],
+  ['/it-infrastructure-and-cloud', '/services/it-infrastructure-and-cloud'],
 ];
 
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
-    const pathname = url.pathname;
+    let pathname = url.pathname;
     const search = url.search;
+
+    // ── Trailing slash never ───────────────────────────────────
+    // Canonical form is no trailing slash (matches Astro config's
+    // \`trailingSlash: 'never'\` and the sitemap output). Strip and 301
+    // for anything except the root.
+    //
+    // Chain elision: when the slash-stripped path also has a legacy
+    // redirect, jump straight to the final target in one hop instead of
+    // doing \`/foo/\` → \`/foo\` → \`/bar\` (two 301s, bad for SEO).
+    if (pathname !== '/' && pathname.endsWith('/')) {
+      const stripped = pathname.slice(0, -1);
+      const legacy = LEGACY_REDIRECTS[stripped + search] ?? LEGACY_REDIRECTS[stripped];
+      const target = legacy
+        ? (legacy.startsWith('http') ? legacy : new URL(legacy, url.origin).href)
+        : new URL(stripped + search, url.origin).href;
+      return Response.redirect(target, 301);
+    }
 
     // Exact-match legacy URL → 301.
     // Try \`pathname + search\` first so query-string-specific entries
@@ -78,10 +98,14 @@ export default {
     }
 
     // Service-category prefix wildcards. Catches anything Webflow had
-    // at the bare path (e.g. /cybersecurity/foo → /services/cybersecurity/foo).
+    // at the bare path (e.g. /cybersecurity/foo → /services/cybersecurity/foo,
+    // /cybersecurity → /services/cybersecurity).
     for (const [from, to] of SERVICE_WILDCARDS) {
-      if (pathname.startsWith(from)) {
-        const rest = pathname.slice(from.length);
+      if (pathname === from) {
+        return Response.redirect(new URL(to + search, url.origin).href, 301);
+      }
+      if (pathname.startsWith(from + '/')) {
+        const rest = pathname.slice(from.length); // includes leading /
         return Response.redirect(new URL(to + rest + search, url.origin).href, 301);
       }
     }

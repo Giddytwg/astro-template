@@ -36,9 +36,13 @@ const { author, tinaProps } = Astro.props as {
 
 const { Content } = await render(author);
 
+// Only list PUBLISHED posts on the author page — drafts and archived
+// posts aren't built as standalone routes, so listing them would link to
+// 404s. Matches Webflow's behavior (the live author page only surfaces
+// published posts).
 const allPosts = await getCollection('blog');
 const posts = allPosts
-  .filter((p) => p.data.author === author.id)
+  .filter((p) => p.data.author === author.id && p.data.status === 'published')
   .sort((a, b) => b.data.firstPublishedDate.getTime() - a.data.firstPublishedDate.getTime());
 
 const pageTitle = author.data.metaTitle ?? `${author.data.name} — AllSafe IT`;

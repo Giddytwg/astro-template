@@ -16,6 +16,7 @@
  * pillar's contact / overview URL) so the affordance is never broken.
  */
 import Icon from '../primitives/Icon.astro';
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
 export interface ServiceItem {
   title: string;
@@ -27,8 +28,12 @@ export interface ServiceItem {
 }
 
 interface Props {
-  heading?: string;
-  lead?: string;
+  /**
+   * Plain string (existing .astro callers) OR Tina rich-text JSON (the
+   * `serviceCardList` CMS block). The renderer handles both shapes.
+   */
+  heading?: RichTextValue;
+  lead?: RichTextValue;
   items: ServiceItem[];
   /** Fallback URL for any item missing an href. */
   defaultHref?: string;
@@ -40,14 +45,20 @@ const {
   items,
   defaultHref = '/contact-us',
 } = Astro.props;
+const headingHtml = richTextToHtmlInline(heading);
+// richTextToHtml wraps in <p> — for an inline lead under the heading we
+// don't want a stray <p> if `lead` is a plain string, so use the inline
+// renderer. richTextToHtmlInline strips block wrappers and preserves
+// inline marks (bold/italic/links) editors add via the toolbar.
+const leadHtml = lead ? richTextToHtmlInline(lead) : '';
 ---
 
 <section class="section">
   <div class="container">
     <div class="section-content">
       <div class="centered-title">
-        <h2 class="h3 text_center"><strong>{heading}</strong></h2>
-        {lead && <p class="lead-text text_center">{lead}</p>}
+        <h2 class="h3 text_center"><strong set:html={headingHtml}></strong></h2>
+        {leadHtml && <p class="lead-text text_center" set:html={leadHtml}></p>}
       </div>
       <div class="cards-grid">
         {items.map(item => (
