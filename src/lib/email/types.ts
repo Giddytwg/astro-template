@@ -202,6 +202,28 @@ export interface AssetTagReportEmailInput {
 }
 
 // ─────────────────────────────────────────────────────────────────────
+// HRIS whitepaper download (Webflow `wf-form-HRIS-Whitepaper`)
+// ─────────────────────────────────────────────────────────────────────
+
+/**
+ * Mirrors the Webflow form fields verbatim: First-Name, Last-Name,
+ * Email, Company, plus the standard source_url + submissionId.
+ */
+export interface HrisWhitepaperPayload {
+  firstName: string;
+  lastName: string;
+  email: string;
+  company: string;
+  sourceUrl: string;
+  submissionId: string;
+}
+
+export interface HrisWhitepaperEmailInput {
+  to: string | string[];
+  data: HrisWhitepaperPayload;
+}
+
+// ─────────────────────────────────────────────────────────────────────
 // Templates — output shape of every renderer
 // ─────────────────────────────────────────────────────────────────────
 

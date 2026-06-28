@@ -21,6 +21,7 @@ import type {
   NotificationEmailInput,
   EbookDownloadEmailInput,
   AssetTagReportEmailInput,
+  HrisWhitepaperEmailInput,
 } from './types';
 import { getResendClient } from './client';
 import {
@@ -28,6 +29,7 @@ import {
   notificationTemplate,
   ebookDownloadTemplate,
   assetTagReportTemplate,
+  hrisWhitepaperTemplate,
 } from './templates';
 
 // ─────────────────────────────────────────────────────────────────────
@@ -317,6 +319,32 @@ export async function sendEbookDownloadEmail(
     replyTo: input.data.email,
     tags: [
       { name: 'category', value: 'ebook_download' },
+      { name: 'env', value: config.appEnv },
+    ],
+    idempotencyKey: input.data.submissionId,
+  });
+}
+
+/**
+ * HRIS whitepaper lead-capture email.
+ *
+ * Fires when someone submits the four-field form on /hris. Mirrors
+ * Webflow's `wf-form-HRIS-Whitepaper` (First-Name + Last-Name + Email
+ * + Company + source_url). Reply-To set to the submitter.
+ */
+export async function sendHrisWhitepaperEmail(
+  config: EmailConfig,
+  input: HrisWhitepaperEmailInput,
+): Promise<EmailResult> {
+  const rendered = hrisWhitepaperTemplate(input.data);
+  return sendEmail(config, {
+    to: input.to,
+    subject: rendered.subject,
+    html: rendered.html,
+    text: rendered.text,
+    replyTo: input.data.email,
+    tags: [
+      { name: 'category', value: 'hris_whitepaper' },
       { name: 'env', value: config.appEnv },
     ],
     idempotencyKey: input.data.submissionId,

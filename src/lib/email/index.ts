@@ -16,6 +16,7 @@ export {
   sendNotificationEmail,
   sendEbookDownloadEmail,
   sendAssetTagReportEmail,
+  sendHrisWhitepaperEmail,
 } from './service';
 
 // ── Types ───────────────────────────────────────────────────────────
@@ -33,6 +34,8 @@ export type {
   EbookDownloadEmailInput,
   AssetTagReportPayload,
   AssetTagReportEmailInput,
+  HrisWhitepaperPayload,
+  HrisWhitepaperEmailInput,
   RenderedEmail,
   EmailTemplate,
 } from './types';

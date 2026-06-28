@@ -308,6 +308,73 @@ export const assetTagReportTemplate: EmailTemplate<AssetTagReportPayload> = (
 };
 
 // ─────────────────────────────────────────────────────────────────────
+// HRIS whitepaper download template
+// ─────────────────────────────────────────────────────────────────────
+
+export interface HrisWhitepaperPayload {
+  /** Webflow field: First-Name */
+  firstName: string;
+  /** Webflow field: Last-Name */
+  lastName: string;
+  /** Webflow field: Email */
+  email: string;
+  /** Webflow field: Company */
+  company: string;
+  /** Webflow field: source_url */
+  sourceUrl: string;
+  submissionId: string;
+}
+
+export const hrisWhitepaperTemplate: EmailTemplate<HrisWhitepaperPayload> = (
+  data,
+): RenderedEmail => {
+  const fullName = `${data.firstName} ${data.lastName}`.trim();
+  const subject = `HRIS whitepaper lead: ${fullName || data.email}`;
+
+  const rows: Array<[string, string]> = [];
+  rows.push(['First name', data.firstName]);
+  rows.push(['Last name', data.lastName]);
+  rows.push(['Email', data.email]);
+  rows.push(['Company', data.company]);
+  if (data.sourceUrl) rows.push(['source_url', data.sourceUrl]);
+  rows.push(['Submission ID', data.submissionId]);
+
+  const tableHtml = rows
+    .map(
+      ([label, value]) => `
+      <tr>
+        <td style="padding:8px 0;width:160px;color:#71717a;font-size:14px;vertical-align:top;font-family:-apple-system,Menlo,monospace;">${esc(label)}</td>
+        <td style="padding:8px 0;color:#18181b;font-size:14px;word-break:break-word;">${esc(value)}</td>
+      </tr>`,
+    )
+    .join('');
+
+  const html = shell(
+    subject,
+    `
+    <h1 style="margin:0 0 16px;font-size:20px;font-weight:600;">New HRIS whitepaper lead</h1>
+    <p style="margin:0 0 24px;color:#52525b;font-size:14px;">
+      Replying to this email will reply to <strong>${esc(data.email)}</strong>.
+    </p>
+    <table role="presentation" cellpadding="0" cellspacing="0" border="0" width="100%">
+      ${tableHtml}
+    </table>
+    `,
+  );
+
+  const widest = Math.max(...rows.map(([k]) => k.length));
+  const text = [
+    'New HRIS whitepaper lead',
+    '',
+    ...rows.map(([k, v]) => `${k.padEnd(widest + 2)} ${v}`),
+    '',
+    `Reply to this email to reach ${data.email} directly.`,
+  ].join('\n');
+
+  return { subject, html, text };
+};
+
+// ─────────────────────────────────────────────────────────────────────
 // Generic notification template — for ad-hoc system alerts
 // ─────────────────────────────────────────────────────────────────────
 

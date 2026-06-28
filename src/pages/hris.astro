@@ -1,0 +1,480 @@
+---
+/**
+ * HRIS whitepaper landing — `/hris`.
+ *
+ * Hand-coded to 100% match the Webflow export at
+ * `../new allsafeit.webflow export/hris.html`. No CMS surface (the page
+ * is a one-off lead-magnet landing, content rarely changes), no shared
+ * navbar/footer — Webflow renders this as a standalone full-bleed
+ * landing with its own top bar (matching that here).
+ *
+ * Form fields are the Webflow form's verbatim:
+ *   First-Name, Last-Name, Email, Company (+ hidden source_url).
+ * Submit POSTs to `/api/hris-whitepaper`; on success the form is hidden
+ * and the inline `.hris-done` block reveals the PDF download link.
+ *
+ * SEO: indexable (Webflow lists /hris in its sitemap).
+ */
+import { ClientRouter } from 'astro:transitions';
+
+// Same Turnstile site key as the other forms — public, safe to commit.
+const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
+
+const PDF_HREF = '/files/AI-for-Staffing-and-HR-v3.pdf';
+const COVER_SRC = '/images/hris-whitepaper-cover.png';
+---
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI, HRIS &amp; Hiring Risk: An HR Leader's Field Guide | AllSafe IT</title>
+  <meta name="description" content="Free whitepaper for HR and IT leaders: the Title VII liability you cannot outsource, the state-law patchwork, honest AI ROI, and a governance checklist you can act on this week." />
+  <link rel="canonical" href="https://www.allsafeit.com/hris" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="AI, HRIS & Hiring Risk: An HR Leader's Field Guide | AllSafe IT" />
+  <meta property="og:description" content="Free whitepaper for HR and IT leaders: the Title VII liability you cannot outsource, the state-law patchwork, honest AI ROI, and a governance checklist you can act on this week." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI, HRIS & Hiring Risk: An HR Leader's Field Guide | AllSafe IT" />
+  <meta name="twitter:description" content="Free whitepaper for HR and IT leaders: the Title VII liability you cannot outsource, the state-law patchwork, honest AI ROI, and a governance checklist you can act on this week." />
+
+  <link rel="preconnect" href="https://challenges.cloudflare.com" />
+  <ClientRouter />
+</head>
+<body>
+  <section class="hris">
+    <div class="hris-topbar">
+      <a href="/" class="hris-brand">AllSafe IT</a>
+      <div class="hris-topbar-tag">Managed IT &amp; Security · Los Angeles</div>
+    </div>
+
+    <div class="hris-wrap">
+      <!-- Left column — pitch -->
+      <div>
+        <div class="hris-eyebrow">Whitepaper · Integration · Automation · Risk</div>
+        <h1 class="hris-title">An HR Leader's Guide to AI, HRIS, and Risk</h1>
+        <p class="hris-lede">You can outsource the screening. You cannot outsource the liability. This is a complimentary field guide to put AI to work in hiring without inheriting significant liability that no vendor can take off your hands.</p>
+        <ul role="list" class="hris-list">
+          <li class="hris-li">Why Title VII puts your name on the lawsuit even when the vendor built the tool, and what Mobley v. Workday means for you.</li>
+          <li class="hris-li"><strong>The regulation map.</strong> NYC Local Law 144, Illinois, Colorado, California, and the EU AI Act, with the dates that already apply to you.</li>
+          <li class="hris-li"><strong>Honest ROI.</strong> Where automation actually pays off, and the widely quoted savings numbers we threw out because they failed verification.</li>
+          <li class="hris-li"><strong>A governance checklist.</strong> Before you buy, before you deploy, and the cadence to run after, with an owner for every line.</li>
+        </ul>
+        <div class="hris-trust">15 pages. Written for HR leaders and the IT and compliance partners who keep them out of trouble.</div>
+      </div>
+
+      <!-- Right column — sticky whitepaper card + form -->
+      <div class="hris-card">
+        <div class="hris-card-head">
+          <img
+            src={COVER_SRC}
+            srcset="/images/hris-whitepaper-cover-p-500.png 500w, /images/hris-whitepaper-cover-p-800.png 800w, /images/hris-whitepaper-cover.png 927w"
+            sizes="96px"
+            alt="An HR Leader's Guide to AI, HRIS, and Risk whitepaper cover"
+            class="hris-cover"
+            loading="lazy"
+            width="96"
+            height="auto"
+          />
+          <div>
+            <div class="hris-card-kicker">Get the whitepaper</div>
+            <div class="hris-card-sub">Enter your details and the download appears instantly.</div>
+          </div>
+        </div>
+
+        <div class="hris-form">
+          <form
+            id="wf-form-HRIS-Whitepaper"
+            name="wf-form-HRIS-Whitepaper"
+            method="post"
+            action="/api/hris-whitepaper"
+            data-hris-form
+            class="hris-formbody"
+          >
+            <div class="hris-field-row">
+              <div class="hris-field">
+                <label for="First-Name" class="hris-label">First name</label>
+                <input class="hris-input" maxlength="256" name="First-Name" placeholder="Jane" type="text" id="First-Name" required />
+              </div>
+              <div class="hris-field">
+                <label for="Last-Name" class="hris-label">Last name</label>
+                <input class="hris-input" maxlength="256" name="Last-Name" placeholder="Doe" type="text" id="Last-Name" required />
+              </div>
+            </div>
+
+            <div class="hris-field">
+              <label for="Email" class="hris-label">Work email</label>
+              <input class="hris-input" maxlength="256" name="Email" placeholder="jane@company.com" type="email" id="Email" required />
+            </div>
+
+            <div class="hris-field">
+              <label for="Company" class="hris-label">Company</label>
+              <input class="hris-input" maxlength="256" name="Company" placeholder="Company name" type="text" id="Company" required />
+            </div>
+
+            <input
+              class="hris-hidden"
+              maxlength="256"
+              name="source_url"
+              type="text"
+              id="source_url"
+              tabindex="-1"
+              aria-hidden="true"
+            />
+
+            <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>
+
+            <input
+              type="submit"
+              data-wait="Please wait..."
+              class="hris-submit"
+              value="Send me the whitepaper"
+            />
+
+            <div class="hris-fineprint">By requesting the whitepaper you agree we may email you about it. No spam, and you can unsubscribe anytime.</div>
+          </form>
+
+          <div class="hris-done" role="status" hidden>
+            <div class="hris-done-title">Your whitepaper is ready.</div>
+            <div class="hris-done-sub">Thanks. Click below to open the PDF. We have your request and may follow up.</div>
+            <a target="_blank" rel="noopener noreferrer" href={PDF_HREF} class="hris-download">Download the whitepaper (PDF)</a>
+          </div>
+
+          <div class="hris-fail" role="alert" hidden>
+            <div>Something went wrong. Please email info@allsafeit.com and we will send it over.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Lazy-load Turnstile when the form scrolls into view. -->
+  <script>
+    const widgets = document.querySelectorAll('.hris .cf-turnstile');
+    if (widgets.length > 0) {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          if (entries.some((e) => e.isIntersecting)) {
+            if (!document.querySelector('script[src*="challenges.cloudflare.com"]')) {
+              const s = document.createElement('script');
+              s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+              s.async = true;
+              s.defer = true;
+              document.head.appendChild(s);
+            }
+            observer.disconnect();
+          }
+        },
+        { rootMargin: '200px' },
+      );
+      widgets.forEach((w) => observer.observe(w));
+    }
+  </script>
+
+  <!-- Submit handler — populates source_url, POSTs to /api/hris-whitepaper,
+       shows .hris-done on success / .hris-fail on failure. -->
+  <script>
+    import '../scripts/hrisForm';
+  </script>
+
+  <style is:global>
+    /* HRIS landing styles — verbatim from the Webflow `hris.html` export
+       (`.hris-*` rules in css/allsafeit.webflow.css). Scoped via the
+       single `.hris` ancestor so they don't leak to the rest of the site,
+       though this page is a standalone document (no shared Base layout). */
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .hris {
+      color: #f3efe7;
+      background-color: #163c49;
+      min-height: 100vh;
+      padding: 0 24px 80px;
+      font-family: Inter, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    .hris-topbar {
+      border-bottom: 1px solid #ffffff1f;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 24px 0;
+      display: flex;
+    }
+
+    .hris-brand {
+      color: #fff;
+      letter-spacing: 0.04em;
+      font-size: 18px;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .hris-topbar-tag {
+      color: #9db4bd;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    .hris-wrap {
+      column-gap: 64px;
+      row-gap: 64px;
+      grid-template-rows: auto;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: start;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding-top: 64px;
+      display: grid;
+    }
+
+    .hris-eyebrow {
+      color: #e08a5b;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hris-title {
+      color: #fff;
+      letter-spacing: -0.02em;
+      margin: 0 0 24px;
+      font-size: 52px;
+      font-weight: 800;
+      line-height: 1.05;
+    }
+
+    .hris-lede {
+      color: #cbd9de;
+      margin: 0 0 32px;
+      font-size: 19px;
+      line-height: 1.55;
+    }
+
+    .hris-list {
+      column-gap: 18px;
+      row-gap: 18px;
+      color: #e3ebee;
+      flex-direction: column;
+      margin: 0 0 32px;
+      padding: 0;
+      list-style: none;
+      display: flex;
+    }
+
+    .hris-li {
+      color: #e3ebee;
+      border-left: 3px solid #c15a2b;
+      padding-left: 18px;
+      font-size: 16px;
+      line-height: 1.5;
+    }
+
+    .hris-trust {
+      color: #8fa8b1;
+      border-top: 1px solid #ffffff1f;
+      padding-top: 20px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .hris-card {
+      background-color: #f3efe7;
+      border-radius: 14px;
+      padding: 28px;
+      position: sticky;
+      top: 32px;
+      box-shadow: 0 30px 60px #00000047;
+    }
+
+    .hris-card-head {
+      column-gap: 18px;
+      row-gap: 18px;
+      align-items: center;
+      margin-bottom: 24px;
+      display: flex;
+    }
+
+    .hris-cover {
+      border-radius: 6px;
+      flex: none;
+      width: 96px;
+      height: auto;
+      box-shadow: 0 8px 18px #00000038;
+    }
+
+    .hris-card-kicker {
+      color: #163c49;
+      letter-spacing: -0.01em;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .hris-card-sub {
+      color: #5e6e74;
+      margin-top: 4px;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .hris-form {
+      column-gap: 16px;
+      row-gap: 16px;
+      flex-direction: column;
+      display: flex;
+    }
+
+    .hris-formbody {
+      row-gap: 16px;
+      flex-direction: column;
+      display: flex;
+    }
+
+    .hris-field-row {
+      column-gap: 14px;
+      row-gap: 14px;
+      display: flex;
+    }
+
+    .hris-field {
+      flex-direction: column;
+      flex: 1;
+      display: flex;
+    }
+
+    .hris-label {
+      color: #384952;
+      margin-bottom: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .hris-input {
+      box-sizing: border-box;
+      color: #21333a;
+      background-color: #fff;
+      border: 1px solid #cfc9bc;
+      border-radius: 8px;
+      width: 100%;
+      min-height: 46px;
+      margin-bottom: 0;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 15px;
+    }
+    .hris-input:focus {
+      outline: none;
+      border-color: #163c49;
+    }
+    .hris-input::placeholder {
+      color: #8a9499;
+    }
+
+    .hris-hidden {
+      display: none;
+    }
+
+    .hris-submit {
+      box-sizing: border-box;
+      color: #fff;
+      text-align: center;
+      letter-spacing: 0;
+      white-space: normal;
+      cursor: pointer;
+      background-color: #c15a2b;
+      border: none;
+      border-radius: 8px;
+      width: 100%;
+      margin-top: 4px;
+      padding: 16px 20px;
+      font-size: 16px;
+      font-weight: 700;
+      font-family: inherit;
+      transition: opacity 0.15s ease;
+    }
+    .hris-submit:hover { opacity: 0.92; }
+    .hris-submit:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    .hris-fineprint {
+      color: #7c868b;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+
+    .hris-done {
+      color: #fff;
+      text-align: center;
+      background-color: #163c49;
+      border-radius: 10px;
+      padding: 28px;
+    }
+
+    .hris-done-title {
+      margin-bottom: 8px;
+      font-size: 22px;
+      font-weight: 800;
+    }
+
+    .hris-done-sub {
+      color: #cbd9de;
+      margin-bottom: 20px;
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .hris-download {
+      color: #fff;
+      background-color: #c15a2b;
+      border-radius: 8px;
+      padding: 15px 26px;
+      font-size: 16px;
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .hris-download:hover { opacity: 0.92; }
+
+    .hris-fail {
+      color: #8a2b12;
+      background-color: #f6e2da;
+      border-radius: 8px;
+      padding: 16px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .cf-turnstile { min-height: 65px; }
+
+    /* Single-column on tablets and below — matches Webflow's stack. */
+    @media (max-width: 991px) {
+      .hris-wrap {
+        grid-template-columns: 1fr;
+        padding-top: 40px;
+        row-gap: 40px;
+      }
+      .hris-title { font-size: 40px; }
+      .hris-card {
+        position: static;
+        top: auto;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .hris-title { font-size: 32px; }
+      .hris-lede { font-size: 17px; }
+      .hris-field-row { flex-direction: column; }
+    }
+  </style>
+</body>
+</html>
