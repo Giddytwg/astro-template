@@ -14,8 +14,8 @@ const hasBody = !richTextIsEmpty(body);
 
 <div aria-hidden="true" style="height: var(--navbar-height)"></div>
 
-<section class="section legal-hero">
-  <div class="container legal-container">
+<section class="section padding-top-small legal-hero">
+  <div class="container">
     <div class="legal-hero-title">
       <h1 class="h2">{title}</h1>
       {lastUpdated && <p class="version-text">{lastUpdated}</p>}
@@ -67,17 +67,19 @@ const hasBody = !richTextIsEmpty(body);
   /* Hero — white background, left-aligned title block capped at 690px (Webflow .section-title-small.no-margin) */
   .legal-hero {
     background: #ffffff;
-    padding-bottom: 1rem;
+    padding-bottom: 0;
+    margin-bottom: var(--spacing-section-sm);
   }
   .legal-hero-title {
     max-width: 690px;
     text-align: left;
   }
   .version-text {
-    margin-top: 0.5rem;
-    font-size: var(--text-lead);
+    margin-top: 18px;
+    margin-bottom: 0;
+    font-size: 18px;
+    line-height: var(--leading-body);
     color: var(--color-text-base);
-    opacity: 0.7;
   }
 
   /* Webflow .container-large-2 = max-width 80rem */

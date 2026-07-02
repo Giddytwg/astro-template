@@ -109,12 +109,14 @@ const leadHtml = richTextToHtml(lead);
     align-self: flex-start;
   }
 
-  /* ── Image/metric grid ── */
+  /* ── Image/metric grid ──
+     Vertical spacing to the row above is provided by the parent
+     `.section-content { gap: --spacing-section-sm }`. Do NOT add
+     margin-top here or the gap doubles (matches Webflow parity). */
   .hero-4-grid {
     display: grid;
     grid-template-columns: 1.5fr 1fr 1fr;
     gap: 12px;
-    margin-top: var(--spacing-section-sm);
   }
 
   .square-image {
