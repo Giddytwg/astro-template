@@ -15,35 +15,46 @@ const hasBody = !richTextIsEmpty(body);
 <div aria-hidden="true" style="height: var(--navbar-height)"></div>
 
 <section class="section legal-hero">
-  <div class="container">
-    <h1 class="h2">{title}</h1>
-    {lastUpdated && <p class="version-text">{lastUpdated}</p>}
+  <div class="container legal-container">
+    <div class="legal-hero-title">
+      <h1 class="h2">{title}</h1>
+      {lastUpdated && <p class="version-text">{lastUpdated}</p>}
+    </div>
   </div>
 </section>
 
-<section class="section">
-  <div class="container">
+<section class="section legal-body-section">
+  <div class="container legal-container">
     <div class="legal-grid">
       <div class="legal-body richtext">
         {hasBody ? <Fragment set:html={richTextToHtml(body)} /> : <slot />}
       </div>
-      <aside class="legal-sidebar">
-        <div class="sidebar-card">
+      <aside class="legal-sidebar-wrap">
+        <div class="legal-sidebar">
           <h3 class="h5">Have Additional Questions?</h3>
-          <p class="body-text">Contact us directly and we'll get back to you within one business day.</p>
-          <div class="sidebar-contacts">
-            <a href="tel:+18884002748" class="sidebar-contact-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.41 2 2 0 0 1 3.6 1.21h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.79a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-              888-400-2748
+          <div class="legal-sidebar-contacts">
+            <a href="tel:+18884002748" class="legal-sidebar-link" aria-label="Office address — Newport Beach">
+              <span class="legal-sidebar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 640 640" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M128 252.6C128 148.4 214 64 320 64C426 64 512 148.4 512 252.6C512 371.9 391.8 514.9 341.6 569.4C329.8 582.2 310.1 582.2 298.3 569.4C248.1 514.9 127.9 371.9 127.9 252.6zM320 320C355.3 320 384 291.3 384 256C384 220.7 355.3 192 320 192C284.7 192 256 220.7 256 256C256 291.3 284.7 320 320 320z"/></svg>
+              </span>
+              <p class="legal-sidebar-text">4695 MacArthur Court,<br />Newport Beach, CA 92660</p>
             </a>
-            <a href="mailto:info@allsafeit.com" class="sidebar-contact-link">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              info@allsafeit.com
+            <a href="tel:+12137841959" class="legal-sidebar-link" aria-label="Support phone">
+              <span class="legal-sidebar-icon" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 640 640" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M415.8 89C423.6 70.2 444.2 60.1 463.9 65.5L469.4 67C534 84.6 589.2 147.2 573.1 223.4C536 398.4 398.3 536.1 223.3 573.2C147 589.4 84.5 534.1 66.9 469.5L65.4 464C60 444.3 70.1 423.7 88.9 415.9L186.2 375.4C202.7 368.5 221.8 373.3 233.2 387.2L271.8 434.4C342.1 399.5 398.6 341.1 431.1 269.5L387 233.4C373.1 222.1 368.4 203 375.2 186.4L415.8 89z"/></svg>
+              </span>
+              <p class="legal-sidebar-text">Support<br />+1 (213) 784-1959</p>
+            </a>
+            <a href="mailto:info@allsafeit.com" class="legal-sidebar-link" aria-label="Email us">
+              <span class="legal-sidebar-icon legal-sidebar-icon-muted" aria-hidden="true">
+                <svg width="22" height="22" viewBox="0 0 640 640" fill="currentColor" xmlns="http://www.w3.org/2000/svg"><path d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z"/></svg>
+              </span>
+              <p class="legal-sidebar-text">info@allsafeit.com</p>
             </a>
           </div>
-          <a href="/contact-us" class="button small">
+          <a href="/contact-us" class="button legal-sidebar-button">
             <div class="button-text-wrapper">
-              <span class="button-text">Send us a message</span>
+              <span class="button-text">send us a message</span>
             </div>
           </a>
         </div>
@@ -53,11 +64,15 @@ const hasBody = !richTextIsEmpty(body);
 </section>
 
 <style>
+  /* Hero — white background, left-aligned title block capped at 690px (Webflow .section-title-small.no-margin) */
   .legal-hero {
-    background: var(--color-light-2, #f5f7fa);
-    padding-bottom: 2rem;
+    background: #ffffff;
+    padding-bottom: 1rem;
   }
-
+  .legal-hero-title {
+    max-width: 690px;
+    text-align: left;
+  }
   .version-text {
     margin-top: 0.5rem;
     font-size: var(--text-lead);
@@ -65,42 +80,53 @@ const hasBody = !richTextIsEmpty(body);
     opacity: 0.7;
   }
 
-  .legal-grid {
-    display: grid;
-    grid-template-columns: 1fr 320px;
-    gap: 4rem;
-    align-items: start;
+  /* Webflow .container-large-2 = max-width 80rem */
+  .legal-container {
+    max-width: 80rem;
   }
 
+  /* Webflow .padding-vertical.padding-xxlarge.custom → padding-top: 0 */
+  .legal-body-section {
+    padding-top: 0;
+  }
+
+  /* Webflow .layout-right_component.rich-text-grid */
+  .legal-grid {
+    display: grid;
+    grid-template-columns: 2fr 0.75fr;
+    grid-column-gap: 1.5rem;
+    grid-row-gap: 2rem;
+    align-items: start;
+    position: relative;
+  }
+
+  /* Webflow .h4 — h2-level headings inside richtext have font-weight 400 */
   .richtext h2 {
     font-size: var(--text-h4);
-    font-weight: 600;
+    font-weight: 400;
     color: var(--color-brand-dark);
     margin-top: 2.5rem;
     margin-bottom: 1rem;
   }
-
+  /* Webflow .h5.bold — h3-level subheadings have font-weight 500 */
   .richtext h3 {
     font-size: var(--text-h5);
-    font-weight: 600;
+    font-weight: 500;
     color: var(--color-brand-dark);
     margin-top: 1.75rem;
     margin-bottom: 0.75rem;
   }
-
   .richtext p {
     font-size: var(--text-lead);
     line-height: var(--leading-lead);
     color: var(--color-brand-dark);
     margin-bottom: 1rem;
   }
-
   .richtext ul,
   .richtext ol {
     padding-left: 1.5rem;
     margin-bottom: 1rem;
   }
-
   .richtext li {
     font-size: var(--text-lead);
     line-height: var(--leading-lead);
@@ -108,41 +134,81 @@ const hasBody = !richTextIsEmpty(body);
     margin-bottom: 0.4rem;
   }
 
-  .sidebar-card {
+  /* Webflow .layout-right_image-wrapper.align-top + .service-details-sidebar-wrapper */
+  .legal-sidebar-wrap {
     position: sticky;
-    top: calc(var(--navbar-height) + 2rem);
-    background: var(--color-light-2, #f5f7fa);
-    border-radius: var(--radius-default);
-    padding: 2rem;
+    top: 100px;
+    align-self: start;
+  }
+
+  .legal-sidebar {
+    background: #ffffff;
+    border-radius: 6px;
+    padding: 40px;
+    box-shadow: 0 0 20px #0000001a;
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
+    width: 100%;
   }
 
-  .sidebar-contacts {
+  .legal-sidebar-contacts {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.85rem;
   }
 
-  .sidebar-contact-link {
+  .legal-sidebar-link {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.75rem;
     color: var(--color-brand-dark);
     text-decoration: none;
-    font-size: var(--text-lead);
-    font-weight: 500;
     transition: color 0.15s ease;
   }
 
-  .sidebar-contact-link:hover { color: var(--color-accent); }
+  .legal-sidebar-link:hover {
+    color: var(--color-accent);
+  }
+
+  .legal-sidebar-icon {
+    color: var(--color-accent);
+    flex-shrink: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .legal-sidebar-icon-muted {
+    color: var(--color-brand-dark);
+  }
+
+  .legal-sidebar-text {
+    margin: 0;
+    font-size: var(--text-lead);
+    line-height: var(--leading-lead);
+    color: var(--color-brand-dark);
+  }
+
+  .legal-sidebar-button {
+    align-self: flex-start;
+  }
 
   @media (max-width: 991px) {
     .legal-grid {
       grid-template-columns: 1fr;
     }
+    .legal-sidebar-wrap {
+      position: static;
+    }
+    .legal-sidebar {
+      padding: 30px;
+    }
+  }
 
-    .sidebar-card { position: static; }
+  @media (max-width: 640px) {
+    .legal-sidebar {
+      padding: 20px 18px;
+    }
   }
 </style>

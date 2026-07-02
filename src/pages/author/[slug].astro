@@ -102,7 +102,7 @@ const seo = resolvePageSettings(author.data.pageSettings, {
               <a href={`/blog/${p.id}`} class="service-card">
                 <img
                   src={p.data.thumbnailImage ?? p.data.mainImage}
-                  alt={p.data.mainImageAlt}
+                  alt={p.data.mainImageAlt || p.data.name}
                   loading="lazy"
                 />
                 <h3 class="h4">{p.data.name}</h3>

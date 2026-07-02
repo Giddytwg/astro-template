@@ -1421,7 +1421,7 @@ export const SECONDARY_LOCATIONS: LocationConfig[] = [
     awardsHeading: 'Award winning IT Support in Hollywood',
     awardsBody: 'Our unwavering commitment to delivering outstanding Hollywood IT support has earned us widespread acclaim and numerous accolades. Our clients consistently commend us for our rapid response times and practical problem-solving skills. We take pride in our role as a trusted IT partner, and our dedication to client satisfaction and security is recognized both within the industry and by the businesses we serve.',
     awardsImage: '/images/allsafeitdreamteam.jpg',
-    awardsImageAlt: 'The complete AllSafe IT staff of certified professionalsThe complete AllSafe IT staff of certified professionals',
+    awardsImageAlt: 'The complete AllSafe IT staff of certified professionals.',
 
     faqs: [
       { q: 'How much do managed IT services cost in Hollywood?', a: 'Managed IT services in Hollywood typically range from $100–$200 per user per month for fully managed support, depending on your team size and complexity. AllSafe IT offers flat-rate pricing — predictable monthly costs with no hidden charges.' },

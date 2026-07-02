@@ -1,0 +1,9 @@
+# Cloudflare Workers Static Assets honors this file at the bundle root.
+# Applies to every prerendered HTML page and asset served via env.ASSETS.
+# CSP intentionally omitted for launch — to be added post-cutover.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin

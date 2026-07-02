@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+#Allow AI & Search Bots
+User-agent: GPTBot
+User-agent: ChatGPT-User
+User-agent: OAI-SearchBot
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: CCBot
+Allow: /
+
+# Prevent crawling of internal Webflow paths
+User-agent: *
+Disallow: /blog*page=*
+Disallow: /404
+Disallow: /search?*
+
+Sitemap: https://www.allsafeit.com/sitemap-index.xml
