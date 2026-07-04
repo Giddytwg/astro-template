@@ -701,7 +701,9 @@
   text-transform: uppercase;
   transition: opacity 0.15s ease;
 }
-.button:hover { opacity: 0.85; }
+.button:hover {
+  opacity: 0.85;
+}
 .button.small {
   height: var(--btn-height-sm);
   padding: 0 var(--btn-px-sm);
@@ -1050,7 +1052,9 @@
 
   /* Webflow `.content_grid` tightens from 2rem → 1.5rem at ≤767px so the
      stacked title + body sit closer together on phones. */
-  .content_grid { gap: 1.5rem; }
+  .content_grid {
+    gap: 1.5rem;
+  }
 
   .metric-grid {
     grid-template-columns: 1fr;
@@ -1223,9 +1227,7 @@
      fully visible, so a no-JS user (or pre-hydration FOUC window)
      never sees a blank section. */
   main section[data-scroll-reveal] {
-    transition:
-      opacity 500ms ease-out,
-      transform 500ms ease-out;
+    transition: opacity 500ms ease-out, transform 500ms ease-out;
     will-change: opacity, transform;
   }
   main section[data-scroll-reveal]:not(.is-visible) {
@@ -1266,7 +1268,9 @@
   padding: 1rem 1.25rem;
   border-top: 1px solid var(--color-light-2);
 }
-.coverage-row:first-child { border-top: 0; }
+.coverage-row:first-child {
+  border-top: 0;
+}
 .coverage-row__head {
   background-color: var(--color-brand-dark);
   color: var(--color-text-light);
@@ -1277,8 +1281,13 @@
   color: var(--color-brand-dark);
 }
 @media (max-width: 767px) {
-  .coverage-row { grid-template-columns: 1fr; gap: 0.25rem; }
-  .coverage-row__head { display: none; }
+  .coverage-row {
+    grid-template-columns: 1fr;
+    gap: 0.25rem;
+  }
+  .coverage-row__head {
+    display: none;
+  }
 }
 
 /* Visually-hidden text for screen readers + SEO crawlers.

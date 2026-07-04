@@ -14,21 +14,44 @@ import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
 import { resolvePageSettings } from '../../lib/page-settings';
 import { LOCATION_DEFAULTS, type LocationBlock } from '../../data/location-defaults';
+import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
+import tinaClient from '../../../tina/__generated__/client';
 
 export async function getStaticPaths() {
   const basename = (id: string): string =>
     id.split(/[\\/]/).pop() ?? id;
 
   const pages = await getCollection('page');
-  return pages
-    .filter((p) => p.id.startsWith('locations/main-locations/'))
-    .map((page) => ({
-      params: { slug: basename(page.id) },
-      props: { page },
-    }));
+  // Query Tina alongside static content so the visual editor can bind
+  // to each entry. Failures are swallowed per-entry so a stale cloud
+  // schema (e.g. between deploys) never breaks the build.
+  const mainLocations = pages.filter((p) =>
+    p.id.startsWith('locations/main-locations/'),
+  );
+  const paths = await Promise.all(
+    mainLocations.map(async (page) => {
+      const tinaProps = await tinaClient.queries
+        .page({ relativePath: `${page.id}.json` })
+        .catch(() => null);
+      return {
+        params: { slug: basename(page.id) },
+        props: { page, tinaProps },
+      };
+    }),
+  );
+  return paths;
 }
 
-const { page } = Astro.props;
+const { page, tinaProps } = Astro.props as {
+  page: Awaited<ReturnType<typeof getCollection<'page'>>>[number];
+  tinaProps:
+    | {
+        data: Record<string, unknown>;
+        query: string;
+        variables: Record<string, unknown>;
+      }
+    | null;
+};
 if (page.data._template !== 'blocks') {
   throw new Error(`locations/[slug].astro received non-blocks page: ${page.id}`);
 }
@@ -81,5 +104,7 @@ const mergedBlocks = blocks.map(mergeWithDefaults);
   footerScript={seo.footerScript}
   cmsSchemaJson={seo.schemaJson}
 >
+  {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
+
   <Blocks blocks={mergedBlocks} />
 </Base>
