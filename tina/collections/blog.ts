@@ -1,41 +1,28 @@
-import fs from "node:fs";
-import path from "node:path";
 import type { Collection } from "tinacms";
 import { STATUS_FIELD } from "./shared/status";
 import { PAGE_SETTINGS_FIELD } from "./shared/page-settings";
 
 /**
- * Read published Blog Category slugs at Tina schema-load time and shape
- * them as `{ value, label }` options for the Blog Post category dropdown.
+ * Published Blog Category options for the Blog Post category dropdown.
  *
- * Runs synchronously during `tinacms build` — the filesystem is available
- * and the collection is trivially small (3 entries as of 2026-07). Draft
- * and archived categories are hidden.
+ * This list is static because Tina's admin config is compiled into a
+ * browser bundle (`tinacms dev`) — Node `fs` isn't available there, so
+ * we can't scan `src/content/blog-category/*.json` at runtime.
  *
- * If the directory is missing (fresh checkout, ETL in progress), fall
- * back to an empty list so the schema still loads cleanly.
+ * ── Keep in sync with `src/content/blog-category/*.json` ─────
+ * When you add or rename a Blog Category:
+ *   1. Create/rename the JSON under `src/content/blog-category/`.
+ *   2. Add a matching `{ value, label }` entry below.
+ *   3. Draft/archived categories: omit from this list.
+ *
+ * `value` MUST match the filename (without `.json`) because it's the
+ * slug that blog frontmatter references (`category: <slug>`).
  */
-function readBlogCategoryOptions(): Array<{ value: string; label: string }> {
-  const dir = "src/content/blog-category";
-  if (!fs.existsSync(dir)) return [];
-  return fs
-    .readdirSync(dir)
-    .filter((f) => f.endsWith(".json"))
-    .map((f) => {
-      const slug = f.replace(/\.json$/, "");
-      try {
-        const raw = fs.readFileSync(path.join(dir, f), "utf-8");
-        const data = JSON.parse(raw) as { name?: string; status?: string };
-        return { slug, name: data.name ?? slug, status: data.status ?? "published" };
-      } catch {
-        return { slug, name: slug, status: "published" };
-      }
-    })
-    .filter((e) => e.status === "published")
-    .map(({ slug, name }) => ({ value: slug, label: name }));
-}
-
-const BLOG_CATEGORY_OPTIONS = readBlogCategoryOptions();
+const BLOG_CATEGORY_OPTIONS: Array<{ value: string; label: string }> = [
+  { value: "business", label: "Business" },
+  { value: "insights", label: "Insights" },
+  { value: "security", label: "Security" },
+];
 
 /**
  * Blog Posts.
