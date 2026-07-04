@@ -131,7 +131,7 @@ const seo = resolvePageSettings(pageSettings, { name: title, description });
   ogImage={seo.ogImage}
   headScript={seo.headScript}
   footerScript={seo.footerScript}
-  schema={seo.schema}
+  cmsSchemaJson={seo.schemaJson}
 >
 {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 

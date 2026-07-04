@@ -36,16 +36,20 @@ const labelHtml = richTextIsEmpty(label) ? '' : richTextToHtmlInline(label);
             <div class="marqueelogo__holder"><Image src={badgeAICPA} alt="AICPA Logo" class="marquee-logo" width={100} loading="lazy" /></div>
           </div>
         </div>
+        {/* Duplicate row for infinite-scroll effect. The parent has
+            aria-hidden so screen readers skip the duplicates. Alt text
+            mirrors the first row so SEO crawlers don't flag them as
+            missing alt. */}
         <div class="marquee-group" aria-hidden="true">
           <div class="marquee-logos">
-            <div class="marqueelogo__holder"><Image src={badgeCrn} alt="" class="marquee-logo" width={100} loading="lazy" /></div>
-            <div class="marqueelogo__holder"><Image src={badgeMedallion} alt="" class="marquee-logo" width={100} loading="lazy" /></div>
-            <div class="marqueelogo__holder"><Image src={badgeInc124} alt="" class="marquee-logo" width={100} loading="lazy" /></div>
-            <div class="marqueelogo__holder"><Image src={badgeIncFastest} alt="" class="marquee-logo" width={100} loading="lazy" /></div>
-            <div class="marqueelogo__holder"><Image src={badgeClutchHelp} alt="" class="marquee-logo" width={100} loading="lazy" /></div>
-            <div class="marqueelogo__holder"><Image src={badgeClutchIT} alt="" class="marquee-logo" width={100} loading="lazy" /></div>
-            <div class="marqueelogo__holder"><Image src={badgeBBB} alt="" class="marquee-logo" width={100} loading="lazy" /></div>
-            <div class="marqueelogo__holder"><Image src={badgeAICPA} alt="" class="marquee-logo" width={100} loading="lazy" /></div>
+            <div class="marqueelogo__holder"><Image src={badgeCrn} alt="CRN MSP 500 2025 logo" class="marquee-logo" width={100} loading="lazy" /></div>
+            <div class="marqueelogo__holder"><Image src={badgeMedallion} alt="Inc. 5000 Color Medallion Logo" class="marquee-logo" width={100} loading="lazy" /></div>
+            <div class="marqueelogo__holder"><Image src={badgeInc124} alt="Inc 5000 2024 badge" class="marquee-logo" width={100} loading="lazy" /></div>
+            <div class="marqueelogo__holder"><Image src={badgeIncFastest} alt="Inc. 5000 badge for fastest-growing private companies in America, ranked 2052 in 2024" class="marquee-logo" width={100} loading="lazy" /></div>
+            <div class="marqueelogo__holder"><Image src={badgeClutchHelp} alt="Top help desk service provider badge" class="marquee-logo" width={100} loading="lazy" /></div>
+            <div class="marqueelogo__holder"><Image src={badgeClutchIT} alt="Top IT services company badge" class="marquee-logo" width={100} loading="lazy" /></div>
+            <div class="marqueelogo__holder"><Image src={badgeBBB} alt="BBB Accredited Business badge" class="marquee-logo" width={100} loading="lazy" /></div>
+            <div class="marqueelogo__holder"><Image src={badgeAICPA} alt="AICPA Logo" class="marquee-logo" width={100} loading="lazy" /></div>
           </div>
         </div>
         <div class="marquee-scrim" aria-hidden="true"></div>

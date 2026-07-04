@@ -100,23 +100,12 @@ const industries = (
   )
 ).sort((a, b) => (a.data.projectNumber ?? 999) - (b.data.projectNumber ?? 999));
 
-const schema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
-      { '@type': 'ListItem', position: 2, name: 'Why Choose Us', item: 'https://www.allsafeit.com/why-choose-us' },
-    ],
-  },
-];
 ---
 
 <Base
   title={pick(data.title, 'Why Choose AllSafe IT | Trusted Outsourced IT in Los Angeles')}
   description={pick(data.description, 'Discover why California businesses choose AllSafe IT for managed IT services. SOC 2 certified, 97% CSAT, 98% retention, 20+ years serving Southern California.')}
   canonical="https://www.allsafeit.com/why-choose-us"
-  schema={schema}
 >
   <HeroCentered
     badge={pick(data.hero?.badge, '[Why choose us]')}

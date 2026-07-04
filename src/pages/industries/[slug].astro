@@ -72,10 +72,10 @@ const seo = resolvePageSettings(entry.data.pageSettings, {
   name: pageTitle,
   description: pageDescription,
 });
-const builtInSchema: Record<string, unknown>[] = [breadcrumbSchema];
-const combinedSchema = seo.schema
-  ? [...builtInSchema, ...(Array.isArray(seo.schema) ? seo.schema : [seo.schema])]
-  : builtInSchema;
+// Dynamic-route schemas: individual industry pages aren't in the
+// Webflow static export. Passed via extraSchemas; Base.astro merges
+// into the sitewide Org + WebSite graph.
+const perItemSchemas: Record<string, unknown>[] = [breadcrumbSchema];
 
 const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
 ---
@@ -90,7 +90,8 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
   ogImage={seo.ogImage ?? featuredImage}
   headScript={seo.headScript}
   footerScript={seo.footerScript}
-  schema={combinedSchema}
+  extraSchemas={perItemSchemas}
+  cmsSchemaJson={seo.schemaJson}
 >
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 

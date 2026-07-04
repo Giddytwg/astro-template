@@ -1,4 +1,4 @@
-const CDN = 'https://cdn.prod.website-files.com/691bbcb39d346b7748f2fe13/';
+const CDN = '/images/webflow-migrated/';
 
 export interface BlogPost {
   href: string;

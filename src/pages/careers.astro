@@ -15,17 +15,6 @@ function pick<T>(value: T | undefined | null, fallback: T): T {
   return isBlank(value as unknown) ? fallback : (value as T);
 }
 
-const schema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
-      { '@type': 'ListItem', position: 2, name: 'Careers', item: 'https://www.allsafeit.com/careers' },
-    ],
-  },
-];
-
 const heroLeadHtml = pick(
   data.hero?.lead,
   "Everyone who works with us is qualified to think alongside us. To contribute. To make systems secure, robust, elegant.<br /><br />We give you enough responsibility to accelerate your learning. Now, the question remains; do you love IT as much as us?",
@@ -36,7 +25,6 @@ const heroLeadHtml = pick(
   title={pick(data.title, 'Join Our Team at AllSafe IT | Careers in IT Services')}
   description={pick(data.description, 'Explore exciting career opportunities in the field of IT at AllSafe IT. Join a dynamic team today dedicated to innovation and excellence.')}
   canonical="https://www.allsafeit.com/careers"
-  schema={schema}
 >
   {/* ── Hero (dark, split: text left + world-map image right) ── */}
   <div class="careers-hero-wrap">

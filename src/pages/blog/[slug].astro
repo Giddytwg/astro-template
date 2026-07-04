@@ -62,10 +62,24 @@ const canonical = `https://www.allsafeit.com/blog/${entry.id}`;
 // only, not the href.
 const categoryHref = category ? `/blog-categories/${category}` : undefined;
 
-// Related posts: 3 most-recent OTHER entries by publish date.
-const related: RelatedPost[] = allEntries
-  .filter((e) => e.id !== entry.id)
-  .sort((a, b) => b.data.firstPublishedDate.getTime() - a.data.firstPublishedDate.getTime())
+// Related posts — 3 most-recent OTHER entries, category-aware.
+//   1. Prefer posts in the SAME category as the current entry (mirrors
+//      Webflow's related-posts behavior). Distributes inbound links
+//      evenly across categories instead of concentrating on whichever
+//      two categories happen to hold the 3 latest posts globally.
+//   2. Fall back to the newest posts from any other category to fill the
+//      3 slots when the current category has fewer than 3 remaining
+//      posts (edge case for niche or draft-heavy categories).
+const byDateDesc = (a: typeof allEntries[number], b: typeof allEntries[number]) =>
+  b.data.firstPublishedDate.getTime() - a.data.firstPublishedDate.getTime();
+const others = allEntries.filter((e) => e.id !== entry.id);
+const sameCategory = category
+  ? others.filter((e) => e.data.category === category).sort(byDateDesc)
+  : [];
+const otherCategory = others
+  .filter((e) => !category || e.data.category !== category)
+  .sort(byDateDesc);
+const related: RelatedPost[] = [...sameCategory, ...otherCategory]
   .slice(0, 3)
   .map((e) => ({
     title: e.data.name,
@@ -100,7 +114,11 @@ const articleSchema: Record<string, unknown> = {
   },
   mainEntityOfPage: canonical,
 };
-if (introPlain) articleSchema.description = introPlain;
+// Description falls back through: introductionParagraph → metaDescriptionForBlogs
+// → nothing. Keeps Google's Article rich-result recommendation satisfied on
+// posts that skip the intro paragraph but still have SEO meta.
+const schemaDescription = introPlain || metaDescriptionForBlogs;
+if (schemaDescription) articleSchema.description = schemaDescription;
 if (mainImage) {
   articleSchema.image = mainImage.startsWith('http')
     ? mainImage
@@ -122,10 +140,11 @@ const seo = resolvePageSettings(entry.data.pageSettings, {
   name: pageTitle,
   description: pageDescription,
 });
-const builtInSchema: Record<string, unknown>[] = [breadcrumbSchema, articleSchema];
-const combinedSchema = seo.schema
-  ? [...builtInSchema, ...(Array.isArray(seo.schema) ? seo.schema : [seo.schema])]
-  : builtInSchema;
+// Dynamic-route schemas: this URL isn't in the Webflow static export
+// (blog posts are CMS-driven), so the per-item BreadcrumbList +
+// BlogPosting are appended via extraSchemas. Base.astro merges them
+// into the sitewide Org + WebSite graph.
+const perPostSchemas: Record<string, unknown>[] = [breadcrumbSchema, articleSchema];
 
 const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
 ---
@@ -141,7 +160,8 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
   ogImage={seo.ogImage ?? mainImage}
   headScript={seo.headScript}
   footerScript={seo.footerScript}
-  schema={combinedSchema}
+  extraSchemas={perPostSchemas}
+  cmsSchemaJson={seo.schemaJson}
 >
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
 

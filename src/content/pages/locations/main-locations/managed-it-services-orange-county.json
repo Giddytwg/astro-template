@@ -267,6 +267,6 @@
     }
   ],
   "pageSettings": {
-    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Managed IT Services Orange County\",\"item\":\"https://www.allsafeit.com/locations/managed-it-services-orange-county\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"LocalBusiness\",\"name\":\"AllSafe IT — Orange County\",\"url\":\"https://www.allsafeit.com/locations/managed-it-services-orange-county\",\"telephone\":\"+1-888-400-2748\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"4695 MacArthur Ct, 11th Floor\",\"addressLocality\":\"Newport Beach\",\"addressRegion\":\"CA\",\"postalCode\":\"92660\",\"addressCountry\":\"US\"}}]"
+    "schemaJson": ""
   }
 }

@@ -108,23 +108,12 @@ const groups: { heading: string; items: { label: string; href: string }[] }[] = 
   },
 ];
 
-const schema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
-      { '@type': 'ListItem', position: 2, name: 'Sitemap', item: 'https://www.allsafeit.com/sitemap' },
-    ],
-  },
-];
 ---
 
 <Base
   title="Managed Service Provider | Sitemap | AllSafe IT"
   description="This AllSafe IT sitemap lists all resources including service landing pages, blogs, industries, locations, and contact information."
   canonical="https://www.allsafeit.com/sitemap"
-  schema={schema}
 >
   <HeroCentered badge="[Sitemap]" heading="Sitemap" />
 

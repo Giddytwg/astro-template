@@ -15,8 +15,13 @@
     {
       "_template": "breadcrumb",
       "crumbs": [
-        { "label": "Home", "href": "/" },
-        { "label": "Cybersecurity Services Los Angeles" }
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "Cybersecurity Services Los Angeles"
+        }
       ]
     },
     {
@@ -93,11 +98,26 @@
       "heading": "Additional Security Services for LA Businesses",
       "intro": "Some businesses need protections beyond the standard security stack. Industry regulations, client contracts, or a specific risk event can create requirements that go further. Not every business needs all of these — AllSafe IT assesses your current risk profile before recommending additional services.",
       "items": [
-        { "label": "Dark web monitoring", "body": "Stolen credentials from past breaches are bought and sold on the dark web, often long before anyone notices. AllSafe IT monitors for exposed usernames, passwords, and business data tied to your domain and alerts you before those credentials are used against you." },
-        { "label": "Vulnerability scanning and management", "body": "Knowing where your weaknesses are is the first step to fixing them. AllSafe IT runs regular vulnerability scans across your network, applications, and devices, then prioritizes findings so your team addresses the highest-risk exposures first. Required for many compliance frameworks including PCI-DSS and HIPAA." },
-        { "label": "Incident response planning", "body": "When an attack happens, the decisions made in the first hour determine the outcome. AllSafe IT builds a documented incident response plan specific to your environment, so your team knows exactly what to do and who to call before a crisis requires those answers." },
-        { "label": "SIEM services", "body": "For businesses managing complex environments or multiple locations, a Security Information and Event Management (SIEM) platform provides centralized visibility across every system and user. AllSafe IT deploys and manages SIEM so your security data is aggregated, analyzed, and acted on in real time." },
-        { "label": "Continuous monitoring & optimization", "body": "Threats change. Your defenses need to keep pace. AllSafe IT reviews your security posture on an ongoing basis, updating rules, refining detection logic, and adjusting controls as your business grows and the threat environment shifts." }
+        {
+          "label": "Dark web monitoring",
+          "body": "Stolen credentials from past breaches are bought and sold on the dark web, often long before anyone notices. AllSafe IT monitors for exposed usernames, passwords, and business data tied to your domain and alerts you before those credentials are used against you."
+        },
+        {
+          "label": "Vulnerability scanning and management",
+          "body": "Knowing where your weaknesses are is the first step to fixing them. AllSafe IT runs regular vulnerability scans across your network, applications, and devices, then prioritizes findings so your team addresses the highest-risk exposures first. Required for many compliance frameworks including PCI-DSS and HIPAA."
+        },
+        {
+          "label": "Incident response planning",
+          "body": "When an attack happens, the decisions made in the first hour determine the outcome. AllSafe IT builds a documented incident response plan specific to your environment, so your team knows exactly what to do and who to call before a crisis requires those answers."
+        },
+        {
+          "label": "SIEM services",
+          "body": "For businesses managing complex environments or multiple locations, a Security Information and Event Management (SIEM) platform provides centralized visibility across every system and user. AllSafe IT deploys and manages SIEM so your security data is aggregated, analyzed, and acted on in real time."
+        },
+        {
+          "label": "Continuous monitoring & optimization",
+          "body": "Threats change. Your defenses need to keep pace. AllSafe IT reviews your security posture on an ongoing basis, updating rules, refining detection logic, and adjusting controls as your business grows and the threat environment shifts."
+        }
       ],
       "image": "/images/personalized-it-support.jpg",
       "imageAlt": "Additional cybersecurity services for Los Angeles businesses",
@@ -124,10 +144,22 @@
       "heading": "How AllSafe IT Manages Your Cybersecurity Day to Day",
       "intro": "Becoming a client doesn't mean handing over access and waiting for an incident report. AllSafe IT's process is structured to give you visibility, not just protection.",
       "items": [
-        { "term": "Security Assessment.", "body": "Before recommending anything, AllSafe IT evaluates your current environment. The assessment covers your existing tools, network configuration, access controls, backup status, and compliance gaps. The findings determine the right security approach for your business, not a pre-packaged product tier." },
-        { "term": "Layered Defense Deployment.", "body": "Based on the assessment, AllSafe IT configures and deploys the appropriate security layers. This includes endpoint protection, email security, firewall management, and monitoring tools calibrated to your specific environment. Nothing is deployed until it is configured correctly." },
-        { "term": "Continuous Monitoring and Response.", "body": "Once deployed, your environment is monitored 24 hours a day. The SIEM platform aggregates data from all security layers. Security analysts investigate alerts. Behavioral analysis flags anomalies that standard rules might miss. Your defenses improve over time as threat intelligence is incorporated into the monitoring environment." },
-        { "term": "Reporting and Strategic Review.", "body": "You receive regular reporting on your security posture, incidents detected, and any changes to your risk profile. An account strategist reviews the findings with you and recommends adjustments as your business changes. Security is not a static state. The reviews keep it current." }
+        {
+          "term": "Security Assessment.",
+          "body": "Before recommending anything, AllSafe IT evaluates your current environment. The assessment covers your existing tools, network configuration, access controls, backup status, and compliance gaps. The findings determine the right security approach for your business, not a pre-packaged product tier."
+        },
+        {
+          "term": "Layered Defense Deployment.",
+          "body": "Based on the assessment, AllSafe IT configures and deploys the appropriate security layers. This includes endpoint protection, email security, firewall management, and monitoring tools calibrated to your specific environment. Nothing is deployed until it is configured correctly."
+        },
+        {
+          "term": "Continuous Monitoring and Response.",
+          "body": "Once deployed, your environment is monitored 24 hours a day. The SIEM platform aggregates data from all security layers. Security analysts investigate alerts. Behavioral analysis flags anomalies that standard rules might miss. Your defenses improve over time as threat intelligence is incorporated into the monitoring environment."
+        },
+        {
+          "term": "Reporting and Strategic Review.",
+          "body": "You receive regular reporting on your security posture, incidents detected, and any changes to your risk profile. An account strategist reviews the findings with you and recommends adjustments as your business changes. Security is not a static state. The reviews keep it current."
+        }
       ],
       "image": "/images/ITsupportworking.avif",
       "imageAlt": "AllSafe IT security analysts managing client environments",
@@ -149,12 +181,30 @@
       "_template": "faqSection",
       "heading": "Frequently Asked Questions",
       "faqs": [
-        { "q": "How much do cybersecurity services cost for a Los Angeles business?", "a": "Managed cybersecurity services typically range from $150 to $500 per user per month, depending on the services included and the complexity of your environment. Most businesses should allocate 10 to 15 percent of their IT budget to security. IBM's 2025 Cost of a Data Breach Report puts the global average breach cost at $4.44 million. For small businesses, the damage is often proportionally higher and harder to recover from." },
-        { "q": "How is managed cybersecurity different from just having antivirus software?", "a": "Antivirus software detects known threats by comparing files against a database. It runs in the background and generates alerts that often go unreviewed. Managed cybersecurity includes 24/7 monitoring by security analysts, behavioral threat detection that identifies unknown attacks, incident response when something is detected, compliance management, and regular security assessments. Antivirus is one tool. Managed cybersecurity is the infrastructure around it." },
-        { "q": "What California compliance regulations apply to my Los Angeles business?", "a": "The CCPA applies to most California businesses that collect consumer data above certain thresholds. Healthcare organizations face HIPAA requirements regardless of size. Businesses processing payment cards must comply with PCI-DSS. Companies pursuing enterprise contracts frequently need SOC 2 documentation. AllSafe IT identifies which frameworks apply to your business and maintains the controls and documentation each requires on an ongoing basis." },
-        { "q": "How quickly can AllSafe IT respond to a security incident in Los Angeles?", "a": "Security monitoring runs 24 hours a day, seven days a week. Incidents are detected and investigated in real time, not during business hours. For clients in Los Angeles and Southern California, remote containment handles most situations immediately. When on-site response is needed, AllSafe IT's local teams in Pasadena, Los Angeles, and Orange County are available. Response speed is one of the primary factors that determines how much damage an incident causes." },
-        { "q": "Do I need managed cybersecurity if I already have an internal IT team?", "a": "An internal IT team is responsible for keeping your systems running. Cybersecurity requires dedicated monitoring and expertise that most internal teams don't have capacity for, particularly outside of business hours. AllSafe IT's co-managed IT model supports internal teams by handling 24/7 security monitoring, threat response, and compliance management while your team retains control of day-to-day operations. The two functions work in parallel, not in competition." },
-        { "q": "What industries in Los Angeles are most targeted by cyber attacks?", "a": "Healthcare, entertainment, legal, financial services, and manufacturing face the highest rates of targeting in Los Angeles. Healthcare data is particularly valuable on the black market. Entertainment companies hold IP that can be stolen and sold or ransomed. Legal and financial firms hold confidential client records. Each of these industries has specific compliance requirements alongside the security risk. AllSafe IT has experience across all of them." }
+        {
+          "q": "How much do cybersecurity services cost for a Los Angeles business?",
+          "a": "Managed cybersecurity services typically range from $150 to $500 per user per month, depending on the services included and the complexity of your environment. Most businesses should allocate 10 to 15 percent of their IT budget to security. IBM's 2025 Cost of a Data Breach Report puts the global average breach cost at $4.44 million. For small businesses, the damage is often proportionally higher and harder to recover from."
+        },
+        {
+          "q": "How is managed cybersecurity different from just having antivirus software?",
+          "a": "Antivirus software detects known threats by comparing files against a database. It runs in the background and generates alerts that often go unreviewed. Managed cybersecurity includes 24/7 monitoring by security analysts, behavioral threat detection that identifies unknown attacks, incident response when something is detected, compliance management, and regular security assessments. Antivirus is one tool. Managed cybersecurity is the infrastructure around it."
+        },
+        {
+          "q": "What California compliance regulations apply to my Los Angeles business?",
+          "a": "The CCPA applies to most California businesses that collect consumer data above certain thresholds. Healthcare organizations face HIPAA requirements regardless of size. Businesses processing payment cards must comply with PCI-DSS. Companies pursuing enterprise contracts frequently need SOC 2 documentation. AllSafe IT identifies which frameworks apply to your business and maintains the controls and documentation each requires on an ongoing basis."
+        },
+        {
+          "q": "How quickly can AllSafe IT respond to a security incident in Los Angeles?",
+          "a": "Security monitoring runs 24 hours a day, seven days a week. Incidents are detected and investigated in real time, not during business hours. For clients in Los Angeles and Southern California, remote containment handles most situations immediately. When on-site response is needed, AllSafe IT's local teams in Pasadena, Los Angeles, and Orange County are available. Response speed is one of the primary factors that determines how much damage an incident causes."
+        },
+        {
+          "q": "Do I need managed cybersecurity if I already have an internal IT team?",
+          "a": "An internal IT team is responsible for keeping your systems running. Cybersecurity requires dedicated monitoring and expertise that most internal teams don't have capacity for, particularly outside of business hours. AllSafe IT's co-managed IT model supports internal teams by handling 24/7 security monitoring, threat response, and compliance management while your team retains control of day-to-day operations. The two functions work in parallel, not in competition."
+        },
+        {
+          "q": "What industries in Los Angeles are most targeted by cyber attacks?",
+          "a": "Healthcare, entertainment, legal, financial services, and manufacturing face the highest rates of targeting in Los Angeles. Healthcare data is particularly valuable on the black market. Entertainment companies hold IP that can be stolen and sold or ransomed. Legal and financial firms hold confidential client records. Each of these industries has specific compliance requirements alongside the security risk. AllSafe IT has experience across all of them."
+        }
       ]
     },
     {
@@ -164,6 +214,6 @@
     }
   ],
   "pageSettings": {
-    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Cybersecurity Services Los Angeles\",\"item\":\"https://www.allsafeit.com/locations/cybersecurity-services-los-angeles\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"Cybersecurity Services Los Angeles\",\"url\":\"https://www.allsafeit.com/locations/cybersecurity-services-los-angeles\",\"serviceType\":\"Cybersecurity\",\"areaServed\":{\"@type\":\"City\",\"name\":\"Los Angeles\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://www.allsafeit.com#organization\"}}]"
+    "schemaJson": ""
   }
 }

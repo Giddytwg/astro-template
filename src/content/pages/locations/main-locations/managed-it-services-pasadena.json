@@ -245,8 +245,8 @@
           "a": "Flat-rate monthly pricing based on user count and service level. You get a full team of experts for less than hiring one internal IT manager. Predictable costs make budgeting simple and help reduce IT related expenses."
         },
         {
-          "q": "What are the benefits of managed IT services for small businesses in Pasadena?",
-          "a": "24/7 system monitoring, proactive maintenance, rapid help desk support, enterprise-grade security, strategic IT planning. All without hiring full-time staff. Your small businesses gain access to specialized expertise with predictable monthly costs and enhanced operational efficiency."
+          "q": "Q: What are the benefits of managed IT services for small businesses in Pasadena?",
+          "a": "A: 24/7 system monitoring, proactive maintenance, rapid help desk support, enterprise-grade security, strategic IT planning. All without hiring full-time staff. Your small businesses gain access to specialized expertise with predictable monthly costs and enhanced operational efficiency."
         },
         {
           "q": "Do you provide onsite support in Pasadena?",
@@ -271,6 +271,6 @@
     }
   ],
   "pageSettings": {
-    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Managed IT Services Pasadena\",\"item\":\"https://www.allsafeit.com/locations/managed-it-services-pasadena\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"LocalBusiness\",\"name\":\"AllSafe IT — Pasadena\",\"url\":\"https://www.allsafeit.com/locations/managed-it-services-pasadena\",\"telephone\":\"+1-888-400-2748\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"70 South Lake Ave, Suite 690\",\"addressLocality\":\"Pasadena\",\"addressRegion\":\"CA\",\"postalCode\":\"91101\",\"addressCountry\":\"US\"}}]"
+    "schemaJson": ""
   }
 }

@@ -13,6 +13,18 @@
       "imageAlt": "IT support and managed IT services for Pomona businesses"
     },
     {
+      "_template": "breadcrumb",
+      "crumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "IT Support Pomona"
+        }
+      ]
+    },
+    {
       "_template": "introSplit",
       "heading": "Beyond IT Support: Proactive Managed IT Services in Pomona",
       "body": "Traditional IT support is reactive. You only call when things break. But today's business environment moves too fast for that. Pomona companies navigate sophisticated ransomware campaigns, CCPA requirements for California data protection, HIPAA mandates for medical facilities, and the complexity of coordinating hybrid workforces. When internal teams spend every day firefighting instead of strategic planning, business leaders need technology that enhance growth, not constant emergencies.<br/><br/>Partnering with AllSafe IT for managed IT services Pomona businesses trust means replacing unpredictable costs with proactive strategy. We maintain SOC2 security standards, provide automated workflows, and deploy network monitoring that catches problems before they disrupt operations. You gain enterprise-grade IT infrastructure managed by professionals who understand Pomona's diverse economy and competitive pressures delivering IT support Pomona companies need.",
@@ -160,24 +172,20 @@
       "heading": "Common Questions about Pomona Managed IT Services",
       "faqs": [
         {
-          "q": "How much do managed IT services cost in Pomona?",
-          "a": "Managed IT services in Pomona typically range from $100–$200 per user per month for fully managed support. Pricing depends on team size, infrastructure complexity, and compliance requirements. AllSafe IT provides flat-rate pricing — no surprises."
+          "q": "What is the difference between IT Support and Managed IT Services in Pomona?",
+          "a": "IT support is reactive. You contact providers when problems occur and pay per incident. Managed IT services are proactive. We monitor systems continuously, prevent issues before they cause downtime, handle ongoing maintenance, and provide predictable costs. This proactive approach saves Pomona businesses money by preventing expensive emergencies and keeping operations running smoothly."
         },
         {
-          "q": "Do you provide onsite IT support in Pomona?",
-          "a": "Yes. Our Pasadena headquarters is approximately 30 minutes from Pomona. We dispatch technicians for hardware, network, or infrastructure issues that can't be resolved remotely. Remote support handles 85–90% of issues without a site visit."
+          "q": "How to choose a managed IT service provider in Pomona?",
+          "a": "Verify SOC2 certification proving independently audited security controls. Confirm Los Angeles presence enabling rapid response when on-site support is needed. Evaluate industry expertise matching your sector. We offer proactive monitoring, cybersecurity services, cloud solutions, and disaster recovery. Our managed IT services Pomona clients receive includes 24/7 help desk and consulting tailored to your business needs delivering comprehensive IT support."
         },
         {
-          "q": "Do you support healthcare organizations in Pomona?",
-          "a": "Yes. We provide HIPAA-compliant IT infrastructure for medical practices and healthcare organizations throughout Pomona and the Pomona Valley. Our SOC 2 certification reflects the high security standards we apply to every client."
+          "q": "Do you offer On-site IT support in Pomona?",
+          "a": "Absolutely. Our Los Angeles headquarters sits just 35 minutes from Pomona. We provide both remote monitoring and rapid on-site assistance anywhere in Pomona. For urgent issues requiring hands-on attention, our support team reaches your location quickly. Reliable IT support when emergencies strike with fast response formula built into our service model."
         },
         {
-          "q": "How quickly can you respond to IT emergencies in Pomona?",
-          "a": "Remote critical issues receive a 15-minute response, 24/7. For onsite emergencies in Pomona, we dispatch from our Pasadena headquarters — typically reaching your location within 45–60 minutes."
-        },
-        {
-          "q": "Do you support educational organizations in the Pomona area?",
-          "a": "Yes. We support educational institutions, including those affiliated with Cal Poly Pomona and the surrounding educational community, with secure network infrastructure, identity management, and compliance-focused IT environments."
+          "q": "How much do managed IT services cost for businesses in Pomona?",
+          "a": "Pricing varies based on business needs, employee count, devices, and system complexity. Most Pomona businesses pay flat monthly rates proving cost-effective compared to hiring in-house IT staff. Managed IT services provide predictable budgeting. We deliver reliable solutions at transparent prices. Get a quote to see how we enhance your operations while controlling costs."
         }
       ]
     },
@@ -187,6 +195,6 @@
   ],
   "pageSettings": {
     "canonical": "https://www.allsafeit.com/it-support-pomona",
-    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"IT Support Services Pomona\",\"url\":\"https://www.allsafeit.com/it-support-pomona\",\"serviceType\":\"IT Support Services\",\"areaServed\":{\"@type\":\"City\",\"name\":\"Pomona\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://www.allsafeit.com#organization\"}},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"IT Services Pomona\",\"item\":\"https://www.allsafeit.com/it-support-pomona\"}]}]"
+    "schemaJson": ""
   }
 }

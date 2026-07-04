@@ -16,12 +16,17 @@
  * SEO: indexable (Webflow lists /hris in its sitemap).
  */
 import { ClientRouter } from 'astro:transitions';
+import { buildSchemaScripts } from '../lib/schema-graph';
 
 // Same Turnstile site key as the other forms — public, safe to commit.
 const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
 
 const PDF_HREF = '/files/AI-for-Staffing-and-HR-v3.pdf';
 const COVER_SRC = '/images/hris-whitepaper-cover.png';
+
+// Standalone page (no <Base>), so plan the JSON-LD emission directly.
+// Matches Webflow which emits Org + WebSite on /hris (no per-URL schema).
+const schemaScripts = buildSchemaScripts(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -41,6 +46,11 @@ const COVER_SRC = '/images/hris-whitepaper-cover.png';
   <meta name="twitter:description" content="Free whitepaper for HR and IT leaders: the Title VII liability you cannot outsource, the state-law patchwork, honest AI ROI, and a governance checklist you can act on this week." />
 
   <link rel="preconnect" href="https://challenges.cloudflare.com" />
+
+  {schemaScripts.map((s) => (
+    <script type="application/ld+json" set:html={JSON.stringify(s.content)}></script>
+  ))}
+
   <ClientRouter />
 </head>
 <body>

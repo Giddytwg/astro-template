@@ -15,8 +15,13 @@
     {
       "_template": "breadcrumb",
       "crumbs": [
-        { "label": "Home", "href": "/" },
-        { "label": "IT Support Pasadena" }
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "IT Support Pasadena"
+        }
       ]
     },
     {
@@ -34,10 +39,22 @@
       "_template": "valueMetrics",
       "heading": "Transform your IT support with AllSafe IT",
       "metrics": [
-        { "label": "30% boost in productivity", "body": "Unleash the full potential of your operations with our tailored IT solutions." },
-        { "label": "45% decrease in IT costs", "body": "Save more with efficient, targeted IT strategies that cut unnecessary expenses." },
-        { "label": "99.99% uptime guarantee", "body": "Keep your business running smoothly around the clock, even during Pasadena's biggest events." },
-        { "label": "60% quicker problem resolution", "body": "Experience rapid response and resolution times, getting you back on track faster than ever." }
+        {
+          "label": "30% boost in productivity",
+          "body": "Unleash the full potential of your operations with our tailored IT solutions."
+        },
+        {
+          "label": "45% decrease in IT costs",
+          "body": "Save more with efficient, targeted IT strategies that cut unnecessary expenses."
+        },
+        {
+          "label": "99.99% uptime guarantee",
+          "body": "Keep your business running smoothly around the clock, even during Pasadena's biggest events."
+        },
+        {
+          "label": "60% quicker problem resolution",
+          "body": "Experience rapid response and resolution times, getting you back on track faster than ever."
+        }
       ]
     },
     {
@@ -45,13 +62,34 @@
       "heading": "Problems We Solve for Pasadena Businesses",
       "intro": "Pasadena organizations face distinct technology challenges. Here's how our IT support teams help you overcome them.",
       "problems": [
-        { "title": "Complex IT Projects Without Internal Resources", "body": "Need to migrate to Microsoft 365? Upgrade network infrastructure? Deploy new software? Implement security improvements? Many businesses lack internal resources for major IT projects. Our IT support team handles project management from planning through execution. We provide consulting expertise, technical skills, and proven practices to complete projects on time and within budget efficiently." },
-        { "title": "Cybersecurity Threats & Security Incidents", "body": "Cybersecurity attacks target Pasadena's high-value industries daily. Technology companies protecting intellectual property face sophisticated threats. Healthcare organizations managing patient data must prevent breaches. When security incidents occur, our IT support team provides immediate incident response, threat containment, and system recovery. We also offer comprehensive managed security services with 24/7 threat monitoring and proactive defense." },
-        { "title": "Network Downtime & System Failures", "body": "Network outages cost thousands per hour in lost productivity. Software companies can't develop when systems crash. Law firms can't access case files. Medical practices can't serve patients when electronic health records go offline. Manufacturers can't ship products when production systems freeze. We've watched Pasadena organizations hemorrhage revenue on preventable failures. Our IT support provides immediate troubleshooting to restore operations fast." },
-        { "title": "Growth outpacing infrastructure", "body": "We assess your setup, identify bottlenecks, and build IT infrastructure that scales. When greater Los Angeles area businesses double quickly, we've seen cloud solutions fail and security gaps emerge. We plan migrations that support growth without disrupting smooth operations." },
-        { "title": "Unreliable Help Desk & Technical Support", "body": "Generic help desk services don't understand Pasadena's specialized industries. Technology startups need support for complex development environments. Aerospace organizations require security-cleared technicians. Biotech companies need HIPAA-compliant assistance. Our IT support professionals bring expertise across enterprise systems, cloud platforms, security protocols, and industry-specific applications. You get knowledgeable technical support that actually solves problems, not scripted responses that waste valuable time." },
-        { "title": "Slow Emergency IT Support Response", "body": "When critical systems fail at 3 AM, you can't wait until business hours. Technology companies lose development time when servers crash. Healthcare providers can't access patient records. Aerospace contractors miss deadlines when engineering workstations fail. Our Pasadena IT support team responds immediately — help desk answers in seconds, on-site technicians arrive within minutes from our South Lake Avenue office. Real professionals solving your problems fast." },
-        { "title": "In-house IT team limitations", "body": "Co-managed IT gives you both. Your internal IT team maintains control while we provide 24/7 coverage, specialized expertise, and enterprise security services. We've helped Los Angeles businesses scale from 50 to 200+ employees without adding IT headcount." }
+        {
+          "title": "Complex IT Projects Without Internal Resources",
+          "body": "Need to migrate to Microsoft 365? Upgrade network infrastructure? Deploy new software? Implement security improvements? Many businesses lack internal resources for major IT projects. Our IT support team handles project management from planning through execution. We provide consulting expertise, technical skills, and proven practices to complete projects on time and within budget efficiently."
+        },
+        {
+          "title": "Cybersecurity Threats & Security Incidents",
+          "body": "Cybersecurity attacks target Pasadena's high-value industries daily. Technology companies protecting intellectual property face sophisticated threats. Healthcare organizations managing patient data must prevent breaches. When security incidents occur, our IT support team provides immediate incident response, threat containment, and system recovery. We also offer comprehensive managed security services with 24/7 threat monitoring and proactive defense."
+        },
+        {
+          "title": "Network Downtime & System Failures",
+          "body": "Network outages cost thousands per hour in lost productivity. Software companies can't develop when systems crash. Law firms can't access case files. Medical practices can't serve patients when electronic health records go offline. Manufacturers can't ship products when production systems freeze. We've watched Pasadena organizations hemorrhage revenue on preventable failures. Our IT support provides immediate troubleshooting to restore operations fast."
+        },
+        {
+          "title": "Growth outpacing infrastructure",
+          "body": "We assess your setup, identify bottlenecks, and build IT infrastructure that scales. When greater Los Angeles area businesses double quickly, we've seen cloud solutions fail and security gaps emerge. We plan migrations that support growth without disrupting smooth operations."
+        },
+        {
+          "title": "Unreliable Help Desk & Technical Support",
+          "body": "Generic help desk services don't understand Pasadena's specialized industries. Technology startups need support for complex development environments. Aerospace organizations require security-cleared technicians. Biotech companies need HIPAA-compliant assistance. Our IT support professionals bring expertise across enterprise systems, cloud platforms, security protocols, and industry-specific applications. You get knowledgeable technical support that actually solves problems, not scripted responses that waste valuable time."
+        },
+        {
+          "title": "Slow Emergency IT Support Response",
+          "body": "When critical systems fail at 3 AM, you can't wait until business hours. Technology companies lose development time when servers crash. Healthcare providers can't access patient records. Aerospace contractors miss deadlines when engineering workstations fail. Our Pasadena IT support team responds immediately — help desk answers in seconds, on-site technicians arrive within minutes from our South Lake Avenue office. Real professionals solving your problems fast."
+        },
+        {
+          "title": "In-house IT team limitations",
+          "body": "Co-managed IT gives you both. Your internal IT team maintains control while we provide 24/7 coverage, specialized expertise, and enterprise security services. We've helped Los Angeles businesses scale from 50 to 200+ employees without adding IT headcount."
+        }
       ]
     },
     {
@@ -100,10 +138,22 @@
       "heading": "Supporting Pasadena's Top Industries",
       "intro": "Pasadena, California serves as headquarters for technology innovators, aerospace pioneers, biotech researchers, and professional services leaders. Home to Caltech, JPL, and hundreds of high-tech organizations, Pasadena operates at innovation levels demanding sophisticated IT support from professionals who understand specialized requirements. We provide expert IT support and consulting services calibrated to Pasadena's unique business landscape.",
       "items": [
-        { "term": "Technology & Software Companies.", "body": "Expert support for development environments, cloud infrastructure, DevOps tools, security systems, and enterprise platforms. Project management for technology upgrades, migrations, and deployments. Compliance support for SOC 2 and ISO certifications. Rapid troubleshooting minimizing developer downtime and maintaining productivity." },
-        { "term": "Aerospace & Research Organizations.", "body": "Security-cleared IT support professionals understanding classified environments. IT network support for complex research infrastructure. Compliance assistance for CMMC, ITAR, and government security requirements. Reliable hardware and software support for specialized aerospace applications serving the aerospace community." },
-        { "term": "Healthcare & Biotech.", "body": "HIPAA-compliant IT support protecting patient data and research information. Support for electronic health records, practice management systems, and medical devices. Security incident response and compliance auditing. Expertise in biotech research environments ensuring business continuity for medical operations." },
-        { "term": "Professional Services & Finance.", "body": "IT support for law firms, financial advisors, consulting practices, and professional organizations. Support for case management systems, client portals, financial platforms, and productivity tools. Security and compliance assistance for client data protection enabling efficient operations and client service excellence." }
+        {
+          "term": "Technology & Software Companies.",
+          "body": "Expert support for development environments, cloud infrastructure, DevOps tools, security systems, and enterprise platforms. Project management for technology upgrades, migrations, and deployments. Compliance support for SOC 2 and ISO certifications. Rapid troubleshooting minimizing developer downtime and maintaining productivity."
+        },
+        {
+          "term": "Aerospace & Research Organizations.",
+          "body": "Security-cleared IT support professionals understanding classified environments. IT network support for complex research infrastructure. Compliance assistance for CMMC, ITAR, and government security requirements. Reliable hardware and software support for specialized aerospace applications serving the aerospace community."
+        },
+        {
+          "term": "Healthcare & Biotech.",
+          "body": "HIPAA-compliant IT support protecting patient data and research information. Support for electronic health records, practice management systems, and medical devices. Security incident response and compliance auditing. Expertise in biotech research environments ensuring business continuity for medical operations."
+        },
+        {
+          "term": "Professional Services & Finance.",
+          "body": "IT support for law firms, financial advisors, consulting practices, and professional organizations. Support for case management systems, client portals, financial platforms, and productivity tools. Security and compliance assistance for client data protection enabling efficient operations and client service excellence."
+        }
       ],
       "image": "/images/managedIThollywood.avif",
       "imageAlt": "Our help desk team member offering IT support"
@@ -113,12 +163,30 @@
       "heading": "Why AllSafe IT: Your Local Pasadena IT Support Partner",
       "intro": "Why Pasadena organizations choose AllSafe IT as their long-term technology partner.",
       "items": [
-        { "label": "Pasadena Office — Immediate Local Support", "body": "Our headquarters sits at 70 South Lake Avenue, Suite 690, in the heart of Pasadena. You get immediate on-site support from local professionals who know your business. Our team is already here, ready to help within minutes when critical situations demand immediate attention." },
-        { "label": "SOC2 Compliant", "body": "Independent auditors verify our security standards annually through rigorous third-party audits. This certification proves we protect your operations and sensitive data with documented processes meeting industry best practices. When clients or regulators request vendor security evidence, we provide audit-ready documentation." },
-        { "label": "Rapid onsite support", "body": "Our help desk operates around the clock with real IT professionals providing immediate technical support. After-hours emergency? Weekend crisis? We answer in seconds with knowledgeable experts ready to troubleshoot remotely or dispatch on-site assistance maintaining productivity without delays." },
-        { "label": "AllSafe Intelligence Built In", "body": "Our AI consulting helps you leverage technology for growth, not just operations. We automate manual workflows and support business innovation. Our team delivers effective solutions that amplify what your people accomplish." },
-        { "label": "97% Client Satisfaction", "body": "We measure our success by your success and satisfaction. Our exceptional service rating reflects our commitment to solving problems correctly, responding rapidly, and delivering professional IT support that exceeds expectations. Long-term partnerships built on trust, reliability, and proven results." },
-        { "label": "Industry Expertise", "body": "Our team brings deep expertise across technology sectors, aerospace, healthcare, biotech, and professional services. We understand compliance requirements, industry-specific applications, and specialized technology environments. Whether supporting Caltech researchers, aerospace contractors, biotech startups, or professional practices, we deliver the technical knowledge your organization requires." }
+        {
+          "label": "Pasadena Office — Immediate Local Support",
+          "body": "Our headquarters sits at 70 South Lake Avenue, Suite 690, in the heart of Pasadena. You get immediate on-site support from local professionals who know your business. Our team is already here, ready to help within minutes when critical situations demand immediate attention."
+        },
+        {
+          "label": "SOC2 Compliant",
+          "body": "Independent auditors verify our security standards annually through rigorous third-party audits. This certification proves we protect your operations and sensitive data with documented processes meeting industry best practices. When clients or regulators request vendor security evidence, we provide audit-ready documentation."
+        },
+        {
+          "label": "Rapid onsite support",
+          "body": "Our help desk operates around the clock with real IT professionals providing immediate technical support. After-hours emergency? Weekend crisis? We answer in seconds with knowledgeable experts ready to troubleshoot remotely or dispatch on-site assistance maintaining productivity without delays."
+        },
+        {
+          "label": "AllSafe Intelligence Built In",
+          "body": "Our AI consulting helps you leverage technology for growth, not just operations. We automate manual workflows and support business innovation. Our team delivers effective solutions that amplify what your people accomplish."
+        },
+        {
+          "label": "97% Client Satisfaction",
+          "body": "We measure our success by your success and satisfaction. Our exceptional service rating reflects our commitment to solving problems correctly, responding rapidly, and delivering professional IT support that exceeds expectations. Long-term partnerships built on trust, reliability, and proven results."
+        },
+        {
+          "label": "Industry Expertise",
+          "body": "Our team brings deep expertise across technology sectors, aerospace, healthcare, biotech, and professional services. We understand compliance requirements, industry-specific applications, and specialized technology environments. Whether supporting Caltech researchers, aerospace contractors, biotech startups, or professional practices, we deliver the technical knowledge your organization requires."
+        }
       ],
       "image": "/images/Whisk_ccb50cadff38ba0a4e94c479a58da933dr.avif",
       "imageAlt": "AllSafe IT operations manager overseeing Managed IT Services at Pasadena headquarters",
@@ -155,10 +223,22 @@
       "heading": "FAQ: Trusted managed IT services in Pasadena",
       "lead": "If you don't see your question here, we're always available to help. <a href=\"/contact-us\">Get in touch</a> to discuss your needs, explore opportunities, or clarify how we work.",
       "faqs": [
-        { "q": "How does your company in Pasadena support local businesses?", "a": "Our company is deeply integrated into the local business ecosystem, offering specialized IT services in Pasadena tailored to the unique needs of businesses. With a strong focus on consulting in Pasadena, we provide solutions that address immediate technical support needs and align strategically with your long-term business goals." },
-        { "q": "What makes your technical support stand out in Los Angeles and CA?", "a": "Yes. Our headquarters is located at 70 South Lake Avenue, Suite 690, Pasadena, CA 91101 — right in Pasadena's business district. This means immediate on-site response when hardware failures, network issues, or critical emergencies require hands-on attention. Our local team reaches your location within minutes. We're already here, ready to provide the on-site IT support your organization needs." },
-        { "q": "What is your response time for IT support in Pasadena?", "a": "For help desk: We answer in under 30 seconds with real IT professionals. For remote IT support: Immediate session initiation and diagnosis. For on-site support: Our Pasadena team reaches your location within 10-15 minutes for emergencies from our South Lake Avenue office. All response times are guaranteed whether you use hourly IT support, retainer services, or managed services." },
-        { "q": "How much does IT support cost in Pasadena?", "a": "We offer flexible pricing models. Hourly IT support rates vary based on complexity and timing. Many Pasadena businesses prefer retainer agreements providing set monthly hours at discounted rates. Project-based engagements are quoted based on scope. Comprehensive managed services include unlimited help desk support and strategic IT management for flat monthly rates. We'll provide a customized quote based on your requirements, organization size, and technology environment." }
+        {
+          "q": "How does your company in Pasadena support local businesses?",
+          "a": "Our company is deeply integrated into the local business ecosystem, offering specialized IT services in Pasadena tailored to the unique needs of businesses. With a strong focus on consulting in Pasadena, we provide solutions that address immediate technical support needs and align strategically with your long-term business goals."
+        },
+        {
+          "q": "What makes your technical support stand out in Los Angeles and CA?",
+          "a": "Yes. Our headquarters is located at 70 South Lake Avenue, Suite 690, Pasadena, CA 91101 - right in Pasadena's business district. This means immediate on-site response when hardware failures, network issues, or critical emergencies require hands-on attention. Our local team reaches your location within minutes. We're already here, ready to provide the on-site IT support your organization needs."
+        },
+        {
+          "q": "What is your response time for IT support in Pasadena?",
+          "a": "For help desk: We answer in under 30 seconds with real IT professionals. For remote IT support: Immediate session initiation and diagnosis. For on-site support: Our Pasadena team reaches your location within 10-15 minutes for emergencies from our South Lake Avenue office. All response times are guaranteed whether you use hourly IT support, retainer services, or managed services."
+        },
+        {
+          "q": "How much does IT support cost in Pasadena?",
+          "a": "We offer flexible pricing models. Hourly IT support rates vary based on complexity and timing. Many Pasadena businesses prefer retainer agreements providing set monthly hours at discounted rates. Project-based engagements are quoted based on scope. Comprehensive managed services include unlimited help desk support and strategic IT management for flat monthly rates. We'll provide a customized quote based on your requirements, organization size, and technology environment."
+        }
       ]
     },
     {
@@ -168,6 +248,6 @@
     }
   ],
   "pageSettings": {
-    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"IT Support Pasadena\",\"item\":\"https://www.allsafeit.com/it-support-pasadena\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"IT Support Pasadena\",\"url\":\"https://www.allsafeit.com/it-support-pasadena\",\"serviceType\":\"IT Support\",\"areaServed\":{\"@type\":\"City\",\"name\":\"Pasadena\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://www.allsafeit.com#organization\"}}]"
+    "schemaJson": ""
   }
 }

@@ -1,6 +1,41 @@
+import fs from "node:fs";
+import path from "node:path";
 import type { Collection } from "tinacms";
 import { STATUS_FIELD } from "./shared/status";
 import { PAGE_SETTINGS_FIELD } from "./shared/page-settings";
+
+/**
+ * Read published Blog Category slugs at Tina schema-load time and shape
+ * them as `{ value, label }` options for the Blog Post category dropdown.
+ *
+ * Runs synchronously during `tinacms build` — the filesystem is available
+ * and the collection is trivially small (3 entries as of 2026-07). Draft
+ * and archived categories are hidden.
+ *
+ * If the directory is missing (fresh checkout, ETL in progress), fall
+ * back to an empty list so the schema still loads cleanly.
+ */
+function readBlogCategoryOptions(): Array<{ value: string; label: string }> {
+  const dir = "src/content/blog-category";
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".json"))
+    .map((f) => {
+      const slug = f.replace(/\.json$/, "");
+      try {
+        const raw = fs.readFileSync(path.join(dir, f), "utf-8");
+        const data = JSON.parse(raw) as { name?: string; status?: string };
+        return { slug, name: data.name ?? slug, status: data.status ?? "published" };
+      } catch {
+        return { slug, name: slug, status: "published" };
+      }
+    })
+    .filter((e) => e.status === "published")
+    .map(({ slug, name }) => ({ value: slug, label: name }));
+}
+
+const BLOG_CATEGORY_OPTIONS = readBlogCategoryOptions();
 
 /**
  * Blog Posts.
@@ -77,11 +112,26 @@ export const BlogCollection: Collection = {
     },
 
     {
+      // Dropdown of published Blog Category slugs.
+      //
+      // We can't use `type: "reference"` — the tinacms/cli graphql
+      // codegen still crashes with `possibleType.getFields is not a
+      // function` on our current TinaCMS version (verified 2026-07).
+      // Retry once we upgrade past the known regression.
+      //
+      // Instead: `type: "string"` with `options` computed at Tina
+      // schema-load time from the blog-category collection. Wire format
+      // stays identical (bare slug string), so existing blog frontmatter
+      // needs no migration.
+      //
+      // Adding a new category → add `src/content/blog-category/<slug>.json`
+      // and re-run `tinacms build`. Draft/archived categories are hidden.
       type: "string",
       name: "category",
-      label: "Category (slug reference)",
+      label: "Category",
+      options: BLOG_CATEGORY_OPTIONS,
       description:
-        "Enter the category slug (e.g. 'business', 'security'). Must match a file in src/content/blog-category/.",
+        "Referenced Blog Category (published only). Add a new category under `src/content/blog-category/` to make it appear here.",
     },
     {
       type: "string",

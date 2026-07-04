@@ -23,8 +23,12 @@ export interface ResolvedPageSettings {
   ogTitle: string;
   ogDescription: string;
   ogImage?: string;
-  /** Parsed JSON-LD. Invalid JSON in the editor is silently dropped. */
-  schema?: object | object[];
+  /**
+   * Raw JSON-LD string from the editor. Base.astro's schema-graph module
+   * parses + merges this into the Webflow baseline. Invalid JSON is
+   * ignored downstream (never crashes the build).
+   */
+  schemaJson?: string;
   /** Raw HTML injected before </head>. */
   headScript?: string;
   /** Raw HTML injected just before </body>. */
@@ -47,17 +51,6 @@ export function resolvePageSettings(
   const ogTitle = s.ogTitle ?? title;
   const ogDescription = s.ogDescription ?? description;
 
-  let parsedSchema: object | object[] | undefined;
-  if (s.schemaJson && s.schemaJson.trim()) {
-    try {
-      parsedSchema = JSON.parse(s.schemaJson);
-    } catch (err) {
-      if (import.meta.env.DEV) {
-        console.warn('[page-settings] Invalid JSON in schemaJson — skipping.', err);
-      }
-    }
-  }
-
   return {
     title,
     description,
@@ -66,7 +59,7 @@ export function resolvePageSettings(
     ogTitle,
     ogDescription,
     ogImage: s.ogImage || undefined,
-    schema: parsedSchema,
+    schemaJson: s.schemaJson || undefined,
     headScript: s.headScript || undefined,
     footerScript: s.footerScript || undefined,
   };

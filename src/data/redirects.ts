@@ -386,7 +386,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/wp-content/themes/allsafeit/js/owl.carousel.js?ver=1998b05d48b2ab86e29de7f5153584e3":
     "/",
   "/wp-content/uploads/2020/10/Types-Of-IT-Services-1.png":
-    "https://cdn.prod.website-files.com/6596c410e822459a2067a060/65c35d001ab6feee3bd8018b_65c31d942b413aa6ac315b44_Types-Of-IT-Services-1.png",
+    "/images/webflow-migrated/65c35d001ab6feee3bd8018b_65c31d942b413aa6ac315b44_Types-Of-IT-Services-1.png",
   "/wp-content/uploads/2021/06/Email_schedmnt_down.png":
     "https://uploads-ssl.webflow.com/6596c410e822459a2067a044/65dd9b26837cf79bb66f9b88_Email_schedmnt_down.png",
   "/wp-content/uploads/2021/06/Email_schedmnt_up.png":

@@ -13,6 +13,18 @@
       "imageAlt": "Vibrant city view for our IT Support in Orange County"
     },
     {
+      "_template": "breadcrumb",
+      "crumbs": [
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "IT Support Orange County"
+        }
+      ]
+    },
+    {
       "_template": "introSplit",
       "heading": "What AllSafe IT believes",
       "body": "AllSafe IT combines enterprise-grade security with white-glove service for Orange County organizations that expect technology to be reliable, predictable, and easy to use. Our philosophy is simple: technology should enable your goals, not distract from them. <br/><br/>We start by listening—understanding your workloads, workflows, compliance needs, and culture—then design a practical, right-sized plan that reduces risk and eliminates friction. Whether you need ongoing IT services or expert IT consulting in Orange County, we deliver both with a security-first mindset rooted in cybersecurity orange county excellence. <br/><br/>Above all, we believe trust is earned through transparent communication, measurable results, and a relentless focus on user experience",
@@ -176,11 +188,48 @@
       "heading": "Reviews from our customers"
     },
     {
+      "_template": "faqSection",
+      "faqs": [
+        {
+          "q": "What areas of Orange County do you cover?",
+          "a": "We support businesses across Irvine, Anaheim, Santa Ana, Costa Mesa, Huntington Beach, Newport Beach, Fullerton, Tustin, Garden Grove, Mission Viejo, and nearby cities, with onsite availability when needed."
+        },
+        {
+          "q": "How fast is your response time?",
+          "a": "We provide rapid remote support and local onsite coverage. Exact SLAs are defined in your service agreement to match your operational needs."
+        },
+        {
+          "q": "Can you work with our existing IT team?",
+          "a": "Yes. We frequently co-manage environments—taking on monitoring, security, projects, or after-hours coverage while your internal team handles daily tasks."
+        },
+        {
+          "q": "Do you support compliance requirements?",
+          "a": "We align our processes with common frameworks and can support HIPAA, PCI-DSS, SOC 2 readiness, and other due diligence efforts, providing documentation and reporting as part of our IT services in Orange County."
+        },
+        {
+          "q": "What does onboarding look like?",
+          "a": "We start with discovery and documentation, stabilize critical systems, implement security baselines, and align tools and policies—then establish a roadmap with clear milestones."
+        },
+        {
+          "q": "Do you help with cloud migrations?",
+          "a": "Absolutely. We plan and execute migrations to Microsoft 365 and Azure, optimize identity and access, and train users to ensure smooth adoption, guided by our IT consultants."
+        },
+        {
+          "q": "How do you price services?",
+          "a": "We offer predictable, managed plans and project-based engagements. Pricing is based on user count, devices, locations, and scope."
+        },
+        {
+          "q": "What makes AllSafe IT different for Orange County businesses?",
+          "a": "Local presence, a security-first mindset, and executive-level alignment. We combine hands-on helpdesk excellence with strategic planning that supports growth and compliance, including dedicated cybersecurity orange county capabilities."
+        }
+      ]
+    },
+    {
       "_template": "contactSection"
     }
   ],
   "pageSettings": {
     "canonical": "https://www.allsafeit.com/it-support-orange-county",
-    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"IT Support Services Orange County\",\"url\":\"https://www.allsafeit.com/it-support-orange-county\",\"serviceType\":\"IT Support Services\",\"areaServed\":{\"@type\":\"City\",\"name\":\"Orange County\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://www.allsafeit.com#organization\"}},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"IT Services Orange County\",\"item\":\"https://www.allsafeit.com/it-support-orange-county\"}]}]"
+    "schemaJson": ""
   }
 }

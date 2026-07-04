@@ -15,8 +15,13 @@
     {
       "_template": "breadcrumb",
       "crumbs": [
-        { "label": "Home", "href": "/" },
-        { "label": "IT Consulting Los Angeles" }
+        {
+          "label": "Home",
+          "href": "/"
+        },
+        {
+          "label": "IT Consulting Los Angeles"
+        }
       ]
     },
     {
@@ -93,10 +98,22 @@
       "heading": "How Our IT Consulting Process Works",
       "intro": "At AllSafe IT, we do not walk through your door with a pre-packaged solution. Instead, we arrive asking the right questions.",
       "items": [
-        { "term": "Discovery and assessment.", "body": "The very first step is understanding exactly what you have. We review your current systems, daily workflows, legal compliance obligations, vendor contracts, and budget constraints. This is where we find the gaps that are costing you time or money." },
-        { "term": "Roadmap Development.", "body": "Based on the assessment, we build a prioritized plan. Each recommendation is mapped to a business outcome, not a technical specification. You know what you are getting, why it matters, and what it will cost." },
-        { "term": "Implementation Support.", "body": "Once the roadmap is approved, AllSafe IT handles the full configuration, deployment, and integration of the recommended changes. For businesses with internal IT staff, we work alongside your team, rather than trying to step around them." },
-        { "term": "Ongoing Optimization.", "body": "Technology requirements change as your business grows. We conduct regular strategic reviews to keep your roadmap current, flagging new operational opportunities and mitigating emerging risks long before they can impact your daily operations." }
+        {
+          "term": "Discovery and assessment.",
+          "body": "The very first step is understanding exactly what you have. We review your current systems, daily workflows, legal compliance obligations, vendor contracts, and budget constraints. This is where we find the gaps that are costing you time or money."
+        },
+        {
+          "term": "Roadmap Development.",
+          "body": "Based on the assessment, we build a prioritized plan. Each recommendation is mapped to a business outcome, not a technical specification. You know what you are getting, why it matters, and what it will cost."
+        },
+        {
+          "term": "Implementation Support.",
+          "body": "Once the roadmap is approved, AllSafe IT handles the full configuration, deployment, and integration of the recommended changes. For businesses with internal IT staff, we work alongside your team, rather than trying to step around them."
+        },
+        {
+          "term": "Ongoing Optimization.",
+          "body": "Technology requirements change as your business grows. We conduct regular strategic reviews to keep your roadmap current, flagging new operational opportunities and mitigating emerging risks long before they can impact your daily operations."
+        }
       ],
       "image": "/images/managementservice.avif",
       "imageAlt": "AllSafe IT consulting process for Los Angeles businesses",
@@ -107,12 +124,30 @@
       "heading": "IT Consulting for Los Angeles Industries",
       "intro": "We know that different industries carry different technology requirements. AllSafe IT brings decades of specialized consulting experience across the core sectors that drive the Los Angeles business community.",
       "items": [
-        { "label": "Healthcare", "body": "Medical practices and healthcare organizations in Los Angeles need technology that supports HIPAA compliance and protects patient data at every touchpoint. AllSafe IT handles HIPAA risk assessments, secure Microsoft 365 configuration, and the documentation your organization needs to pass a compliance review." },
-        { "label": "Entertainment and Media", "body": "Production companies, studios, and creative agencies in LA depend on reliable file infrastructure, secure collaboration tools, and protection for intellectual property. Our consulting work in this sector focuses on the technology that supports creative workflows without creating security exposure." },
-        { "label": "Manufacturing", "body": "Supply chain data, production systems, and proprietary processes require technology that scales reliably as operations grow. We help Los Angeles manufacturers align IT infrastructure with operational goals and prepare for compliance requirements tied to their supply chain relationships." },
-        { "label": "Legal and Financial Services", "body": "Client confidentiality obligations make technology decisions consequential in ways that other industries don't face. Our consulting work with law firms and financial services businesses in Los Angeles focuses on data access controls, compliance documentation, and secure communication infrastructure." },
-        { "label": "Construction", "body": "Project management systems, on-site connectivity, and secure document sharing create specific IT challenges for construction firms. Our team has experience helping Los Angeles construction businesses standardize their technology across multiple job sites and project teams." },
-        { "label": "Non-Profits", "body": "Technology budgets are tighter in the non-profit sector. Donor data still needs to be protected. Compliance requirements don't disappear because the organization is mission-driven. We structure consulting engagements for non-profits that deliver measurable results within constrained budgets." }
+        {
+          "label": "Healthcare",
+          "body": "Medical practices and healthcare organizations in Los Angeles need technology that supports HIPAA compliance and protects patient data at every touchpoint. AllSafe IT handles HIPAA risk assessments, secure Microsoft 365 configuration, and the documentation your organization needs to pass a compliance review."
+        },
+        {
+          "label": "Entertainment and Media",
+          "body": "Production companies, studios, and creative agencies in LA depend on reliable file infrastructure, secure collaboration tools, and protection for intellectual property. Our consulting work in this sector focuses on the technology that supports creative workflows without creating security exposure."
+        },
+        {
+          "label": "Manufacturing",
+          "body": "Supply chain data, production systems, and proprietary processes require technology that scales reliably as operations grow. We help Los Angeles manufacturers align IT infrastructure with operational goals and prepare for compliance requirements tied to their supply chain relationships."
+        },
+        {
+          "label": "Legal and Financial Services",
+          "body": "Client confidentiality obligations make technology decisions consequential in ways that other industries don't face. Our consulting work with law firms and financial services businesses in Los Angeles focuses on data access controls, compliance documentation, and secure communication infrastructure."
+        },
+        {
+          "label": "Construction",
+          "body": "Project management systems, on-site connectivity, and secure document sharing create specific IT challenges for construction firms. Our team has experience helping Los Angeles construction businesses standardize their technology across multiple job sites and project teams."
+        },
+        {
+          "label": "Non-Profits",
+          "body": "Technology budgets are tighter in the non-profit sector. Donor data still needs to be protected. Compliance requirements don't disappear because the organization is mission-driven. We structure consulting engagements for non-profits that deliver measurable results within constrained budgets."
+        }
       ],
       "image": "/images/ITconsultingprovidersinLA.avif",
       "imageAlt": "IT consulting for diverse LA industries",
@@ -141,12 +176,30 @@
       "_template": "faqSection",
       "heading": "Frequently Asked Questions",
       "faqs": [
-        { "q": "What is the difference between IT consulting and managed IT services?", "a": "IT consulting is heavily focused on high-level strategy and planning. A consultant assesses your current technology, identifies operational gaps, and builds a long-term roadmap for improvement. Managed IT services, on the other hand, handle your ongoing daily operations like system monitoring, helpdesk tickets, routine maintenance, and user support. Most growing businesses benefit from a blend of both; consulting guides the big decisions, while managed services keep the systems running day to day." },
-        { "q": "How much does IT consulting cost in Los Angeles?", "a": "Project-based consulting in the LA market typically ranges from $150 to $300 per hour, depending entirely on the project's scope and technical complexity. Ongoing Virtual CIO services generally run between $2,000 and $5,000 per month. When business owners compare that monthly retainer against the massive cost of hiring a full-time, in-house IT director or CIO, external consulting is almost always the more cost-effective choice. It also eliminates the expensive risk of making blind technology decisions without the right executive expertise." },
-        { "q": "How do I know if my business needs IT consulting?", "a": "If your technology decisions feel reactive rather than planned, if systems that worked at 20 employees are struggling at 60, or if you are facing a compliance review, a significant growth phase, or a major system change, consulting is the right starting point. AllSafe IT offers a free initial technology assessment for Los Angeles businesses." },
-        { "q": "Does AllSafe IT provide on-site IT consulting in Los Angeles?", "a": "Yes. AllSafe IT operates a local office at 1800 N. Vine St in Los Angeles, along with additional office locations in Pasadena and Orange County. We provide hands-on, on-site discovery sessions and implementation support throughout the greater LA metro area and Southern California." },
-        { "q": "Can IT consulting help with HIPAA or CCPA compliance?", "a": "Absolutely. AllSafe IT's specialized compliance consulting covers HIPAA for local healthcare organizations, CCPA for California businesses handling consumer data, PCI-DSS for heavy payment processors, and SOC 2 for technology and professional services companies. Our compliance work includes both the initial deep-dive gap assessment and the ongoing monitoring required to keep your documentation legally current." },
-        { "q": "Do I need IT consulting if I already have an internal IT person?", "a": "An internal IT person is fantastic for handling day-to-day operations and employee support tickets. Consulting provides a completely different kind of value. It delivers an objective, outside analysis of your overall technology strategy, brings in specialized engineering expertise for massive projects like compliance audits or full cloud migrations, and offers executive-level guidance on major financial IT decisions. Our co-managed IT model is specifically designed to integrate and work alongside your internal team, not replace them." }
+        {
+          "q": "What is the difference between IT consulting and managed IT services?",
+          "a": "IT consulting is heavily focused on high-level strategy and planning. A consultant assesses your current technology, identifies operational gaps, and builds a long-term roadmap for improvement. Managed IT services, on the other hand, handle your ongoing daily operations like system monitoring, helpdesk tickets, routine maintenance, and user support. Most growing businesses benefit from a blend of both; consulting guides the big decisions, while managed services keep the systems running day to day."
+        },
+        {
+          "q": "How much does IT consulting cost in Los Angeles?",
+          "a": "Project-based consulting in the LA market typically ranges from $150 to $300 per hour, depending entirely on the project's scope and technical complexity. Ongoing Virtual CIO services generally run between $2,000 and $5,000 per month. When business owners compare that monthly retainer against the massive cost of hiring a full-time, in-house IT director or CIO, external consulting is almost always the more cost-effective choice. It also eliminates the expensive risk of making blind technology decisions without the right executive expertise."
+        },
+        {
+          "q": "How do I know if my business needs IT consulting?",
+          "a": "If your technology decisions feel reactive rather than planned, if systems that worked at 20 employees are struggling at 60, or if you are facing a compliance review, a significant growth phase, or a major system change, consulting is the right starting point. AllSafe IT offers a free initial technology assessment for Los Angeles businesses."
+        },
+        {
+          "q": "Does AllSafe IT provide on-site IT consulting in Los Angeles?",
+          "a": "Yes. AllSafe IT operates a local office at 1800 N. Vine St in Los Angeles, along with additional office locations in Pasadena and Orange County. We provide hands-on, on-site discovery sessions and implementation support throughout the greater LA metro area and Southern California."
+        },
+        {
+          "q": "Can IT consulting help with HIPAA or CCPA compliance?",
+          "a": "Absolutely. AllSafe IT's specialized compliance consulting covers HIPAA for local healthcare organizations, CCPA for California businesses handling consumer data, PCI-DSS for heavy payment processors, and SOC 2 for technology and professional services companies. Our compliance work includes both the initial deep-dive gap assessment and the ongoing monitoring required to keep your documentation legally current."
+        },
+        {
+          "q": "Do I need IT consulting if I already have an internal IT person?",
+          "a": "An internal IT person is fantastic for handling day-to-day operations and employee support tickets. Consulting provides a completely different kind of value. It delivers an objective, outside analysis of your overall technology strategy, brings in specialized engineering expertise for massive projects like compliance audits or full cloud migrations, and offers executive-level guidance on major financial IT decisions. Our co-managed IT model is specifically designed to integrate and work alongside your internal team, not replace them."
+        }
       ]
     },
     {
@@ -156,6 +209,6 @@
     }
   ],
   "pageSettings": {
-    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"IT Consulting Los Angeles\",\"item\":\"https://www.allsafeit.com/locations/it-consulting-los-angeles\"}]},{\"@context\":\"https://schema.org\",\"@type\":\"Service\",\"name\":\"IT Consulting Los Angeles\",\"url\":\"https://www.allsafeit.com/locations/it-consulting-los-angeles\",\"serviceType\":\"IT Consulting\",\"areaServed\":{\"@type\":\"City\",\"name\":\"Los Angeles\"},\"provider\":{\"@type\":\"Organization\",\"@id\":\"https://www.allsafeit.com#organization\"}}]"
+    "schemaJson": ""
   }
 }

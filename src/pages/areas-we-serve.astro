@@ -92,23 +92,12 @@ const officeMaps = defaultMaps.map((d, i) => ({
   address: pick(cmsMaps[i]?.address, d.address),
 }));
 
-const schema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
-      { '@type': 'ListItem', position: 2, name: 'Areas We Serve', item: 'https://www.allsafeit.com/areas-we-serve' },
-    ],
-  },
-];
 ---
 
 <Base
   title={pick(data.title, 'Areas We Serve | Managed IT Services Across Southern California & Arizona')}
   description={pick(data.description, 'AllSafe IT provides managed IT services and IT support across Southern California and Arizona, including Los Angeles, Orange County, Pasadena, and Phoenix.')}
   canonical="https://www.allsafeit.com/areas-we-serve"
-  schema={schema}
 >
   <HeroService
     heading={pick(data.hero?.heading, 'Areas we serve')}

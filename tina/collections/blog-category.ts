@@ -36,6 +36,17 @@ export const BlogCategoryCollection: Collection = {
   fields: [
     { type: "string", name: "name", label: "Name", isTitle: true, required: true },
     STATUS_FIELD,
+    {
+      // Lead paragraph rendered under the H1 on the category landing page.
+      // Uniform across all live categories today, but exposed here per-
+      // category so editors can differentiate copy later.
+      type: "string",
+      name: "lead",
+      label: "Hero lead paragraph",
+      ui: { component: "textarea" },
+      description:
+        'Appears under the H1 on /blog-categories/<slug>. Default on live: "We help businesses scale sustainable operations through strategy, technology, and deep industry expertise."',
+    },
     { type: "string", name: "seoTitle", label: "SEO Title" },
     {
       type: "string",

@@ -26,17 +26,6 @@ function pick<T>(value: T | undefined | null, fallback: T): T {
   return isBlank(value as unknown) ? fallback : (value as T);
 }
 
-const schema = [
-  {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
-      { '@type': 'ListItem', position: 2, name: 'Remote Support', item: 'https://www.allsafeit.com/support' },
-    ],
-  },
-];
-
 // Portal cards (2-up). Defaults match the original .astro verbatim;
 // editor entries override slot-by-slot.
 const portalDefaults = [
@@ -100,7 +89,6 @@ const helpfulLinks = linkDefaults.map((d, i) => ({
   title={pick(data.title, 'Remote Business Support by AllSafe IT')}
   description={pick(data.description, 'Remote IT support, IT assistance, AllSafe App, billing portal, IT helpdesk, technical support services with AllSafe IT.')}
   canonical="https://www.allsafeit.com/support"
-  schema={schema}
 >
   <div aria-hidden="true" style="height: var(--navbar-height)"></div>
 

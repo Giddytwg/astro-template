@@ -5,6 +5,7 @@ import funnelSansUrl from '../assets/fonts/FunnelSans-VariableFont_wght.woff2?ur
 import geistMonoUrl from '../assets/fonts/GeistMono-VariableFont_wght.woff2?url';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
+import { buildSchemaScripts } from '../lib/schema-graph';
 
 interface Props {
   title: string;
@@ -15,7 +16,21 @@ interface Props {
   ogImage?: string;
   ogType?: 'website' | 'article';
   twitterCard?: 'summary' | 'summary_large_image';
-  schema?: Record<string, unknown> | Record<string, unknown>[];
+  /**
+   * Optional CMS-provided JSON-LD override. When provided, entries in
+   * this string REPLACE matching Webflow baseline entries by @id / @type
+   * and non-matching entries are appended. When absent, the Webflow
+   * baseline is emitted verbatim. See src/lib/schema-graph.ts.
+   */
+  cmsSchemaJson?: string;
+  /**
+   * Dynamic-route schemas built by the page itself, for routes not
+   * present in the static Webflow export (blog posts, individual
+   * services, industries, authors, categories). Merged into the graph
+   * AFTER the Webflow baseline but BEFORE the CMS override — so editors
+   * can still override per-item content via schemaJson if needed.
+   */
+  extraSchemas?: Record<string, unknown>[];
   noindex?: boolean;
   /**
    * Raw HTML injected just before </head>. Page-level custom code
@@ -39,7 +54,8 @@ const {
   ogImage = '/images/Hero-image-optiized.avif',
   ogType = 'website',
   twitterCard = 'summary_large_image',
-  schema,
+  cmsSchemaJson,
+  extraSchemas,
   noindex = false,
   headScript,
   footerScript,
@@ -48,6 +64,14 @@ const {
 const SITE_URL = 'https://www.allsafeit.com';
 const resolvedCanonical = canonical ?? new URL(Astro.url.pathname, SITE_URL).href;
 const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogImage}`;
+
+// Plan the JSON-LD emission for this URL. Returns an array of
+// ScriptBlocks — one per <script type="application/ld+json"> tag.
+// Emission order matches Webflow live: per-URL page-type schemas as
+// individual scripts, then page-provided extras, then any unmatched
+// CMS overrides, then sitewide Org + WebSite wrapped in a single
+// @graph script.
+const schemaScripts = buildSchemaScripts(Astro.url.pathname, cmsSchemaJson, extraSchemas);
 ---
 
 <!doctype html>
@@ -86,8 +110,9 @@ const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={resolvedOgImage} />
 
-    <!-- DNS hints for external domains used below the fold -->
-    <link rel="dns-prefetch" href="https://cdn.prod.website-files.com" />
+    <!-- DNS hints for external domains used below the fold. Webflow CDN
+         removed after asset migration (all previously-CDN images now live
+         under /images/webflow-migrated/ served from Cloudflare Workers). -->
     <link rel="dns-prefetch" href="https://www.google.com" />
 
     <!-- Font Preload — Vite-hashed URLs from src/assets/fonts/ -->
@@ -106,13 +131,16 @@ const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
       crossorigin
     />
 
-    <!-- Schema.org JSON-LD -->
-    {schema && (
+    <!-- Schema.org JSON-LD — one <script> per block, matching Webflow live.
+         Per-URL page-type schemas emit individually; sitewide constants
+         (Org + WebSite) emit together in a single @graph script. -->
+    {schemaScripts.map((s) => (
       <script
         type="application/ld+json"
-        set:html={JSON.stringify(Array.isArray(schema) ? schema : [schema])}
+        set:html={JSON.stringify(s.content)}
       />
-    )}
+    ))}
+
 
     <!-- Page-specific head additions (preloads, etc.) -->
     <slot name="head" />

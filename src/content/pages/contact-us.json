@@ -17,11 +17,23 @@
     "supportPhone": "(213) 784-1959"
   },
   "locationCards": [
-    { "city": "Pasadena", "address": "70 South Lake Ave, Suite 690", "cityLine": "Pasadena, CA 91101" },
-    { "city": "Los Angeles", "address": "1800 N. Vine St", "cityLine": "Los Angeles, CA 90028" },
-    { "city": "Newport Beach", "address": "4695 MacArthur Ct, 11th Floor", "cityLine": "Newport Beach, CA 92660" }
+    {
+      "city": "Pasadena",
+      "address": "70 South Lake Ave, Suite 690",
+      "cityLine": "Pasadena, CA 91101"
+    },
+    {
+      "city": "Los Angeles",
+      "address": "1800 N. Vine St",
+      "cityLine": "Los Angeles, CA 90028"
+    },
+    {
+      "city": "Newport Beach",
+      "address": "4695 MacArthur Ct, 11th Floor",
+      "cityLine": "Newport Beach, CA 92660"
+    }
   ],
   "pageSettings": {
-    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Contact Us\",\"item\":\"https://www.allsafeit.com/contact-us\"}]}]"
+    "schemaJson": ""
   }
 }

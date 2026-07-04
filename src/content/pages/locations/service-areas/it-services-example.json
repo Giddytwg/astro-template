@@ -7,11 +7,11 @@
   "pageSettings": {
     "seoTitle": "IT Services Example City — managed IT for local businesses",
     "seoDescription": "Trusted managed IT, cybersecurity, and 24/7 support for businesses in Example City. SOC 2 certified.",
-    "noIndex": false,
-    "sitemapInclude": true,
+    "noIndex": true,
+    "sitemapInclude": false,
     "ogTitle": "AllSafe IT — Example City",
     "ogDescription": "Local managed IT, cybersecurity, and 24/7 support.",
-    "schemaJson": "{\"@context\":\"https://schema.org\",\"@type\":\"LocalBusiness\",\"name\":\"AllSafe IT Example City\"}"
+    "schemaJson": ""
   },
   "blocks": [
     {

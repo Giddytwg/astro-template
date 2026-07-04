@@ -146,22 +146,43 @@
   "locationsSection": {
     "heading": "Secure your business:<br />AllSafe IT prevents downtime and cyber risks",
     "maps": [
-      { "label": "Pasadena, California", "src": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13208.024893715408!2d-118.1468895!3d34.1461829!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bf205ed5fb19%3A0xe770eec7ff0a3b17!2sAllSafe%20IT!5e0!3m2!1sen!2sza!4v1705154134247!5m2!1sen!2sza" },
-      { "label": "Los Angeles, California", "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3302.868447971743!2d-118.3334559!3d34.0977273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bf3f82ae1c73%3A0xb17c1716e1b7fdf!2sAllSafe%20IT!5e0!3m2!1sen!2sus!4v1731264900000!5m2!1sen!2sus" },
-      { "label": "Newport Beach, California", "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3311.9729987565153!2d-117.874827!3d33.6640821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcdfb3be1d40d5%3A0x4fced2a6efe020b!2s3848%20Campus%20Dr%20%23219%2C%20Newport%20Beach%2C%20CA%2092660%2C%20USA!5e0!3m2!1sen!2sph!4v1728324070000!5m2!1sen!2sph" }
+      {
+        "label": "Pasadena, California",
+        "src": "https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d13208.024893715408!2d-118.1468895!3d34.1461829!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bf205ed5fb19%3A0xe770eec7ff0a3b17!2sAllSafe%20IT!5e0!3m2!1sen!2sza!4v1705154134247!5m2!1sen!2sza"
+      },
+      {
+        "label": "Los Angeles, California",
+        "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3302.868447971743!2d-118.3334559!3d34.0977273!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bf3f82ae1c73%3A0xb17c1716e1b7fdf!2sAllSafe%20IT!5e0!3m2!1sen!2sus!4v1731264900000!5m2!1sen!2sus"
+      },
+      {
+        "label": "Newport Beach, California",
+        "src": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3311.9729987565153!2d-117.874827!3d33.6640821!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80dcdfb3be1d40d5%3A0x4fced2a6efe020b!2s3848%20Campus%20Dr%20%23219%2C%20Newport%20Beach%2C%20CA%2092660%2C%20USA!5e0!3m2!1sen!2sph!4v1728324070000!5m2!1sen!2sph"
+      }
     ]
   },
   "awards": {
     "heading": "Awards, certifications & industry trust",
     "body": "We're proud to be recognized among the <strong>top MSPs in the nation</strong>, but even more proud that our growth is driven by customer trust.<br /><br />These aren't just badges — they're a reflection of consistent service, loyal clients, and a team that genuinely cares.",
     "badges": [
-      { "src": "/images/top_clutch.co_it_services_company_retail_california.avif", "alt": "AllSafe IT — Top IT Services Company by Clutch" },
-      { "src": "/images/top_it_provider.avif", "alt": "Top IT Provider Award by UpCity for AllSafe IT" },
-      { "src": "/images/top_clutch.co_help_desk_service_provider_los_angeles_2023.avif", "alt": "Clutch Top Help Desk Service Provider Los Angeles Award" },
-      { "src": "/images/Compliancy-Group---HIPAA.avif", "alt": "AllSafe IT HIPAA Compliant badge" }
+      {
+        "src": "/images/top_clutch.co_it_services_company_retail_california.avif",
+        "alt": "AllSafe IT — Top IT Services Company by Clutch"
+      },
+      {
+        "src": "/images/top_it_provider.avif",
+        "alt": "Top IT Provider Award by UpCity for AllSafe IT"
+      },
+      {
+        "src": "/images/top_clutch.co_help_desk_service_provider_los_angeles_2023.avif",
+        "alt": "Clutch Top Help Desk Service Provider Los Angeles Award"
+      },
+      {
+        "src": "/images/Compliancy-Group---HIPAA.avif",
+        "alt": "AllSafe IT HIPAA Compliant badge"
+      }
     ]
   },
   "pageSettings": {
-    "schemaJson": "[{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://www.allsafeit.com\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Why Choose Us\",\"item\":\"https://www.allsafeit.com/why-choose-us\"}]}]"
+    "schemaJson": ""
   }
 }
