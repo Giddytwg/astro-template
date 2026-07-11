@@ -1,9 +1,19 @@
 # Cloudflare Workers Static Assets honors this file at the bundle root.
 # Applies to every prerendered HTML page and asset served via env.ASSETS.
-# CSP intentionally omitted for launch — to be added post-cutover.
+#
+# Header precedence: Cloudflare merges these headers with any set by the
+# Worker at runtime. Path-specific rules below OVERRIDE the sitewide /*
+# block for matching URLs (the /admin/* CSP is looser to allow Tina).
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://www.google-analytics.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' data: blob: https:; font-src 'self' data: https://fonts.gstatic.com; connect-src 'self' https://www.google-analytics.com https://analytics.google.com https://challenges.cloudflare.com https://content.tinajs.io; frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://www.youtube.com https://forms.allsafeit.com https://tina.io; form-action 'self' https://forms.allsafeit.com; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; upgrade-insecure-requests
+
+# Tina admin bundle: broader CSP so the editor's dev tooling + Cloud
+# connections (schema, media, search) work without warnings. Same
+# report-only mode — flip to enforcing after monitoring 1-2 weeks.
+/admin/*
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://content.tinajs.io https://identity.tinajs.io; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://content.tinajs.io https://identity.tinajs.io https://api.tina.io https://*.tinajs.io; frame-src 'self' https://tina.io; base-uri 'self'; object-src 'none'
