@@ -1,14 +1,12 @@
 {
-  "_template": "blocks",
   "name": "Industries",
   "title": "IT Services by Industry | Managed IT for California Businesses | AllSafe IT",
   "description": "AllSafe IT delivers industry-specific managed IT services for healthcare, finance, legal, manufacturing, retail, and professional services across Southern California.",
   "canonical": "https://www.allsafeit.com/industries",
   "blocks": [
     {
-      "_template": "heroGrid",
-      "heading": "Industries we support.",
-      "lead": "We help you build an IT environment around your company's goals. From strategizing to implementation and ongoing support, we ensure you get just what you need to drive growth.",
+      "heading": "Industries we support.\n",
+      "lead": "We help you build an IT environment around your company's goals. From strategizing to implementation and ongoing support, we ensure you get just what you need to drive growth.\n",
       "image": "/images/AllsafeIT-team.avif",
       "imageAlt": "AllSafe IT team providing managed IT support across California industries",
       "portrait": "/images/ladyfromourteam.avif",
@@ -16,43 +14,49 @@
       "metricBadge": "Trusted by 100+ global companies",
       "metricNumber": "100+",
       "metricLabel": "Across 8+ industries",
-      "ctaHref": "#form"
+      "ctaHref": "#form",
+      "_template": "heroGrid"
     },
     {
-      "_template": "partnerMarquee",
-      "label": "Some of our multi-national partners"
+      "label": "Some of our multi-national partners\n",
+      "_template": "partnerMarquee"
     },
     {
-      "_template": "splitContent",
-      "heading": "Struggling with slow, unresponsive IT support?",
-      "image": "/images/AllSafeITinPasadena.webp",
+      "heading": "Struggling with slow, unresponsive IT support?\n",
+      "body": "For forward-thinking businesses, robust and efficient IT is not just an option—it's a necessity. Whether you're battling outdated systems, cybersecurity threats, or the need for scalable solutions, we are here to guide your business towards technological excellence.\n\nAllSafe IT stands at the forefront of managed IT services, delivering unparalleled expertise to businesses across California and Arizona. With specialized support across key industries, we ensure your IT aligns perfectly with your business objectives, driving growth and innovation.\n",
+      "image": "/images/DSC_1695DSC_1694.avif",
       "imageAlt": "AllSafe IT delivering reliable IT support for California businesses",
-      "body": "For forward-thinking businesses, robust and efficient IT is not just an option — it's a necessity. Whether you're battling outdated systems, cybersecurity threats, or the need for scalable solutions, we guide your business toward technological excellence.\n\nAllSafe IT brings 20+ years of Southern California experience, SOC 2-certified security practices, and a proactive approach that prevents problems before they interrupt your operations."
+      "_template": "splitContent"
     },
     {
-      "_template": "splitContent",
-      "heading": "Your complete, customized IT solution is here",
+      "heading": "Your complete, customized IT solution is here\n",
+      "body": "We understand the critical role of seamless, efficient IT operations. Our managed IT services keep your business ahead of the curve with 24/7 support, network management, cloud services, and end-user support.\n\nTailored to your industry's specific needs, we ensure your IT infrastructure is robust, secure, and aligned with your business goals. In an era where cybersecurity threats loom large, our layered protection approach offers comprehensive defense.\n",
       "image": "/images/ladyfromourteam.avif",
       "imageAlt": "AllSafe IT team delivering complete managed IT solutions across California industries",
       "imageRight": true,
       "bg": "gradient",
-      "body": "We understand the critical role of seamless, efficient IT operations. Our managed IT services keep your business ahead of the curve with 24/7 support, network management, cloud services, and end-user support.\n\nTailored to your industry's specific needs, we ensure your IT infrastructure is robust, secure, and aligned with your business goals. In an era where cybersecurity threats loom large, our layered protection approach offers comprehensive defense."
+      "_template": "splitContent"
     },
     {
+      "heading": "",
+      "lead": "",
       "_template": "industriesGrid"
     },
     {
-      "_template": "ctaBanner",
-      "heading": "Serving manufacturing companies in Los Angeles?",
-      "lead": "Download our free co-managed IT guide built specifically for LA manufacturing firms — covering compliance, OT/IT integration, and scalable support models.",
+      "heading": "Serving manufacturing companies in Los Angeles?\n",
+      "lead": "Download our free co-managed IT guide built specifically for LA manufacturing firms — covering compliance, OT/IT integration, and scalable support models.\n",
       "ctaLabel": "Download the guide",
-      "ctaHref": "/co-managed-it-for-small-businesses-ebook"
+      "ctaHref": "/co-managed-it-for-small-businesses-ebook",
+      "_template": "ctaBanner"
     },
     {
+      "heading": "",
+      "body": "",
       "_template": "contactSection"
     }
   ],
   "pageSettings": {
     "schemaJson": ""
-  }
+  },
+  "_template": "blocks"
 }
