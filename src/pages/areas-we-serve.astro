@@ -72,7 +72,7 @@ const defaultMaps = [
   {
     label: 'Pasadena, California',
     src: 'https://maps.google.com/maps?q=70+S+Lake+Ave+Suite+690+Pasadena+CA+91101&output=embed',
-    address: '70 South Lake Ave, Suite 690, Pasadena CA 91101',
+    address: '',
   },
   {
     label: 'Los Angeles, California',
@@ -99,17 +99,15 @@ const officeMaps = defaultMaps.map((d, i) => ({
   description={pick(data.description, 'AllSafe IT provides managed IT services and IT support across Southern California and Arizona, including Los Angeles, Orange County, Pasadena, and Phoenix.')}
   canonical="https://www.allsafeit.com/areas-we-serve"
 >
-  <HeroService
-    heading={pick(data.hero?.heading, 'Areas we serve')}
-    lead={pick(data.hero?.lead, "AllSafe IT delivers managed IT services, cybersecurity, and strategic IT consulting across Southern California and Arizona. With offices in Pasadena, Los Angeles, and Newport Beach, we're close to the businesses we support.")}
-  />
+
 
   <!-- Location lists -->
   <section class="section">
     <div class="container">
       <div class="section-content">
-        <div class="regions-grid">
+            <h1 class="h3">{pick(data.heading, 'Areas We Serve')}</h1>
 
+        <div class="regions-grid">
           <div class="region">
             <h2 class="h4 region-heading">{pick(data.california?.heading, 'California')}</h2>
             <ul class="location-list">
@@ -150,8 +148,8 @@ const officeMaps = defaultMaps.map((d, i) => ({
           <div class="title">
             <h2 class="h3">{pick(data.offices?.heading, 'Our offices')}</h2>
           </div>
-          <div class="content">
-            <p class="lead-text">{pick(data.offices?.lead, "Three Southern California offices means we're always close to the businesses we serve. Response times stay fast and onsite visits stay practical.")}</p>
+          <!-- <div class="content">
+            <p class="lead-text">{pick(data.offices?.lead, "Three Southern California offices means we're always close to the businesses we serve. Response times stay fast and onsite visits stay practical.")}</p> -->
           </div>
         </div>
         <div class="map-grid">
@@ -209,14 +207,14 @@ const officeMaps = defaultMaps.map((d, i) => ({
   }
 
   .location-link {
-    color: var(--color-brand-dark);
+    color: var(--color-accent);
     text-decoration: none;
     font-size: var(--text-lead);
     transition: color 0.15s ease;
   }
 
   .location-link:hover {
-    color: var(--color-accent);
+    color: var(--color-brand-dark);
   }
 
   .location-text {
@@ -250,12 +248,12 @@ const officeMaps = defaultMaps.map((d, i) => ({
   .map-label {
     font-size: var(--text-lead);
     font-weight: 600;
-    color: var(--color-text-light);
+    color: var(--color-brand-primary);
     margin-top: 0.25rem;
   }
 
   .map-address {
-    color: var(--color-text-light);
+    color: var(--color-brand-primary);
     opacity: 0.8;
   }
 

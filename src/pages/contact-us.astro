@@ -24,7 +24,7 @@ function pick<T>(value: T | undefined | null, fallback: T): T {
 const defaultLocations = [
   { city: 'Pasadena', address: '70 South Lake Ave, Suite 690', cityLine: 'Pasadena, CA 91101' },
   { city: 'Los Angeles', address: '1800 N. Vine St', cityLine: 'Los Angeles, CA 90028' },
-  { city: 'Newport Beach', address: '4695 MacArthur Ct, 11th Floor', cityLine: 'Newport Beach, CA 92660' },
+  { city: 'Orange County', address: '4695 MacArthur Ct, 11th Floor', cityLine: 'Newport Beach, CA 92660' },
 ];
 const cmsLocs: any[] = Array.isArray(data.locationCards) ? data.locationCards : [];
 const locations = defaultLocations.map((d, i) => ({
