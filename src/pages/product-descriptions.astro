@@ -1,15 +1,13 @@
 ---
 /**
- * Product Descriptions — internal catalog of services + licenses.
+ * Product Descriptions — verbatim catalog copied from Webflow live.
  *
- * Different shape from the other T4 pages: no tutorial steps, no
- * screenshots. Just a long structured content listing with headings,
- * sub-headings, and feature bullet lists.
+ * Full service, security, license, and value-prop content copied
+ * word-for-word from allsafeit.com/product-descriptions. Rendered
+ * via set:html per section so nested list structure and inline
+ * formatting (<strong>, <em>, <br/>, <a>) survive intact.
  *
- * The content listed here is a representative summary — editors should
- * extend with the full product catalog over time.
- *
- * Indexing: noindex — this is largely an internal reference doc.
+ * Indexing: noindex — reference doc for clients + partners.
  */
 
 import Base from '../layouts/Base.astro';
@@ -18,71 +16,143 @@ import TalkToExpertCta from '../components/sections/TalkToExpertCta.astro';
 import Breadcrumb from '../components/Breadcrumb.astro';
 
 const toc = [
-  { id: 'allsafe-services', label: 'AllSafe IT Services & Products' },
-  { id: 'safetotal', label: 'SafeTotal Cybersecurity Solutions' },
-  { id: 'microsoft', label: 'Microsoft Licenses' },
-  { id: 'google', label: 'Google Licenses' },
-  { id: 'sophos', label: 'Sophos Licenses' },
-  { id: 'why-us', label: 'Why choose us' },
+  { id: 'allsafe-it-services-products', label: 'AllSafe IT Services & Products' },
+  { id: 'safetotal-cybersecurity-solutions', label: 'SafeTotal Cybersecurity Solutions' },
+  { id: 'microsoft-licenses', label: 'Microsoft Licenses' },
+  { id: 'google-licenses', label: 'Google Licenses' },
+  { id: 'sophos-licenses', label: 'Sophos Licenses' },
+  { id: 'our-commitment-to-our-customers', label: 'Our Commitment to our Customers' },
 ];
 
-const allsafeServices = [
-  { name: 'Managed Server Support', body: 'Proactive monitoring, patching, and maintenance for on-prem and virtualized server environments.' },
-  { name: 'Managed Foundation', body: 'Network, identity, and core-systems management to keep the rest of your stack running smoothly.' },
-  { name: 'Managed Users', body: 'Per-seat managed support including onboarding, helpdesk, and lifecycle management.' },
-  { name: 'Managed Workstation Support', body: 'Full endpoint management — provisioning, patching, security baseline.' },
-  { name: 'Professional Services', body: 'Project-based engagements for migrations, hardware refresh, compliance audits, and infrastructure design.' },
-];
-
-const safeTotal = [
-  { name: 'Workstation Protection', items: ['Next-gen anti-malware', 'EDR with rollback', 'Web filtering'] },
-  { name: 'Server Protection', items: ['Server-class EDR', 'File-integrity monitoring', 'Application allow-listing'] },
-  { name: 'Server Backup', items: ['Immutable cloud backup', 'Point-in-time recovery', 'Off-site replication'] },
-  { name: 'Firewall Protection', items: ['Managed next-gen firewall', 'IPS/IDS', 'Geo-blocking and threat intel feeds'] },
-  { name: 'User Protection', items: ['MFA enforcement', 'Identity threat detection', 'Conditional access policies'] },
-  { name: 'SaaS Protection', items: ['Microsoft 365 / Google Workspace backup', 'Anomalous-activity alerts'] },
-  { name: 'DMARC Protection', items: ['Email-authentication policy enforcement', 'Spoofing-attempt visibility'] },
-  { name: 'SIEM Protection', items: ['24/7 SOC monitoring', 'Correlated alerts across endpoints, network, and cloud'] },
-  { name: 'Web Security', items: ['DNS filtering', 'Malicious-URL blocking', 'Category-based policies'] },
-];
-
-const microsoftLicenses = [
-  { category: 'Communication', items: ['Microsoft Teams', 'Microsoft Teams Phone', 'Skype for Business'] },
-  { category: 'Email & Productivity', items: ['Microsoft 365 Business Basic / Standard / Premium', 'Office Apps for Enterprise'] },
-  { category: 'Project Management', items: ['Microsoft Project (Plan 1/3/5)', 'Microsoft Planner'] },
-  { category: 'Security & Compliance', items: ['Defender for Business', 'Entra ID P1/P2', 'Intune', 'Purview'] },
-  { category: 'Data Management', items: ['OneDrive', 'SharePoint', 'Microsoft Lists'] },
-  { category: 'Business Solutions', items: ['Power BI', 'Power Automate', 'Dynamics 365'] },
-];
-
-const googleLicenses = [
+const sections = [
   {
-    name: 'Google Workspace Business Standard',
-    items: [
-      'Custom business email',
-      '2 TB cloud storage per user',
-      '150-participant video meetings + recording',
-      'Standard support',
-    ],
+    id: 'allsafe-it-services-products',
+    title: 'AllSafe IT Services & Products',
+    body: `
+<p><strong>Managed Server Support Plan</strong><br/>Our managed server support plan includes a comprehensive range of services to ensure your server operates smoothly and securely. Key features encompass 24/7 monitoring and alerting, unlimited phone and remote support, patch management, and event log monitoring. We also provide quarterly on-site maintenance, user account and file sharing permissions administration, security management, and virus prevention. Additional services include online asset, trouble ticket, and license management, along with desktop optimization, spyware removal, and VPN client management. </p>
+<p><strong>Managed Foundation</strong><br/>This pre-paid monthly block time agreement allows you to purchase a set number of service hours each month for a fixed fee, ensuring you have consistent access to our support and expertise. These hours can be used for various tasks, such as technical support, consulting, or project work.  </p>
+<p><strong>Managed Users</strong> <br/>Our managed user plan offers comprehensive technology support services for your users, including remote helpdesk assistance, proactive remote monitoring and management, and regular updates and patching. Additionally, clients benefit from access to a Virtual Chief Information Officer (vCIO) for strategic IT guidance and support. </p>
+<p><strong>Managed Workstation Support Plan</strong> <br/>Our managed workstation support plan provides a comprehensive suite of services designed to keep your systems running smoothly and securely. It includes unlimited remote-control support, maintenance for Microsoft applications, and online management of assets, trouble tickets, and licenses. We also focus on desktop optimization, spyware and adware removal, and VPN client management, along with essential security measures like Windows patch management and antivirus software updates. </p>
+<p><strong>Professional Services</strong> <br/>Specialized support provided by our team outside of your regular managed agreement to help you optimize your technology and achieve your business goals. This includes consulting and technical expertise, such as system implementations.  </p>
+`
   },
-];
-
-const sophos = [
   {
-    name: 'Intercept X (Advanced / Advanced with XDR)',
-    items: ['Next-gen anti-ransomware', 'Exploit prevention', 'Active adversary mitigations'],
+    id: 'safetotal-cybersecurity-solutions',
+    title: 'SafeTotal Cybersecurity Solutions',
+    body: `
+<h3>SafeTotal Workstation Protection (Windows or Mac): </h3>
+<p>SafeTotal Workstation Protection offers advanced endpoint security to upgrade and strengthen your defenses against malware, ransomware, and other cyber threats. It provides comprehensive protection for both Windows and Mac workstations, minimizing the risk of breaches and operational disruptions to your business. The key components include: </p>
+<ul><li><strong>Managed Detection &amp; Response (MDR) Complete for Workstation:</strong> <br/>A fully managed 24/7 security service that shields your organization from advanced cyberattacks. MDR Complete delivers continuous threat monitoring, full incident response, and access to expert-led threat intelligence. It seamlessly integrates with your current security setup and offers customizable service levels, ensuring comprehensive protection against a wide range of cyber threats. The key benefits are: <ul><li><strong>Enhanced Threat Detection:</strong> Automatically blocks 99.98% of threats, enabling skilled analysts to focus on identifying and neutralizing sophisticated attackers that bypass conventional security tools. </li><li><strong>Proactive Response:</strong> Delivers real-time detection, investigation, and response, with analysts taking swift action to prevent risks from disrupting your business. </li><li><strong>Root Cause Analysis &amp; Risk Reduction:</strong> MDR Complete not only stops threats but also identifies root causes and provides actionable insights to prevent future incidents, reducing risk and minimizing disruption. </li></ul></li><li><strong>Central Device Encryption:</strong> <br/>As remote work increases, securing your devices and the data they store has become vital. Central Device Encryption ensures that data remains protected even in the event of a lost or stolen device. It leverages Windows BitLocker and macOS FileVault for full disk encryption, securing both the device and its data. <ul><li><strong>Compliance Made Simple: </strong>It provides easy verification of encryption status and helps organizations demonstrate compliance by confirming that lost or stolen laptops are encrypted.</li></ul></li><li><strong>Laptop Backup:</strong> <br/>Many employees still save and work on files locally, which creates the need for extended backup protection. Laptop Backup ensures data is continuously protected, mitigating loss risk and supporting compliance when cloud-based tools aren't sufficient. <ul><li><strong>Unlimited &amp; Automatic Backup:</strong> Lightweight Mac and PC clients automatically back up all user data without requiring manual intervention or impacting performance. </li><li><strong>Easy Administration &amp; Restoration:</strong> Managed from a single admin console, it supports easy deployment at scale and offers multiple restore options in case of data loss or ransomware attacks. </li></ul></li></ul>
+<p>SafeTotal Workstation Protection delivers a comprehensive, layered approach to security, ensuring that your business remains secure, compliant, and resilient against cyber threats. </p>
+<h3>SafeTotal Server Protection:</h3>
+<p>SafeTotal Server Protection is a comprehensive security service designed to protect your organization's servers, networks, cloud workloads, and email accounts with 24/7 threat monitoring, detection, and response capabilities. This service ensures that your critical infrastructure is safeguarded from advanced cyberattacks while providing seamless integration and customizable service levels to meet your unique security needs. </p>
+<ul><li><strong>Managed Detection and response (MDR) Complete for Server:</strong> <br/>A fully managed, round-the-clock security service delivered by experts who detect and respond to cyberattacks targeting your servers, networks, cloud environments, and more. MDR Complete leverages a combination of machine learning and expert-led analysis to stop even the most sophisticated threats in real time. The key features are: <ul><li><strong>24/7 Monitoring:</strong> Continuous threat detection across servers, cloud workloads, and other critical areas. </li><li><strong>Expert Response:</strong> Security professionals take immediate, targeted action to neutralize threats, minimizing the impact on your business. </li><li><strong>Advanced Threat Detection:</strong> By blending machine learning technology with human analysis, the service can identify and respond to complex threats that traditional security tools may miss. </li></ul></li></ul>
+<p>SafeTotal Server Protection provides a robust, multilayered defense, ensuring comprehensive protection for your servers and critical systems. </p>
+<h3>SafeTotal Server Backup:</h3>
+<p>SafeTotal Server Backup provides advanced Business Continuity and Disaster Recovery (BCDR) solutions that go beyond traditional backup to ensure rapid restoration of individual files or entire servers. This service allows businesses to maintain operations directly from the cloud, minimizing downtime and financial losses caused by natural disasters, human error, or ransomware. The Key Features are: </p>
+<ul><li>Inverse Chain Technology: Patented, ransomware-resilient backup technology that ensures data integrity and protection against evolving threats.</li><li>Instant Recovery: Enables the immediate restoration of files, applications, or entire servers to minimize business disruption.</li><li>World-Class Cloud: Backed by a secure, highly reliable cloud infrastructure to ensure data availability and resilience.</li><li>End-to-End Security: From backup to storage, data is encrypted and protected with top-tier security protocols.</li><li>Infinite Scalability &amp; Retention: Scalable to meet growing data demands with no limits on data retention or cloud storage.</li><li>Unlimited Backup Agents: No restrictions on the number of systems or servers you can protect.</li><li>Unlimited Cloud Storage: Protect all your data without worrying about storage limits.</li><li>Flat Fee Pricing: Predictable, straightforward pricing that covers all backup and recovery needs without hidden costs.</li><li>Flexible Deployment: Adaptable to your business environment with options for on-premises, hybrid, or fully cloud-based solutions.</li><li>Secure, Multi-Tenant Cloud Management: Manage all backup operations from a secure, multi-tenant cloud platform designed for streamlined administration.</li></ul>
+<p>SafeTotal Server Backup ensures your business remains operational no matter the situation, providing peace of mind with fast, reliable, and secure recovery options. </p>
+<h3>SafeTotal Firewall Protection:</h3>
+<p>SafeTotal Firewall Protection provides a comprehensive firewall security solution that enhances your network defense by identifying vulnerabilities and strengthening your overall security posture. The service combines advanced penetration testing techniques and automated firewall inspections to safeguard your network from unauthorized access and malicious activities. The key components are: </p>
+<ul><li><strong>Penetration Testing</strong>:<br/>Identifies network weaknesses and assesses your firewall’s ability to defend against cyberattacks. This includes:<ul><li>Egress Filtering: Tests the effectiveness of outbound traffic restrictions to prevent malicious connections from escaping your network.</li><li>Privilege Escalation: Simulates unauthorized access attempts to gain elevated system rights, identifying potential security gaps.</li><li>Data Exfiltration: Tests if critical data can be extracted without proper authorization, helping to identify risks of data breaches.</li></ul></li><li><strong>Firewall Inspector:</strong><br/>Proactively detects configuration changes and automates routine tasks, allowing your team to focus on core business operations. Key features include:<ul><li>Automation &amp; Workflows: Next-level automation detects changes, delivers actionable recommendations to address issues faster, and helps resolve the root cause of potential threats.</li><li>Time Series Record: Creates a historical log of firewall changes, serving as a safety net for businesses and ensuring consistent security.</li></ul></li></ul>
+<p>SafeTotal Firewall Protection ensures that your firewall operates at peak efficiency, providing critical safeguards and real-time insights into your network’s defense mechanisms. This powerful combination of proactive testing and automation helps prevent security incidents while streamlining firewall management. </p>
+<h3>Safe Total User Protection:</h3>
+<p>SafeTotal User Protection<strong> </strong>is an advanced cybersecurity solution designed to enhance your organization's security by identifying, assessing, and managing risks with additional layers of protection beyond our Managed Total platform. This comprehensive solution includes mobile device security, multi-factor authentication (MFA), email security and remediation, and security awareness training. It includes:</p>
+<ul><li><strong>Mobile Device Security</strong>:<ul><li><strong>Unified Endpoint Management (UEM)</strong>: Integrates seamlessly with a leading next-gen endpoint security platform to manage and secure Windows 10, macOS, iOS, and Android devices.</li><li><strong>Effortless Management</strong>: Secure any combination of personal and corporate-owned devices with minimal effort, providing robust protection across all endpoints.</li></ul></li><li><strong>Multi-Factor Authentication (MFA)</strong>:<ul><li><strong>Universal Deployment</strong>: Works out-of-the-box with most major applications and integrates with custom apps with minimal IT involvement, offering a scalable solution for secure access.</li><li><strong>Flexible Verification Methods</strong>: Allows users to choose from various authentication methods, enhancing security and convenience.</li><li><strong>Simplified User Experience:</strong> Reduces total cost of ownership (TCO) with an easy-to-use verification process on mobile devices.</li></ul></li><li><strong>Email Security &amp; Remediation</strong>:<ul><li><strong>Catch Phish Email Analysis Tool</strong>:<ul><li><strong>Positive Reinforcement &amp; Gamification</strong>: Users earn points for correctly identifying phishing emails, boosting overall email security awareness.</li><li><strong>Real-Time Analysis</strong>: Provides a tool for end-users to double-check emails before clicking on potentially malicious links.</li><li><strong>Outlook Plugin</strong>: Compatible with desktop, mobile, and O365 web apps for seamless integration.</li></ul></li></ul></li><li><strong>Security Awareness Training</strong>:<ul><li><strong>Employee Vulnerability Assessment (EVA)</strong>: Uses proven metrics and gamification to transform your weakest employees into strong defenders against cyber threats.</li><li><strong>AutoPhish</strong>: Regular simulated phishing attempts reduce the risk of employees falling victim to real phishing attacks.</li><li><strong>Continuous Education</strong>: Includes annual 45-minute training, weekly micro-training videos, short quizzes, and a monthly security newsletter to keep cybersecurity engaging and interactive.</li><li><strong>Security Policy Acknowledgement</strong>: Ensures employees understand and acknowledge security policies, setting clear expectations and protecting the organization.</li></ul></li></ul>
+<p>SafeTotal User Protection provides a multi-faceted approach to cybersecurity, addressing the needs of modern organizations with robust mobile security, flexible MFA, advanced email protection, and comprehensive employee training. This integrated solution helps to fortify your defenses, reduce risks, and enhance overall security posture.</p>
+<h3>SafeTotal Software as a Service (SaaS) Protection:</h3>
+<p>SafeTotal SaaS Protection SafeTotal SaaS Protection is designed to safeguard your business from data loss across essential cloud platforms, including Microsoft 365 and Google Workspace. This comprehensive solution covers critical services such as SharePoint, OneDrive, Exchange Online, Gmail, and Google Drive, ensuring that your organization remains resilient in the face of data challenges. It includes: </p>
+<ul><li><strong>SaaS Protection</strong>: Provides robust security measures tailored for cloud applications.</li><li><strong>SaaS Alerts</strong>: Keeps you informed about potential issues and ensures proactive management of your SaaS environment.</li></ul>
+<p>The key benefits include: </p>
+<ul><li><strong>Comprehensive Data Protection</strong>: Protect your organization from the limitations of native recovery tools, ensuring robust data protection and mitigating the risk of costly data loss.</li><li><strong>Seamless Transferability</strong>: Effortlessly transfer emails, files, or sites between users, making transitions smooth when employees leave or change roles.</li><li><strong>Rapid Issue Resolution</strong>: Quickly restore critical emails or files lost due to user errors, malicious activity, or application outages, helping maintain business continuity.</li><li><strong>Effective Ransomware Recovery</strong>: Restore your data to its pre-attack state to ensure minimal disruption and quick recovery from ransomware incidents.</li><li><strong>Cost Optimization</strong>: Reduce unnecessary licensing fees for departed employees by securely storing SaaS data in our private cloud, optimizing your IT budget.</li></ul>
+<p>SafeTotal SaaS Protection offers a reliable solution for safeguarding your cloud-based data. With a focus on peace of mind, cost-efficiency, and effective recovery, it empowers organizations to navigate various data loss scenarios confidently. </p>
+<h3>SafeTotal DMARC Protection:</h3>
+<p>SafeTotal DMARC Protection (Domain-based Message Authentication, Reporting, and Conformance) is a powerful solution designed to secure your email domain and enhance your overall email security posture. The key benefits include: </p>
+<ul><li><strong>Protect Your Brand Reputation</strong>: DMARC helps to protect your domain from being tarnished by email spoofing and phishing attacks, ensuring that your brand remains trustworthy and secure.</li><li><strong>Strengthen Email Security</strong>: By authenticating your outbound emails, DMARC prevents unauthorized senders from abusing your domain. This reduces the risk of email fraud and unauthorized access to sensitive information.</li><li><strong>Enhanced Email Deliverability</strong>: Improves your email deliverability rates, ensuring that your legitimate emails are less likely to be flagged as spam or junk by recipient servers.</li><li><strong>Comprehensive Visibility and Reporting</strong>: Provides valuable insights into your email ecosystem through detailed reporting, allowing you to quickly identify and address any vulnerabilities or issues.</li><li><strong>Compliance with Industry Standards</strong>: Demonstrates your commitment to robust email security, enhancing your reputation as a reliable and responsible organization in the eyes of regulators and customers.</li></ul>
+<p>SafeTotal DMARC Protection offers a comprehensive approach to safeguarding your email domain, enhancing security, and maintaining your brand’s integrity. </p>
+<h3>SafeTotal SIEM Protection:</h3>
+<p>SafeTotal SIEM Protection (Security Information and Event Management) is an advanced cybersecurity solution designed to provide organizations with real-time visibility into their security posture. By integrating automated detection, comprehensive logging, and response capabilities, it ensures that businesses can effectively identify and mitigate cyber threats while ensuring compliance with industry regulations. The key benefits include:</p>
+<ul><li><strong>Compliance and Efficiency</strong>: Meet cyber insurance and compliance requirements while saving time on security tasks. Focus on real threats and enhance your protection against breaches.</li><li><strong>Optimized Security Value</strong>: Combine logging with automated detection and response to maximize your investment, reducing maintenance overhead while improving overall security effectiveness.</li><li><strong>Structured SOP Management</strong>: Utilize Core Standard Operating Procedures (SOP) documentation for effective incident response and continuous improvement of your security measures.</li></ul>
+<p>In summary, SafeTotal SIEM Protection is an essential component of a robust cybersecurity strategy. It empowers organizations to manage cyber threats effectively, ensure compliance, and maintain a secure operational environment. </p>
+<h3>SafeTotal Web Security:</h3>
+<p>SafeTotal Web Security is a robust solution designed to safeguard your organization's online presence from a variety of cyber threats. By integrating advanced technologies, it protects against vulnerabilities, malicious attacks, and disruptions, ensuring that your web applications operate securely and efficiently. It includes:</p>
+<ul><li><strong>Application Vulnerability Scanner:</strong> Continuously scans web applications for vulnerabilities, identifying weaknesses before they can be exploited by attackers. This proactive approach ensures that your applications remain secure and compliant with industry standards.</li><li><strong>Malware Detection:</strong> Monitors for malware activity on your web applications, automatically detecting and neutralizing threats to prevent unauthorized access and data breaches. This layer of protection keeps your systems safe from malicious software.</li><li><strong>Web Application Firewall (WAF):</strong> Acts as a barrier between your web applications and potential threats, filtering and monitoring HTTP traffic to protect against attacks such as SQL injection, cross-site scripting, and other web-based vulnerabilities.</li><li><strong>DDoS Protection</strong>: Shields your organization from Distributed Denial of Service (DDoS) attacks that can disrupt services and impact operations. This protection ensures high availability and resilience of your online services, even during attack attempts.</li></ul>
+<p>SafeTotal Web Security provides a comprehensive defense against cyber threats, empowering organizations to maintain a secure and reliable web presence. Protect your business and customers with our integrated security solutions tailored to meet the challenges of today’s digital landscape.</p>
+`
   },
-  { name: 'Email Advanced', items: ['Anti-phishing', 'Sandboxing', 'Time-of-click URL protection'] },
-  { name: 'Mobile Advanced', items: ['UEM for iOS/Android', 'App-level security policies'] },
-  { name: 'Device Encryption', items: ['BitLocker / FileVault management at scale'] },
-  { name: 'MDR / XDR', items: ['24/7 managed threat response', 'Cross-product threat correlation'] },
-];
-
-const valueProps = [
-  { name: 'Fast and responsive service', body: 'Tickets are routed within minutes. Real engineers, not chatbots.' },
-  { name: 'Cybersecurity is priority #1', body: 'Every recommendation passes through a security lens before it lands in your environment.' },
-  { name: 'We hire only the best', body: 'Engineers we hire are experienced, vetted, and rotated through our internal training program.' },
-  { name: 'Flexible IT services', body: 'Pricing and scope flex with your team — scale up, scale down, no penalties.' },
+  {
+    id: 'microsoft-licenses',
+    title: 'Microsoft Licenses',
+    body: `
+<ul><li><strong>For Communication and Collaboration</strong>:<ul><li><strong>Microsoft Teams Audio Conferencing</strong>: Enhance your Microsoft Teams meetings with the Audio-Conferencing plan, allowing users to join via phone. This feature ensures accessibility for participants without internet access and supports high-quality audio connections, making global collaboration effortless.</li><li><strong>Microsoft Teams Audio Conferencing with Dial-Out to USA/CAN</strong>: Facilitate seamless audio participation in Teams meetings by allowing dial-out to participants in the USA and Canada. This capability enhances meeting accessibility, ensuring everyone can join regardless of their location.</li><li><strong>Microsoft Teams Premium</strong>: Elevate your Teams experience with advanced features like custom meeting templates, meeting recording, and enhanced security options. Ideal for organizations looking to optimize their collaboration and communication strategies.</li><li><strong>Common Area Phone</strong>: This license provides a phone solution for common areas such as conference rooms and lobbies. With features like call forwarding and voicemail, it ensures that teams can communicate effectively in shared spaces.</li></ul></li><li><strong>For Email and Productivity:</strong><ul><li><strong>Exchange Online (Plan 1)</strong>: This plan provides a reliable email solution with a 50 GB mailbox, web access to Outlook, and essential security features. It’s ideal for businesses looking for a simple yet effective email service that enhances communication without excessive costs.</li><li><strong>Exchange Online (Plan 2)</strong>: Offering advanced email features, this plan includes a 100 GB mailbox, unlimited storage options, and advanced threat protection. Perfect for organizations requiring enhanced security and robust email management capabilities.</li><li><strong>Exchange Online Archiving for Exchange Online</strong>: Enhance your email management with archiving capabilities that allow organizations to store emails securely and access them easily, ensuring compliance and retention requirements are met.</li><li><strong>Microsoft 365 Business Basic</strong>: Ideal for small businesses, this cost-effective plan provides essential productivity tools, including web-based Office apps, email hosting, and Microsoft Teams, facilitating effective communication and collaboration.</li><li><strong>Microsoft 365 Business Standard</strong>: Combining the features of Business Basic with desktop versions of Office apps, this plan offers comprehensive productivity tools and enhanced collaboration features for small to medium-sized businesses.</li><li><strong>Microsoft 365 E3</strong>: An enterprise-level solution designed for productivity and collaboration. It includes Office applications, Exchange Online, SharePoint, and advanced security features, empowering organizations to streamline operations and enhance teamwork.</li><li><strong>Microsoft 365 F3</strong>: Tailored for frontline workers, this plan includes web and mobile versions of Office apps, Teams for communication, and a 2 GB mailbox. It’s designed to empower employees with the tools they need to succeed in their roles.</li><li><strong>Microsoft 365 Business Premium</strong>: A comprehensive plan that combines productivity applications with advanced security features, empowering businesses to protect their data while enhancing collaboration.</li><li><strong>Microsoft 365 Apps for Business</strong>: Provides access to the latest Office applications across devices, enabling businesses to work efficiently and collaboratively in a cloud-enabled environment.</li></ul></li><li><strong>For Project Management</strong>:<ul><li><strong>Project Plan 1</strong>: This plan offers basic project management capabilities, allowing teams to plan and manage simple projects effectively. With features like task assignment and tracking, it’s a great starting point for organizations new to project management.</li><li><strong>Project Plan 3</strong>: Designed for more complex project management needs, this plan includes advanced features like resource management, Gantt charts, and reporting capabilities. Ideal for teams looking to streamline their project processes and improve collaboration.</li><li><strong>Project Plan 5</strong>: The most comprehensive project management solution, offering enterprise-level features like portfolio management and advanced analytics. Perfect for organizations that need deep insights and control over multiple projects.</li></ul></li><li><strong>For Security and Compliance:</strong><ul><li><strong>Microsoft Intune</strong>: Manage and secure devices and applications with Microsoft Intune. This solution provides mobile device management (MDM) and mobile application management (MAM), ensuring that corporate data is protected while enabling employees to work remotely.</li><li><strong>Microsoft Defender for Office 365 (Plan 1)</strong>: Protect your organization from advanced threats with Microsoft Defender. This plan includes features like anti-phishing, anti-spam protection, and safe attachments, ensuring that your email environment remains secure.</li><li><strong>Azure Active Directory Premium P1 (Now Entra)</strong>: This identity and access management solution provides advanced features like conditional access and self-service identity management, helping organizations secure their users while simplifying access to resources.</li><li><strong>Azure Active Directory Premium P2 (Now Entra)</strong>: Enhance your security with features like identity protection, risk-based conditional access, and comprehensive monitoring capabilities, making it ideal for organizations that prioritize data security and compliance.</li></ul></li><li><strong>For Data Management and Analysis:</strong><ul><li><strong>Universal Print:</strong> Leverage cloud-based printing with Universal Print, allowing organizations to manage printers and print jobs from a single location. This solution simplifies printing management, improves security, and reduces costs associated with traditional printing infrastructure.</li><li><strong>Power Automate per User Plan:</strong> Automate workflows and streamline processes with Power Automate. This plan allows users to create and manage automated workflows across various applications, improving efficiency and productivity.</li><li><strong>Power BI Pro:</strong> Transform data into actionable insights with Power BI Pro. This plan provides advanced analytics capabilities, including data visualization and sharing features, empowering organizations to make informed decisions based on real-time data.</li></ul></li><li><strong>Business Solutions:</strong><ul><li><strong>Dynamics 365 Business Central Essentials</strong>: An all-in-one business management solution that integrates financials, sales, service, and operations. This plan is designed for small to medium-sized businesses looking to streamline their processes and gain insights into their operations.</li><li><strong>Dynamics 365 Sales Premium</strong>: Enhance your sales processes with advanced CRM capabilities, including AI-driven insights, predictive analytics, and comprehensive sales management tools. Perfect for organizations looking to boost their sales performance and customer relationships.</li><li><strong>Office 365 E5</strong>: The most advanced plan in Athe Office 365 suite, E5 includes advanced security features, analytics, and voice capabilities. It empowers organizations with cutting-edge tools to protect data and optimize communication.</li></ul></li></ul>
+`
+  },
+  {
+    id: 'google-licenses',
+    title: 'Google Licenses',
+    body: `
+<p><strong>Google Workspace Business Standard </strong><br/>Google Workspace Business Standard is a powerful productivity and collaboration suite designed to enhance teamwork and streamline operations. The key features include: </p>
+<ul><li><strong>Professional Email:</strong> Custom email addresses with your company’s domain powered by Gmail. </li><li><strong>Collaborative Tools:</strong> Real-time editing and sharing with Google Docs, Sheets, and Slides. </li><li><strong>Video Conferencing:</strong> Host video meetings with up to 150 participants via Google Meet. </li><li><strong>Cloud Storage:</strong> 2 TB of secure cloud storage per user for files and backups. </li><li><strong>Security Controls:</strong> Advanced features like 2-step verification and data loss prevention. </li><li><strong>Easy Integration:</strong> Works seamlessly with third-party apps to fit your workflow. </li></ul>
+<p>Google Workspace Business Standard empowers businesses to stay connected and productive from anywhere, leveraging the reliability of Google’s cloud infrastructure. </p>
+`
+  },
+  {
+    id: 'sophos-licenses',
+    title: 'Sophos Licenses',
+    body: `
+<h3>Sophos Intercept X </h3>
+<p>A next-generation endpoint protection solution designed to defend against advanced cyber threats. It combines multiple advanced security technologies to prevent, detect, and remediate attacks, offering comprehensive protection for workstations, servers, and mobile devices. Sophos Intercept X is designed to stop the widest range of cyberattacks, including malware, ransomware, and exploits, with advanced technologies that go beyond traditional antivirus solutions.</p>
+<ul><li><strong>Intercept X Advanced for Workstation </strong> <ul><li><strong>Next-Gen Endpoint Protection</strong>: Provides comprehensive protection against malware, ransomware, exploits, and viruses.  </li><li><strong>Deep Learning Technology</strong>: Uses artificial intelligence to detect both known and unknown threats.  </li><li><strong>Anti-Exploit Technology</strong>: Protects against exploit-based attacks.  </li><li><strong>Active Adversary Mitigations</strong>: Includes features like credential theft protection and AMSI Protection.  </li><li><strong>Root Cause Analysis</strong>: Provides detailed insights into how an attack was executed and its impact.  </li></ul></li></ul>
+<ul><li><strong>Intercept X Advanced for Server </strong> <ul><li><strong>Server-Specific Protection</strong>: Optimized for server environments, including physical, virtual, and cloud-based servers.  </li><li><strong>Lockdown and Control</strong>: Application whitelisting and lockdown to prevent unauthorized software from running.  </li><li><strong>Cloud Workload Protection</strong>: Security and visibility for workloads in public cloud environments like AWS and Azure.  </li><li><strong>Additional Server-Specific Security</strong>: Includes server-specific policies and reporting tailored for server environments.  </li></ul></li></ul>
+<ul><li><strong>Intercept X Advanced with XDR for Workstation </strong> <ul><li><strong>Extended Detection and Response (XDR)</strong>: Integrates deep learning and endpoint detection with advanced threat hunting capabilities.  </li><li><strong>Cross-Product Threat Hunting</strong>: Collects and correlates data across multiple endpoints and servers for comprehensive visibility.  </li><li><strong>Detailed Threat Intelligence</strong>: Provides insights and remediation guidance for detected threats.  </li><li><strong>Automated Threat Detection</strong>: Uses machine learning models to automatically detect suspicious activities.  </li></ul></li></ul>
+<ul><li><strong>Intercept X Advanced with XDR for Server </strong> <ul><li><strong>Server-Specific XDR Capabilities</strong>: Provides advanced threat hunting and response capabilities tailored for servers.  </li><li><strong>Integration with Other Security Tools</strong>: Collects data from other Sophos and third-party security products for enhanced visibility.  </li><li><strong>Remote Response Actions</strong>: Allows security teams to respond to threats directly from the Sophos Central console.  </li><li><strong>Cloud Optics Integration</strong>: Provides additional visibility and compliance checks for cloud environments.  </li></ul></li></ul>
+<ul><li><strong>Intercept X Essentials for Workstation </strong> <ul><li><strong>Core Endpoint Protection</strong>: Provides basic protection against malware and exploits without some of the advanced features of Intercept X Advanced.  </li><li><strong>Basic Ransomware Protection</strong>: Includes essential anti-ransomware capabilities.  </li><li><strong>Central Management</strong>: Managed through Sophos Central for streamlined administration.  </li><li><strong>No Advanced Features: </strong>Lacks deep learning, advanced threat analysis, or detailed forensics. </li></ul></li></ul>
+<ul><li><strong>Intercept X Essentials for Servers </strong> <ul><li><strong>Basic Server Protection</strong>: Provides essential security features for server environments.  </li><li><strong>Server Lockdown</strong>: Basic application control to prevent unauthorized software changes.  </li><li><strong>Centralized Management</strong>: Managed through Sophos Central for efficient <strong>management and reporting. </strong> </li></ul></li></ul>
+<h4>Summary of Differences for Intercept X Products </h4>
+<p><strong>Advanced vs. Essentials</strong>: The "Advanced" versions include more comprehensive security features, such as deep learning and root cause analysis, while "Essentials" provide core protections.  </p>
+<p><strong>Workstation vs. Server</strong>: Server versions include additional features tailored for server environments, such as server lockdown and cloud workload protection.  </p>
+<p><strong>With XDR</strong>: Versions with XDR offer enhanced detection and response capabilities, allowing for more in-depth threat hunting and analysis across endpoints and servers.  </p>
+<p>Sophos Intercept X is an essential component of any modern cybersecurity strategy. With its advanced technology, comprehensive protection, and rapid response capabilities, it empowers organizations to confidently navigate the complex threat landscape and secure their critical assets.</p>
+<h3>Sophos Email Advanced </h3>
+<p>Sophos Email Advanced is a robust security solution designed to protect your business from email-based cyber threats. It offers multi-layered protection to safeguard against phishing attacks, malware, spam, and data loss, ensuring your organization’s communications remain secure. The key features include:</p>
+<ul><li><strong>Advanced Threat Protection:</strong> Blocks malicious links, attachments, and phishing attempts before they reach your inbox. </li><li><strong>Email Encryption:</strong> Ensures secure communication with built-in email encryption, protecting sensitive information from unauthorized access. </li><li><strong>Anti-Spam and Anti-Malware:</strong> Identifies and filters spam, malware, and other threats with minimal impact on email delivery. </li><li><strong>Data Loss Prevention (DLP):</strong> Monitors outbound emails for sensitive data, ensuring compliance with data protection regulations. </li><li><strong>Cloud-Based Management:</strong> Centrally managed through Sophos Central, offering real-time insights and easy-to-use reporting tools. </li></ul>
+<p>Sophos Email Advanced provides a seamless blend of security, compliance, and ease of management, offering comprehensive protection for your business's email communications. </p>
+<h3>Sophos Central Mobile Advanced </h3>
+<p><strong>Sophos Mobile Advanced</strong> delivers powerful security and management tools to safeguard and manage your organization’s mobile devices, whether they are company-owned or BYOD (Bring Your Own Device). This solution helps keep mobile endpoints secure from malware, network attacks, and data breaches, while offering control and visibility.  Key features include:</p>
+<ul><li><strong>Comprehensive Mobile Protection:</strong> Defends against malware, malicious apps, phishing, and unsafe networks. </li><li><strong>App and Device Control:</strong> Enforces security policies such as app restrictions, device encryption, and screen lock settings to keep corporate data secure. </li><li><strong>Secure Email and Content Access:</strong> Protects access to business emails and corporate data through secure mobile gateways. </li><li><strong>Compliance Management:</strong> Ensures all mobile devices meet your organization’s security and compliance requirements. </li><li><strong>Centralized Management:</strong> Easy management of all mobile devices through Sophos Central, allowing real-time monitoring and security updates. </li></ul>
+<p>Sophos Central Mobile Advanced provides top-tier security for mobile devices, enabling your workforce to stay productive and protected, while simplifying device management for IT teams. </p>
+<h3>Sophos Device Encryption  </h3>
+<p><strong>Sophos Device Encryption</strong> is an essential security solution designed to protect sensitive data by encrypting files on laptops, desktops, and removable devices. By ensuring that data remains encrypted, even if a device is lost or stolen, Sophos Device Encryption helps your business maintain compliance with privacy regulations and protect against data breaches. Key features include: </p>
+<ul><li><strong>Full Disk Encryption:</strong> Ensures that all data on a device is encrypted, offering robust protection against unauthorized access. </li></ul>
+<ul><li><strong>Seamless Integration with Windows BitLocker and macOS FileVault:</strong> Leverages built-in encryption technologies for easy deployment and management. </li></ul>
+<ul><li><strong>Compliance Reporting:</strong> Provides detailed encryption status reports to meet regulatory compliance requirements. </li></ul>
+<ul><li><strong>Centralized Key Management:</strong> Manages encryption keys and recovery options through Sophos Central, ensuring easy access without compromising security. </li></ul>
+<ul><li><strong>Secure File Sharing:</strong> Allows encrypted data sharing across teams while maintaining complete protection. </li></ul>
+<p>Sophos Device Encryption ensures that your data is secure, meeting compliance standards, and safeguarded against unauthorized access, providing peace of mind for businesses with sensitive information. </p>
+<h3>Sophos Central Managed Detection and Response (MDR)</h3>
+<p><strong>Sophos Central Managed Detection and Response (MDR) Complete for Workstations</strong>:<br/>MDR Complete provides 24/7 expert-driven threat monitoring, detection, and response, ensuring continuous protection for your organization's endpoints. Sophos MDR Complete ensures robust, continuous protection for workstations, reducing the risk of breaches with expert response and advanced security measures. The Key Features include: </p>
+<ul><li><strong>24/7 Monitoring:</strong> Continuous detection of threats targeting workstations. </li><li><strong>Expert Response:</strong> Real-time incident investigation and remediation by security professionals. </li><li><strong>Advanced Protection:</strong> Deep learning and behavioral analytics to stop malware, ransomware, and exploits. </li><li><strong>Threat Hunting &amp; Reporting:</strong> Proactive threat discovery and detailed security reports. </li></ul>
+<p><strong>Sophos Central Managed Detection and Response (MDR) Complete for Servers:</strong> <br/>Offers 24/7 expert monitoring, detection, and response, specifically designed to protect server environments from advanced threats. Sophos MDR Complete for Servers ensures around-the-clock, expert-driven protection to safeguard critical server infrastructure against advanced cyber threats. The Key features include: </p>
+<ul><li><strong>Server-Specific Security:</strong> Tailored protection for physical, virtual, and cloud-based servers. </li><li><strong>Continuous Monitoring &amp; Response:</strong> Around-the-clock protection for critical server infrastructure. </li><li><strong>Application Control:</strong> Lockdown unauthorized changes and ensure server integrity. </li><li><strong>Cloud Workload Security:</strong> Protects workloads in cloud environments (AWS, Azure). </li></ul>
+<p>Sophos MDR Complete ensures comprehensive, proactive security for both workstations and servers, reducing risks and providing rapid response to cyber threats. </p>
+<h3>Sophos Extended Detection and Response (XDR) </h3>
+<p>XDR is a technology solution that integrates multiple security products into a unified system to improve threat detection and response capabilities. It collects and correlates data from various security layers, such as endpoints, servers, network traffic, email, and cloud workloads, providing a holistic view of the security environment.  It features integrated threat detection, centralized management, and advanced threat response. </p>
+<h4>Summary of Differences  </h4>
+<ul><li><strong>XDR</strong> is primarily a technology platform that integrates multiple security products for automated detection and response. It relies on data integration and correlation to provide enhanced visibility and streamlined operations.  </li><li><strong>MDR</strong> is a service that combines technology with human expertise to deliver comprehensive threat management. It offers continuous monitoring, analysis, and response by security professionals, often providing a more hands-on approach to security incidents.  </li></ul>
+<p>‍</p>
+<p>‍</p>`
+  },
+  {
+    id: 'our-commitment-to-our-customers',
+    title: 'Our Commitment to our Customers',
+    body: `
+<p>At AllSafe we take pride in the solutions we deliver and we take great pride in helping your business grow and achieve a true competitive advantage.</p>
+<h3>Fast and Responsive Service</h3>
+<h3>Cybersecurity is Priority #1</h3>
+<h3>We Hire Only The Best</h3>
+<h3>Flexible IT Services</h3>
+`
+  }
 ];
 ---
 
@@ -91,7 +161,6 @@ const valueProps = [
   description="Service categories, license catalogs, and security stack reference for AllSafe IT clients and partners."
   noindex={true}
 >
-  {/* Webflow parity — live site shows "Home > Product Descriptions". */}
   <div class="container">
     <Breadcrumb crumbs={[{ label: 'Home', href: '/' }, { label: 'Product Descriptions' }]} />
   </div>
@@ -100,10 +169,6 @@ const valueProps = [
     <div class="container">
       <div class="centered-title">
         <h1 class="h2">AllSafe IT Product Descriptions</h1>
-        <p class="lead-text">
-          Reference catalog of our services, security stack, and licensable
-          products. Bookmark for quick lookup.
-        </p>
       </div>
     </div>
   </section>
@@ -114,97 +179,16 @@ const valueProps = [
     </div>
   </section>
 
-  <section id="allsafe-services" class="section padding-small">
-    <div class="container">
-      <h2 class="h3 section-h">AllSafe IT Services &amp; Products</h2>
-      <div class="catalog">
-        {allsafeServices.map((s) => (
-          <article class="catalog-card">
-            <h3 class="h5 bold">{s.name}</h3>
-            <p class="body-text">{s.body}</p>
-          </article>
-        ))}
+  {sections.map((s) => (
+    <section id={s.id} class="section padding-small">
+      <div class="container">
+        <div class="pd-body richtext">
+          <h2 class="h3 section-h">{s.title}</h2>
+          <div set:html={s.body} />
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section id="safetotal" class="section padding-small">
-    <div class="container">
-      <h2 class="h3 section-h">SafeTotal Cybersecurity Solutions</h2>
-      <div class="catalog">
-        {safeTotal.map((c) => (
-          <article class="catalog-card">
-            <h3 class="h5 bold">{c.name}</h3>
-            <ul class="catalog-list body-text">
-              {c.items.map((i) => <li>{i}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="microsoft" class="section padding-small">
-    <div class="container">
-      <h2 class="h3 section-h">Microsoft Licenses</h2>
-      <div class="catalog">
-        {microsoftLicenses.map((c) => (
-          <article class="catalog-card">
-            <h3 class="h5 bold">{c.category}</h3>
-            <ul class="catalog-list body-text">
-              {c.items.map((i) => <li>{i}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="google" class="section padding-small">
-    <div class="container">
-      <h2 class="h3 section-h">Google Licenses</h2>
-      <div class="catalog">
-        {googleLicenses.map((c) => (
-          <article class="catalog-card">
-            <h3 class="h5 bold">{c.name}</h3>
-            <ul class="catalog-list body-text">
-              {c.items.map((i) => <li>{i}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="sophos" class="section padding-small">
-    <div class="container">
-      <h2 class="h3 section-h">Sophos Licenses</h2>
-      <div class="catalog">
-        {sophos.map((c) => (
-          <article class="catalog-card">
-            <h3 class="h5 bold">{c.name}</h3>
-            <ul class="catalog-list body-text">
-              {c.items.map((i) => <li>{i}</li>)}
-            </ul>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <section id="why-us" class="section padding-small">
-    <div class="container">
-      <h2 class="h3 section-h">Why choose us</h2>
-      <div class="catalog">
-        {valueProps.map((v) => (
-          <article class="catalog-card">
-            <h3 class="h5 bold">{v.name}</h3>
-            <p class="body-text">{v.body}</p>
-          </article>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
+  ))}
 
   <TalkToExpertCta />
 </Base>
@@ -213,38 +197,40 @@ const valueProps = [
   .section-h {
     text-align: center;
     margin-bottom: 32px;
-  }
-  .catalog {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    max-width: var(--container-10col);
-    margin-left: auto;
-    margin-right: auto;
-  }
-  .catalog-card {
-    background-color: var(--color-light-1);
-    border-radius: var(--radius-default);
-    padding: 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .catalog-card h3 {
-    margin: 0;
     color: var(--color-brand-dark);
   }
-  .catalog-list {
-    list-style: disc;
-    padding-left: 1.25rem;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    margin: 0;
+  .pd-body {
+    max-width: var(--container-8col);
+    margin-left: auto;
+    margin-right: auto;
+    color: var(--color-text-base);
+    line-height: var(--leading-body);
   }
-  @media (max-width: 767px) {
-    .catalog {
-      grid-template-columns: 1fr;
-    }
+  .pd-body :global(h3) {
+    margin-top: 2rem;
+    color: var(--color-brand-dark);
+    font-size: var(--text-h5);
+  }
+  .pd-body :global(p) {
+    margin: 0 0 1rem 0;
+  }
+  .pd-body :global(ul) {
+    margin: 0 0 1.5rem 0;
+    padding-left: 1.5rem;
+    list-style: disc;
+  }
+  .pd-body :global(ul li) {
+    margin-bottom: 0.5rem;
+  }
+  .pd-body :global(ul ul) {
+    margin-top: 0.5rem;
+    list-style: circle;
+  }
+  .pd-body :global(strong) {
+    color: var(--color-brand-dark);
+  }
+  .pd-body :global(a) {
+    color: var(--color-accent);
+    text-decoration: none;
   }
 </style>

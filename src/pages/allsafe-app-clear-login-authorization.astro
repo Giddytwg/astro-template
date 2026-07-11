@@ -32,8 +32,7 @@ const HELPDESK_EMAIL = 'mailto:helpdesk@allsafeit.com';
       <div class="centered-title">
         <h1 class="h2">How to Clear Login Cache and Authorization in the AllSafe App</h1>
         <p class="lead-text">
-          If you are having trouble logging in to the AllSafe App, clearing your
-          login cache and resetting authorization usually solves it.
+          If you are having trouble logging in to the AllSafe App, you may need to clear your login cache and reset the authorization.
         </p>
       </div>
     </div>
@@ -51,40 +50,36 @@ const HELPDESK_EMAIL = 'mailto:helpdesk@allsafeit.com';
       <div class="tutorial-steps">
         <TutorialStep
           stepNumber={1}
-          title="Open the AllSafe App and click Help > About"
+          title="Open the AllSafe App desktop app and click Help > About."
           screenshot="/images/allsafeapp-clear-login-authorization-01_1allsafeapp-clear-login-authorization-01.avif"
           screenshotAlt="AllSafe App showing Help > About menu"
         >
-          <p>From the desktop app, click <strong>Help</strong> in the top menu, then choose <strong>About</strong>.</p>
         </TutorialStep>
 
         <TutorialStep
           stepNumber={2}
-          title="Click Clear Login Cache"
+          title="Click Clear Login Cache. If asked to confirm, click Yes."
           screenshot="/images/allsafeapp-clear-login-authorization-02-1024x610_1allsafeapp-clear-login-authorization-02-1024x610.avif"
           screenshotAlt="AllSafe App About dialog with Clear Login Cache button"
         >
-          <p>In the About dialog, click <strong>Clear Login Cache</strong>. If asked to confirm, click <strong>Yes</strong>.</p>
         </TutorialStep>
 
         <TutorialStep
           stepNumber={3}
-          title="Click Clear Authorization"
+          title="Click Clear Authorization. If asked to confirm, click Yes."
           screenshot="/images/allsafeapp-clear-login-authorization-03_1allsafeapp-clear-login-authorization-03.avif"
           screenshotAlt="AllSafe App About dialog with Clear Authorization button"
         >
-          <p>Still in the About dialog, click <strong>Clear Authorization</strong>. If asked to confirm, click <strong>Yes</strong>.</p>
         </TutorialStep>
 
         <TutorialStep
           stepNumber={4}
-          title="The app will restart and you should be able to log in"
+          title="The app will restart and you should now be able to log in."
           screenshot="/images/allsafeapp-clear-login-authorization-04_1allsafeapp-clear-login-authorization-04.avif"
           screenshotAlt="AllSafe App login screen after restart"
         >
-          <p>The app will close and reopen. Sign in normally — your issue should be resolved.</p>
-          <p>If you're using the <strong>browser</strong> version of the app, instead of these steps, clear your browser cache for <a href="https://app.allsafeit.com" rel="noopener">app.allsafeit.com</a>.</p>
-          <p>If you still can't log in, email <a href={HELPDESK_EMAIL}>helpdesk@allsafeit.com</a> and we'll get you back in.</p>
+          <p>If you use the browser version of the AllSafe App (<a href="https://app.allsafeit.com/" rel="noopener">app.allsafeit.com</a>), you may need to clear your browser cache as well.</p>
+          <p>If you are still unable to login after trying the above steps, please email us at <a href={HELPDESK_EMAIL}>helpdesk@allsafeit.com</a> so we can troubleshoot further.</p>
         </TutorialStep>
       </div>
     </div>
@@ -94,13 +89,27 @@ const HELPDESK_EMAIL = 'mailto:helpdesk@allsafeit.com';
     <div class="container">
       <div class="about-app-card">
         <h2 class="h3">About the AllSafe App</h2>
-        <p class="lead-text">The AllSafe App is your front door to support. From the app you can:</p>
+        <p class="lead-text">
+          The AllSafe App is your one-stop portal to AllSafe IT. All users can use the AllSafe App to:
+        </p>
         <ul class="body-text app-feature-list">
-          <li>Open a new ticket for any IT issue</li>
-          <li>Chat directly with the technician handling your ticket</li>
-          <li>Request new hardware or software</li>
-          <li>Check the status of any open ticket</li>
-          <li>Access our internal knowledge base</li>
+          <li>Open a ticket</li>
+          <li>Chat with a technician for real-time support</li>
+          <li>Request hardware or service (pending approval)</li>
+          <li>Check the status of existing tickets</li>
+          <li>View the AllSafe IT Knowledge Base</li>
+        </ul>
+        <p class="body-text">
+          Additionally, depending on access levels, some users can also use the AllSafe App to:
+        </p>
+        <ul class="body-text app-feature-list">
+          <li>View and approve tickets and quotes</li>
+          <li>View and pay invoices</li>
+          <li>View IT strategic plan</li>
+          <li>
+            View and download reports on your company&rsquo;s infrastructure, Microsoft 365 usage,
+            security, compliance, and more
+          </li>
         </ul>
       </div>
     </div>
