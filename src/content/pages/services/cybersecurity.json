@@ -17,8 +17,8 @@
     },
     {
       "_template": "sectionIntro",
-      "heading": "Cybersecurity that lets you focus on winning",
-      "body": "Cyber threats continue to evolve, but your business shouldn't have to spend every day worrying about them. Cybersecurity services give small businesses enterprise-level protection without the enterprise-level cost or complexity. You get 24/7 threat monitoring, proactive defense, and rapid response from a dedicated team of security experts.\n\nThis isn't about reacting to problems after they happen. It's about preventing them in the first place. With a managed cybersecurity services provider handling your security, your team stays productive, your data stays protected, and your business stays focused on what matters most: winning.\n\nUnlike one-time security audits or basic antivirus software, cybersecurity services for small business provide continuous protection. We follow frameworks like the NIST Cybersecurity Framework and Zero Trust architecture to ensure every access point, every device, and every user is verified and protected. Your security posture improves over time, adapting to new threats as they emerge."
+      "heading": "Cybersecurity Services that lets you focus on winning",
+      "body": "Cyber threats continue to evolve, but your business shouldn't have to spend every day worrying about them. Cybersecurity services give small businesses enterprise-level protection without the enterprise-level cost or complexity. You get 24/7 threat monitoring, proactive defense, and rapid response from a dedicated team of security experts.\n\nThis isn't about reacting to problems after they happen. It's about preventing them in the first place. We support businesses throughout Southern California with local teams who understand each region's industries and compliance needs. Our <a href=\"/locations/cybersecurity-services-los-angeles\">cybersecurity services for Los Angeles businesses</a> keep your team productive, your data protected, and your business focused on growth.\n\nUnlike one-time security audits or basic antivirus software, cybersecurity services for small business provide continuous protection. We follow frameworks like the NIST Cybersecurity Framework and Zero Trust architecture to ensure every access point, every device, and every user is verified and protected. Your security posture improves over time, adapting to new threats as they emerge."
     },
     {
       "_template": "splitContent",
@@ -34,34 +34,29 @@
       "lead": "Every small business needs a solid foundation of cybersecurity services to protect against modern threats. We've built our core services around the most critical security needs facing businesses today.",
       "items": [
         {
-          "title": "Endpoint Protection (EDR)",
-          "description": "Advanced detection and response on every device. Stops ransomware, malware, and zero-day threats before they spread across your network.",
-          "href": "/services/cybersecurity/cybersecurity-and-antivirus"
-        },
-        {
-          "title": "Email Security",
-          "description": "Multi-layer protection against phishing, spam, and business email compromise — the #1 attack vector for small businesses.",
-          "href": "/services/cybersecurity/email-security"
-        },
-        {
-          "title": "Managed Firewall",
-          "description": "Next-gen firewall configured and monitored by our security team. Controls what gets in and out of your network, around the clock.",
-          "href": "/services/cybersecurity/managed-firewall"
-        },
-        {
-          "title": "Penetration Testing",
-          "description": "Ethical hackers test your defenses before real attackers do. Identify and fix vulnerabilities on your own terms.",
+          "title": "Penetration Testing Services",
+          "description": "Identify and prioritize vulnerabilities with comprehensive assessments. Our Los Angeles penetration testing services include network, web app, wireless, and social engineering testing to validate real-world risk and inform remediation.",
           "href": "/services/cybersecurity/penetration-testing"
         },
         {
+          "title": "Antivirus and Cybersecurity Services",
+          "description": "Protect your digital assets with next-generation antivirus, EDR/XDR, and real-time threat intelligence. Our cybersecurity services Los Angeles program reduces dwell time, contains threats quickly, and helps you meet compliance requirements.",
+          "href": "/services/cybersecurity/cybersecurity-and-antivirus"
+        },
+        {
           "title": "Security Awareness Training",
-          "description": "Turn your team from a liability into a security asset. Simulated phishing, training modules, and compliance reporting included.",
+          "description": "Empower employees to recognize phishing, social engineering, and emerging threats. Our role-based training and simulated phishing campaigns build a strong human firewall for organizations seeking stronger cybersecurity in Los Angeles.",
           "href": "/services/cybersecurity/security-awareness-training"
         },
         {
-          "title": "24/7 Threat Monitoring (SIEM)",
-          "description": "Centralized security monitoring across your entire IT environment. Threats detected and neutralized before they cause damage.",
-          "href": "/contact-us#form"
+          "title": "Managed Firewall Services",
+          "description": "Harden your perimeter with managed next-gen firewalls, zero-trust network access, and least-privilege controls. Continuous policy tuning and monitoring help prevent unauthorized access and lateral movement.",
+          "href": "/services/cybersecurity/managed-firewall"
+        },
+        {
+          "title": "Email Security Services",
+          "description": "Stop spam, phishing, and malware before they reach user inboxes. Layered email security, DMARC enforcement, and advanced filtering help reduce risk and maintain compliance.",
+          "href": "/services/cybersecurity/email-security"
         }
       ]
     },
@@ -131,24 +126,24 @@
       "heading": "Frequently Asked Questions",
       "faqs": [
         {
-          "q": "How do I choose a managed cybersecurity service provider?",
-          "a": "Look for providers with SOC 2 compliance, proven incident response capabilities, and experience in your industry. Ask about their monitoring tools, response times, and whether they employ human analysts or rely solely on automated systems. The right partner proactively hunts for threats rather than just reacting when alarms trigger."
+          "q": "How to choose a cybersecurity service provider?",
+          "a": "Look for a provider with proven expertise in protecting small businesses, not just enterprise clients. Verify they offer 24/7 monitoring, rapid incident response, and proactive threat detection. Ask about their security team's certifications, their technology stack, and how they handle compliance requirements specific to your industry."
         },
         {
           "q": "How much does cybersecurity as a service cost?",
-          "a": "Cybersecurity services for small businesses typically range from $150–$500 per user per month depending on scope. Security experts generally recommend allocating 10–15% of your total IT budget to cybersecurity. The cost of a breach — downtime, recovery, regulatory fines, reputational damage — far exceeds the cost of prevention."
+          "a": "Cybersecurity services for small business typically range from $150 to $500 per user per month, depending on the level of protection and services included. Most businesses should budget 10-15% of their IT spending for security. This investment prevents the much higher costs of data breaches, downtime, and compliance violations."
         },
         {
-          "q": "What types of cybersecurity services do you offer?",
-          "a": "We provide a full stack: 24/7 Managed Detection and Response (MDR), Endpoint Detection and Response (EDR), email security with anti-phishing, managed firewall, Security Awareness Training, dark web monitoring, penetration testing, vulnerability scanning, and compliance support for HIPAA, CCPA, PCI DSS, and CMMC."
+          "q": "What are the types of cybersecurity services offered by AllSafe IT?",
+          "a": "AllSafe IT provides comprehensive cybersecurity services including endpoint protection, email security, managed firewall, penetration testing, security awareness training, vulnerability scanning, dark web monitoring, and incident response. We also offer cybersecurity consulting services, compliance support for HIPAA and PCI-DSS, and 24/7 security monitoring through our SIEM platform."
         },
         {
           "q": "How can cybersecurity services help my business?",
-          "a": "Cybersecurity services prevent costly breaches, ensure regulatory compliance, protect your reputation, and let your team work without constant worry. We handle continuous monitoring so you don't have to. Businesses with managed cybersecurity partners recover faster from incidents and face significantly lower breach costs."
+          "a": "Cybersecurity services protect your business from data breaches, ransomware, and cyber attacks that cause downtime and financial losses. They ensure compliance with industry regulations, reduce cyber insurance costs, and free your team to focus on business growth instead of security threats. Professional security management prevents problems before they impact operations."
         },
         {
           "q": "What are cybersecurity consulting services?",
-          "a": "Cybersecurity consulting goes beyond monitoring — it includes strategic assessment of your security posture, gap analysis against frameworks like NIST and Zero Trust, policy development, compliance roadmapping, and incident response planning. We help you build a security program that grows with your business."
+          "a": "Cybersecurity consulting services provide expert guidance on security strategy, risk assessment, compliance planning, and incident response. Consultants analyze your current security posture, identify vulnerabilities, and create roadmaps for improvement. They help you make informed decisions about security investments, technology selection, and policy development based on your specific business needs and risk profile."
         }
       ]
     },

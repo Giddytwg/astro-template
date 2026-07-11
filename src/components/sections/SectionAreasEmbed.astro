@@ -1,0 +1,106 @@
+---
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
+interface Props {
+  heading?: RichTextValue;
+  intro?: RichTextValue;
+  tableEmbed?: string;
+  footer?: RichTextValue;
+}
+
+const { heading, intro, tableEmbed, footer } = Astro.props;
+const headingHtml = heading ? richTextToHtmlInline(heading) : '';
+const introHtml = intro ? richTextToHtml(intro) : '';
+const footerHtml = footer ? richTextToHtml(footer) : '';
+---
+
+<section class="section areas-embed-section">
+  <div class="container">
+    <div class="section-content">
+      <div class="centered-title">
+        {heading && <h2 class="h3 text_center" set:html={headingHtml}></h2>}
+        {intro && (
+          <div class="body-text-8 lead-text text_center" set:html={introHtml} />
+        )}
+      </div>
+      {tableEmbed && (
+        <div class="areas-embed" set:html={tableEmbed} />
+      )}
+      {footer && (
+        <div class="body-text-8 mt-b areas-footer" set:html={footerHtml} />
+      )}
+    </div>
+  </div>
+</section>
+
+<style>
+  .areas-embed-section {
+    /* keep neutral bg; the embed content controls its own styling */
+  }
+
+  /* Editors paste a full HTML block into `tableEmbed`; this wrapper
+     is intentionally light so the embed's own CSS wins. Fallback
+     styling if the embed is a bare comparison-table structure. */
+  .areas-embed {
+    margin-top: 2rem;
+    overflow-x: auto;
+  }
+
+  .areas-embed :global(.comparison-table-copy) {
+    max-width: 100%;
+  }
+
+  .areas-embed :global(.div-block-34) {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .areas-embed :global(.table-col) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .areas-embed :global(.col-title) {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--color-brand-dark);
+    margin: 0 0 0.75rem 0;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--color-brand);
+  }
+
+  .areas-embed :global(.table-item) {
+    display: block;
+    padding: 0.35rem 0;
+    color: var(--color-text);
+    text-decoration: none;
+    font-size: 0.95rem;
+    border-bottom: 1px solid var(--color-border, #eaeaea);
+    transition: color 120ms;
+  }
+
+  .areas-embed :global(.table-item:hover) {
+    color: var(--color-brand);
+  }
+
+  .areas-footer {
+    margin-top: 1.5rem;
+    text-align: center;
+    color: var(--color-text);
+    font-style: italic;
+  }
+
+  @media (max-width: 991px) {
+    .areas-embed :global(.div-block-34) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 599px) {
+    .areas-embed :global(.div-block-34) {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

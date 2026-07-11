@@ -1,7 +1,7 @@
 {
   "_template": "blocks",
   "name": "IT Consulting Services",
-  "title": "IT Consulting Services for Small Businesses | AllSafe IT",
+  "title": "IT Consulting for Small Businesses | AllSafe IT",
   "description": "Expert IT consulting for small businesses. vCIO guidance, strategic technology roadmaps, and budget planning. 7x CRN MSP 500 winner. Get a free consultation.",
   "canonical": "https://www.allsafeit.com/services/it-consulting",
   "blocks": [
@@ -34,34 +34,39 @@
       "lead": "Your business needs more than generic advice. Our experienced professionals deliver various services that work together to create technology systems supporting actual growth. We provide advisory services and support services tailored to your specific business needs.",
       "items": [
         {
-          "title": "vCIO Services",
-          "description": "Strategic technology leadership without the full-time cost. Quarterly roadmaps, vendor management, budget planning, and executive-level technology guidance.",
-          "href": "/services/it-consulting/vcio-services"
-        },
-        {
-          "title": "Technology Roadmap Planning",
-          "description": "Align IT investments with business goals. Know exactly what to spend, when, and why — with no surprises and clear ROI at every stage.",
-          "href": "/services/it-consulting/technology-alignment"
-        },
-        {
-          "title": "Cloud Migration Consulting",
-          "description": "Plan and execute migrations to Microsoft Azure and Microsoft 365 with minimal disruption, optimized cost, and maximum operational benefit.",
-          "href": "/services/it-infrastructure-and-cloud/cloud-migration"
-        },
-        {
-          "title": "IT Assessment Services",
-          "description": "Comprehensive audit of your current environment. Identify gaps, risks, and opportunities before they become costly problems.",
+          "title": "IT Compliance Services",
+          "description": "Regular audits reveal vulnerabilities before they become expensive problems. We test your systems against current best practices and compliance standards, then provide clear action plans for addressing any gaps we discover.",
           "href": "/services/it-consulting/it-audit-compliance"
         },
         {
-          "title": "AI & Automation Consulting",
-          "description": "AllSafe Intelligence helps automate repetitive tasks, integrate AI tools, and free your team to focus on high-value strategic work.",
+          "title": "Virtual CIO Services",
+          "description": "Gain strategic IT leadership and guidance with our virtual CIO services, helping you navigate technology decisions and investments.",
+          "href": "/services/it-consulting/vcio-services"
+        },
+        {
+          "title": "IT Strategy Consulting - Technology Alignment",
+          "description": "Most businesses add technology pieces over time without considering how they work together. We assess your current infrastructure, identify gaps that slow productivity, and create roadmaps that align with your actual growth plans.",
+          "href": "/services/it-consulting/technology-alignment"
+        },
+        {
+          "title": "AI Automation Services",
+          "description": "Artificial Intelligence works best when it solves specific problems rather than replacing entire workflows. We help you identify where AI can improve decision-making speed and accuracy without disrupting processes that already work well.",
           "href": "/services/it-consulting/artificial-intelligence"
         },
         {
-          "title": "Vendor Management",
-          "description": "We manage your technology relationships so you don't have to. Better pricing, accountability, and results from every vendor you work with.",
-          "href": "/contact-us#form"
+          "title": "Application Development Services",
+          "description": "Off-the-shelf software rarely fits perfectly. Our development team creates applications that integrate with your existing systems while addressing the specific challenges your industry faces.",
+          "href": "/services/it-consulting/application-development"
+        },
+        {
+          "title": "Robotic Process Automation Consulting",
+          "description": "Our process automation consultants focus on eliminating the repetitive tasks that drain your team's energy. Invoice processing, data entry, report generation - these activities can run automatically while your staff handles work that actually grows the business.",
+          "href": "/services/it-consulting/robotic-process-automation"
+        },
+        {
+          "title": "HIPAA IT Compliance",
+          "description": "Compliance requirements change constantly, and violations carry serious financial consequences. As a trusted IT audit company, we monitor regulatory updates and adjust your systems before new requirements take effect.",
+          "href": "/services/it-consulting/hipaa-security-overview"
         }
       ]
     },
@@ -131,27 +136,27 @@
       "faqs": [
         {
           "q": "What should I look for in an IT consultant?",
-          "a": "Look for consultants who ask about your business goals before recommending technology. The right IT consultant understands your industry, speaks in business outcomes (not technical jargon), has verifiable client results, and provides strategic guidance rather than just reactive support. vCIO-level experience is a strong indicator of strategic capability."
+          "a": "Look for consultants who focus on business outcomes, not just technical fixes. They should understand your industry's compliance requirements, communicate clearly in non-technical language, provide transparent pricing, and demonstrate proven experience with businesses similar to yours. Strong communication skills and strategic thinking matter more than certifications alone."
         },
         {
           "q": "How does IT consulting work for small businesses?",
-          "a": "IT consulting for small businesses typically starts with a technology audit to assess your current environment. We then build a technology roadmap aligned to your growth plans, recommend solutions, and either implement them directly or guide your internal team. Ongoing vCIO engagements provide strategic oversight monthly."
+          "a": "IT consulting starts with understanding your current technology challenges and business goals. Consultants assess your systems, identify gaps affecting productivity, and create prioritized roadmaps for improvements. They help with strategic planning, vendor selection, compliance requirements, and implementation while you maintain focus on running your business."
         },
         {
           "q": "How much do IT consulting services cost?",
-          "a": "Project-based IT consulting typically ranges from $150–$300 per hour. vCIO services run $2,000–$5,000 per month depending on the scope of strategic oversight needed. Many businesses find that having a fractional vCIO pays for itself through more strategic technology spending and avoided mistakes."
+          "a": "Costs vary based on project scope and complexity. Some consultants charge hourly rates from $150 to $300. Others offer project-based pricing or monthly retainers for ongoing strategic guidance. Virtual CIO services typically run $2,000 to $5,000 monthly. Most small businesses find consulting more cost-effective than hiring full-time IT staff."
         },
         {
           "q": "What's the difference between IT consulting and managed IT services?",
-          "a": "Managed IT services handle day-to-day operations — monitoring, helpdesk, maintenance. IT consulting is strategic: building technology roadmaps, vCIO planning, AI automation strategy, compliance frameworks. Most growing businesses benefit from both — operational stability from managed services, strategic direction from consulting."
+          "a": "IT consulting focuses on strategy, planning, and specific projects like system upgrades or compliance audits. Managed IT services handle your day-to-day operations, monitoring, maintenance, and support. Many businesses use both: consulting for strategic decisions and managed services for ongoing technical support and system management."
         },
         {
           "q": "How can IT consulting help my business grow?",
-          "a": "Strategic IT consulting turns technology from a cost center into a competitive advantage. We identify automation opportunities that save labor costs, build scalable infrastructure that supports hiring, implement AI workflows that multiply team output, and ensure your technology investments align with where your business is going — not just where it is today."
+          "a": "Consultants identify where technology slows your operations and create systems that accelerate growth. They help you avoid costly mistakes in software purchases, ensure your infrastructure scales with headcount growth, implement automation to free staff for revenue-generating work, and align technology investments with your actual business objectives."
         },
         {
           "q": "Do I need IT consulting if I already have an IT person?",
-          "a": "Yes. In-house IT staff typically handles day-to-day operations but rarely has bandwidth or breadth of experience for strategic planning, emerging technologies like AI automation, or specialized areas like compliance. A vCIO provides executive-level technology strategy that complements your internal team rather than replacing them."
+          "a": "Yes. Your internal IT person handles daily tasks and troubleshooting. Consultants provide specialized expertise your in-house team may lack, like cloud migrations, security assessments, or compliance audits. They also offer an objective outside perspective on technology decisions and can support your IT staff during major projects or periods of high demand."
         }
       ]
     },

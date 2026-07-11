@@ -50,34 +50,34 @@
       "lead": "Your business needs more than generic tech support. These managed services work together creating complete IT operations designed around your business needs.",
       "items": [
         {
-          "title": "24/7/365 Helpdesk Support",
-          "description": "Unlimited IT support from real experts, around the clock. Password resets, software issues, hardware problems, complex troubleshooting — resolved remotely within minutes.",
-          "href": "/services/managed-it/24-7-365-it-helpdesk"
-        },
-        {
-          "title": "Advanced Endpoint Management",
-          "description": "Every device on your network monitored, patched, and secured. We deploy updates automatically and respond to threats before they impact operations.",
+          "title": "Advanced endpoint management",
+          "description": "We secure and manage every endpoint — from laptops to mobile devices — to ensure compliance, reliability, and cybersecurity resilience across your network.",
           "href": "/services/managed-it/endpoint-management"
         },
         {
-          "title": "Co-Managed IT Services",
-          "description": "Supplement your existing IT team with specialized expertise, additional coverage, and strategic guidance. The best of both worlds for growing businesses.",
-          "href": "/services/managed-it/co-managed"
-        },
-        {
-          "title": "Data Recovery Services",
-          "description": "Automated backups with tested disaster recovery. When the unexpected happens, your data is protected and your business gets back online fast.",
-          "href": "/services/managed-it/data-backup-and-recovery"
-        },
-        {
           "title": "Proactive IT Maintenance",
-          "description": "Continuous monitoring catches problems before they become outages. We find and fix issues you never knew existed, keeping operations smooth.",
+          "description": "Minimize downtime and prevent costly IT issues before they happen. We proactively monitor, update, and maintain your systems for maximum uptime and stability.",
           "href": "/services/managed-it/proactive-maintenance"
         },
         {
-          "title": "Strategic vCIO Guidance",
-          "description": "Technology leadership aligned to your business goals. Quarterly reviews, vendor management, budget planning, and roadmaps for sustainable growth.",
-          "href": "/services/it-consulting/vcio-services"
+          "title": "24/7 Helpdesk Support",
+          "description": "Access real-time support whenever you need it. Our Los Angeles IT support team ensures your operations stay smooth and stress-free, day or night.",
+          "href": "/services/managed-it/24-7-365-it-helpdesk"
+        },
+        {
+          "title": "Co-managed IT Services",
+          "description": "Empower your internal IT team with extra hands and expertise. Our co-managed IT services provide scalable support, ideal for growing businesses that need flexible resources.",
+          "href": "/services/managed-it/co-managed"
+        },
+        {
+          "title": "IT Helpdesk Services",
+          "description": "Get reliable, always-on support from our IT help desk Los Angeles team. From troubleshooting to user training, our helpdesk services in Los Angeles keep your team productive around the clock.",
+          "href": "/services/managed-it/help-desk"
+        },
+        {
+          "title": "Data Backup and Recovery Services",
+          "description": "Safeguard your critical information with robust data backup and recovery services tailored for businesses in Los Angeles.",
+          "href": "/services/managed-it/data-backup-and-recovery"
         }
       ]
     },
@@ -116,23 +116,23 @@
       "faqs": [
         {
           "q": "What are fully managed IT services?",
-          "a": "Fully managed IT services mean we handle everything — monitoring, maintenance, managed cybersecurity, tech support, strategic consulting services. You get an entire IT department without the overhead of hiring, training, and managing IT staff. Everything is included in predictable monthly costs with no surprise bills."
+          "a": "Fully managed it services mean we handle everything (monitoring, maintenance, managed cybersecurity, tech support, strategic consulting services). You get an entire it department without the overhead of hiring, training, and managing IT staff. Everything is included in predictable monthly costs with no surprise bills."
         },
         {
           "q": "What's included in your 24/7 helpdesk?",
-          "a": "Our IT helpdesk provides unlimited business IT support whenever your team needs it. Real IT experts are available around the clock — not automated systems or offshore contractors. We handle password resets, software issues, hardware problems, and complex troubleshooting. Most IT issues get resolved remotely within minutes."
+          "a": "Our IT helpdesk provides unlimited business it support whenever your team needs it. Real IT experts from our managed it services provider are available around the clock (not automated systems or offshore contractors). We handle password resets, software issues, hardware problems, and complex troubleshooting. Most IT issues get resolved remotely within minutes."
         },
         {
           "q": "How much do managed IT services cost?",
-          "a": "Managed IT services for small businesses typically range from $100 to $200 per user per month, depending on your IT infrastructure. Factors include number of users, network complexity, managed security services requirements, and compliance needs. We provide transparent, fixed monthly costs with no hidden charges."
+          "a": "Managed it services for small businesses typically range from $100 to $200 per user per month, depending on your IT infrastructure. Factors include number of users, network complexity, managed security services requirements, and compliance needs. We provide transparent, fixed monthly costs with no hidden charges."
         },
         {
           "q": "What's the difference between managed and co-managed IT?",
-          "a": "Managed services mean we serve as your complete IT team handling all information technology needs. Co-managed IT services mean we work alongside your existing in-house IT staff, providing backup support, specialized expertise, and additional coverage for complex projects when your internal resources need assistance."
+          "a": "Managed services mean we serve as your complete IT team handling all information technology needs. Co managed it services mean we work alongside your existing in house IT staff, providing backup support, specialized expertise, and additional coverage for assessment services or complex projects when your internal resources need assistance."
         },
         {
           "q": "How do managed IT services improve employee productivity?",
-          "a": "Managed IT service offerings improve employee productivity by preventing downtime through proactive management, resolving IT issues quickly with 24/7 support, ensuring automatic updates happen outside business hours, and maintaining network performance so end-user systems run smoothly. Your team spends less time dealing with tech problems."
+          "a": "Managed it service offerings improve employee productivity by preventing downtime through proactive management, resolving IT issues quickly with 24/7 support, ensuring automatic updates happen outside business hours, and maintaining network performance so end user systems run smoothly. Your team spends less time dealing with tech support problems."
         },
         {
           "q": "How quickly can you respond to IT issues?",

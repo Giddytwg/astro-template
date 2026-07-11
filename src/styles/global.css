@@ -1022,18 +1022,10 @@
     gap: 2rem;
   }
 
-  /* Mobile sticky reset — and equally important, CONSTRAIN the image's
-     height. A square image at 100% column width on a 400px-wide phone
-     is a 400px-tall image; combined with stacked text it pushes the next
-     section far below the fold and visually "overlaps" earlier content
-     when the user is mid-scroll. Capping the wrapper at 380px (with
-     `object-fit: cover` on the inner image) keeps the section compact
-     and predictable on phones. */
+  /* Mobile sticky reset. Wrapper keeps its 1:1 aspect ratio (matches
+     Webflow live); we no longer cap max-height on phones. */
   .square-image-wrap.sticky {
     position: static;
-  }
-  .square-image-wrap {
-    max-height: 380px;
   }
   .square-image-wrap > img {
     height: 100%;

@@ -29,9 +29,17 @@ interface Props {
    * sources and a poster JPG. When provided, takes precedence over `image`.
    */
   video?: VideoSources;
+  /**
+   * Global CSS applies `transform: rotateY(180deg)` to `.square-parallax-image`
+   * — mirrored horizontally to match Webflow's other location heroes. When
+   * false, we add the `.reversed` class which opts the image out of the flip
+   * (Webflow's own escape hatch). Default is true. Set false on pages whose
+   * hero photo contains readable text (LA's Hollywood sign, etc.).
+   */
+  mirrorImage?: boolean;
 }
 
-const { heading, lead, image, imageAlt = '', video } = Astro.props;
+const { heading, lead, image, imageAlt = '', video, mirrorImage = true } = Astro.props;
 // For Array<string> input (legacy .astro pages), render each as its own paragraph.
 // For RichTextValue, run through richTextToHtml which emits <p> tags itself.
 const leadHtml = Array.isArray(lead)
@@ -70,7 +78,7 @@ const hasMedia = Boolean(image) || Boolean(video);
             <img
               src={image}
               alt={imageAlt}
-              class="square-parallax-image"
+              class={`square-parallax-image${mirrorImage ? '' : ' reversed'}`}
               width="600"
               height="600"
               loading="eager"

@@ -183,6 +183,13 @@ const CONTENT_BLOCKS: Template[] = [
       { type: "image", name: "image", label: "Hero image" },
       { type: "string", name: "imageAlt", label: "Hero image alt text" },
       {
+        type: "boolean",
+        name: "mirrorImage",
+        label: "Mirror hero image (horizontal flip)",
+        description:
+          "Default on — matches Webflow's other location heroes. Turn off when the photo contains readable text (e.g. LA's Hollywood sign).",
+      },
+      {
         type: "object",
         name: "video",
         label: "Hero background video (optional)",
@@ -899,6 +906,146 @@ const EDITABLE_WIDGETS: Template[] = [
         description:
           "Editor controls eyebrow + heading + lead. Blog posts are pulled from the Blog collection.",
       },
+    ],
+  },
+  {
+    name: "sectionCenteredCards",
+    label: "Section — centered H2 + cards",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "intro", label: "Intro" },
+      {
+        type: "object",
+        name: "cards",
+        label: "Cards",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.title ?? "Card" }) },
+        fields: [
+          { type: "string", name: "title", label: "Title" },
+          { type: "rich-text", name: "description", label: "Description" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "sectionCertifications",
+    label: "Section — certifications + recognitions",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "lead", label: "Lead paragraph (below heading, above marquee)" },
+      {
+        type: "object",
+        name: "marqueeLogos",
+        label: "Marquee logos (scrolling badge strip)",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.alt ?? "Logo" }) },
+        fields: [
+          { type: "image", name: "image", label: "Logo image" },
+          { type: "string", name: "alt", label: "Alt text" },
+        ],
+      },
+      { type: "string", name: "certLabel", label: "Certifications subheading (e.g. \"Our Certifications\")" },
+      {
+        type: "object",
+        name: "certifications",
+        label: "Certifications",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.title ?? "Certification" }) },
+        fields: [
+          { type: "string", name: "title", label: "Title" },
+          { type: "rich-text", name: "body", label: "Body" },
+        ],
+      },
+      { type: "string", name: "recLabel", label: "Recognitions subheading (e.g. \"Industry Recognitions\")" },
+      {
+        type: "object",
+        name: "recognitions",
+        label: "Industry recognitions",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.title ?? "Recognition" }) },
+        fields: [
+          { type: "string", name: "title", label: "Title" },
+          { type: "rich-text", name: "body", label: "Body" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "sectionIndustriesInline",
+    label: "Section — inline industries grid (icons + rich text, no anchor)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "intro", label: "Intro" },
+      {
+        type: "object",
+        name: "industries",
+        label: "Industries",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.title ?? "Industry" }) },
+        fields: [
+          { type: "image", name: "icon", label: "Icon image" },
+          { type: "string", name: "iconAlt", label: "Icon alt text" },
+          { type: "string", name: "title", label: "Title" },
+          { type: "rich-text", name: "body", label: "Body (rich text — supports inline links)" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "sectionBody2Col",
+    label: "Section — body 2-col (numbered questions)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "intro", label: "Intro" },
+      {
+        type: "object",
+        name: "items",
+        label: "Items",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.question ?? "Item" }) },
+        fields: [
+          { type: "string", name: "number", label: "Number (e.g. \"1\")" },
+          { type: "string", name: "question", label: "Question / Title" },
+          { type: "rich-text", name: "answer", label: "Answer" },
+        ],
+      },
+    ],
+  },
+  {
+    name: "sectionOfficeCard",
+    label: "Section — office card + map",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "string", name: "officeName", label: "Office name (e.g. \"Los Angeles, CA\")" },
+      { type: "rich-text", name: "body", label: "Office details (address, phone, description)" },
+      {
+        type: "string",
+        name: "mapEmbed",
+        label: "Map embed (paste iframe HTML)",
+        ui: {
+          component: "textarea",
+          description: "Paste the Google Maps embed iframe here.",
+        },
+      },
+    ],
+  },
+  {
+    name: "sectionAreasEmbed",
+    label: "Section — areas served (code embed)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "intro", label: "Intro" },
+      {
+        type: "string",
+        name: "tableEmbed",
+        label: "Table / grid embed (paste HTML)",
+        ui: {
+          component: "textarea",
+          description:
+            "Paste the full comparison-table HTML. Wrapper class .comparison-table-copy > .div-block-34 > .table-col will render styled by default.",
+        },
+      },
+      { type: "rich-text", name: "footer", label: "Footer note (below table)" },
     ],
   },
 ];

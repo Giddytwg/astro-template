@@ -1,0 +1,93 @@
+---
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
+interface Props {
+  heading?: RichTextValue;
+  officeName?: string;
+  body?: RichTextValue;
+  mapEmbed?: string;
+}
+
+const { heading, officeName, body, mapEmbed } = Astro.props;
+const headingHtml = heading ? richTextToHtmlInline(heading) : '';
+const bodyHtml = body ? richTextToHtml(body) : '';
+---
+
+<section class="section bg-gradient office-section">
+  <div class="container">
+    <div class="section-content">
+      <div class="office-grid">
+        <div class="office-info">
+          {heading && <h2 class="h3" set:html={headingHtml}></h2>}
+          {officeName && <h3 class="h5 bold office-name">{officeName}</h3>}
+          {body && (
+            <div class="body-text office-body" set:html={bodyHtml} />
+          )}
+        </div>
+        <div class="map__holder">
+          {mapEmbed && <div class="code-embed" set:html={mapEmbed} />}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .office-section {
+    background: linear-gradient(180deg, var(--color-light-1) 0%, var(--color-light-2) 100%);
+  }
+
+  .office-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .office-info h2 {
+    margin: 0 0 0.75rem 0;
+    color: var(--color-brand-dark);
+  }
+
+  .office-name {
+    margin: 0.25rem 0 1rem 0;
+    color: var(--color-brand);
+  }
+
+  .office-body {
+    line-height: 1.65;
+  }
+
+  .office-body :global(a) {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  .office-body :global(strong) {
+    color: var(--color-brand-dark);
+  }
+
+  .map__holder {
+    border-radius: var(--radius-default);
+    overflow: hidden;
+    box-shadow: 0 2px 12px #00000012;
+    min-height: 320px;
+  }
+
+  .map__holder :global(iframe) {
+    display: block;
+    width: 100%;
+    height: 450px;
+    border: 0;
+  }
+
+  @media (max-width: 991px) {
+    .office-grid {
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    .map__holder :global(iframe) {
+      height: 360px;
+    }
+  }
+</style>

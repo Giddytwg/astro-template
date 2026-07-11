@@ -1369,15 +1369,15 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
           "name": "How much do managed IT services cost in Los Angeles?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "Managed IT services in Los Angeles typically use flat-rate monthly pricing based on user count and service level required. You get a full expert team for less than hiring one internal IT manager. Predictable costs simplify budgeting and help reduce costs while maintaining quality. Pricing depends on company size, complexity of IT systems, and specific managed services needed.",
+            "text": "Managed IT services Los Angeles businesses pay for follow a flat-rate monthly model based on user count and environment complexity. Most small and mid-size businesses pay between $100 and $250 per user per month. A full managed IT team from AllSafe IT generally costs less than one senior IT hire in this market, while providing broader coverage and 24/7 availability.",
             "@type": "Answer"
           }
         },
         {
-          "name": "What are the benefits of managed IT services for small business owners in Los Angeles?",
+          "name": "What is the difference between managed IT services and break-fix support?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "Small business managed IT services provide continuous monitoring, proactive maintenance, rapid helpdesk response, enterprise-grade security, and strategic planning without hiring full-time staff. Your team gets specialized expertise the moment they need it with predictable monthly costs. Benefits include improved uptime, disaster recovery protection, and zero downtime objectives that keep operations running smoothly.",
+            "text": "Break-fix IT support is reactive. Something breaks, you call, and you pay for the visit. Managed IT services in Los Angeles from AllSafe IT are proactive, with continuous monitoring and one predictable monthly rate. In a city where downtime carries a real cost, the case for proactive management is straightforward.",
             "@type": "Answer"
           }
         },
@@ -1390,26 +1390,42 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
           }
         },
         {
-          "name": "Do you understand the compliance needs of Los Angeles businesses?",
+          "name": "How quickly can AllSafe IT respond to an IT issue in Los Angeles?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "Yes. We're SOC 2 Type II certified, demonstrating we understand rigorous compliance frameworks through independent audits. We work with HIPAA for healthcare, CCPA for California organizations, PCI DSS for retail, and industry-specific mandates. Our security practices undergo independent verification annually to ensure compliance support meets current standards.",
+            "text": "Remote support is available immediately, 24 hours a day. For issues that need a technician onsite, our Los Angeles office means we reach most of the LA basin within minutes. The managed IT support Los Angeles businesses get from AllSafe IT runs on local engineers, not a national dispatch center.",
             "@type": "Answer"
           }
         },
         {
-          "name": "How quickly can managed IT services near me in Los Angeles respond?",
+          "name": "Does AllSafe IT work with businesses that already have an internal IT team?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "We're headquartered in Hollywood. Onsite response to greater los angeles locations is measured in minutes, not hours. For remote support, we respond immediately day or night. Our local presence helps prevent downtime and minimize downtime before it impacts business operations or affects operational efficiency.",
+            "text": "Yes. AllSafe IT's managed IT services in Los Angeles are built to work alongside internal IT teams as much as replace them. Your team retains strategic control and vendor relationships. AllSafe IT adds 24/7 monitoring, specialist coverage, and capacity for projects that exceed what an internal team can absorb. Los Angeles organizations have scaled from 50 to over 200 employees on this model without adding IT headcount.",
             "@type": "Answer"
           }
         },
         {
-          "name": "Can you work with our existing internal IT team?",
+          "name": "What compliance requirements apply to Los Angeles businesses?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "Absolutely. Co-managed IT models let your internal team retain control over strategy and decision-making while we provide 24/7 monitoring, specialized security expertise, and support for specific tasks. This partnership approach gives your team the resources they need without replacing the institutional knowledge they've built.",
+            "text": "California's CCPA applies to most businesses handling consumer data. Healthcare organizations must meet HIPAA requirements. Businesses processing payment cards need PCI-DSS compliance. AllSafe IT is SOC 2 certified and supports clients across all of these frameworks, including ongoing documentation.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "How long does it take to onboard with AllSafe IT in Los Angeles?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Onboarding into AllSafe IT's managed IT services in Los Angeles typically takes four to six weeks, covering discovery, security baseline deployment, and helpdesk cutover. We manage the transition directly, including coordination with an outgoing provider if you are switching. Most teams notice exactly one change: tickets start getting answered in minutes.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "What industries does AllSafe IT serve in Los Angeles?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "AllSafe IT's managed IT services in Los Angeles cover healthcare, entertainment and media, manufacturing, professional services, retail, construction, hospitality, and non-profit organizations. Each carries distinct compliance obligations and technology requirements specific to this market.",
             "@type": "Answer"
           }
         }
@@ -2740,15 +2756,15 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
           "name": "How much do managed IT services cost in Los Angeles?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "Managed IT services in Los Angeles typically use flat-rate monthly pricing based on user count and service level required. You get a full expert team for less than hiring one internal IT manager. Predictable costs simplify budgeting and help reduce costs while maintaining quality. Pricing depends on company size, complexity of IT systems, and specific managed services needed.",
+            "text": "Managed IT services Los Angeles businesses pay for follow a flat-rate monthly model based on user count and environment complexity. Most small and mid-size businesses pay between $100 and $250 per user per month. A full managed IT team from AllSafe IT generally costs less than one senior IT hire in this market, while providing broader coverage and 24/7 availability.",
             "@type": "Answer"
           }
         },
         {
-          "name": "What are the benefits of managed IT services for small business owners in Los Angeles?",
+          "name": "What is the difference between managed IT services and break-fix support?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "Small business managed IT services provide continuous monitoring, proactive maintenance, rapid helpdesk response, enterprise-grade security, and strategic planning without hiring full-time staff. Your team gets specialized expertise the moment they need it with predictable monthly costs. Benefits include improved uptime, disaster recovery protection, and zero downtime objectives that keep operations running smoothly.",
+            "text": "Break-fix IT support is reactive. Something breaks, you call, and you pay for the visit. Managed IT services in Los Angeles from AllSafe IT are proactive, with continuous monitoring and one predictable monthly rate. In a city where downtime carries a real cost, the case for proactive management is straightforward.",
             "@type": "Answer"
           }
         },
@@ -2761,26 +2777,42 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
           }
         },
         {
-          "name": "Do you understand the compliance needs of Los Angeles businesses?",
+          "name": "How quickly can AllSafe IT respond to an IT issue in Los Angeles?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "Yes. We're SOC 2 Type II certified, demonstrating we understand rigorous compliance frameworks through independent audits. We work with HIPAA for healthcare, CCPA for California organizations, PCI DSS for retail, and industry-specific mandates. Our security practices undergo independent verification annually to ensure compliance support meets current standards.",
+            "text": "Remote support is available immediately, 24 hours a day. For issues that need a technician onsite, our Los Angeles office means we reach most of the LA basin within minutes. The managed IT support Los Angeles businesses get from AllSafe IT runs on local engineers, not a national dispatch center.",
             "@type": "Answer"
           }
         },
         {
-          "name": "How quickly can managed IT services near me in Los Angeles respond?",
+          "name": "Does AllSafe IT work with businesses that already have an internal IT team?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "We're headquartered in Hollywood. Onsite response to greater los angeles locations is measured in minutes, not hours. For remote support, we respond immediately day or night. Our local presence helps prevent downtime and minimize downtime before it impacts business operations or affects operational efficiency.",
+            "text": "Yes. AllSafe IT's managed IT services in Los Angeles are built to work alongside internal IT teams as much as replace them. Your team retains strategic control and vendor relationships. AllSafe IT adds 24/7 monitoring, specialist coverage, and capacity for projects that exceed what an internal team can absorb. Los Angeles organizations have scaled from 50 to over 200 employees on this model without adding IT headcount.",
             "@type": "Answer"
           }
         },
         {
-          "name": "Can you work with our existing internal IT team?",
+          "name": "What compliance requirements apply to Los Angeles businesses?",
           "@type": "Question",
           "acceptedAnswer": {
-            "text": "Absolutely. Co-managed IT models let your internal team retain control over strategy and decision-making while we provide 24/7 monitoring, specialized security expertise, and support for specific tasks. This partnership approach gives your team the resources they need without replacing the institutional knowledge they've built.",
+            "text": "California's CCPA applies to most businesses handling consumer data. Healthcare organizations must meet HIPAA requirements. Businesses processing payment cards need PCI-DSS compliance. AllSafe IT is SOC 2 certified and supports clients across all of these frameworks, including ongoing documentation.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "How long does it take to onboard with AllSafe IT in Los Angeles?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Onboarding into AllSafe IT's managed IT services in Los Angeles typically takes four to six weeks, covering discovery, security baseline deployment, and helpdesk cutover. We manage the transition directly, including coordination with an outgoing provider if you are switching. Most teams notice exactly one change: tickets start getting answered in minutes.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "What industries does AllSafe IT serve in Los Angeles?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "AllSafe IT's managed IT services in Los Angeles cover healthcare, entertainment and media, manufacturing, professional services, retail, construction, hospitality, and non-profit organizations. Each carries distinct compliance obligations and technology requirements specific to this market.",
             "@type": "Answer"
           }
         }
@@ -3211,6 +3243,1690 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
           "position": 2,
           "name": "Work Smarter, Share Safer",
           "item": "https://www.allsafeit.com/work-smarter-share-safer-lunch-learn-pasadena"
+        }
+      ]
+    }
+  ],
+  "/services/cybersecurity": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.allsafeit.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Cybersecurity Services",
+          "item": "https://www.allsafeit.com/services/cybersecurity"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Managed Cybersecurity Services",
+      "url": "https://www.allsafeit.com/services/cybersecurity",
+      "serviceType": "Cybersecurity",
+      "description": "AllSafe IT provides enterprise-grade Managed Cybersecurity Services designed to defend your business against ransomware, phishing, and data breaches. Our multi-layered security approach includes continuous Threat Monitoring, Penetration Testing, and Security Awareness Training to ensure comprehensive protection and regulatory compliance.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Cybersecurity Solutions",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cybersecurity & Antivirus"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Penetration Testing Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Security Awareness Training"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Managed Firewall Protection"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Email Security Services"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How to choose a managed cybersecurity service provider?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for a provider with proven expertise in protecting small businesses, not just enterprise clients. Verify they offer 24/7 monitoring, rapid incident response, and proactive threat detection. Ask about their security team's certifications, their technology stack, and how they handle compliance requirements specific to your industry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much does cybersecurity as a service cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Managed cybersecurity services for small business typically range from $150 to $500 per user per month, depending on the level of protection and services included. Most businesses should budget 10-15% of their IT spending for security. This investment prevents the much higher costs of data breaches, downtime, and compliance violations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the types of cybersecurity services offered by AllSafe IT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "AllSafe IT provides comprehensive cybersecurity services including endpoint protection, email security, managed firewall, penetration testing, security awareness training, vulnerability scanning, dark web monitoring, and incident response. We also offer cybersecurity consulting services, compliance support for HIPAA and PCI-DSS, and 24/7 security monitoring through our SIEM platform."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can cybersecurity services help my business?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Managed cybersecurity services protect your business from data breaches, ransomware, and cyber attacks that cause downtime and financial losses. They ensure compliance with industry regulations, reduce cyber insurance costs, and free your team to focus on business growth instead of security threats. Professional security management prevents problems before they impact operations."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are cybersecurity consulting services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cybersecurity consulting services provide expert guidance on security strategy, risk assessment, compliance planning, and incident response. Consultants analyze your current security posture, identify vulnerabilities, and create roadmaps for improvement. They help you make informed decisions about security investments, technology selection, and policy development based on your specific business needs and risk profile."
+          }
+        }
+      ]
+    }
+  ],
+  "/services/managed-it": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.allsafeit.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Managed IT Services",
+          "item": "https://www.allsafeit.com/services/managed-it"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "Managed IT Services",
+      "url": "https://www.allsafeit.com/services/managed-it",
+      "serviceType": "Managed Services",
+      "description": "AllSafe IT delivers proactive Managed IT Services that eliminate downtime and streamline operations for growing businesses. Our comprehensive support includes 24/7/365 Helpdesk access, Advanced Endpoint Management, and disaster-proof Data Recovery, acting as your strategic partner for secure and scalable technology growth.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Managed IT Features",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "24/7/365 IT Helpdesk Support"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Advanced Endpoint Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Co-managed IT Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Recovery Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Proactive IT Maintenance & Monitoring"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are fully managed IT services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fully managed it services mean we handle everything (monitoring, maintenance, managed cybersecurity, tech support, strategic consulting services). You get an entire it department without the overhead of hiring, training, and managing IT staff. Everything is included in predictable monthly costs with no surprise bills."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's included in your 24/7 helpdesk?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Our IT helpdesk provides unlimited business it support whenever your team needs it. Real IT experts from our managed it services provider are available around the clock (not automated systems or offshore contractors). We handle password resets, software issues, hardware problems, and complex troubleshooting. Most IT issues get resolved remotely within minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do managed IT services cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Managed it services for small businesses typically range from $100 to $200 per user per month, depending on your IT infrastructure. Factors include number of users, network complexity, managed security services requirements, and compliance needs. We provide transparent, fixed monthly costs with no hidden charges."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between managed and co-managed IT?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Managed services mean we serve as your complete IT team handling all information technology needs. Co managed it services mean we work alongside your existing in house IT staff, providing backup support, specialized expertise, and additional coverage for assessment services or complex projects when your internal resources need assistance."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do managed IT services improve employee productivity?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Managed it service offerings improve employee productivity by preventing downtime through proactive management, resolving IT issues quickly with 24/7 support, ensuring automatic updates happen outside business hours, and maintaining network performance so end user systems run smoothly. Your team spends less time dealing with tech support problems."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How quickly can you respond to IT issues?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For emergency IT issues affecting operations, we respond within 15 minutes. For standard support requests, we aim for under one hour. Our monitoring systems often detect and fix problems before users notice them through proactive management and automatic updates that prevent data loss."
+          }
+        }
+      ]
+    }
+  ],
+  "/services/it-consulting": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.allsafeit.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IT Consulting Services",
+          "item": "https://www.allsafeit.com/services/it-consulting"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "IT Consulting Services",
+      "url": "https://www.allsafeit.com/services/it-consulting",
+      "serviceType": "IT Consulting",
+      "description": "AllSafe IT provides strategic IT Consulting and Digital Transformation services to align technology with your business goals. From Virtual CIO (vCIO) guidance and HIPAA Compliance to cutting-edge AI Automation and Robotic Process Automation (RPA), we deliver the roadmap and execution for sustainable growth.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Consulting & Automation Solutions",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Virtual CIO (vCIO) Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "AI & Automation Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Robotic Process Automation (RPA)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "IT Audit & Compliance"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "HIPAA Security Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Custom App Development"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Strategic Technology Alignment"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What should I look for in an IT consultant?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Look for consultants who focus on business outcomes, not just technical fixes. They should understand your industry's compliance requirements, communicate clearly in non-technical language, provide transparent pricing, and demonstrate proven experience with businesses similar to yours. Strong communication skills and strategic thinking matter more than certifications alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does IT consulting work for small businesses?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IT consulting starts with understanding your current technology challenges and business goals. Consultants assess your systems, identify gaps affecting productivity, and create prioritized roadmaps for improvements. They help with strategic planning, vendor selection, compliance requirements, and implementation while you maintain focus on running your business."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do IT consulting services cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Costs vary based on project scope and complexity. Some consultants charge hourly rates from $150 to $300. Others offer project-based pricing or monthly retainers for ongoing strategic guidance. Virtual CIO services typically run $2,000 to $5,000 monthly. Most small businesses find consulting more cost-effective than hiring full-time IT staff."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What's the difference between IT consulting and managed IT services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IT consulting focuses on strategy, planning, and specific projects like system upgrades or compliance audits. Managed IT services handle your day-to-day operations, monitoring, maintenance, and support. Many businesses use both: consulting for strategic decisions and managed services for ongoing technical support and system management."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can IT consulting help my business grow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Consultants identify where technology slows your operations and create systems that accelerate growth. They help you avoid costly mistakes in software purchases, ensure your infrastructure scales with headcount growth, implement automation to free staff for revenue-generating work, and align technology investments with your actual business objectives."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I need IT consulting if I already have an IT person?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Your internal IT person handles daily tasks and troubleshooting. Consultants provide specialized expertise your in-house team may lack, like cloud migrations, security assessments, or compliance audits. They also offer an objective outside perspective on technology decisions and can support your IT staff during major projects or periods of high demand."
+          }
+        }
+      ]
+    }
+  ],
+  "/services/it-infrastructure-and-cloud": [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://www.allsafeit.com"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "IT Infrastructure Services",
+          "item": "https://www.allsafeit.com/services/it-infrastructure-and-cloud"
+        }
+      ]
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      "name": "IT Infrastructure Services",
+      "url": "https://www.allsafeit.com/services/it-infrastructure-and-cloud",
+      "serviceType": "Infrastructure & Cloud",
+      "description": "AllSafe IT builds and manages robust technology foundations for modern businesses. From seamless Cloud Migration and Office 365 Optimization to physical Structured Cabling and Surveillance, we provide end-to-end Infrastructure as a Service (IaaS) and VoIP solutions that ensure your systems are scalable, secure, and always connected.",
+      "provider": {
+        "@type": "Organization",
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Cloud & Infrastructure Solutions",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cloud Migration Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Infrastructure as a Service (IaaS)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Server Management & Maintenance"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Office 365 Consulting "
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "VoIP Solutions"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Network Cabling Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Corporate Surveillance Services"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What are infrastructure management services?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Infrastructure management services handle the administration, monitoring, and optimization of your IT infrastructure including servers, networks, storage, and security systems. A managed service provider takes responsibility for keeping your infrastructure reliable, secure, and performing well so your internal IT teams can focus on strategic initiatives instead of daily firefighting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do IT infrastructure management services improve business performance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "IT infrastructure management improves performance by preventing unplanned outages through proactive infrastructure monitoring, optimizing resource usage to eliminate bottlenecks, and implementing security measures that protect against data loss. Better infrastructure management means your business operations run smoothly without IT interruptions that cost time and money."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How often should a business update its IT infrastructure?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most businesses should evaluate infrastructure every 3-5 years for major updates, but infrastructure monitoring should happen continuously. Server management and storage management may need updates sooner based on performance monitoring data. Cloud infrastructure can scale more flexibly than traditional infrastructure, potentially extending update cycles while maintaining performance tuning and security policies."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a cloud managed service provider?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A cloud managed service provider handles ongoing cloud management including monitoring, optimization, security, and support for your cloud infrastructure. Managed cloud service providers like AllSafe IT manage multi-cloud environments across Microsoft Azure, AWS, and Google Cloud Platform, handling cloud strategies, cost reduction, and performance monitoring so you benefit from cloud resources without the management burden."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much do cloud management services cost?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Cloud management services typically cost 10-20% of your monthly cloud spending, though pricing varies based on infrastructure complexity and service availability requirements. This covers infrastructure monitoring, security monitoring, performance tuning, and continuous optimization. Cost reduction from proper cloud management often exceeds the management fee through eliminated waste and improved resource usage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do you support hybrid cloud environments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, we specialize in hybrid cloud environments that combine on-premise infrastructure with cloud infrastructure from Microsoft Azure, AWS, or Google Cloud Platform. Our infrastructure management approach treats hybrid environments as unified systems, ensuring seamless integration, consistent security policies, and coordinated disaster recovery across all infrastructure whether it's in your data center or the cloud."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do you ensure data security during cloud migration?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "We ensure data security during cloud migration through encrypted transfer protocols, maintaining air-gapped Veeam backups throughout the transition, and conducting security monitoring before, during, and after migration. Our cloud management process includes security assessments at every stage, with no production data moving until security measures are verified and disaster recovery capabilities are confirmed in the cloud environment."
+          }
+        }
+      ]
+    }
+  ],
+  "/locations/managed-it-services-pasadena": [
+    {
+      "@id": "https://www.allsafeit.com/locations/managed-it-services-pasadena#pasadenaOffice",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.1449275,
+        "longitude": -118.1318684
+      },
+      "url": "https://www.allsafeit.com/locations/managed-it-services-pasadena",
+      "name": "AllSafe IT",
+      "@type": "LocalBusiness",
+      "image": "https://www.allsafeit.com/images/webflow-migrated/692dc1f935869db17a2423e4_ITconsulting.jpg",
+      "hasMap": "https://maps.google.com/?cid=16677091962897709847",
+      "sameAs": [
+        "https://maps.google.com/?cid=16677091962897709847",
+        "https://www.facebook.com/AllSafeIT",
+        "https://www.yelp.com/biz/allsafe-it-pasadena",
+        "https://www.bbb.org/us/ca/pasadena/profile/managed-service-provider/allsafe-it-1216-1000046405"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "91101",
+        "addressRegion": "CA",
+        "streetAddress": "70 South Lake Ave, Suite 690",
+        "addressCountry": "US",
+        "addressLocality": "Pasadena"
+      },
+      "telephone": "+1-888-400-2748",
+      "areaServed": [
+        {
+          "name": "Pasadena",
+          "@type": "City"
+        },
+        {
+          "name": "Glendale",
+          "@type": "City"
+        },
+        {
+          "name": "Santa Clarita",
+          "@type": "City"
+        },
+        {
+          "name": "San Fernando",
+          "@type": "City"
+        },
+        {
+          "name": "Montebello",
+          "@type": "City"
+        },
+        {
+          "name": "Pomona",
+          "@type": "City"
+        }
+      ],
+      "priceRange": "$$$",
+      "description": "AllSafe IT is an award-winning MSP headquartered in Pasadena, CA, providing proactive Managed IT Services, AI Automation, and Cybersecurity to businesses across California. We specialize in 24/7 Help Desk Support, Cloud Migration, and strategic IT Consulting for local industries.",
+      "parentOrganization": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "opens": "00:00",
+        "closes": "23:59",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.allsafeit.com/locations/managed-it-services-pasadena#service",
+      "url": "https://www.allsafeit.com/locations/managed-it-services-pasadena",
+      "name": "Managed IT Services in Pasadena",
+      "serviceType": "Managed IT Services",
+      "description": "Managed IT services, 24/7 help desk support, cybersecurity, and proactive maintenance for businesses in Pasadena, California.",
+      "provider": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Pasadena"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Managed IT Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "24/7 Help Desk Support"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Network Monitoring & Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cybersecurity & Compliance"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cloud Migration & Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Backup & Disaster Recovery"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "IT Consulting & vCIO"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "item": "https://www.allsafeit.com",
+          "name": "Home",
+          "@type": "ListItem",
+          "position": 1
+        },
+        {
+          "item": "https://www.allsafeit.com/locations/managed-it-services-pasadena",
+          "name": "Managed IT Services Pasadena",
+          "@type": "ListItem",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@context": "https://schema.org",
+      "mainEntity": [
+        {
+          "name": "How much do managed IT services cost in Pasadena?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Flat-rate monthly pricing based on user count and service level. You get a full team of experts for less than hiring one internal IT manager. Predictable costs make budgeting simple and help reduce IT related expenses.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "What are the benefits of managed IT services for small businesses in Pasadena?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "24/7 system monitoring, proactive maintenance, rapid help desk support, enterprise-grade security, strategic IT planning. All without hiring full-time staff. Your small businesses gain access to specialized expertise with predictable monthly costs and enhanced operational efficiency.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "Do you provide onsite support in Pasadena?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Yes. We're headquartered at 70 South Lake Avenue in Pasadena's Downtown Financial District. Onsite response to Old Town, South Lake, or managed IT services South Pasadena areas measured in minutes. For remote managed IT services in Pasadena, we respond immediately with real people.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "How does co-managed IT in Pasadena differ from fully managed IT?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Co-managed IT services Pasadena means we work alongside your existing IT staff. We provide backup, specialized expertise, 24/7 coverage. Fully comprehensive managed means we handle your complete environment. Both give you enterprise capabilities and enhance efficiency.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "Do you understand the compliance needs of Pasadena businesses?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Yes. We're SOC 2 Type II certified, which means we understand rigorous compliance frameworks. We work with HIPAA for healthcare, CCPA for California businesses, industry-specific mandates. Our security practices are independently audited providing compliance support.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "How quickly can managed IT services respond in Pasadena?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "We're headquartered in Downtown Pasadena. Onsite response to Pasadena CA locations measured in minutes with rapid response times. For remote technical support, we respond immediately. Day or night. Our presence helps prevent downtime before it impacts business operations.",
+            "@type": "Answer"
+          }
+        }
+      ]
+    }
+  ],
+  "/locations/managed-it-services-los-angeles": [
+    {
+      "@id": "https://www.allsafeit.com/locations/managed-it-services-los-angeles#losAngelesOffice",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.104151,
+        "longitude": -118.326328
+      },
+      "url": "https://www.allsafeit.com/locations/managed-it-services-los-angeles",
+      "name": "AllSafe IT",
+      "@type": "LocalBusiness",
+      "image": "https://www.allsafeit.com/images/webflow-migrated/6930b8fc801a13a05eecb595_AllsafeitLAbusiness.jpg",
+      "hasMap": "https://www.google.com/maps?cid=799320151804313567",
+      "sameAs": [
+        "https://maps.google.com/?cid=799320151804313567",
+        "https://www.facebook.com/AllSafeIT",
+        "https://www.linkedin.com/company/allsafe-it",
+        "https://www.bbb.org/us/ca/los-angeles/profile/managed-service-provider/allsafe-it-1216-1000046405/addressId/265432"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "90028",
+        "addressRegion": "CA",
+        "streetAddress": "1800 N Vine St",
+        "addressCountry": "US",
+        "addressLocality": "Los Angeles"
+      },
+      "telephone": "+1-888-400-2748",
+      "areaServed": [
+        {
+          "name": "Los Angeles",
+          "@type": "City"
+        },
+        {
+          "name": "Hollywood",
+          "@type": "City"
+        },
+        {
+          "name": "Beverly Hills",
+          "@type": "City"
+        },
+        {
+          "name": "Santa Monica",
+          "@type": "City"
+        },
+        {
+          "name": "Culver City",
+          "@type": "City"
+        },
+        {
+          "name": "Westlake",
+          "@type": "City"
+        },
+        {
+          "name": "Inglewood",
+          "@type": "City"
+        },
+        {
+          "name": "Torrance",
+          "@type": "City"
+        },
+        {
+          "name": "Long Beach",
+          "@type": "City"
+        }
+      ],
+      "priceRange": "$$$",
+      "description": "AllSafe IT’s Los Angeles branch, located in the heart of Hollywood. We provide enterprise-grade Managed IT Services, AI Automation, and Cybersecurity to media, entertainment, and professional firms across LA. Count on us for 24/7 support and rapid on-site response.",
+      "parentOrganization": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "opens": "00:00",
+        "closes": "23:59",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.allsafeit.com/locations/managed-it-services-los-angeles#service",
+      "url": "https://www.allsafeit.com/locations/managed-it-services-los-angeles",
+      "name": "Managed IT Services in Los Angeles",
+      "serviceType": "Managed IT Services",
+      "description": "Managed IT services, 24/7 help desk support, cybersecurity, and proactive maintenance for businesses in Los Angeles, California.",
+      "provider": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Los Angeles"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Managed IT Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "24/7 Help Desk Support"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Network Monitoring & Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cybersecurity & Compliance"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cloud Migration & Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Backup & Disaster Recovery"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "IT Consulting & vCIO"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "item": "https://www.allsafeit.com",
+          "name": "Home",
+          "@type": "ListItem",
+          "position": 1
+        },
+        {
+          "item": "https://www.allsafeit.com/locations/managed-it-services-los-angeles",
+          "name": "Managed IT Services Los Angeles",
+          "@type": "ListItem",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@context": "https://schema.org",
+      "mainEntity": [
+        {
+          "name": "How much do managed IT services cost in Los Angeles?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Managed IT services Los Angeles businesses pay for follow a flat-rate monthly model based on user count and environment complexity. Most small and mid-size businesses pay between $100 and $250 per user per month. A full managed IT team from AllSafe IT generally costs less than one senior IT hire in this market, while providing broader coverage and 24/7 availability.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "What is the difference between managed IT services and break-fix support?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Break-fix IT support is reactive. Something breaks, you call, and you pay for the visit. Managed IT services in Los Angeles from AllSafe IT are proactive, with continuous monitoring and one predictable monthly rate. In a city where downtime carries a real cost, the case for proactive management is straightforward.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "How does co-managed IT in Los Angeles differ from fully managed IT?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Co managed it services los angeles means we work alongside your existing internal team through standardized processes. We provide backup coverage, specialized expertise, 24/7 network support while your team retains control and handles strategic decisions. Fully managed means we handle your complete IT environment as your dedicated services provider. Both deliver enterprise capabilities without enterprise overhead.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "How quickly can AllSafe IT respond to an IT issue in Los Angeles?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Remote support is available immediately, 24 hours a day. For issues that need a technician onsite, our Los Angeles office means we reach most of the LA basin within minutes. The managed IT support Los Angeles businesses get from AllSafe IT runs on local engineers, not a national dispatch center.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "Does AllSafe IT work with businesses that already have an internal IT team?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Yes. AllSafe IT's managed IT services in Los Angeles are built to work alongside internal IT teams as much as replace them. Your team retains strategic control and vendor relationships. AllSafe IT adds 24/7 monitoring, specialist coverage, and capacity for projects that exceed what an internal team can absorb. Los Angeles organizations have scaled from 50 to over 200 employees on this model without adding IT headcount.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "What compliance requirements apply to Los Angeles businesses?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "California's CCPA applies to most businesses handling consumer data. Healthcare organizations must meet HIPAA requirements. Businesses processing payment cards need PCI-DSS compliance. AllSafe IT is SOC 2 certified and supports clients across all of these frameworks, including ongoing documentation.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "How long does it take to onboard with AllSafe IT in Los Angeles?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Onboarding into AllSafe IT's managed IT services in Los Angeles typically takes four to six weeks, covering discovery, security baseline deployment, and helpdesk cutover. We manage the transition directly, including coordination with an outgoing provider if you are switching. Most teams notice exactly one change: tickets start getting answered in minutes.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "What industries does AllSafe IT serve in Los Angeles?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "AllSafe IT's managed IT services in Los Angeles cover healthcare, entertainment and media, manufacturing, professional services, retail, construction, hospitality, and non-profit organizations. Each carries distinct compliance obligations and technology requirements specific to this market.",
+            "@type": "Answer"
+          }
+        }
+      ]
+    }
+  ],
+  "/locations/managed-it-services-orange-county": [
+    {
+      "@id": "https://www.allsafeit.com/locations/managed-it-services-orange-county#orangeCountyOffice",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 33.6704415,
+        "longitude": -117.8623243
+      },
+      "url": "https://www.allsafeit.com/locations/managed-it-services-orange-county",
+      "name": "AllSafe IT",
+      "@type": "LocalBusiness",
+      "image": "https://www.allsafeit.com/images/webflow-migrated/69307d132917d9f2f193db31_managedITservicesimg.webp",
+      "hasMap": "https://www.google.com/maps?cid=359422836789346827",
+      "sameAs": [
+        "https://maps.google.com/?cid=359422836789346827",
+        "https://www.facebook.com/AllSafeIT",
+        "https://www.linkedin.com/company/allsafe-it",
+        "https://www.bbb.org/us/ca/newport-beach/profile/managed-service-provider/allsafe-it-1126-1000159898/addressId/784211"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "92660",
+        "addressRegion": "CA",
+        "streetAddress": "4695 MacArthur Ct",
+        "addressCountry": "US",
+        "addressLocality": "Newport Beach"
+      },
+      "telephone": "+1-888-400-2748",
+      "areaServed": [
+        {
+          "name": "Irvine",
+          "@type": "City"
+        },
+        {
+          "name": "Anaheim",
+          "@type": "City"
+        },
+        {
+          "name": "Fullerton",
+          "@type": "City"
+        },
+        {
+          "name": "Newport Beach",
+          "@type": "City"
+        },
+        {
+          "name": "Costa Mesa",
+          "@type": "City"
+        },
+        {
+          "name": "Lake Forest",
+          "@type": "City"
+        }
+      ],
+      "priceRange": "$$$",
+      "description": "AllSafe IT's Orange County office in Newport Beach serves businesses across Irvine, Costa Mesa, and Santa Ana. We specialize in proactive Managed IT Services, AI-driven process automation, compliance-focused Cybersecurity and helpdesk support for growing companies.",
+      "parentOrganization": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "opens": "00:00",
+        "closes": "23:59",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.allsafeit.com/locations/managed-it-services-orange-county#service",
+      "url": "https://www.allsafeit.com/locations/managed-it-services-orange-county",
+      "name": "Managed IT Services in Orange County",
+      "serviceType": "Managed IT Services",
+      "description": "Managed IT services, 24/7 help desk support, cybersecurity, and proactive maintenance for businesses in Orange County, California.",
+      "provider": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "areaServed": {
+        "@type": "AdministrativeArea",
+        "name": "Orange County"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Managed IT Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "24/7 Help Desk Support"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Network Monitoring & Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cybersecurity & Compliance"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cloud Migration & Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Data Backup & Disaster Recovery"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "IT Consulting & vCIO"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "item": "https://www.allsafeit.com",
+          "name": "Home",
+          "@type": "ListItem",
+          "position": 1
+        },
+        {
+          "item": "https://www.allsafeit.com/locations/managed-it-services-orange-county",
+          "name": "Managed IT Services Orange County",
+          "@type": "ListItem",
+          "position": 2
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@context": "https://schema.org",
+      "mainEntity": [
+        {
+          "name": "What does a managed service provider do?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "A services provider handles your complete IT environment. Monitoring, help desk, cybersecurity, cloud solutions, strategic planning. We manage technology so you focus on business growth and serving clients.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "How much do managed IT services cost in Orange County?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Flat monthly rates give you predictable budget planning. Full team of IT experts costs less than hiring one internal IT manager. Pricing depends on company size, systems complexity, specific services required.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "What are the benefits of managed IT services for small businesses in Orange County?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Enterprise technology and security without enterprise budgets. Access to specialized expertise across Microsoft Services, cloud services, network infrastructure. Proactive approach means fewer disruptions and downtime. Predictable costs replace surprise repair bills.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "What's the difference between an MSP and break-fix IT support?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Break-fix means paying per incident after failure. Orange County managed IT services means continuous monitoring, catching problems early, preventing disruptions before they impact business operations. You get proactive support and budget predictability.",
+            "@type": "Answer"
+          }
+        },
+        {
+          "name": "How do co-managed IT services work?",
+          "@type": "Question",
+          "acceptedAnswer": {
+            "text": "Your in-house IT team keeps control and decision-making authority. We add 24/7 coverage, specialized security expertise, enterprise-grade tools. This partnership model provides support your team needs without replacing institutional knowledge they've built.",
+            "@type": "Answer"
+          }
+        }
+      ]
+    }
+  ],
+  "/locations/cybersecurity-services-los-angeles": [
+    {
+      "@id": "https://www.allsafeit.com/locations/managed-it-services-los-angeles#losAngelesOffice",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.104151,
+        "longitude": -118.326328
+      },
+      "url": "https://www.allsafeit.com/locations/managed-it-services-los-angeles",
+      "name": "AllSafe IT",
+      "@type": "LocalBusiness",
+      "image": "https://www.allsafeit.com/images/webflow-migrated/6930b8fc801a13a05eecb595_AllsafeitLAbusiness.jpg",
+      "hasMap": "https://www.google.com/maps?cid=799320151804313567",
+      "sameAs": [
+        "https://maps.google.com/?cid=799320151804313567",
+        "https://www.facebook.com/AllSafeIT",
+        "https://www.linkedin.com/company/allsafe-it",
+        "https://www.bbb.org/us/ca/los-angeles/profile/managed-service-provider/allsafe-it-1216-1000046405/addressId/265432"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "90028",
+        "addressRegion": "CA",
+        "streetAddress": "1800 N Vine St",
+        "addressCountry": "US",
+        "addressLocality": "Los Angeles"
+      },
+      "telephone": "+1-888-400-2748",
+      "areaServed": [
+        {
+          "name": "Los Angeles",
+          "@type": "City"
+        },
+        {
+          "name": "Hollywood",
+          "@type": "City"
+        },
+        {
+          "name": "Beverly Hills",
+          "@type": "City"
+        },
+        {
+          "name": "Santa Monica",
+          "@type": "City"
+        },
+        {
+          "name": "Culver City",
+          "@type": "City"
+        },
+        {
+          "name": "Westlake",
+          "@type": "City"
+        },
+        {
+          "name": "Inglewood",
+          "@type": "City"
+        },
+        {
+          "name": "Torrance",
+          "@type": "City"
+        },
+        {
+          "name": "Long Beach",
+          "@type": "City"
+        }
+      ],
+      "priceRange": "$$$",
+      "description": "AllSafe IT’s Los Angeles branch, located in the heart of Hollywood. We provide enterprise-grade Managed IT Services, AI Automation, and Cybersecurity to media, entertainment, and professional firms across LA. Count on us for 24/7 support and rapid on-site response.",
+      "parentOrganization": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "opens": "00:00",
+        "closes": "23:59",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.allsafeit.com/locations/cybersecurity-services-los-angeles",
+      "url": "https://www.allsafeit.com/locations/cybersecurity-services-los-angeles",
+      "name": "Cybersecurity Services in Los Angeles",
+      "serviceType": "Cybersecurity Services",
+      "description": "Cybersecurity services, endpoint protection, threat detection and response, compliance support, email security, and proactive security monitoring for businesses in Los Angeles, California.",
+      "provider": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Los Angeles"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Cybersecurity Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Managed Detection & Response (MDR)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Endpoint Detection & Response (EDR)"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Email Security"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Firewall Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Security Monitoring"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Compliance Services"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "item": "https://www.allsafeit.com",
+          "name": "Home",
+          "@type": "ListItem",
+          "position": 1
+        },
+        {
+          "item": "https://www.allsafeit.com/locations/cybersecurity-services-los-angeles",
+          "name": "Cybersecurity Services Los Angeles",
+          "@type": "ListItem",
+          "position": 2
+        }
+      ]
+    }
+  ],
+  "/locations/it-consulting-los-angeles": [
+    {
+      "@id": "https://www.allsafeit.com/locations/managed-it-services-los-angeles#losAngelesOffice",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.104151,
+        "longitude": -118.326328
+      },
+      "url": "https://www.allsafeit.com/locations/managed-it-services-los-angeles",
+      "name": "AllSafe IT",
+      "@type": "LocalBusiness",
+      "image": "https://www.allsafeit.com/images/webflow-migrated/6930b8fc801a13a05eecb595_AllsafeitLAbusiness.jpg",
+      "hasMap": "https://www.google.com/maps?cid=799320151804313567",
+      "sameAs": [
+        "https://maps.google.com/?cid=799320151804313567",
+        "https://www.facebook.com/AllSafeIT",
+        "https://www.linkedin.com/company/allsafe-it",
+        "https://www.bbb.org/us/ca/los-angeles/profile/managed-service-provider/allsafe-it-1216-1000046405/addressId/265432"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "90028",
+        "addressRegion": "CA",
+        "streetAddress": "1800 N Vine St",
+        "addressCountry": "US",
+        "addressLocality": "Los Angeles"
+      },
+      "telephone": "+1-888-400-2748",
+      "areaServed": [
+        {
+          "name": "Los Angeles",
+          "@type": "City"
+        },
+        {
+          "name": "Hollywood",
+          "@type": "City"
+        },
+        {
+          "name": "Beverly Hills",
+          "@type": "City"
+        },
+        {
+          "name": "Santa Monica",
+          "@type": "City"
+        },
+        {
+          "name": "Culver City",
+          "@type": "City"
+        },
+        {
+          "name": "Westlake",
+          "@type": "City"
+        },
+        {
+          "name": "Inglewood",
+          "@type": "City"
+        },
+        {
+          "name": "Torrance",
+          "@type": "City"
+        },
+        {
+          "name": "Long Beach",
+          "@type": "City"
+        }
+      ],
+      "priceRange": "$$$",
+      "description": "AllSafe IT’s Los Angeles branch, located in the heart of Hollywood. We provide enterprise-grade Managed IT Services, AI Automation, and Cybersecurity to media, entertainment, and professional firms across LA. Count on us for 24/7 support and rapid on-site response.",
+      "parentOrganization": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "opens": "00:00",
+        "closes": "23:59",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.allsafeit.com/locations/it-consulting-los-angeles#service",
+      "url": "https://www.allsafeit.com/locations/it-consulting-los-angeles",
+      "name": "IT Consulting Services in Los Angeles",
+      "serviceType": "IT Consulting",
+      "description": "Strategic IT consulting, technology planning, virtual CIO services, infrastructure assessments, and digital transformation solutions for businesses in Los Angeles, California.",
+      "provider": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Los Angeles"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "IT Consulting Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "IT Strategy & Planning"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Virtual CIO (vCIO) Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Technology Assessments"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "IT Infrastructure Consulting"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Digital Transformation Consulting"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "IT Project Management"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "item": "https://www.allsafeit.com",
+          "name": "Home",
+          "@type": "ListItem",
+          "position": 1
+        },
+        {
+          "item": "https://www.allsafeit.com/locations/it-consulting-los-angeles",
+          "name": "IT Consulting Los Angeles",
+          "@type": "ListItem",
+          "position": 2
+        }
+      ]
+    }
+  ],
+  "/locations/cloud-services-los-angeles": [
+    {
+      "@id": "https://www.allsafeit.com/locations/managed-it-services-los-angeles#losAngelesOffice",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 34.104151,
+        "longitude": -118.326328
+      },
+      "url": "https://www.allsafeit.com/locations/managed-it-services-los-angeles",
+      "name": "AllSafe IT",
+      "@type": "LocalBusiness",
+      "image": "https://www.allsafeit.com/images/webflow-migrated/6930b8fc801a13a05eecb595_AllsafeitLAbusiness.jpg",
+      "hasMap": "https://www.google.com/maps?cid=799320151804313567",
+      "sameAs": [
+        "https://maps.google.com/?cid=799320151804313567",
+        "https://www.facebook.com/AllSafeIT",
+        "https://www.linkedin.com/company/allsafe-it",
+        "https://www.bbb.org/us/ca/los-angeles/profile/managed-service-provider/allsafe-it-1216-1000046405/addressId/265432"
+      ],
+      "address": {
+        "@type": "PostalAddress",
+        "postalCode": "90028",
+        "addressRegion": "CA",
+        "streetAddress": "1800 N Vine St",
+        "addressCountry": "US",
+        "addressLocality": "Los Angeles"
+      },
+      "telephone": "+1-888-400-2748",
+      "areaServed": [
+        {
+          "name": "Los Angeles",
+          "@type": "City"
+        },
+        {
+          "name": "Hollywood",
+          "@type": "City"
+        },
+        {
+          "name": "Beverly Hills",
+          "@type": "City"
+        },
+        {
+          "name": "Santa Monica",
+          "@type": "City"
+        },
+        {
+          "name": "Culver City",
+          "@type": "City"
+        },
+        {
+          "name": "Westlake",
+          "@type": "City"
+        },
+        {
+          "name": "Inglewood",
+          "@type": "City"
+        },
+        {
+          "name": "Torrance",
+          "@type": "City"
+        },
+        {
+          "name": "Long Beach",
+          "@type": "City"
+        }
+      ],
+      "priceRange": "$$$",
+      "description": "AllSafe IT’s Los Angeles branch, located in the heart of Hollywood. We provide enterprise-grade Managed IT Services, AI Automation, and Cybersecurity to media, entertainment, and professional firms across LA. Count on us for 24/7 support and rapid on-site response.",
+      "parentOrganization": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "openingHoursSpecification": {
+        "@type": "OpeningHoursSpecification",
+        "opens": "00:00",
+        "closes": "23:59",
+        "dayOfWeek": [
+          "Monday",
+          "Tuesday",
+          "Wednesday",
+          "Thursday",
+          "Friday",
+          "Saturday",
+          "Sunday"
+        ]
+      }
+    },
+    {
+      "@type": "Service",
+      "@id": "https://www.allsafeit.com/locations/cloud-services-los-angeles#service",
+      "url": "https://www.allsafeit.com/locations/cloud-services-los-angeles",
+      "name": "Cloud Services in Los Angeles",
+      "serviceType": "Cloud Services",
+      "description": "Cloud services, cloud migration, Microsoft 365 management, Azure solutions, cloud infrastructure, backup, and disaster recovery for businesses in Los Angeles, California.",
+      "provider": {
+        "@id": "https://www.allsafeit.com#organization"
+      },
+      "areaServed": {
+        "@type": "City",
+        "name": "Los Angeles"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Cloud Services",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cloud Migration Services"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cloud Infrastructure Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Microsoft 365 Management"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Microsoft Azure Solutions"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Cloud Backup & Disaster Recovery"
+            }
+          },
+          {
+            "@type": "Offer",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Hybrid Cloud Solutions"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "item": "https://www.allsafeit.com",
+          "name": "Home",
+          "@type": "ListItem",
+          "position": 1
+        },
+        {
+          "item": "https://www.allsafeit.com/locations/cloud-services-los-angeles",
+          "name": "Cloud Services Los Angeles",
+          "@type": "ListItem",
+          "position": 2
         }
       ]
     }

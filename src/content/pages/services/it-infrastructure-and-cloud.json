@@ -1,7 +1,7 @@
 {
   "_template": "blocks",
   "name": "IT Infrastructure & Cloud",
-  "title": "IT Infrastructure Management Services | AllSafe IT",
+  "title": "IT Infrastructure & Cloud Management Services | AllSafe IT",
   "description": "Get reliable IT infrastructure management services nearby. Networks, servers, cloud migration, and Microsoft 365 for small businesses. Get a free assessment.",
   "canonical": "https://www.allsafeit.com/services/it-infrastructure-and-cloud",
   "blocks": [
@@ -42,34 +42,39 @@
       "lead": "Real IT infrastructure and cloud services solve actual business problems. Here's what we deliver.",
       "items": [
         {
-          "title": "Server Management",
-          "description": "Proactive monitoring, maintenance, and optimization of your physical and virtual servers. Maximum uptime, minimum surprises, and predictable performance.",
-          "href": "/services/it-infrastructure-and-cloud/server-management"
-        },
-        {
-          "title": "Network Infrastructure",
-          "description": "Design, deploy, and manage reliable networks. Redundancy built in, performance tuned, security hardened. Networks that support how your business actually works.",
-          "href": "/services/it-infrastructure-and-cloud/network-cabling"
-        },
-        {
-          "title": "Microsoft Azure Management",
-          "description": "Cloud infrastructure provisioned correctly, optimized for cost, and monitored continuously. We manage Azure so you get the benefits without the complexity.",
+          "title": "Infrastructure as a Service",
+          "description": "Infrastructure as a Service gives you enterprise-level computing power without the capital expense. VMware virtualization and cloud infrastructure from Microsoft Azure or AWS provide the flexibility to scale resources up or down based on actual business requirements.",
           "href": "/services/it-infrastructure-and-cloud/infrastructure-as-a-service"
         },
         {
-          "title": "Microsoft 365 Administration",
-          "description": "User provisioning, license management, Teams configuration, and ongoing optimization of your M365 environment for maximum productivity.",
-          "href": "/services/it-infrastructure-and-cloud/office-365"
-        },
-        {
-          "title": "Cloud Cost Optimization",
-          "description": "Most businesses overspend on cloud by 30–40%. We find and eliminate waste while maintaining — and often improving — performance and reliability.",
+          "title": "Cloud Migration Services",
+          "description": "Cloud migration services that move your applications and data to the cloud without business disruption. We plan every detail, test thoroughly, and ensure data security throughout the transition. Your team keeps working while we handle the technical complexity.",
           "href": "/services/it-infrastructure-and-cloud/cloud-migration"
         },
         {
-          "title": "Disaster Recovery & Business Continuity",
-          "description": "Tested recovery plans that get your business back online fast when the unexpected happens. Backup strategies that actually work under pressure.",
-          "href": "/contact-us#form"
+          "title": "Network Cabling Services",
+          "description": "Great IT infrastructure starts with solid foundations. Our network cabling services design and install structured cabling systems using Cisco standards that support current needs and prepare for future growth.",
+          "href": "/services/it-infrastructure-and-cloud/network-cabling"
+        },
+        {
+          "title": "VoIP solutions",
+          "description": "Communication drives business success. We deliver VoIP solutions with crystal-clear voice services that keep your IT teams connected to clients and each other.",
+          "href": "/services/it-infrastructure-and-cloud/voip-solutions"
+        },
+        {
+          "title": "Surveillance and DVR",
+          "description": "Protect your investment with intelligent business surveillance services. Our DVR systems provide round-the-clock monitoring with remote access capabilities and secure storage management.",
+          "href": "/services/it-infrastructure-and-cloud/surveillance-systems"
+        },
+        {
+          "title": "Server Management Services",
+          "description": "Your servers are your business lifeline. Server management services provide 24/7 monitoring with Hyper-V virtualization, proactive maintenance, and performance tuning that prevents unplanned outages before they impact operations.",
+          "href": "/services/it-infrastructure-and-cloud/server-management"
+        },
+        {
+          "title": "Microsoft 365 Consulting",
+          "description": "Get more from Microsoft 365 with Office 365 optimization services that boost productivity and cut costs. We handle integration, security, and SharePoint configuration so your team collaborates effectively.",
+          "href": "/services/it-infrastructure-and-cloud/office-365"
         }
       ]
     },
@@ -126,27 +131,31 @@
       "faqs": [
         {
           "q": "What are infrastructure management services?",
-          "a": "Infrastructure management services cover the ongoing administration, monitoring, and optimization of your servers, networks, cloud environments, and endpoints. We handle capacity planning, performance tuning, security patching, and disaster recovery — everything required to keep your technology foundation reliable and scalable."
+          "a": "Infrastructure management services handle the administration, monitoring, and optimization of your IT infrastructure including servers, networks, storage, and security systems. A managed service provider takes responsibility for keeping your infrastructure reliable, secure, and performing well so your internal IT teams can focus on strategic initiatives instead of daily firefighting."
         },
         {
           "q": "How do IT infrastructure management services improve business performance?",
-          "a": "Proactive infrastructure management eliminates the reactive firefighting that disrupts productivity. By monitoring performance metrics continuously, we catch bottlenecks before they become outages, right-size cloud resources to cut waste, and ensure network reliability. The result is technology that accelerates business rather than slowing it down."
+          "a": "IT infrastructure management improves performance by preventing unplanned outages through proactive infrastructure monitoring, optimizing resource usage to eliminate bottlenecks, and implementing security measures that protect against data loss. Better infrastructure management means your business operations run smoothly without IT interruptions that cost time and money."
         },
         {
           "q": "How often should a business update its IT infrastructure?",
-          "a": "Hardware should be evaluated every 3–5 years. Cloud configurations should be reviewed quarterly. Security patches should be applied immediately upon release. Network equipment typically has a 5–7 year lifecycle. We help you build a technology refresh roadmap that avoids emergency replacements and aligns capital spending with budget cycles."
+          "a": "Most businesses should evaluate infrastructure every 3-5 years for major updates, but infrastructure monitoring should happen continuously. Server management and storage management may need updates sooner based on performance monitoring data. Cloud infrastructure can scale more flexibly than traditional infrastructure, potentially extending update cycles while maintaining performance tuning and security policies."
         },
         {
           "q": "What is a cloud managed service provider?",
-          "a": "A cloud managed service provider (MSP) manages your cloud environments on an ongoing basis — including Microsoft Azure, Microsoft 365, and hybrid setups. We handle provisioning, cost optimization, security configuration, backups, and performance monitoring so your cloud infrastructure operates efficiently without requiring dedicated internal cloud expertise."
+          "a": "A cloud managed service provider handles ongoing cloud management including monitoring, optimization, security, and support for your cloud infrastructure. Managed cloud service providers like AllSafe IT manage multi-cloud environments across Microsoft Azure, AWS, and Google Cloud Platform, handling cloud strategies, cost reduction, and performance monitoring so you benefit from cloud resources without the management burden."
         },
         {
           "q": "How much do cloud management services cost?",
-          "a": "Cloud management services typically range from 10–20% of your monthly cloud spend, or can be bundled into a flat-rate managed services agreement. The value comes from cost optimization — most businesses overspend on cloud by 30–40% without proper governance. Our management often pays for itself through cloud cost reduction alone."
+          "a": "Cloud management services typically cost 10-20% of your monthly cloud spending, though pricing varies based on infrastructure complexity and service availability requirements. This covers infrastructure monitoring, security monitoring, performance tuning, and continuous optimization. Cost reduction from proper cloud management often exceeds the management fee through eliminated waste and improved resource usage"
         },
         {
           "q": "Do you support hybrid cloud environments?",
-          "a": "Yes. Most businesses benefit from hybrid infrastructure — combining on-premises systems with cloud services. We design, migrate, and manage hybrid environments that give you the control of on-prem where needed and the scalability of cloud where it makes sense. Microsoft Azure and Microsoft 365 are our primary platforms."
+          "a": "Yes, we specialize in hybrid cloud environments that combine on-premise infrastructure with cloud infrastructure from Microsoft Azure, AWS, or Google Cloud Platform. Our infrastructure management approach treats hybrid environments as unified systems, ensuring seamless integration, consistent security policies, and coordinated disaster recovery across all infrastructure whether it's in your data center or the cloud."
+        },
+        {
+          "q": "How do you ensure data security during cloud migration?",
+          "a": "We ensure data security during cloud migration through encrypted transfer protocols, maintaining air-gapped Veeam backups throughout the transition, and conducting security monitoring before, during, and after migration. Our cloud management process includes security assessments at every stage, with no production data moving until security measures are verified and disaster recovery capabilities are confirmed in the cloud environment."
         }
       ]
     },

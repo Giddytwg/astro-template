@@ -7,10 +7,11 @@
   "blocks": [
     {
       "_template": "heroService",
-      "heading": "Managed IT Services Los Angeles",
-      "lead": "You're tired of talking about tech support. We hear that. It's time for tech to support you.\n\nAllSafe IT operates from 1800 North Vine Street in Hollywood. We deliver SOC 2-compliant managed IT services Los Angeles companies depend on, enterprise-grade cyber security, and AllSafe Intelligence. Complete technology coverage from a single trusted partner.",
+      "heading": "Top-Rated Managed IT Services in Los Angeles",
+      "lead": "**20+ years** serving Los Angeles County businesses\n**SOC 2 certified**, independently audited every year\n**Local engineers,** with onsite response across the greater Los Angeles area\n**Flat-rate pricing** built around your environment, not a sales tier",
       "image": "/images/losangeles.webp",
-      "imageAlt": "AllSafe IT Los Angeles Hollywood office — managed IT services"
+      "imageAlt": "AllSafe IT Los Angeles Hollywood office — managed IT services",
+      "mirrorImage": false
     },
     {
       "_template": "breadcrumb",
@@ -20,221 +21,338 @@
           "href": "/"
         },
         {
+          "label": "Locations",
+          "href": "/locations"
+        },
+        {
           "label": "Managed IT Services Los Angeles"
         }
       ]
     },
     {
-      "_template": "introSplit",
-      "heading": "Top-Rated Managed Services Provider in Los Angeles",
-      "body": "AllSafe IT has powered Los Angeles businesses for over two decades from our Hollywood headquarters. We manage IT infrastructure, eliminate cyber threats, and build AI solutions turning technology into competitive advantage. SOC2 certified, meaning independent auditors verify our security practices annually. This certification separates us in the Los Angeles market. Your technology should drive your mission forward. We make certain it does.",
-      "image": "/images/allsafeitdreamteam.jpg",
-      "imageAlt": "our team of it professionals providing managed IT services Los Angeles near Hollywood Vine Street."
-    },
-    {
-      "_template": "problemsGrid",
-      "heading": "Problems We Solve for Businesses in Los Angeles",
-      "intro": "We've partnered with Los Angeles businesses across every sector. These challenges we address.",
-      "problems": [
+      "_template": "sectionCenteredCards",
+      "heading": "What Makes Managed IT in Los Angeles Different",
+      "intro": "Running a business in Los Angeles comes with a specific set of pressures that most managed IT providers never account for. A mid-size LA company can be carrying CCPA, HIPAA, or PCI-DSS obligations at the same time it is managing a hybrid workforce spread across the county. That combination is normal here. It is rarely normal anywhere else.\n\n\n\nThese pressures are exactly why so many companies search for managed IT services in Los Angeles instead of trying to handle technology internally. Four reasons drive most of that search.",
+      "cards": [
         {
-          "title": "System Failures Stopping Production",
-          "body": "Proactive monitoring and redundant infrastructure catch failures before they trigger outages. Core systems crash, medical facilities lose patient access, billing platforms freeze. LA businesses lose revenue by the minute when monitoring isn't catching early warnings. We prevent downtime before it costs you thousands."
+          "title": "Downtime costs more in this market.",
+          "description": "Office space across Los Angeles runs among the highest per square foot in the country. An hour of system failure carries a heavier financial cost here than it does in most other cities."
         },
         {
-          "title": "Cyber Threats Targeting Business Data",
-          "body": "Real managed cybersecurity services Los Angeles organizations need demand 24/7 threat detection and active response, not basic antivirus sitting idle. Phishing campaigns fool careful employees. Ransomware encrypts data within minutes. For Los Angeles businesses under HIPAA or CCPA mandates, we implement audited security controls delivering compliance support and proving data stays protected."
+          "title": "California's compliance stack is unusually layered.",
+          "description": "CCPA applies broadly. HIPAA, PCI-DSS, and SOC 2 stack on top of it depending on your industry. Few businesses can track all of that internally without dedicated support."
         },
         {
-          "title": "Unpredictable IT costs",
-          "body": "Flat-rate IT managed services Los Angeles companies trust eliminate surprise costs and deliver predictable monthly planning. We've seen Los Angeles County organizations paying for unused licenses and redundant platforms burning budget. We optimize what you have, eliminate waste, align spending with actual business value, and help reduce costs significantly."
+          "title": "Senior IT talent is expensive to hire and hard to keep.",
+          "description": "A qualified IT manager in Los Angeles commands a salary that most small and mid-size businesses cannot justify for one role, let alone a full department."
         },
         {
-          "title": "Regulatory Compliance Requirements",
-          "body": "SOC 2 certification proves we understand rigorous compliance frameworks firsthand. Healthcare organizations need HIPAA. California businesses face CCPA requirements. Retail handles PCI DSS. Defense contractors navigate CMMC. We document controls and provide audit-ready evidence when regulators arrive."
-        },
-        {
-          "title": "Emergency Response Taking Too Long",
-          "body": "Hollywood headquarters means onsite support reaches Downtown Los Angeles, Santa Monica, Beverly Hills within minutes. For remote work, we respond quickly with actual technical expertise understanding your IT environment completely. Zero automated systems. Zero delays fighting LA traffic."
-        },
-        {
-          "title": "Internal IT Team Running Out of Capacity",
-          "body": "Co managed IT services los angeles teams value delivers both advantages. Your internal team retains control over strategy while we provide round-the-clock network support, specialized skills, and enterprise security services. Greater Los Angeles organizations have scaled from 50 to 200-plus staff without expanding IT headcount using this model."
-        },
-        {
-          "title": "Infrastructure Blocking Business Growth",
-          "body": "We assess current configurations, identify capacity bottlenecks, build IT infrastructure scaling efficiently as your business grows. When LA companies expand rapidly, cloud environments fail and security gaps emerge. We execute migrations supporting growth without disrupting smooth operations or forcing zero downtime objectives to slip."
+          "title": "The industry mix here is unusually broad.",
+          "description": "Entertainment, healthcare, manufacturing, and professional services all operate side by side in this market. A provider that only understands one vertical cannot serve most LA businesses well."
         }
       ]
     },
     {
-      "_template": "numberedListSplit",
-      "heading": "What to look for in a Los Angeles Managed IT Services Provider",
-      "intro": "Seven things that matter when choosing Los Angeles managed IT services.",
+      "_template": "serviceCardList",
+      "heading": "What is included in our Fully Managed IT Services Los Angeles?",
+      "lead": "AllSafe IT's managed IT services in Los Angeles are built on four core services. Each one addresses a specific part of what it takes to keep a business running reliably, securely, and with predictable costs. These are the services at the heart of every managed IT engagement we run in the LA market, built around what Los Angeles businesses specifically need from an MSP.",
       "items": [
         {
-          "term": "Track record and stability.",
-          "body": "Client retention reveals truth. Examine how long customers stay, actual service levels achieved, operational stability demonstrated over years."
+          "title": "24/7 IT Helpdesk",
+          "description": "When something breaks, your team needs a real engineer, not an answering service or a ticket queue. Our helpdesk operates around the clock with engineers who have the technical depth to resolve issues on the first call. For issues that cannot be solved remotely, a local technician dispatches directly from our LA office. Most support interactions close within minutes, not days, and your team never has to wait until business hours to get help.",
+          "href": ""
         },
         {
-          "term": "SOC 2 compliance.",
-          "body": "Independent third-party audits validate security controls continuously. This certification represents meaningful differentiation in the Los Angeles area market."
+          "title": "Cybersecurity",
+          "description": "Every business in Los Angeles carries data that someone wants. Healthcare records, financial information, intellectual property, and legal communications are all active targets. Cybersecurity is not an optional add-on in our managed IT agreements. It is the foundation of every engagement.\n\nEvery client gets threat monitoring, email protection, endpoint security, and compliance controls built into the plan from day one. If your business operates in a regulated sector or has specific security requirements, our [cybersecurity services in Los Angeles](../locations/cybersecurity-services-los-angeles.html) go further with dedicated compliance controls, penetration testing, and 24/7 managed detection.",
+          "href": ""
         },
         {
-          "term": "Security operations, not just software.",
-          "body": "Cyber threats targeting your organization come from human attackers. Your services provider needs managed detection with active threat hunting, not merely monitoring tools generating alerts."
+          "title": "Cloud Services",
+          "description": "Most businesses running managed IT services in Los Angeles operate on a mix of cloud platforms, on-premise systems, and remote access tools that were never designed to work together cleanly. Our [cloud services in Los Angeles](../locations/cloud-services-los-angeles.html) cover Microsoft 365 configuration and optimization, cloud infrastructure management, migrations, backup and disaster recovery through Datto and Veeam, and ongoing cost management to eliminate the licensing waste most organizations accumulate over time.",
+          "href": ""
         },
         {
-          "term": "Growth expertise.",
-          "body": "Can they handle expansion plans? Multiple locations, rapid scaling, cloud migrations. They should have guided similar companies through comparable transitions toward business goals."
-        },
-        {
-          "term": "Local presence.",
-          "body": "Response time to your Los Angeles office measured in minutes matters. Physical proximity delivers timely support and onsite assistance when remote fixes won't work."
-        },
-        {
-          "term": "Compliance experience.",
-          "body": "If HIPAA, PCI DSS, or CMMC govern your work, your managed service provider needs proven experience navigating those frameworks successfully."
-        },
-        {
-          "term": "Transparent pricing.",
-          "body": "Understand costs, what's included, what triggers additional charges before signing agreements. Quality partners explain this upfront."
+          "title": "IT Consulting (vCIO)",
+          "description": "Technology decisions made without a strategy tend to be expensive to undo. Our [IT consulting services in Los Angeles](../locations/it-consulting-los-angeles.html) gives business owners and leadership teams the same quality of guidance they would get from a dedicated CIO, without the overhead of that hire. Roadmaps, compliance planning, vendor decisions, and budget optimization are all part of the service.",
+          "href": ""
         }
       ],
-      "outro": "The right managed IT services in Los Angeles doesn't just keep operations running smoothly. They invest in your success and align with growth trajectories.",
-      "image": "/images/managedIThollywood.avif",
-      "imageAlt": "Top managed IT services provider in Los Angeles County"
+      "defaultHref": "/contact-us"
     },
     {
-      "_template": "serviceCardGrid",
-      "heading": "Complete Los Angeles Managed IT, Security, and AI Solutions",
-      "lead": "Five service pillars, one trusted partner."
+      "_template": "splitContent",
+      "heading": "Protect Your Business With Our Los Angeles Managed IT Services",
+      "body": "Most managed IT service providers in Los Angeles layer security on top of their base service after the fact, at an additional cost. AllSafe IT builds it in from the start. Every client engagement runs on SafeTotal, our integrated security suite that covers detection, endpoint protection, managed firewall, email security, and staff training as a single program rather than a collection of separate tools.\n\n1. **Safe Cloud**Safe Cloud monitors your Microsoft 365 environment for suspicious logins, business email compromise attempts, and AI-driven attacks that standard configurations miss. In Los Angeles, where entertainment contracts, healthcare billing correspondence, and legal communications all move through email, the exposure from an unmonitored inbox is substantial. Safe Cloud closes that gap. It is one reason businesses switching to managed IT services in Los Angeles choose AllSafe IT specifically.\n2. **Safe Endpoint**Safe Endpoint protects every device on your network. Laptops at the office, devices used at home or at client sites, mobile phones connecting to company systems. All of them are centrally managed, continuously monitored, and maintained to current security standards. As hybrid work has become the norm for most LA businesses, endpoint visibility has become one of the most common gaps we find when assessing a new client's environment.\n3. **Managed Detection and Response (MDR)**Managed Detection and Response means a security analyst is watching your network around the clock. Automated tools catch known threats. Human analysts catch the ones that do not match a known pattern. When something suspicious surfaces, the response starts immediately, not during the next business day.\n4. **AllSafe Intelligence**AllSafe Intelligence applies AI-powered workflow automation to the operational side of your business. Los Angeles production companies have used it to cut the administrative overhead that pulls creative teams away from their actual work. Legal practices have automated document workflows, and manufacturing operations have reduced manual data entry. Our IT consulting is where this work begins, with a workflow audit that identifies where automation creates the most measurable impact for your specific operation.",
+      "image": "/images/webflow-migrated/managedIThollywood.avif",
+      "imageAlt": "Top managed IT services provider in Los Angeles County",
+      "imageRight": true,
+      "bg": "gradient"
     },
     {
-      "_template": "coverageTabs",
-      "heading": "Complete IT Coverage, One Trusted Partner",
-      "lead": "Technology performs best as integrated systems. Managed IT keeps you operational. Cybersecurity keeps you protected. AI multiplies what teams achieve daily.",
-      "panels": [
+      "_template": "sectionCertifications",
+      "heading": "Why AllSafe IT is the Best Managed IT Services Provider in Los Angeles?",
+      "lead": "AllSafe IT's standing in the managed IT market is documented through independent verification, not self-reported claims. Businesses evaluating managed IT services in Los Angeles should expect proof, not adjectives. Below is what we hold and where each can be confirmed. These credentials apply to every client relationship, not just enterprise accounts.",
+      "marqueeLogos": [
         {
-          "heading": "Modern Security for Modern Threats",
-          "intro": "Today's cybersecurity challenges require more than traditional defenses. We provide layered protection for Los Angeles organizations.",
-          "table": [
-            {
-              "label": "Safe Cloud",
-              "body": "Microsoft 365 monitoring catching suspicious logins, business email compromise, AI-powered attacks that bypass standard security models"
-            },
-            {
-              "label": "Safe Endpoint",
-              "body": "Endpoint security for every device. Essential for hybrid teams across Hollywood, Downtown LA, and remote locations throughout Los Angeles County"
-            },
-            {
-              "label": "Managed Detection & Response",
-              "body": "Real humans watching your network 24/7. When threats emerge, we respond immediately"
-            }
-          ],
-          "paragraphs": [
-            "Proactive security maintains operations running smoothly. Your sensitive data stays yours. You focus on winning."
-          ]
+          "image": "/images/webflow-migrated/CRN_MSP-500_optimized.avif",
+          "alt": "CRN MSP 500 2025 logo."
         },
         {
-          "heading": "Technology as a Growth Engine (AllSafe Intelligence)",
-          "intro": "Right technology multiplies what teams accomplish. That's AllSafe Intelligence.",
-          "paragraphs": [
-            "We've observed LA production companies where editorial teams spend hours managing file transfers instead of cutting footage. Legal firms where attorneys handle document formatting. Manufacturing operations where engineers manage data entry.",
-            "We find opportunities. Audit workflows identifying high-impact automation targets. Build tailored solutions. Real AI agents integrating with your existing systems delivering measurable results. Implement seamlessly. We understand your IT environment, meaning smoother deployments and faster value delivery."
-          ]
+          "image": "/images/webflow-migrated/inc-500-medallion-optimized.avif",
+          "alt": "Inc. 5000 Color Medallion Logo"
         },
         {
-          "heading": "Co-Managed IT Services in Los Angeles",
-          "intro": "Your team. Our support. Complete coverage.",
-          "paragraphs": [
-            "You've built internal IT capability functioning well. Scaling introduces challenges. Coverage gaps emerge. Specialized projects arise. Security demands exceed capacity.",
-            "Co managed IT services in Los Angeles means partnership, not replacement. Your internal team retains control while we provide 24/7 monitoring, specialized expertise, project support through standardized processes. This model delivers enterprise capabilities without enterprise overhead."
-          ]
+          "image": "/images/webflow-migrated/inc-154.avif",
+          "alt": "Inc 5000 2024 badge\n"
         },
         {
-          "heading": "Outsourced IT Support (Help Desk)",
-          "intro": "IT support that actually answers. Fast.",
-          "paragraphs": [
-            "Teams shouldn't wait when technology stops functioning. Our helpdesk support responds with real people delivering solutions. Not recordings. Not ticket systems generating delays. Your team shouldn't wait on hold when technology stops working. Our helpdesk support responds with real people who can help. Not a recording, not a ticket system. We handle everything from basic troubleshooting to complex issues with rapid response for critical problems.",
-            "We handle everything from basic troubleshooting to complex issues requiring rapid response. Fully managed IT support executed properly means proactive approach catches problems before teams notice them and helps improve uptime while operational efficiency increases."
-          ]
+          "image": "/images/webflow-migrated/Inc-2024-optmized.avif",
+          "alt": "Inc. 5000 badge for fastest-growing private companies in America, ranked 2052 in 2024."
+        },
+        {
+          "image": "/images/webflow-migrated/top_clutch.co_help_desk_service_provider_los_angeles_2023.avif",
+          "alt": "Top help desk service provider batch"
+        },
+        {
+          "image": "/images/webflow-migrated/top_clutch.co_it_services_company_retail_california.avif",
+          "alt": "Top IT services Company batch"
+        },
+        {
+          "image": "/images/webflow-migrated/BBBrating.avif",
+          "alt": "BBB Accredited Business Batch"
+        },
+        {
+          "image": "/images/webflow-migrated/AICPA-Logo-1.avif",
+          "alt": "AICPA Logo"
+        },
+        {
+          "image": "/images/webflow-migrated/american_fastest__growing__company-124.avif",
+          "alt": "Inc 5000 2024 124"
+        },
+        {
+          "image": "/images/webflow-migrated/american_fastest__growing__company.avif",
+          "alt": "Allsafeit is one of American Fastest Growing Company"
+        }
+      ],
+      "certLabel": "Our Certifications",
+      "certifications": [
+        {
+          "title": "SOC 2 Certification",
+          "body": "Independent auditors verify AllSafe IT's security controls on an annual basis, covering security, availability, and confidentiality standards. This is an audited standard, not a claimed posture, and our clients reference it in their own compliance documentation and vendor security questionnaires."
+        },
+        {
+          "title": "Azure Solutions Architect Expert",
+          "body": "Our certified architects hold the \n[**Azure Solutions Architect Expert**](https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/) credential. For Los Angeles businesses planning cloud migrations or managing hybrid infrastructure, this means designs built around your actual workload requirements, not generic templates."
+        },
+        {
+          "title": "Microsoft 365 Administrator Expert",
+          "body": "Our \n[**Microsoft 365 administrator experts**](https://learn.microsoft.com/en-us/credentials/certifications/m365-administrator-expert/) ensure your productivity environment is properly configured, secured, and managed. Clients benefit from an M365 environment that runs cleanly rather than one that has accumulated misconfigurations and security gaps over years of ad-hoc changes."
+        },
+        {
+          "title": "Microsoft Solutions Partner",
+          "body": "AllSafe IT is a recognized \n[**Microsoft Solutions Partner**](https://marketplace.microsoft.com/en-us/partners/6cf55e41-df85-4422-a17b-ab550225dee1/overview), verified by Microsoft for delivery capability across their product stack. This partnership gives our clients direct access to Microsoft's support channels and the latest deployment guidance for the platforms most LA businesses depend on."
+        },
+        {
+          "title": "Apple Certified Professional",
+          "body": "Our team holds Apple's IT professional certification covering deployment, management, and security of Apple devices at scale. For Los Angeles businesses running Mac and iOS environments, this means proper management with Apple-native tools rather than workarounds that break under pressure."
+        },
+        {
+          "title": "Google Workspace Administrator",
+          "body": "AllSafe IT engineers are certified in Google Workspace administration, covering tenant security, user management, and governance. This matters for businesses running Google environments or managing the mixed Microsoft and Google platform setups common among LA companies."
+        }
+      ],
+      "recLabel": "Industry Recognitions",
+      "recognitions": [
+        {
+          "title": "7x CRN MSP 500",
+          "body": "AllSafe IT has been named to [CRN's Managed Service Provider 500](https://www.crn.com/rankings-and-lists/msp2026-details?c=165) list seven times, most recently for 2026. This list, published by The Channel Company, recognizes the leading managed service providers in North America based on verified business performance rather than self-submitted marketing claims."
+        },
+        {
+          "title": "BBB A+ Accreditation",
+          "body": "AllSafe IT has held Better Business Bureau accreditation with an A+ rating since August 2025, verified through the BBB's independent review of business practices and customer responsiveness over time."
+        },
+        {
+          "title": "Expertise.com and Clutch",
+          "body": "AllSafe IT is listed among [Expertise.com's top-rated managed IT service providers in Los Angeles ](https://www.expertise.com/business/managed-service-providers/california/los-angeles)and recognized by Clutch as a leading MSP in the LA market, with 100% positive client feedback across [verified reviews](https://clutch.co/profile/allsafe-it#reviews). Both rankings draw from independent research rather than vendor submissions."
+        },
+        {
+          "title": "Inc. 5000 Company",
+          "body": "AllSafe IT ranked No. 2052 on the 2024 [Inc. 5000 list](https://www.inc.com/profile/allsafe-it) of the fastest-growing private companies in the country. Placement reflects documented three-year revenue growth, which means the recognition represents sustained business performance rather than a single strong year."
+        },
+        {
+          "title": "Channel Futures MSP 501",
+          "body": "AllSafe IT has been recognized on the Channel Futures MSP 501 list, one of the longest-running rankings in the managed services industry. Placement is based on independently verified performance data rather than self-reported figures."
+        },
+        {
+          "title": "Recognized in the Los Angeles Business Journal.",
+          "body": "AllSafe IT was named to the Los Angeles Business Journal's regional business rankings for 2026, a market-specific recognition based on the publication's own editorial review process."
         }
       ]
     },
     {
-      "_template": "industriesGrid"
-    },
-    {
-      "_template": "whyChooseAccordion",
-      "heading": "Why choose Us for Managed IT Services in Los Angeles",
-      "intro": "<strong>Headquartered in Hollywood.</strong> Local engineers and faster response create stronger partnerships. We're your neighbors at 1800 North Vine Street, Los Angeles, CA 90028.",
+      "_template": "sectionBody2Col",
+      "heading": "8 Questions to Ask Before Hiring Managed IT Services in Los Angeles",
+      "intro": "Most pitches for managed IT services in Los Angeles sound similar. The gap between a provider that performs and one that disappoints usually shows up before you sign, if you know what to ask.",
       "items": [
         {
-          "label": "SOC 2 compliant",
-          "body": "We prove security standards through independent third-party audits annually. This certification demonstrates commitment to protecting your organization."
+          "number": "1",
+          "question": "Do they have a local office with actual engineers?",
+          "answer": "A phone number with a 310 area code is not the same as engineers based in the city. AllSafe IT operates from 1800 N. Vine Street in Los Angeles with local technicians who dispatch same-day when remote support is not enough."
         },
         {
-          "label": "Rapid onsite support",
-          "body": "Downtown LA, West Hollywood, Santa Monica, Beverly Hills, Culver City. At your location in minutes when you need personalized support addressing specific tasks."
+          "number": "2",
+          "question": "Is cybersecurity included or sold separately?",
+          "answer": "If endpoint protection, threat monitoring, and email security are line items on the proposal rather than part of the base plan, the standard offering is leaving gaps by design. At AllSafe IT, security is in every engagement through SafeTotal."
         },
         {
-          "label": "AI consulting built in",
-          "body": "AllSafe Intelligence helps you leverage technology for growth, not just operations. Value beyond traditional IT managed service providers los angeles offers."
+          "number": "3",
+          "question": "Can they show you a SOC 2 audit report?",
+          "answer": "Not a description of their security practices. The actual attestation. AllSafe IT holds SOC 2 certification with annual third-party audits. Ask any provider you evaluate for documentation, not descriptions."
         },
         {
-          "label": "Recognized by industry leaders",
-          "body": "Channel Futures MSP 501 and CRN MSP 500 recognize our excellence. BBB A+ accreditation reflects customer satisfaction standards."
+          "number": "4",
+          "question": "Do they hold verified credentials for your platform?",
+          "answer": "Microsoft environments, Apple devices, and Google Workspace each require specific expertise to manage properly. AllSafe IT holds certifications across all three. Your environment should be managed by people who are qualified to manage it, not by generalists approximating the right answers."
         },
         {
-          "label": "Co-managed options",
-          "body": "Have an IT manager? We provide the team and resources they need to focus on strategy while we handle specific tasks requiring specialized expertise."
+          "number": "5",
+          "question": "What is their measured first-response time?",
+          "answer": "\"Fast\" is not a metric. AllSafe IT operates to a 15-minute first-response standard around the clock. Ask for a number with a definition, then ask how it is tracked."
+        },
+        {
+          "number": "6",
+          "question": "Have they worked inside your industry's compliance requirements?",
+          "answer": "HIPAA, CCPA, and PCI-DSS each carry specific technical requirements. AllSafe IT has active client engagements across healthcare, entertainment, manufacturing, legal, and financial services in this market. General familiarity with a framework is different from operational experience implementing it."
+        },
+        {
+          "number": "7",
+          "question": "Can they scale alongside your business?",
+          "answer": "A provider that works at 30 employees may not have the infrastructure to support you at 150. AllSafe IT has helped Los Angeles businesses scale from 50 to over 200 employees without adding IT headcount, using a model that grows with operations rather than requiring a rebuild at each stage."
+        },
+        {
+          "number": "8",
+          "question": "Is pricing flat and fully predictable?",
+          "answer": "Managed IT services should eliminate IT budget surprises, not create new ones. AllSafe IT uses flat monthly pricing based on your environment, so you can forecast a full year of IT spend without worrying about per-incident overages."
         }
-      ],
-      "image": "/images/ITsupportconsultation.avif",
-      "imageAlt": "IT professional offering expert IT support los angeles",
-      "imageLeft": true
+      ]
+    },
+    {
+      "_template": "sectionIndustriesInline",
+      "heading": "Industries we Serve as an MSP in Los Angeles",
+      "intro": "Los Angeles has one of one of the broadest industry concentrations of any city in the country. AllSafe IT's managed IT services for Los Angeles businesses are shaped around the specific requirements of each sector.",
+      "industries": [
+        {
+          "icon": "/images/webflow-migrated/heart-pulse-solid-full.svg",
+          "iconAlt": "",
+          "title": "Healthcare",
+          "body": "Medical practices, clinics, and specialty groups across Los Angeles operate under HIPAA while managing the demands of daily patient care. AllSafe IT handles[ HIPAA-compliant IT for healthcare organizations in Los Angeles](https://www.allsafeit.com/industries/healthcare-it-services-los-angeles), covering risk assessments, access controls, and the 24/7 uptime that clinical systems require."
+        },
+        {
+          "icon": "/images/webflow-migrated/6951c5890a8bd2226cbdf6a2_photo-film-solid-full.svg",
+          "iconAlt": "",
+          "title": "Entertainment and Media",
+          "body": "No city in the world has a greater concentration of production companies, studios, and creative agencies. AllSafe IT supports the post-production workflows, content security standards, and high-speed infrastructure these businesses depend on, with direct experience in the specific technical demands of the [LA entertainment industry](https://www.allsafeit.com/industries/it-services-for-media-industry-los-angeles)."
+        },
+        {
+          "icon": "/images/webflow-migrated/gears-solid-full.svg",
+          "iconAlt": "",
+          "title": "Manufacturing",
+          "body": "Los Angeles County runs one of the largest manufacturing economies in the country. AllSafe IT has helped[ manufacturing companies in Los Angeles](https://www.allsafeit.com/industries/it-services-for-manufacturing-los-angeles) maintain ERP uptime, supply chain visibility, and production system continuity built around what a factory floor actually requires."
+        },
+        {
+          "icon": "/images/webflow-migrated/clipboard-list-solid-full.svg",
+          "iconAlt": "",
+          "title": "Professional Services",
+          "body": "Law firms, financial advisors, and consulting practices manage client data under confidentiality obligations that carry legal weight. AllSafe IT provides the access controls, documentation standards, and secure infrastructure that [professional services firms in Los Angeles](https://www.allsafeit.com/industries/it-services-for-business-management-los-angeles) need to operate without compliance exposure."
+        },
+        {
+          "icon": "/images/webflow-migrated/cart-shopping-solid-full.svg",
+          "iconAlt": "",
+          "title": "Retail",
+          "body": "From storefronts to multi-location operations, LA retailers depend on PCI-DSS compliance and point-of-sale reliability. AllSafe IT keeps[ retail businesses in Los Angeles](https://www.allsafeit.com/industries/retail-it-services-los-angeles) running across physical and digital channels with IT infrastructure that protects transactions and customer data."
+        },
+        {
+          "icon": "/images/webflow-migrated/helmet-safety-solid-full.svg",
+          "iconAlt": "",
+          "title": "Construction",
+          "body": "Firms working across Los Angeles County manage project data and teams distributed across active job sites. AllSafe IT supports[ construction companies across LA](https://www.allsafeit.com/industries/it-services-for-construction-los-angeles) with standardized infrastructure and reliable connectivity between field and office teams."
+        },
+        {
+          "icon": "/images/webflow-migrated/bed-solid-full.svg",
+          "iconAlt": "",
+          "title": "Hospitality",
+          "body": "Hotels, restaurants, and hospitality businesses across Los Angeles depend on secure payment processing, reliable booking systems, and guest-facing technology that cannot fail under pressure. AllSafe IT helps [hospitality businesses in Los Angeles](https://www.allsafeit.com/industries/hospitality-it-services-los-angeles) maintain the uptime their operations require."
+        },
+        {
+          "icon": "/images/webflow-migrated/hand-holding-heart-solid-full.svg",
+          "iconAlt": "",
+          "title": "Non-Profits",
+          "body": "Los Angeles has one of the largest non-profit sectors in the country. AllSafe IT works with[ non-profit organizations in Los Angeles](https://www.allsafeit.com/industries/it-services-for-non-profit-los-angeles) to protect donor data, maintain compliance, and get the most out of technology budgets that cannot afford waste."
+        }
+      ]
     },
     {
       "_template": "onboardingProcess",
-      "heading": "AllSafe IT Client <br>Onboarding Process",
-      "image": "/images/DSC_1927DSC_1926.avif",
-      "imageAlt": "reliable Co managed IT services in los angeles",
+      "heading": "What Businesses Get With Our Managed IT Services in LA County?",
+      "stepLabel": "-",
       "phases": [
         {
           "number": 1,
-          "title": "Discovery and planning",
-          "body": "We start with a conversation about your business, current technology, what's working. This is where we learn what you need. Not what we want to sell. Expert guidance ensures strategic IT planning from day one."
+          "title": "Security is never an upsell.",
+          "body": "AllSafe IT builds cybersecurity into every managed IT agreement through SafeTotal. Threat monitoring, endpoint protection, email security, and compliance controls are in the base plan. There is no version of our service that leaves your business exposed by default."
         },
         {
           "number": 2,
-          "title": "Understanding your environment",
-          "body": "Our team maps your IT infrastructure, documents what exists, identifies gaps, establishes baselines. By the end, we know your network as well as you do."
+          "title": "Local engineers, not a national dispatch queue.",
+          "body": "Our Los Angeles office means a technician who knows your environment can be onsite when remote resolution is not enough. In a city where traffic alone can make a two-hour response time the norm, proximity to your office matters."
         },
         {
           "number": 3,
-          "title": "Team integration",
-          "body": "We talk to your people about how they work, what breaks, what slows them down. This is where we stop being a vendor and start being your partner providing dedicated support."
+          "title": "20+ years in this market.",
+          "body": "AllSafe IT has operated in Los Angeles County since 2004. That tenure means we understand the compliance requirements, the industries that drive the LA economy, and what Los Angeles businesses actually need from managed IT. Not from a distance, but from two decades of direct engagement."
         },
         {
           "number": 4,
-          "title": "Protection and monitoring",
-          "body": "We deploy 24/7 network monitoring, endpoint security, tools that catch problems before you feel them. This includes backup and disaster recovery, managed firewall, email security, dark web monitoring, vulnerability scanning, and penetration testing. Your business continuity is protected."
+          "title": "One flat rate, no hidden line items.",
+          "body": "AllSafe IT prices its managed IT services in Los Angeles on a per-user, per-month basis that covers the full agreed scope. Your team does not get a surprise invoice because someone called the helpdesk more than expected in a given month."
         },
         {
           "number": 5,
-          "title": "Service delivery",
-          "body": "Everything goes live. Your team gains access to support, meets people helping them, understands how to get help. We clean up technical debt and make sure your foundation is solid. You're live. Technology is finally working for you."
+          "title": "We assess before we recommend",
+          "body": "AllSafe IT does not arrive at a first conversation with a product to sell. We start by mapping your environment, understanding your business objectives, and identifying where technology is creating friction before proposing anything. That process produces a better outcome for the client every time."
+        },
+        {
+          "number": 6,
+          "title": "AI automation available to every client.",
+          "body": "Through AllSafe Intelligence, Los Angeles businesses are already using AI-powered workflow automation to reduce manual overhead and improve team output. It is available to every AllSafe IT client, not reserved for an enterprise tier."
         }
-      ]
+      ],
+      "image": "/images/webflow-migrated/DSC_1927DSC_1926.avif",
+      "imageAlt": "reliable Co managed IT services in los angeles"
     },
     {
-      "_template": "serviceAreas",
-      "heading": "Serving Los Angeles and Beyond",
-      "mapEmbedUrl": "https://maps.google.com/maps?q=1800+N+Vine+St+Hollywood+CA+90028&output=embed",
-      "addressLine": "AllSafe IT serves Los Angeles from our office at <a href=\"https://www.google.com/maps?cid=799320151804313567\" target=\"_blank\" rel=\"noopener\">1800 North Vine Street, Los Angeles</a>, CA 90028, in Hollywood. We're located directly across from the <a href=\"https://maps.app.goo.gl/rcLcHwkm7n9tM4XR9\" target=\"_blank\" rel=\"noopener\">Capitol Records Building</a> and within walking distance of the <a href=\"https://walkoffame.com/\" target=\"_blank\" rel=\"noopener\">Hollywood Walk of Fame</a> and <a href=\"https://www.broadwayinhollywood.com/venues/detail/pantagestheatre\" target=\"_blank\" rel=\"noopener\">Pantages Theatre</a>.",
-      "pinLabel": "Los Angeles, California",
-      "bg": "gradient",
-      "body": "<p>Our dedicated teams provide managed IT and IT support services throughout Los Angeles and surrounding business hubs. We deliver rapid onsite response to Downtown Los Angeles (90012, 90013, 90014, 90015), <a href=\"/hollywood-it-support\">Hollywood</a> (90028, 90038), West Hollywood (90069), <a href=\"/it-services-santa-monica\">Santa Monica</a> (90401, 90402, 90403), <a href=\"/beverly-hills-it-support\">Beverly Hills</a> (90210, 90211, 90212), <a href=\"/it-support-culver-city\">Culver City</a> (90230, 90232), <a href=\"/it-services-burbank\">Burbank</a> (91501, 91502, 91504, 91505, 91506), and the <a href=\"/it-support-san-fernando\">San Fernando Valley</a>.<br />We also extend our service coverage to <a href=\"/locations/managed-it-services-pasadena\">Pasadena</a>, <a href=\"/it-services-glendale\">Glendale</a>, <a href=\"/it-services-torrance\">Torrance</a>, <a href=\"/it-services-long-beach\">Long Beach</a>, and throughout Los Angeles County.</p><p>This local coverage delivers fast response when issues cannot wait. LA traffic is real. Being headquartered here matters for timely support.</p><p>With a nearby team that understands the area and your business environment, you get timely support that keeps core systems running and staff productive. Choose a managed service provider in Los Angeles that is close by, responsive, and ready to support you.</p>"
+      "_template": "testimonials",
+      "heading": "What Los Angeles Businesses Say About AllSafe IT",
+      "lead": ""
+    },
+    {
+      "_template": "introSplit",
+      "heading": "Managed IT Services in Los Angeles That Actually Responds",
+      "body": "Los Angeles traffic is not a minor inconvenience. It directly affects how fast managed IT support can reach you when remote fixes are not enough.\n\n\nAllSafe IT responds onsite to Downtown Los Angeles businesses in minutes, not hours. There is no national dispatch center and no automated ticket queue deciding urgency.\n\n\nRemote support is immediate and available around the clock. Most problems are resolved without an onsite visit at all. When they cannot be, response is fast because the team is already here."
+    },
+    {
+      "_template": "sectionOfficeCard",
+      "heading": "Our Los Angeles Office",
+      "officeName": "Los Angeles, CA",
+      "body": "AllSafe IT serves Los Angeles businesses from our office located steps from the [Capitol Records Building](https://en.wikipedia.org/wiki/Capitol_Records_Building) in the heart of the city.\n\n[**Address:**](https://maps.app.goo.gl/NgcqB8TDkxhxNtKk7) 1800 North Vine St, Los Angeles, CA 90028 \n\n[**Phone:**](tel:+12137847865) (213) 784-7865\n\nOur local team provides onsite and remote managed IT throughout Los Angeles and the surrounding metro area. Whether you are in Downtown LA, the Westside, the San Fernando Valley, or anywhere across Los Angeles County, a local engineer is available when you need one.",
+      "mapEmbed": "<div class=\"code-embed w-embed w-iframe\"><iframe allowfullscreen=\"\" height=\"450\" loading=\"lazy\" referrerpolicy=\"no-referrer-when-downgrade\" src=\"https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d120307.85631140383!2d-118.47876330273441!3d34.104151000000016!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2bf3f82ae1c73%3A0xb17c1716e1b7fdf!2sAllSafe%20IT!5e1!3m2!1sen!2sus!4v1783026111599!5m2!1sen!2sus\" style=\"border:0;\" title=\"Map of AllSafe IT Los Angeles office providing managed IT services in Los Angeles\" width=\"100%\">\n</iframe></div>"
+    },
+    {
+      "_template": "sectionAreasEmbed",
+      "heading": "Areas We Serve in Greater Los Angeles",
+      "intro": "AllSafe IT provides managed IT services Los Angeles County businesses rely on across the city and the surrounding region. Our local team supports businesses throughout LA with the same standards of managed IT our downtown clients receive. Our local team delivers onsite support throughout the following areas.",
+      "tableEmbed": "<div class=\"comparison-table-copy\">\n<div class=\"div-block-34\">\n<div class=\"table-col\">\n<h4 class=\"col-title\">Westside and Coastal</h4>\n<a class=\"table-item top\" href=\"#\">Santa Monica</a>\n<a class=\"table-item\" href=\"#\">Downtown LA (DTLA)</a>\n<a class=\"table-item\" href=\"#\">Culver City</a>\n<a class=\"table-item\" href=\"#\">Marina Del Rey</a>\n<a class=\"table-item\" href=\"#\">Playa Vista</a>\n<a class=\"table-item\" href=\"#\">Century City</a>\n</div>\n<div class=\"table-col\">\n<h3 class=\"col-title\">Central and Downtown</h3>\n<a class=\"table-item top\" href=\"#\">Beverly Hills</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e498938f-ef830869\">Hollywood</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e4989391-ef830869\">West Hollywood</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e4989393-ef830869\">Koreatown</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e4989395-ef830869\">Mid-Wilshire</a>\n<a class=\"table-item\" href=\"#\">Silver Lake</a>\n</div>\n<div class=\"table-col\">\n<h3 class=\"col-title\">San Fernando Valley</h3>\n<a class=\"table-item top\" href=\"#\">Burbank</a>\n<a class=\"table-item\" href=\"#\">Glendale</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e49893a0-ef830869\">Sherman Oaks</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e49893a2-ef830869\">Encino</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e49893a4-ef830869\">Studio City</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e49893a6-ef830869\">Woodland Hills</a>\n</div>\n<div class=\"table-col\">\n<h3 class=\"col-title last\">South and East LA</h3>\n<a class=\"table-item top\" href=\"#\">Long Beach</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e49893ad-ef830869\">Torrance</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e49893af-ef830869\">Inglewood</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e49893b1-ef830869\">Montebello</a>\n<a class=\"table-item\" href=\"#\" id=\"w-node-a9523983-fb40-458b-bbe9-0812e49893b3-ef830869\">Commerce</a>\n<a class=\"table-item\" href=\"#\">El Segundo</a>\n</div>\n</div>\n\n</div>"
     },
     {
       "_template": "faqSection",
@@ -275,10 +393,9 @@
       ]
     },
     {
-      "_template": "contactSection"
+      "_template": "contactSection",
+      "heading": "Ready to Make Technology Work for You?",
+      "intro": "We begin with conversation. No pressure. No tedious presentations. Just honest assessment of where you are, what's functioning well, what could improve, what aligning technology with business goals actually requires. If we can help, we'll show you how. If we're not right fit, we'll tell you that too. Because we want you to win."
     }
-  ],
-  "pageSettings": {
-    "schemaJson": ""
-  }
+  ]
 }

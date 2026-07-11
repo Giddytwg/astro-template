@@ -80,9 +80,7 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname, cmsSchemaJson, extr
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Favicons — sourced from Webflow's allsafeit.com site.
-         public/favicon.png:           browser tab + bookmark icon
-         public/apple-touch-icon.png:  iOS home-screen icon ("Web Clip") -->
+   
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="shortcut icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -110,10 +108,7 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname, cmsSchemaJson, extr
     <meta name="twitter:description" content={ogDescription} />
     <meta name="twitter:image" content={resolvedOgImage} />
 
-    <!-- DNS hints for external domains used below the fold. Webflow CDN
-         removed after asset migration (all previously-CDN images now live
-         under /images/webflow-migrated/ served from Cloudflare Workers). -->
-    <link rel="dns-prefetch" href="https://www.google.com" />
+   
 
     <!-- Font Preload — Vite-hashed URLs from src/assets/fonts/ -->
     <link
@@ -148,12 +143,7 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname, cmsSchemaJson, extr
     <!-- Page-level Custom Code — <head>. CMS-editable per page. -->
     {headScript && <Fragment set:html={headScript} />}
 
-    {/* Astro View Transitions — enables SPA-style cross-fades between
-        pages. Animations are intentionally subtle (default fade) for a
-        "clean" feel. `prefers-reduced-motion` users get an instant cut
-        automatically. Navbar + Footer use `transition:persist` below so
-        they stay mounted across navigations (no flicker, no scroll-state
-        reset on the sticky header). */}
+    {/* Astro View Transitions. */}
     <ClientRouter />
 
     <!-- Google Tag Manager -->
@@ -176,16 +166,11 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname, cmsSchemaJson, extr
       ></iframe>
     </noscript> -->
 
-    {/* `transition:persist` keeps the navbar mounted across page navigations.
-        Without it, the sticky/fixed nav would flicker on every transition
-        and the mobile menu's open state would reset mid-route-change. The
-        nav script's bindings also survive — no re-init needed. */}
+    {/* `transition:persist for navbar`  */}
     <Navbar transition:persist />
     <main transition:animate="fade">
       <slot />
     </main>
-    {/* Footer persists for the same reason — it's identical on every page,
-        so re-rendering it on each transition would be a wasted cross-fade. */}
     <Footer transition:persist />
 
     <script>

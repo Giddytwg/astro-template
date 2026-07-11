@@ -61,33 +61,12 @@ const SHARED_ONBOARDING_PHASES = [
 ];
 
 export const LOCATION_DEFAULTS: Record<string, LocationBlock[]> = {
-  'managed-it-services-los-angeles': [
-    {
-      _template: 'heroService',
-      heading: 'Managed IT Services Los Angeles',
-      lead:
-        "You're tired of talking about tech support. We hear that. It's time for tech to support you.\n\nAllSafe IT operates from 1800 North Vine Street in Hollywood. We deliver SOC 2-compliant managed IT services Los Angeles companies depend on, enterprise-grade cyber security, and AllSafe Intelligence. Complete technology coverage from a single trusted partner.",
-      image: '/images/losangeles.webp',
-      imageAlt: 'AllSafe IT Los Angeles Hollywood office — managed IT services',
-    },
-    {
-      _template: 'breadcrumb',
-      crumbs: [
-        { label: 'Home', href: '/' },
-        { label: 'Managed IT Services Los Angeles' },
-      ],
-    },
-    {
-      _template: 'introSplit',
-      heading: 'Top-Rated Managed Services Provider in Los Angeles',
-      body:
-        'AllSafe IT has powered Los Angeles businesses for over two decades from our Hollywood headquarters. We manage IT infrastructure, eliminate cyber threats, and build AI solutions turning technology into competitive advantage. SOC2 certified, meaning independent auditors verify our security practices annually. This certification separates us in the Los Angeles market. Your technology should drive your mission forward. We make certain it does.',
-      image: '/images/allsafeitdreamteam.jpg',
-      imageAlt:
-        'our team of it professionals providing managed IT services Los Angeles near Hollywood Vine Street.',
-    },
-    { _template: 'onboardingProcess', phases: SHARED_ONBOARDING_PHASES },
-  ],
+  // LA was rebuilt to the new 15-block Webflow structure (2026-07). The
+  // JSON is now the sole source of truth for this page — its `introSplit`
+  // blocks (5 and 11) are intentionally image-less, and the old defaults
+  // here would have bled a stock team photo into both. No safety-net for
+  // LA; the JSON's 15 blocks are the shipped copy.
+  'managed-it-services-los-angeles': [],
   'managed-it-services-orange-county': [
     {
       _template: 'heroService',

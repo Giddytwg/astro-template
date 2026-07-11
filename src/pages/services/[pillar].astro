@@ -20,21 +20,42 @@ import { getCollection } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import Blocks from '../../components/Blocks.astro';
 import { resolvePageSettings } from '../../lib/page-settings';
+import TinaEditableProvider from '../../components/tina/TinaEditableProvider.tsx';
+import tinaClient from '../../../tina/__generated__/client';
 
 export async function getStaticPaths() {
   const basename = (id: string): string =>
     id.split(/[\\/]/).pop() ?? id;
 
   const pages = await getCollection('page');
-  return pages
-    .filter((p) => p.id.startsWith('services/') && p.data._template === 'blocks')
-    .map((page) => ({
-      params: { pillar: basename(page.id) },
-      props: { page },
-    }));
+  const pillarPages = pages.filter(
+    (p) => p.id.startsWith('services/') && p.data._template === 'blocks',
+  );
+
+  // Fetch Tina data per pillar for live visual editing. `.catch(() => null)`
+  // keeps the build resilient if the Tina Cloud schema drifts (never blocks
+  // a deploy on a stale query — the page still renders from the static
+  // collection).
+  const tinaResponses = await Promise.all(
+    pillarPages.map((p) =>
+      tinaClient.queries.page({ relativePath: `${p.id}.json` }).catch(() => null),
+    ),
+  );
+
+  return pillarPages.map((page, i) => ({
+    params: { pillar: basename(page.id) },
+    props: { page, tinaProps: tinaResponses[i] },
+  }));
 }
 
-const { page } = Astro.props;
+const { page, tinaProps } = Astro.props as {
+  page: Awaited<ReturnType<typeof getCollection<'page'>>>[number];
+  tinaProps: {
+    data: Record<string, unknown>;
+    query: string;
+    variables: Record<string, unknown>;
+  } | null;
+};
 // The filter above guarantees this is a blocks-shape entry, but TS doesn't
 // know that — narrow explicitly so `blocks` / `pageSettings` are accessible.
 if (page.data._template !== 'blocks') {
@@ -57,5 +78,6 @@ const seo = resolvePageSettings(pageSettings, { name: title, description });
   footerScript={seo.footerScript}
   cmsSchemaJson={seo.schemaJson}
 >
+  {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}
   <Blocks blocks={blocks} />
 </Base>

@@ -122,6 +122,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/blog/managed-detection-and-response": "/blog",
   "/blog/microsoft-365-business-vs-enterprise":
     "/blog/microsoft-365-enterprise-vs-business",
+  "/blog/microsoft-copilot": "/blog/enable-microsoft-copilot",
   "/blog/microsoft-copilot-boost-business-productivity-and-creativity": "/blog",
   "/blog/national-cybersecurity-strategy-2023": "/blog",
   "/blog/onedriveblog": "/blog",

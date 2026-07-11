@@ -359,6 +359,7 @@ const blockSchema = z.discriminatedUnion('_template', [
     lead: richTextField.optional(),
     image: z.string().optional(),
     imageAlt: z.string().optional(),
+    mirrorImage: z.boolean().optional(),
     video: z
       .object({
         poster: z.string().optional(),
@@ -664,6 +665,93 @@ const blockSchema = z.discriminatedUnion('_template', [
     eyebrow: richTextField.optional(),
     heading: richTextField.optional(),
     lead: richTextField.optional(),
+  }),
+  z.object({
+    _template: z.literal('sectionCenteredCards'),
+    heading: richTextField.optional(),
+    intro: richTextField.optional(),
+    cards: z
+      .array(
+        z.object({
+          title: z.string().optional(),
+          description: richTextField.optional(),
+        }),
+      )
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('sectionCertifications'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+    marqueeLogos: z
+      .array(
+        z.object({
+          image: z.string().optional(),
+          alt: z.string().optional(),
+        }),
+      )
+      .optional(),
+    certLabel: z.string().optional(),
+    certifications: z
+      .array(
+        z.object({
+          title: z.string().optional(),
+          body: richTextField.optional(),
+        }),
+      )
+      .optional(),
+    recLabel: z.string().optional(),
+    recognitions: z
+      .array(
+        z.object({
+          title: z.string().optional(),
+          body: richTextField.optional(),
+        }),
+      )
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('sectionIndustriesInline'),
+    heading: richTextField.optional(),
+    intro: richTextField.optional(),
+    industries: z
+      .array(
+        z.object({
+          icon: z.string().optional(),
+          iconAlt: z.string().optional(),
+          title: z.string().optional(),
+          body: richTextField.optional(),
+        }),
+      )
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('sectionBody2Col'),
+    heading: richTextField.optional(),
+    intro: richTextField.optional(),
+    items: z
+      .array(
+        z.object({
+          number: z.string().optional(),
+          question: z.string().optional(),
+          answer: richTextField.optional(),
+        }),
+      )
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('sectionOfficeCard'),
+    heading: richTextField.optional(),
+    officeName: z.string().optional(),
+    body: richTextField.optional(),
+    mapEmbed: z.string().optional(),
+  }),
+  z.object({
+    _template: z.literal('sectionAreasEmbed'),
+    heading: richTextField.optional(),
+    intro: richTextField.optional(),
+    tableEmbed: z.string().optional(),
+    footer: richTextField.optional(),
   }),
 ]);
 

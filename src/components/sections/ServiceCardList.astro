@@ -57,7 +57,7 @@ const leadHtml = lead ? richTextToHtmlInline(lead) : '';
   <div class="container">
     <div class="section-content">
       <div class="centered-title">
-        <h2 class="h3 text_center"><strong set:html={headingHtml}></strong></h2>
+        <h2 class="h3 text_center" set:html={headingHtml}></h2>
         {leadHtml && <p class="lead-text text_center" set:html={leadHtml}></p>}
       </div>
       <div class="cards-grid">

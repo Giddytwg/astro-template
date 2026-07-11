@@ -14,11 +14,15 @@ interface Props {
    * Label rendered before the step number — defaults to "Phase" (the
    * original onboarding-flow copy). Pass "Step" for generic step-based
    * processes (e.g. referral programs), or "" to render the number alone.
+   * Pass "-" (single dash) to suppress the number entirely — used by
+   * sticky-cards variants where each card is just a title + body, no
+   * numeric prefix.
    */
   stepLabel?: string;
 }
 
 const { heading, phases, image, imageAlt, stepLabel = 'Phase' } = Astro.props;
+const hideNumbers = stepLabel === '-';
 ---
 
 <section class="section">
@@ -36,9 +40,12 @@ const { heading, phases, image, imageAlt, stepLabel = 'Phase' } = Astro.props;
                 style={`--phase-offset: ${i * 12}px;`}
               >
                 <p class="h5 phase-title">
-                  <span class="phase-number">
-                    {stepLabel ? `${stepLabel} ${phase.number}:` : `${phase.number}.`}
-                  </span> {phase.title}
+                  {!hideNumbers && (
+                    <span class="phase-number">
+                      {stepLabel ? `${stepLabel} ${phase.number}:` : `${phase.number}.`}
+                    </span>
+                  )}
+                  {!hideNumbers && ' '}{phase.title}
                 </p>
                 <p class="body-text">{phase.body}</p>
               </article>

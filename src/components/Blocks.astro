@@ -46,6 +46,12 @@ import ContactSection from './sections/ContactSection.astro';
 import HeroGrid from './sections/HeroGrid.astro';
 import PartnerMarquee from './sections/PartnerMarquee.astro';
 import CtaBanner from './sections/CtaBanner.astro';
+import SectionCenteredCards from './sections/SectionCenteredCards.astro';
+import SectionCertifications from './sections/SectionCertifications.astro';
+import SectionBody2Col from './sections/SectionBody2Col.astro';
+import SectionOfficeCard from './sections/SectionOfficeCard.astro';
+import SectionAreasEmbed from './sections/SectionAreasEmbed.astro';
+import SectionIndustriesInline from './sections/SectionIndustriesInline.astro';
 
 const REGISTRY = {
   heroSplit: HeroSplit,
@@ -86,6 +92,13 @@ const REGISTRY = {
   partnerMarquee: PartnerMarquee,
   ctaBanner: CtaBanner,
   legalContent: LegalContent,
+  // Location-page blocks (new for LA rebuild)
+  sectionCenteredCards: SectionCenteredCards,
+  sectionCertifications: SectionCertifications,
+  sectionBody2Col: SectionBody2Col,
+  sectionOfficeCard: SectionOfficeCard,
+  sectionAreasEmbed: SectionAreasEmbed,
+  sectionIndustriesInline: SectionIndustriesInline,
 } as const;
 
 type BlockName = keyof typeof REGISTRY;

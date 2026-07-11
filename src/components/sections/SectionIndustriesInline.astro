@@ -1,0 +1,159 @@
+---
+import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
+
+interface Industry {
+  icon?: string;
+  iconAlt?: string;
+  title: string;
+  body?: RichTextValue;
+}
+
+interface Props {
+  heading?: RichTextValue;
+  intro?: RichTextValue;
+  industries?: Industry[];
+}
+
+const { heading, intro, industries = [] } = Astro.props;
+const headingHtml = heading ? richTextToHtmlInline(heading) : '';
+const introHtml = intro ? richTextToHtml(intro) : '';
+---
+
+<section class="section industry-section padding-top-small">
+  <div class="container">
+    <div class="section-content">
+      <div class="section-title">
+        <div class="centered-title">
+          {heading && <h2 class="h3 text_center" set:html={headingHtml}></h2>}
+          {intro && (
+            <div class="lead-text text_center w-richtext" set:html={introHtml} />
+          )}
+        </div>
+      </div>
+      <div class="_3-grids">
+        {industries.map((ind) => (
+          <article class="info-card">
+            <div class="card-body">
+              <div class="info-card-content">
+                <div class="flex align-top">
+                  {ind.icon && (
+                    <img
+                      src={ind.icon}
+                      alt={ind.iconAlt ?? ''}
+                      class="widget__embed-icons"
+                      loading="lazy"
+                      width="32"
+                      height="32"
+                    />
+                  )}
+                  <h3 class="h5 bold">{ind.title}</h3>
+                </div>
+                {ind.body && (
+                  <div
+                    class="body-text w-richtext"
+                    set:html={richTextToHtml(ind.body)}
+                  />
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .section-title {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+  }
+
+  .centered-title {
+    max-width: 820px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .centered-title .lead-text :global(p) {
+    margin: 0 0 0.75rem 0;
+  }
+
+  ._3-grids {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+
+  .info-card {
+    background-color: #fff;
+    border-radius: var(--radius-default);
+    box-shadow: 0 2px 8px #00000008;
+    height: 100%;
+  }
+
+  .card-body {
+    padding: 1.75rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .info-card-content {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    height: 100%;
+  }
+
+  .flex.align-top {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .widget__embed-icons {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .info-card-content h3 {
+    margin: 0;
+    color: var(--color-brand-dark);
+  }
+
+  .info-card-content .body-text {
+    color: var(--color-text);
+    line-height: 1.6;
+  }
+
+  .info-card-content .body-text :global(p) {
+    margin: 0 0 0.75rem 0;
+  }
+
+  .info-card-content .body-text :global(p:last-child) {
+    margin-bottom: 0;
+  }
+
+  .info-card-content .body-text :global(a) {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+
+  @media (max-width: 991px) {
+    ._3-grids {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 599px) {
+    ._3-grids {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
