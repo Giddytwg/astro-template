@@ -54,18 +54,54 @@ const seo = resolvePageSettings(author.data.pageSettings, {
   name: pageTitle,
   description: pageDescription,
 });
+
+// Author-page schemas — match Webflow live emission on /author/<slug>:
+//   1. BreadcrumbList (Home → Blog → author name)
+//   2. ProfilePage with a nested Person as mainEntity
+// Restores the rich-result types the parity crawl flagged as lost.
+const canonical = `https://www.allsafeit.com/author/${author.id}`;
+const perItemSchemas: Record<string, unknown>[] = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.allsafeit.com' },
+      { '@type': 'ListItem', position: 2, name: 'Blog', item: 'https://www.allsafeit.com/blog' },
+      { '@type': 'ListItem', position: 3, name: author.data.name, item: canonical },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${canonical}#profile`,
+    url: canonical,
+    name: author.data.name,
+    description: pageDescription,
+    mainEntity: {
+      '@type': 'Person',
+      name: author.data.name,
+      ...(author.data.position ? { jobTitle: author.data.position } : {}),
+      ...(author.data.picture ? { image: author.data.picture } : {}),
+      worksFor: {
+        '@type': 'Organization',
+        '@id': 'https://www.allsafeit.com#organization',
+      },
+    },
+  },
+];
 ---
 
 <Base
   title={seo.title}
   description={seo.description}
-  canonical={seo.canonical}
+  canonical={seo.canonical ?? canonical}
   noindex={seo.noindex}
   ogTitle={seo.ogTitle}
   ogDescription={seo.ogDescription}
   ogImage={seo.ogImage ?? author.data.picture}
   headScript={seo.headScript}
   footerScript={seo.footerScript}
+  extraSchemas={perItemSchemas}
   cmsSchemaJson={seo.schemaJson}
 >
   {tinaProps && <TinaEditableProvider {...tinaProps} client:tina />}

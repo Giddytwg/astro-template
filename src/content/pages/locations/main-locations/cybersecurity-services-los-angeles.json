@@ -174,10 +174,6 @@
       "imageRight": true
     },
     {
-      "_template": "locationCards",
-      "heading": "Local Offices Supporting Los Angeles & Southern California"
-    },
-    {
       "_template": "faqSection",
       "heading": "Frequently Asked Questions",
       "faqs": [

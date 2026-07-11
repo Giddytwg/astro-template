@@ -7,7 +7,7 @@
   "blocks": [
     {
       "_template": "heroService",
-      "heading": "IT Consulting for Small Businesses",
+      "heading": "IT Consulting Services for Small Businesses",
       "lead": "Strategic IT consulting services for small businesses that align technology with your goals, improve efficiency, and drive growth without the overhead of a full-time IT team.",
       "video": {
         "poster": "/videos/itconsulting2_poster.0000000.jpg",
@@ -128,7 +128,7 @@
     },
     {
       "_template": "locationCards",
-      "heading": "IT Consulting Across Southern California"
+      "heading": "IT Consulting Across the LA Metro"
     },
     {
       "_template": "faqSection",

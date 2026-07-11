@@ -122,10 +122,27 @@ const seo = resolvePageSettings(entry.data.pageSettings, {
   name: pageTitle,
   description: pageDescription,
 });
+// Service schema per subservice — matches Webflow live emission (name +
+// description + serviceType + provider Org ref). Google reads this as a
+// Service rich-result, restoring the type SEO parity we lost when Webflow's
+// per-page code injections weren't ported.
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name,
+  description: pageDescription,
+  url: canonical,
+  serviceType: name,
+  provider: {
+    '@type': 'Organization',
+    '@id': 'https://www.allsafeit.com#organization',
+  },
+};
+
 // Dynamic-route schemas: individual service pages aren't in the Webflow
 // static export. Passed via extraSchemas; Base.astro merges into the
 // sitewide Org + WebSite graph.
-const perItemSchemas: Record<string, unknown>[] = [breadcrumbSchema];
+const perItemSchemas: Record<string, unknown>[] = [breadcrumbSchema, serviceSchema];
 
 const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
 ---

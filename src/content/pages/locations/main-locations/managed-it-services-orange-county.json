@@ -106,7 +106,7 @@
     },
     {
       "_template": "serviceCardGrid",
-      "heading": "Complete Orange County Managed IT, Security, and AI Under One Roof",
+      "heading": "Complete Orange County Managed IT,Security, and AI Under One Roof",
       "lead": "Five service pillars, one trusted partner."
     },
     {
@@ -162,7 +162,8 @@
       ]
     },
     {
-      "_template": "industriesGrid"
+      "_template": "industriesGrid",
+      "heading": "Industries we serve"
     },
     {
       "_template": "whyChooseAccordion",

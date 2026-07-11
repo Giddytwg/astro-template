@@ -162,7 +162,8 @@
       ]
     },
     {
-      "_template": "industriesGrid"
+      "_template": "industriesGrid",
+      "heading": "Industries we serve"
     },
     {
       "_template": "whyChooseAccordion",

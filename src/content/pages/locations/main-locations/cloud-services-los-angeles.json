@@ -1,8 +1,8 @@
 {
   "_template": "blocks",
   "name": "Cloud Services Los Angeles",
-  "title": "Cloud Services Los Angeles | AllSafe IT",
-  "description": "Managed cloud solutions and migration support for Los Angeles businesses. Public, private, and hybrid cloud — backed by a local team for more than 20 years.",
+  "title": "Cloud Services Los Angeles",
+  "description": "Get reliable IT infrastructure management services nearby. Networks, servers, cloud migration, and Microsoft 365 for small businesses. Get a free assessment.",
   "canonical": "https://www.allsafeit.com/locations/cloud-services-los-angeles",
   "blocks": [
     {
@@ -101,10 +101,6 @@
       "body": "AllSafe IT has spent more than 20 years delivering cloud solutions for Los Angeles businesses. That covers everything from a single migration to a full hybrid environment. Large or small, the process starts with a short assessment, not a sales pitch. That assessment is how we figure out which cloud computing services LA companies in your position actually need. Talk to our team about your environment.",
       "image": "/images/office.avif",
       "imageAlt": "Talk to AllSafe IT about cloud services LA businesses can count on"
-    },
-    {
-      "_template": "locationCards",
-      "heading": "Local Offices Supporting Los Angeles & Southern California"
     },
     {
       "_template": "faqSection",

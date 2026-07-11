@@ -72,10 +72,42 @@ const seo = resolvePageSettings(entry.data.pageSettings, {
   name: pageTitle,
   description: pageDescription,
 });
+// Service schema per industry — matches Webflow live emission. Includes
+// serviceAudience (BusinessAudience.audienceType = industry name) and
+// hasOfferCatalog with the 4 core services. Restores Service/OfferCatalog/
+// Offer rich-result types that were dropping out of the crawl on all
+// 8 industry pages.
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Managed IT Services for ${name}`,
+  description: pageDescription,
+  url: canonical,
+  serviceType: 'Industry Specific IT Support',
+  provider: {
+    '@type': 'Organization',
+    '@id': 'https://www.allsafeit.com#organization',
+  },
+  serviceAudience: {
+    '@type': 'BusinessAudience',
+    audienceType: name,
+  },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Core Services',
+    itemListElement: [
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Managed IT Services' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Managed Cybersecurity Services' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'IT Consulting' } },
+      { '@type': 'Offer', itemOffered: { '@type': 'Service', name: 'Cloud Services' } },
+    ],
+  },
+};
+
 // Dynamic-route schemas: individual industry pages aren't in the
 // Webflow static export. Passed via extraSchemas; Base.astro merges
 // into the sitewide Org + WebSite graph.
-const perItemSchemas: Record<string, unknown>[] = [breadcrumbSchema];
+const perItemSchemas: Record<string, unknown>[] = [breadcrumbSchema, serviceSchema];
 
 const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
 ---
