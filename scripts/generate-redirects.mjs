@@ -169,6 +169,22 @@ const OVERRIDES = {
   // to existing service-pillar sub-pages. 301 to those canonicals.
   '/professional-it-services/artificial-intelligence-los-angeles': '/services/it-consulting/artificial-intelligence',
   '/professional-it-services/microsoft-365-optimization-los-angeles': '/services/it-infrastructure-and-cloud/office-365',
+
+  // ─── Backlink-equity recovery (post-migration audit, 2026-07-11) ───────────
+  // URLs with real 16-month GSC / Ahrefs backlink history that 404 or soft-404
+  // to the homepage on BOTH current Webflow and the new build. Not migration
+  // regressions — pre-existing rot — but cutover is the moment to recover the
+  // equity since we now own the redirect map. Each points at the closest live
+  // page. AZ location targets (/it-services-chandler, /it-support-phoenix-az)
+  // deliberately NOT included — they need a targeting decision (no AZ page
+  // exists yet); left as-is pending that call.
+  '/home': '/',                                                              // legacy WP home path
+  '/it-support': '/services/managed-it',                                     // generic head term, high backlink value
+  '/services/hipaa-security-overview': '/services/it-consulting/hipaa-security-overview', // missing pillar segment; real page exists
+  '/blog/it-project-planning': '/blog',                                      // deleted post, backlinked; route to blog index
+  '/author/rredullaallsafeit-com': '/blog',                                  // legacy WordPress author archive
+  '/author/asitadmin': '/blog',                                              // legacy WordPress author archive
+  '/category/uncategorized': '/blog',                                        // legacy WordPress category archive
 };
 
 const raw = readFileSync(CSV_PATH, 'utf-8');
