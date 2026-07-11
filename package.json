@@ -10,12 +10,9 @@
     "tdev": "tinacms dev -c \"astro dev\"",
     "astro-dev": "astro dev",
     "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tinacms build --skip-cloud-checks && node scripts/generate-sitemap-overrides.mjs && astro build && tsx scripts/build-worker-wrapper.mjs",
-    "preview": "npm run build && wrangler dev",
     "astro": "astro",
     "migrate:webflow": "tsx --env-file=.env scripts/migrate-webflow/index.ts",
-    "generate:redirects": "node scripts/generate-redirects.mjs",
-    "deploy": "npm run build && wrangler deploy",
-    "cf-typegen": "wrangler types"
+    "generate:redirects": "node scripts/generate-redirects.mjs"
   },
   "dependencies": {
     "@astrojs/cloudflare": "12",
@@ -45,7 +42,6 @@
     "js-yaml": "^4.1.1",
     "tsx": "^4.22.3",
     "turndown": "^7.2.4",
-    "turndown-plugin-gfm": "^1.0.2",
-    "wrangler": "^4.100.0"
+    "turndown-plugin-gfm": "^1.0.2"
   }
 }

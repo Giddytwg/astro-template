@@ -11,23 +11,42 @@
     "binding": "ASSETS",
     "directory": "dist",
     "html_handling": "drop-trailing-slash"
-  }
-  // All runtime env vars + secrets are managed in the Cloudflare
-  // dashboard so production and preview can diverge without touching
-  // git, and so non-devs can rotate values without a deploy:
-  //   Workers & Pages → allsafeit-astro-website → Settings →
-  //   Variables and Secrets
+  },
+
+  // Non-secret runtime config. Kept in source so `wrangler deploy` can
+  // never wipe them (that was happening when they lived dashboard-only:
+  // wrangler's deploy syncs the Worker's text vars to whatever's in this
+  // file — undeclared dashboard values drop out on deploy).
   //
-  // Required (all runtime, all set in the dashboard):
-  //   RESEND_API_KEY            (Secret) — Resend API key (re_…)
-  //   TURNSTILE_SECRET          (Secret) — Cloudflare Turnstile site secret
-  //   EMAIL_FROM                (Text)   — sender header ("Name <email>")
-  //   APP_ENV                   (Text)   — development | staging | production
-  //   STAGING_EMAIL_OVERRIDE    (Text)   — reroutes all email in non-prod;
-  //                                        leave unset in production
-  //   NOTIFICATION_TO_EMAILS    (Text)   — comma-separated recipient list
-  //   SITE_ID                   (Text)   — Webflow-shape webhook payload
-  //   WEBHOOK_CRM_URL           (Text)   — Wingman CRM endpoint
-  //   WEBHOOK_LEAD_URL_1        (Text)   — Lead-capture Worker (with secret)
-  //   WEBHOOK_LEAD_URL_2        (Text)   — Second lead-capture Worker
+  // Secrets are STILL dashboard-only (they're encrypted and preserved
+  // across deploys). See the Secrets list below.
+  "vars": {
+    "APP_ENV": "production",
+    "SITE_URL": "https://allsafeit.com",
+    "SITE_ID": "allsafeit-website",
+    "EMAIL_FROM": "AllSafe IT <form@allsafeit.com>",
+    "FROM_NAME": "AllSafeIT Form Submission",
+    "NOTIFICATION_TO_EMAILS": "giddythewebguy@gmail.com,topeoyenpemi@gmail.com",
+    "PUBLIC_TINA_CLIENT_ID": "03829083-94cc-41c3-b059-57a5b4a5e6d0"
+  }
+
+  // Secrets — must live in the Cloudflare dashboard (NEVER in this file).
+  // Add via: Workers & Pages → allsafeit-astro-website → Settings →
+  // Variables and Secrets → click "Add" and toggle "Encrypt".
+  //
+  //   RESEND_API_KEY        — Resend API key (re_…)
+  //   TURNSTILE_SECRET      — Cloudflare Turnstile server-side secret
+  //   TINA_TOKEN            — Tina Cloud read token
+  //   TINA_SEARCH_TOKEN     — Tina Cloud search-indexer token
+  //   WEBFLOW_TOKEN         — Legacy Webflow API token (if still used)
+  //   WEBHOOK_CRM_URL       — contains auth in query string → secret
+  //   WEBHOOK_LEAD_URL_1    — contains auth in query string → secret
+  //   WEBHOOK_LEAD_URL_2    — contains auth in query string → secret
+  //
+  // Environment-specific (dashboard, NOT here):
+  //   STAGING_EMAIL_OVERRIDE — only set for Preview/staging deploys;
+  //                            in production it MUST be unset (email
+  //                            config throws if APP_ENV!=production
+  //                            and this is empty, and would reroute
+  //                            all sends if it's populated in prod).
 }
