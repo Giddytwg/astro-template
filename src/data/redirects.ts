@@ -2,7 +2,7 @@
 // DO NOT EDIT BY HAND — re-run the script to regenerate.
 //
 // Source: ../allsafeit-webflow/allsafe-REDIRECTS.csv (exported from Webflow).
-// Generated: 2026-06-27 (357 entries).
+// Generated: 2026-07-11 (365 entries).
 //
 // Consumed by astro.config.mjs `redirects` option. Astro emits a 301 by
 // default for each entry. The Cloudflare Worker handles the redirect at
@@ -16,6 +16,8 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/ai-services": "/services/it-consulting/artificial-intelligence",
   "/asset-tag": "/client-asset-tag-reporting",
   "/asset-tag-placement-guide": "/",
+  "/author/asitadmin": "/blog",
+  "/author/rredullaallsafeit-com": "/blog",
   "/avoid-getting-hooked-phishing-scams": "/blog",
   "/blog/2023": "/blog",
   "/blog/2024": "/blog",
@@ -116,6 +118,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/blog/industries-section-1": "/",
   "/blog/it_services": "/blog",
   "/blog/it-professional-services": "/blog",
+  "/blog/it-project-planning": "/blog",
   "/blog/it-service-bk": "/",
   "/blog/it-support-for-business": "/blog",
   "/blog/kaiser-permanente-email-hack": "/blog",
@@ -180,6 +183,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
     "/blog/broadband-internet-vs-fiber-internet",
   "/broadband-internet-vs-fiber-internet/page/6":
     "/blog/broadband-internet-vs-fiber-internet",
+  "/category/uncategorized": "/blog",
   "/cloud-solutions": "/services/it-infrastructure-and-cloud",
   "/cloud-solutions/microsoft-office-365":
     "/services/it-infrastructure-and-cloud/office-365",
@@ -210,6 +214,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/get-support": "/support",
   "/hollywood-it-support-and-it-consulting-in-los-angeles":
     "/services/managed-it/help-desk",
+  "/home": "/",
   "/how-to-submit-an-add-or-remove-user-request-es":
     "/how-to-submit-an-add-or-remove-user-request",
   "/huge-password-flaw-found-macos-high-sierra":
@@ -287,6 +292,7 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
     "/services/cybersecurity/cybersecurity-and-antivirus",
   "/it-services/data-backups-and-disaster-recovery-los-angeles":
     "/services/managed-it/data-backup-and-recovery",
+  "/it-support": "/services/managed-it",
   "/it-support-and-it-consulting-in-los-angeles": "/",
   "/it-support-in-los-angeles": "/services/managed-it/help-desk",
   "/it-support-in-los-angeles/thankyou": "/thank-you",
@@ -353,6 +359,8 @@ export const LEGACY_REDIRECTS: Record<string, string> = {
   "/services-managed-it/help-desk": "/services/managed-it/help-desk",
   "/services-managed-it/proactive-maintenance":
     "/services/managed-it/proactive-maintenance",
+  "/services/hipaa-security-overview":
+    "/services/it-consulting/hipaa-security-overview",
   "/services/services-managed-it": "/services/managed-it",
   "/testimonials/administrative-specialist": "/testimonials",
   "/testimonials/alexa-kehlbeck": "/testimonials",
