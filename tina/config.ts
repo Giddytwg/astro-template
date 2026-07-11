@@ -1,4 +1,37 @@
 import { defineConfig } from "tinacms";
+
+// ─────────────────────────────────────────────────────────────
+// Search enablement — dual-context gate
+//
+// Tina evaluates this config in two contexts:
+//   1. Node CLI (`tinacms build`, `tinacms dev`) — uploads the search
+//      index to Tina Cloud. Reads the real token from process.env
+//      (populated by `.env`).
+//   2. Vite browser bundle (the /admin app itself) — must render the
+//      search UI. Vite shims `process.env.X` to `new Object({}).X`
+//      (undefined) for arbitrary vars, so the old conditional evaluated
+//      falsy in-browser and the search block was silently dropped from
+//      the compiled admin config.
+//
+// Fix: check TWO signals so both contexts light up.
+//   • Node side: process.env.TINA_SEARCH_TOKEN present
+//   • Vite side: import.meta.env.VITE_TINA_SEARCH_ENABLED === 'true'
+//     — Vite inlines VITE_-prefixed vars into the browser bundle at
+//       build time from `.env`. The flag is a boolean marker, not the
+//       token itself — the actual TINA_SEARCH_TOKEN never ships to the
+//       browser.
+//
+// `.env` (local + prod) MUST have BOTH:
+//   TINA_SEARCH_TOKEN=<real-indexer-token>
+//   VITE_TINA_SEARCH_ENABLED=true
+// ─────────────────────────────────────────────────────────────
+const HAS_SEARCH_TOKEN =
+  typeof process !== "undefined" && Boolean(process?.env?.TINA_SEARCH_TOKEN);
+const SEARCH_ENABLED_IN_ADMIN =
+  typeof import.meta !== "undefined" &&
+  (import.meta as { env?: Record<string, string> }).env?.VITE_TINA_SEARCH_ENABLED === "true";
+const SEARCH_ENABLED = HAS_SEARCH_TOKEN || SEARCH_ENABLED_IN_ADMIN;
+
 // ── CMS collections (dynamic content lists) ──
 import { BlogCollection } from "./collections/blog";
 import { BlogCategoryCollection } from "./collections/blog-category";
@@ -101,11 +134,18 @@ export default defineConfig({
   //     editors complain that searches don't match deeper body text.
   // ─────────────────────────────────────────────────────────────
 
-  ...(process.env.TINA_SEARCH_TOKEN
+  ...(SEARCH_ENABLED
     ? {
         search: {
           tina: {
-            indexerToken: process.env.TINA_SEARCH_TOKEN,
+            // Node CLI reads the real token from process.env at index-upload
+            // time; the browser bundle receives `undefined` (Vite shim), so
+            // fall back to a truthy sentinel so the admin still knows search
+            // is on. The sentinel is never used as an actual credential.
+            indexerToken:
+              (typeof process !== "undefined" &&
+                process?.env?.TINA_SEARCH_TOKEN) ||
+              "ENABLED",
             stopwordLanguages: ["eng"],
           },
           indexBatchSize: 100,
