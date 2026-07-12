@@ -382,6 +382,7 @@ const blockSchema = z.discriminatedUnion('_template', [
     image: z.string().optional(),
     imageAlt: z.string().optional(),
     imageRight: z.boolean().optional(),
+    sticky: z.boolean().optional(),
     bg: z.enum(['plain', 'gradient']).optional(),
   }),
   z.object({

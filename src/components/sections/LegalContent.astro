@@ -102,34 +102,41 @@ const hasBody = !richTextIsEmpty(body);
     position: relative;
   }
 
-  /* Webflow .h4 — h2-level headings inside richtext have font-weight 400 */
-  .richtext h2 {
+  /* Legal body richtext comes from `set:html` so child elements have no
+     `data-astro-cid` — Astro's scoped selector `.richtext X` wouldn't
+     match them. `:global()` on the child ensures the rule reaches the
+     injected HTML while still being scoped by the parent `.richtext`.
+
+     Webflow `.h4.bold-text` — richtext h2 subheadings render at h4 size
+     with weight 500 (`.bold-text`) and a small padding-top from `.h4`. */
+  .richtext :global(h2) {
     font-size: var(--text-h4);
-    font-weight: 400;
+    font-weight: 500;
     color: var(--color-brand-dark);
+    padding-top: 10px;
     margin-top: 2.5rem;
     margin-bottom: 1rem;
   }
   /* Webflow .h5.bold — h3-level subheadings have font-weight 500 */
-  .richtext h3 {
+  .richtext :global(h3) {
     font-size: var(--text-h5);
     font-weight: 500;
     color: var(--color-brand-dark);
     margin-top: 1.75rem;
     margin-bottom: 0.75rem;
   }
-  .richtext p {
+  .richtext :global(p) {
     font-size: var(--text-lead);
     line-height: var(--leading-lead);
     color: var(--color-brand-dark);
     margin-bottom: 1rem;
   }
-  .richtext ul,
-  .richtext ol {
+  .richtext :global(ul),
+  .richtext :global(ol) {
     padding-left: 1.5rem;
     margin-bottom: 1rem;
   }
-  .richtext li {
+  .richtext :global(li) {
     font-size: var(--text-lead);
     line-height: var(--leading-lead);
     color: var(--color-brand-dark);

@@ -1268,14 +1268,27 @@
 }
 
 /* ── Astro View Transitions ────────────────────────────────────────
-   No cross-fade on navigation — pages swap as an instant cut. ClientRouter
-   still gives SPA-speed nav (persisted navbar/footer, no full document
-   reload), just without any fade animation. `*` covers the root group and
-   any named element (e.g. <main>) so nothing fades on swap. */
-::view-transition-group(*),
-::view-transition-old(*),
-::view-transition-new(*) {
-  animation: none !important;
+   Site-wide 180ms crossfade on navigation. ClientRouter + persisted
+   navbar/footer already give SPA-speed swap; this adds a soft opacity
+   fade so pages don't cut abruptly. Applied to the root group AND the
+   named `main` group (Base.astro uses `<main transition:animate="fade">`
+   so <main> gets its own transition scope). Zero JS, zero blocking —
+   the animation runs after paint on the browser's compositor.
+   Reduced-motion users get an instant cut. */
+::view-transition-old(root),
+::view-transition-new(root),
+::view-transition-old(main),
+::view-transition-new(main) {
+  animation-duration: 180ms;
+  animation-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
 }
 
 /* ============================================================

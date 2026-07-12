@@ -22,6 +22,13 @@ interface Props {
    * Tina rich-text JSON tree to HTML inline.
    */
   body?: RichTextValue;
+  /**
+   * When true, the image column becomes `position: sticky; top: 100px`
+   * so it stays pinned while long text scrolls beside it — matches
+   * Webflow's `.square-image-wrap.sticky` pattern used on location pages.
+   * On mobile (≤991px) the image reverts to `position: static`.
+   */
+  sticky?: boolean;
 }
 
 const {
@@ -31,6 +38,7 @@ const {
   imageRight = false,
   bg = 'plain',
   body,
+  sticky = false,
 } = Astro.props;
 const bgClass = bg === 'gradient' ? 'bg-gradient' : '';
 const bodyHtml = body !== undefined ? richTextToHtml(body) : null;
@@ -41,7 +49,7 @@ const headingHtml = richTextToHtmlInline(heading);
   <div class="container">
     <div class="section-content">
       <div class={`split-grid ${imageRight ? 'img-right' : ''}`}>
-        <div class="square-image-wrap">
+        <div class={`square-image-wrap ${sticky ? 'is-sticky' : ''}`}>
           <img
             src={image}
             alt={imageAlt}
@@ -79,6 +87,16 @@ const headingHtml = richTextToHtmlInline(heading);
     aspect-ratio: 1;
   }
 
+  /* Webflow `.square-image-wrap.sticky` — image pins under the navbar
+     (100px offset accounts for navbar height) while long body text
+     scrolls beside it. `align-self: start` is required for `sticky` to
+     actually latch inside a grid cell. */
+  .square-image-wrap.is-sticky {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+  }
+
   .square-parallax-image {
     width: 100%;
     height: 100%;
@@ -110,5 +128,10 @@ const headingHtml = richTextToHtmlInline(heading);
     .split-grid.img-right .square-image-wrap { order: -1; }
     .split-grid.img-right .content { order: 0; }
     /* Wrapper keeps aspect-ratio: 1 on mobile — matches Webflow live. */
+    /* Webflow: `.square-image-wrap.sticky { position: static }` at ≤991px. */
+    .square-image-wrap.is-sticky {
+      position: static;
+      top: auto;
+    }
   }
 </style>

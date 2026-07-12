@@ -86,7 +86,8 @@
       "imageAlt": "Top managed IT services provider in Los Angeles County",
       "imageRight": true,
       "bg": "gradient",
-      "_template": "splitContent"
+      "_template": "splitContent",
+      "sticky": true
     },
     {
       "heading": "Why AllSafe IT is the Best Managed IT Services Provider in Los Angeles?\n",

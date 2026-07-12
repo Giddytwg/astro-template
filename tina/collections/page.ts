@@ -232,6 +232,12 @@ const CONTENT_BLOCKS: Template[] = [
         description: "Off = image left + content right. On = image right + content left.",
       },
       {
+        type: "boolean",
+        name: "sticky",
+        label: "Sticky image while scrolling",
+        description: "On = image pins under the navbar while long body text scrolls (matches Webflow's location-page pattern). Off on mobile.",
+      },
+      {
         type: "string",
         name: "bg",
         label: "Background",
