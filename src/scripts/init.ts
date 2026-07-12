@@ -12,7 +12,6 @@
 // Reference: https://docs.astro.build/en/guides/view-transitions/#script-behavior-with-view-transitions
 
 import { initNav } from './nav';
-import { initScrollReveal } from './scrollReveal';
 
 // Initial wire-up. The navbar element itself uses `transition:persist` so
 // its event listeners survive ClientRouter navigations, but the mobile
@@ -22,6 +21,20 @@ import { initScrollReveal } from './scrollReveal';
 // idempotent (per-element data-bound flags inside) so no listener
 // stacking happens.
 initNav();
+
+// Keep the on-navigation scroll-to-top INSTANT. `html { scroll-behavior: smooth }`
+// (global, for in-page anchor jumps) otherwise makes ClientRouter animate the
+// scroll-to-top over the full page height on every navigation — on our long
+// location/service pages that smooth scroll takes ~1s+ and reads as the page
+// "sticking" for a moment after a click. Disable smooth for the swap, restore it
+// once the new page is settled so anchor links stay smooth. Registered once —
+// these listeners survive ClientRouter navigations (same window).
+document.addEventListener('astro:before-swap', () => {
+  document.documentElement.style.scrollBehavior = 'auto';
+});
+document.addEventListener('astro:page-load', () => {
+  document.documentElement.style.removeProperty('scroll-behavior');
+});
 
 /**
  * Re-runs every time Astro mounts a new page (initial load + every
@@ -33,10 +46,6 @@ function onPageReady(): void {
   // Re-wire the nav so the mobile hamburger always points at the LIVE
   // drawer DOM. Idempotent — see nav.ts for the guard flags.
   initNav();
-
-  // Apply slide-up reveal to every section on the current page. The
-  // function is idempotent across navigations.
-  initScrollReveal();
 
   if (document.querySelector('[data-slider]')) {
     import('./slider').then(({ initSliders }) => initSliders());

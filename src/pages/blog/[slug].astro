@@ -9,25 +9,42 @@ import tinaClient from '../../../tina/__generated__/client';
 import { mapWithConcurrency } from '../../lib/tina-fetch';
 import { resolvePageSettings } from '../../lib/page-settings';
 import { richTextToPlainText } from '../../lib/rich-text';
+import { readFileSync } from 'node:fs';
 
 export async function getStaticPaths() {
   // Only generate routes for published posts. Drafts and archived posts
   // must not be publicly reachable — including by direct URL.
   const entries = (await getCollection('blog'))
     .filter((e) => e.data.status === 'published');
+  // Real per-post modified dates from git, written by
+  // scripts/generate-blog-modified-dates.mjs before `astro build`. Read once
+  // here (not per-page). Missing file/entry → the post falls back to
+  // datePublished.
+  let gitModifiedDates: Record<string, string> = {};
+  try {
+    gitModifiedDates = JSON.parse(readFileSync('src/data/blog-modified-dates.json', 'utf8'));
+  } catch {
+    /* no manifest (cold build / shallow clone) — every post falls back */
+  }
   const tinaResponses = await mapWithConcurrency(entries, 12, (entry) =>
     tinaClient.queries.blog({ relativePath: `${entry.id}.mdx` }).catch(() => null),
   );
   return entries.map((entry, i) => ({
     params: { slug: entry.id },
-    props: { entry, allEntries: entries, tinaProps: tinaResponses[i] },
+    props: {
+      entry,
+      allEntries: entries,
+      tinaProps: tinaResponses[i],
+      gitModified: gitModifiedDates[entry.id] ?? null,
+    },
   }));
 }
 
-const { entry, allEntries, tinaProps } = Astro.props as {
+const { entry, allEntries, tinaProps, gitModified } = Astro.props as {
   entry: Awaited<ReturnType<typeof getCollection<'blog'>>>[number];
   allEntries: Awaited<ReturnType<typeof getCollection<'blog'>>>;
   tinaProps: { data: Record<string, unknown>; query: string; variables: Record<string, unknown> } | null;
+  gitModified: string | null;
 };
 
 const { Content } = await render(entry);
@@ -101,16 +118,33 @@ const breadcrumbSchema = {
   ],
 };
 
+// Real `dateModified` = git last-commit date of the source MDX (from the
+// build-time manifest), clamped to never be earlier than datePublished
+// (schema requires dateModified >= datePublished). Falls back to
+// datePublished when the manifest is absent (cold build / shallow clone).
+const gitModifiedMs = gitModified ? new Date(gitModified).getTime() : 0;
+const dateModified =
+  gitModifiedMs > firstPublishedDate.getTime()
+    ? new Date(gitModifiedMs).toISOString()
+    : firstPublishedDate.toISOString();
+
 // JSON-LD BlogPosting — only set optional fields when source data exists.
 const articleSchema: Record<string, unknown> = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: name,
   datePublished: firstPublishedDate.toISOString(),
+  dateModified,
   publisher: {
     '@type': 'Organization',
     name: 'AllSafe IT',
     url: 'https://www.allsafeit.com',
+    // Matches the sitewide Organization logo — Google recommends publisher.logo
+    // on Article/BlogPosting.
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.allsafeit.com/images/webflow-migrated/6920aa58e79bb244f5b4fd8c_logo.avif',
+    },
   },
   mainEntityOfPage: canonical,
 };

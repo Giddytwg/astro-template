@@ -9,7 +9,7 @@
     "dev": "astro dev",
     "tdev": "tinacms dev -c \"astro dev\"",
     "astro-dev": "astro dev",
-    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tinacms build --skip-cloud-checks && node scripts/generate-sitemap-overrides.mjs && astro build && tsx scripts/build-worker-wrapper.mjs",
+    "build": "cross-env NODE_OPTIONS=--max-old-space-size=4096 tinacms build --skip-cloud-checks && node scripts/generate-sitemap-overrides.mjs && node scripts/generate-blog-modified-dates.mjs && astro build && tsx scripts/build-worker-wrapper.mjs",
     "astro": "astro",
     "migrate:webflow": "tsx --env-file=.env scripts/migrate-webflow/index.ts",
     "generate:redirects": "node scripts/generate-redirects.mjs"
