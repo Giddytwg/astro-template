@@ -330,6 +330,83 @@
   font-weight: 600;
 }
 
+/* ── Rich-text lists ────────────────────────────────────────────────
+   Restore <ul>/<ol> bullets across every container that renders Tina
+   rich-text via set:html. Tailwind's CSS reset drops list-style, so
+   editors adding bullets in the Tina toolbar would otherwise get
+   invisible markers. Bullets use `currentColor` so they inherit the
+   text color of the container — dark inside cards, white inside a
+   hero, etc. Matches editor intent + Webflow's behavior.
+
+   Applies to: any container marked .richtext (explicit opt-in via the
+   component), plus common Webflow-derived body-text buckets that our
+   components use — .body-text, .lead-text, .card-paragraph,
+   .hero-lead-stack, .office-body, .q-answer. Extend the list if a new
+   container starts rendering rich text. */
+.richtext ul,
+.body-text ul,
+.lead-text ul,
+.card-paragraph ul,
+.hero-lead-stack ul,
+.office-body ul,
+.q-answer ul {
+  list-style: disc outside;
+  padding-left: 1.25rem;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.richtext ol,
+.body-text ol,
+.lead-text ol,
+.card-paragraph ol,
+.hero-lead-stack ol,
+.office-body ol,
+.q-answer ol {
+  list-style: decimal outside;
+  padding-left: 1.5rem;
+  margin: 0.5rem 0 1rem 0;
+}
+
+.richtext li,
+.body-text li,
+.lead-text li,
+.card-paragraph li,
+.hero-lead-stack li,
+.office-body li,
+.q-answer li {
+  margin-bottom: 0.25rem;
+}
+
+/* Force marker color to inherit currentColor. Explicit rule guards
+   against any child .color__* override that would otherwise re-color
+   text but leave the marker at the parent's earlier color. */
+.richtext li::marker,
+.body-text li::marker,
+.lead-text li::marker,
+.card-paragraph li::marker,
+.hero-lead-stack li::marker,
+.office-body li::marker,
+.q-answer li::marker {
+  color: currentColor;
+}
+
+/* Webflow `.block-text.color__lightblue` pattern — the FIRST <strong>
+   inside a list item renders as a block-level accent label:
+     <li><strong>Safe Cloud</strong>Safe Cloud monitors …</li>
+   Matches Webflow's typography for "Protect Your Business" (introSplit
+   body) and similar rich-text lists where the first phrase acts as a
+   term label above the description. */
+.richtext li > strong:first-child,
+.body-text li > strong:first-child,
+.lead-text li > strong:first-child,
+.split-body li > strong:first-child,
+.hero-lead-stack li > strong:first-child {
+  display: block;
+  color: var(--color-accent);
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+}
+
 /* Lists: render as a single flex item inside the article (no double gap),
    but list items themselves have a small internal gap. */
 .article-richtext ul,

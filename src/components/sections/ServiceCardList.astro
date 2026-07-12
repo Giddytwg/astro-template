@@ -1,55 +1,37 @@
 ---
 /**
  * ServiceCardList — "Core Services" 3-up card grid used on the four service
- * pillar pages. Matches Webflow `.light-card` inside `.services-list`:
+ * pillar pages and LA's "What is included" section. Matches Webflow
+ * `.light-card` inside `.services-list`:
  *
  *   ┌──────────────────────────────┐
  *   │ Heading (.card-header, dark) │
  *   │                              │
  *   │ Paragraph (.card-paragraph)  │
- *   │                              │
- *   │ Learn more →   (link + arrow)│
  *   └──────────────────────────────┘
  *
- * Each card always renders a "Learn more →" link. If the page doesn't supply
- * a per-item href, the card falls back to `defaultHref` (typically the
- * pillar's contact / overview URL) so the affordance is never broken.
+ * Title AND description are rendered as rich text so editors can add
+ * inline bold/italic/links from the Tina toolbar. Cards no longer carry
+ * a per-item link — Webflow live had `href=""` on every card, which was
+ * a broken affordance. Removed entirely.
  */
-import Icon from '../primitives/Icon.astro';
 import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
 export interface ServiceItem {
-  title: string;
-  description: string;
-  /** Optional per-item URL. Falls back to `defaultHref` when omitted. */
-  href?: string;
-  /** Optional CTA label override (defaults to "Learn more"). */
-  cta?: string;
+  title: RichTextValue;
+  description: RichTextValue;
 }
 
 interface Props {
-  /**
-   * Plain string (existing .astro callers) OR Tina rich-text JSON (the
-   * `serviceCardList` CMS block). The renderer handles both shapes.
-   */
   heading?: RichTextValue;
   lead?: RichTextValue;
   items: ServiceItem[];
-  /** Fallback URL for any item missing an href. */
-  defaultHref?: string;
 }
 
-const {
-  heading = 'Core Services',
-  lead = '',
-  items,
-  defaultHref = '/contact-us',
-} = Astro.props;
+const { heading = 'Core Services', lead = '', items } = Astro.props;
 const headingHtml = richTextToHtmlInline(heading);
 // richTextToHtml wraps in <p> — for an inline lead under the heading we
-// don't want a stray <p> if `lead` is a plain string, so use the inline
-// renderer. richTextToHtmlInline strips block wrappers and preserves
-// inline marks (bold/italic/links) editors add via the toolbar.
+// use the inline renderer to strip block wrappers while preserving marks.
 const leadHtml = lead ? richTextToHtmlInline(lead) : '';
 ---
 
@@ -61,19 +43,19 @@ const leadHtml = lead ? richTextToHtmlInline(lead) : '';
         {leadHtml && <p class="lead-text text_center" set:html={leadHtml}></p>}
       </div>
       <div class="cards-grid">
-        {items.map(item => (
-          <a href={item.href ?? defaultHref} class="light-card">
+        {items.map((item) => (
+          <div class="light-card">
             <div class="card-inner">
-              <h3 class="card-header color__darkblue">{item.title}</h3>
-              <p class="card-paragraph color__darkblue">{item.description}</p>
+              <h3
+                class="card-header color__darkblue"
+                set:html={richTextToHtmlInline(item.title)}
+              />
+              <div
+                class="card-paragraph color__darkblue richtext"
+                set:html={richTextToHtml(item.description)}
+              />
             </div>
-            <div class="button-flex">
-              <span class="badge-text hover-text-link-label color__lightblue">
-                {item.cta ?? 'Learn more'}
-              </span>
-              <Icon name="arrow-right" class="small_icon color__lightblue" />
-            </div>
-          </a>
+          </div>
         ))}
       </div>
     </div>
@@ -89,34 +71,26 @@ const leadHtml = lead ? richTextToHtmlInline(lead) : '';
     margin-bottom: 3rem;
   }
 
-  /* Webflow `.services-list` — `grid-column/row-gap: 16px`. Not 1.5rem. */
+  /* Webflow `.services-list` — `grid-column/row-gap: 16px`. */
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
 
-  /* Webflow `.light-card` — `padding: 1rem`, `gap: 1rem`, light-1 fill,
-     6px radius, `height: 100%`. The Webflow card itself is a <div> with
-     a click target only on the small "Learn more" anchor; we promote the
-     whole card to an <a> so any tap area triggers the link (better touch
-     target). The +2px lift on hover is a small, deliberate UX add — the
-     Webflow source has no card hover state. */
+  /* Webflow `.dark-card` — dark brand-blue fill, white text.
+     Matches the "What is included" cards on Webflow's LA export.
+     Card is no longer a link — plain <div> since the "Learn more"
+     affordance was removed. */
   .light-card {
-    background-color: var(--color-light-1);
+    background-color: var(--color-brand-dark);
     border-radius: 6px;
-    padding: 1rem;
-    height: 100%;                            /* equal-height rows — Webflow parity */
+    padding: 1.5rem;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
     gap: 1rem;
-    text-decoration: none;
-    color: inherit;
-    transition: background-color 0.2s ease, transform 0.2s ease;
-  }
-  .light-card:hover {
-    transform: translateY(-2px);
+    color: var(--color-light-1);
   }
 
   .card-inner {
@@ -125,55 +99,48 @@ const leadHtml = lead ? richTextToHtmlInline(lead) : '';
     gap: 0.75rem;
   }
 
-  /* Webflow `.card-header.color__darkblue` — uses the h4 type-scale (32px).
-     Our previous H6 (20px) was visibly smaller than the Webflow render. */
+  /* Webflow `.card-header` on dark card — h4 type-scale, white text. */
   .card-header {
     margin: 0;
     font-family: var(--font-headings);
     font-size: var(--text-h4);
     line-height: var(--leading-h4, 1.2);
     font-weight: 600;
-    color: var(--color-brand-dark);
+    color: var(--color-light-1);
+  }
+  /* Legacy `.color__darkblue` modifier — dark card overrides it to white
+     since the class carries over from the Webflow `.light-card` era. */
+  .card-header.color__darkblue,
+  .card-paragraph.color__darkblue {
+    color: var(--color-light-1);
   }
 
-  /* Webflow `.card-paragraph` — body-lead size + line-height. The
-     `.color__darkblue` modifier (added in the template above) flips the
-     text to the strong brand-dark colour, matching Webflow's
-     `--_colors---ui--dark`. */
+  /* Webflow `.card-paragraph` — body-lead size + line-height. */
   .card-paragraph {
     margin: 0;
     font-size: var(--text-lead);
     line-height: var(--leading-lead);
-  }
-  .card-paragraph.color__darkblue {
-    color: var(--color-brand-dark);
+    color: var(--color-light-1);
   }
 
-  /* Webflow `.button-flex` — label + arrow row. The arrow nudges right on
-     hover to telegraph the link affordance (Webflow does this via a custom
-     interaction; we use CSS). */
-  .button-flex {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
+  /* Rich-text inside card paragraph — inline anchors are preserved as
+     links via set:html; light-blue accent so they're readable on the
+     dark brand-blue background. Bullets already inherit currentColor
+     from the global `.card-paragraph ul` rule in global.css. */
+  .card-paragraph :global(p) {
+    margin: 0 0 0.5rem 0;
   }
-  .hover-text-link-label {
+  .card-paragraph :global(p:last-child) {
+    margin-bottom: 0;
+  }
+  .card-paragraph :global(a) {
+    color: var(--color-accent);
     text-decoration: none;
-    transition: color 0.15s ease;
   }
-  /* Webflow `.hover-text-link-label.color__lightblue { white-space: normal }`
-     — lets long link labels wrap rather than overflow the card. */
-  .hover-text-link-label.color__lightblue {
-    white-space: normal;
+  .card-paragraph :global(strong) {
+    color: var(--color-light-1);
+    font-weight: 600;
   }
-  .light-card:hover .hover-text-link-label { color: var(--color-brand-dark); }
-  .small_icon {
-    width: 18px;
-    height: 18px;
-    display: inline-flex;
-    transition: transform 0.2s ease;
-  }
-  .light-card:hover .small_icon { transform: translateX(4px); }
 
   @media (max-width: 991px) {
     .cards-grid { grid-template-columns: repeat(2, 1fr); }

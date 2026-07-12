@@ -391,14 +391,11 @@ const blockSchema = z.discriminatedUnion('_template', [
     items: z
       .array(
         z.object({
-          title: z.string().optional(),
-          description: z.string().optional(),
-          href: z.string().optional(),
-          cta: z.string().optional(),
+          title: richTextField.optional(),
+          description: richTextField.optional(),
         }),
       )
       .optional(),
-    defaultHref: z.string().optional(),
   }),
   z.object({
     _template: z.literal('linkList'),
@@ -576,12 +573,10 @@ const blockSchema = z.discriminatedUnion('_template', [
     lead: richTextField.optional(),
     cards: z
       .array(z.object({
-        heading: z.string().optional(),
-        tagline: z.string().optional(),
+        heading: richTextField.optional(),
+        tagline: richTextField.optional(),
         body: richTextField.optional(),
         icon: z.string().optional(),
-        href: z.string().optional(),
-        label: z.string().optional(),
       }))
       .optional(),
   }),
