@@ -84,7 +84,13 @@ export default defineConfig({
   clientId:
     process.env.PUBLIC_TINA_CLIENT_ID ||
     process.env.NEXT_PUBLIC_TINA_CLIENT_ID ||
-    "f3c93893-9635-4824-8436-7060ba0592c1",
+    // Real project ID — must match wrangler.jsonc's PUBLIC_TINA_CLIENT_ID.
+    // Cloudflare Pages build-time env vars are separate from the runtime
+    // wrangler.jsonc vars, so this fallback is what gets baked into the
+    // admin bundle unless the same env var is set in CF Pages "Build"
+    // → "Environment variables" (recommended: set it there too so this
+    // string doesn't have to be kept in sync manually).
+    "03829083-94cc-41c3-b059-57a5b4a5e6d0",
   token: process.env.TINA_TOKEN,
 
   build: {
