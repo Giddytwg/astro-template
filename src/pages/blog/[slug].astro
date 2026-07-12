@@ -107,10 +107,20 @@ const articleSchema: Record<string, unknown> = {
   '@type': 'BlogPosting',
   headline: name,
   datePublished: firstPublishedDate.toISOString(),
+  // No separate "last modified" field in the blog CMS schema — mirror
+  // datePublished so Google's recommended `dateModified` is present. Wire
+  // to a real lastUpdated field if one is ever added to the blog collection.
+  dateModified: firstPublishedDate.toISOString(),
   publisher: {
     '@type': 'Organization',
     name: 'AllSafe IT',
     url: 'https://www.allsafeit.com',
+    // Matches the sitewide Organization logo — Google recommends publisher.logo
+    // on Article/BlogPosting.
+    logo: {
+      '@type': 'ImageObject',
+      url: 'https://www.allsafeit.com/images/webflow-migrated/6920aa58e79bb244f5b4fd8c_logo.avif',
+    },
   },
   mainEntityOfPage: canonical,
 };
