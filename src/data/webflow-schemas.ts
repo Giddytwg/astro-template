@@ -5,8 +5,10 @@
  * SITEWIDE schemas are emitted on every page.
  * PER_URL schemas are looked up by pathname and appended after SITEWIDE.
  *
- * Do NOT hand-edit — regenerate via scripts/fetch_live_schemas.py
- * followed by scripts/generate-webflow-schemas.mjs.
+ * Prefer regenerating page-level schemas via scripts/fetch_live_schemas.py
+ * + scripts/generate-webflow-schemas.mjs. ORG_SCHEMA is the entity source of
+ * truth (fact sheet 2026-07-11) — protect founder / sameAs / headcount / HQ CID
+ * when regenerating.
  */
 
 export type JsonLd = Record<string, unknown>;
@@ -16,18 +18,29 @@ export const ORG_SCHEMA: JsonLd = {
   "@type": "Organization",
   "@id": "https://www.allsafeit.com#organization",
   "name": "AllSafe IT",
-  "legalName": "AllSafe IT",
+  "legalName": "AllSafe IT, LLC",
+  "alternateName": ["AllSafeIT", "AllSafe IT LLC"],
   "url": "https://www.allsafeit.com/",
   "logo": {
     "@type": "ImageObject",
     "url": "https://www.allsafeit.com/images/webflow-migrated/6920aa58e79bb244f5b4fd8c_logo.avif"
   },
-  "description": "AllSafe IT is a premier Managed Service Provider (MSP) delivering enterprise-level Managed IT Services, Cybersecurity, AI Automation, Cloud Migration, and 24/7 IT Support to businesses across California.",
+  "description": "AllSafe IT is a Pasadena-headquartered managed IT and cybersecurity provider serving businesses across Los Angeles, Pasadena, and Orange County. Founded in 2005 by CEO Bones Ijeoma, AllSafe IT delivers 24/7 help desk, managed IT services, cloud/Microsoft 365 support, and compliance-focused security for SMBs and mid-market firms.",
   "slogan": "Technology that supports you, not the other way around.",
   "foundingDate": "2005-01-01",
+  // Core staff ~14 (CW roster 2026-06) + contractors; aligns with Clutch 10–49 band. Not 100.
   "numberOfEmployees": {
     "@type": "QuantitativeValue",
-    "value": 100
+    "minValue": 10,
+    "maxValue": 25
+  },
+  "founder": {
+    "@type": "Person",
+    "@id": "https://www.allsafeit.com#bones-ijeoma",
+    "name": "Bones Ijeoma",
+    "jobTitle": "Founder & CEO",
+    "url": "https://www.allsafeit.com/about-us",
+    "worksFor": { "@id": "https://www.allsafeit.com#organization" }
   },
   "address": {
     "@type": "PostalAddress",
@@ -50,11 +63,12 @@ export const ORG_SCHEMA: JsonLd = {
   },
   "sameAs": [
     "https://www.facebook.com/allsafeit",
+    "https://www.instagram.com/allsafeit/",
     "https://x.com/allsafeit",
     "https://www.linkedin.com/company/allsafe-it/",
     "https://www.youtube.com/@AllSafeIT",
     "https://clutch.co/profile/allsafe-it",
-    "https://www.google.com/maps?cid=799320151804313567",
+    "https://www.google.com/maps?cid=16677091962897709847",
     "https://www.bbb.org/us/ca/pasadena/profile/managed-service-provider/allsafe-it-1216-1000046405"
   ],
   "knowsAbout": [
@@ -180,10 +194,12 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
       "@id": "https://www.allsafeit.com/about-us#aboutpage",
       "url": "https://www.allsafeit.com/about-us",
       "name": "About AllSafe IT",
-      "description": "Learn more about AllSafe IT, our team, and our approach to managed IT services and cybersecurity.",
+      "description": "About AllSafe IT — Pasadena-headquartered MSP founded in 2005 by CEO Bones Ijeoma. Managed IT, cybersecurity, and cloud support for California businesses.",
       "mainEntity": {
-        "@type": "Organization",
         "@id": "https://www.allsafeit.com#organization"
+      },
+      "about": {
+        "@id": "https://www.allsafeit.com#bones-ijeoma"
       }
     }
   ],
@@ -1218,11 +1234,11 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
         "@type": "PostalAddress",
         "postalCode": "90028",
         "addressRegion": "CA",
-        "streetAddress": "1800 N Vine St",
+        "streetAddress": "1800 North Vine St",
         "addressCountry": "US",
         "addressLocality": "Los Angeles"
       },
-      "telephone": "+1-888-400-2748",
+      "telephone": "+1-213-784-7865",
       "areaServed": [
         {
           "name": "Los Angeles",
@@ -2605,11 +2621,11 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
         "@type": "PostalAddress",
         "postalCode": "90028",
         "addressRegion": "CA",
-        "streetAddress": "1800 N Vine St",
+        "streetAddress": "1800 North Vine St",
         "addressCountry": "US",
         "addressLocality": "Los Angeles"
       },
-      "telephone": "+1-888-400-2748",
+      "telephone": "+1-213-784-7865",
       "areaServed": [
         {
           "name": "Los Angeles",
@@ -4015,11 +4031,11 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
         "@type": "PostalAddress",
         "postalCode": "90028",
         "addressRegion": "CA",
-        "streetAddress": "1800 N Vine St",
+        "streetAddress": "1800 North Vine St",
         "addressCountry": "US",
         "addressLocality": "Los Angeles"
       },
-      "telephone": "+1-888-400-2748",
+      "telephone": "+1-213-784-7865",
       "areaServed": [
         {
           "name": "Los Angeles",
@@ -4252,11 +4268,11 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
         "@type": "PostalAddress",
         "postalCode": "92660",
         "addressRegion": "CA",
-        "streetAddress": "4695 MacArthur Ct",
+        "streetAddress": "4695 MacArthur Court, 11th Floor",
         "addressCountry": "US",
         "addressLocality": "Newport Beach"
       },
-      "telephone": "+1-888-400-2748",
+      "telephone": "+1-949-304-2477",
       "areaServed": [
         {
           "name": "Irvine",
@@ -4453,11 +4469,11 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
         "@type": "PostalAddress",
         "postalCode": "90028",
         "addressRegion": "CA",
-        "streetAddress": "1800 N Vine St",
+        "streetAddress": "1800 North Vine St",
         "addressCountry": "US",
         "addressLocality": "Los Angeles"
       },
-      "telephone": "+1-888-400-2748",
+      "telephone": "+1-213-784-7865",
       "areaServed": [
         {
           "name": "Los Angeles",
@@ -4620,11 +4636,11 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
         "@type": "PostalAddress",
         "postalCode": "90028",
         "addressRegion": "CA",
-        "streetAddress": "1800 N Vine St",
+        "streetAddress": "1800 North Vine St",
         "addressCountry": "US",
         "addressLocality": "Los Angeles"
       },
-      "telephone": "+1-888-400-2748",
+      "telephone": "+1-213-784-7865",
       "areaServed": [
         {
           "name": "Los Angeles",
@@ -4787,11 +4803,11 @@ export const PER_URL_SCHEMAS: Readonly<Record<string, readonly JsonLd[]>> = {
         "@type": "PostalAddress",
         "postalCode": "90028",
         "addressRegion": "CA",
-        "streetAddress": "1800 N Vine St",
+        "streetAddress": "1800 North Vine St",
         "addressCountry": "US",
         "addressLocality": "Los Angeles"
       },
-      "telephone": "+1-888-400-2748",
+      "telephone": "+1-213-784-7865",
       "areaServed": [
         {
           "name": "Los Angeles",
