@@ -120,6 +120,23 @@ const flowSecurityIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 6
     </div>
   </section>
 
+  {/* ── Founder / entity identity (E-E-A-T + AI citation) ── */}
+  <section class="section padding-small" id="leadership">
+    <div class="container">
+      <div class="section-content">
+        <div class="content_grid">
+          <div class="title">
+            <h2 class="h3">{pick(data.founder?.heading, 'Led by founder & CEO Bones Ijeoma')}</h2>
+          </div>
+          <div class="body-text" set:html={pick(
+            data.founder?.body,
+            "AllSafe IT was founded in 2005 by <strong>Bones Ijeoma</strong>, Founder and CEO. Headquartered in Pasadena with offices in Los Angeles and Orange County, the company delivers managed IT services, cybersecurity, and cloud support to California businesses. Bones sets the standard for proactive service, SOC 2 accountability, and practical technology that supports growth — not busywork.<br /><br />\nWhen you work with AllSafe IT, you work with a team led by an owner-operator who still owns outcomes for clients across Southern California."
+          )} />
+        </div>
+      </div>
+    </div>
+  </section>
+
   {/* ── We empower + Two Decades + metrics ── */}
   <section class="section">
     <div class="container">
