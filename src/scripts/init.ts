@@ -23,6 +23,20 @@ import { initScrollReveal } from './scrollReveal';
 // stacking happens.
 initNav();
 
+// Keep the on-navigation scroll-to-top INSTANT. `html { scroll-behavior: smooth }`
+// (global, for in-page anchor jumps) otherwise makes ClientRouter animate the
+// scroll-to-top over the full page height on every navigation — on our long
+// location/service pages that smooth scroll takes ~1s+ and reads as the page
+// "sticking" for a moment after a click. Disable smooth for the swap, restore it
+// once the new page is settled so anchor links stay smooth. Registered once —
+// these listeners survive ClientRouter navigations (same window).
+document.addEventListener('astro:before-swap', () => {
+  document.documentElement.style.scrollBehavior = 'auto';
+});
+document.addEventListener('astro:page-load', () => {
+  document.documentElement.style.removeProperty('scroll-behavior');
+});
+
 /**
  * Re-runs every time Astro mounts a new page (initial load + every
  * `<ClientRouter />` transition). Lazy-loads the slider and tabs only on
