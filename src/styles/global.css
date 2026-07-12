@@ -1184,21 +1184,14 @@
 }
 
 /* ── Astro View Transitions ────────────────────────────────────────
-   Speed up the default cross-fade to ~180ms so transitions feel snappy
-   rather than draggy (Astro's stock animation is ~300ms, which reads as
-   slow on a content site). Easing is `ease` for clean acceleration.
-   Reduced-motion users skip the animation entirely (no fade — instant cut). */
-::view-transition-old(root),
-::view-transition-new(root) {
-  animation-duration: 180ms;
-  animation-timing-function: ease;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none;
-  }
+   No cross-fade on navigation — pages swap as an instant cut. ClientRouter
+   still gives SPA-speed nav (persisted navbar/footer, no full document
+   reload), just without any fade animation. `*` covers the root group and
+   any named element (e.g. <main>) so nothing fades on swap. */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation: none !important;
 }
 
 /* ============================================================
