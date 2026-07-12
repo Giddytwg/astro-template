@@ -7,15 +7,9 @@
  */
 
 import Base from '../layouts/Base.astro';
-import TocSidebar from '../components/sections/TocSidebar.astro';
 import TutorialStep from '../components/sections/TutorialStep.astro';
 import TalkToExpertCta from '../components/sections/TalkToExpertCta.astro';
 
-const toc = [
-  { id: 'steps', label: 'Steps to clear login cache and authorization' },
-  { id: 'about-app', label: 'About the AllSafe App' },
-  { id: 'help', label: 'Have additional questions?' },
-];
 
 const SUPPORT_PHONE = 'tel:+12137841959';
 const SUPPORT_EMAIL = 'mailto:info@allsafeit.com';
@@ -30,7 +24,7 @@ const HELPDESK_EMAIL = 'mailto:helpdesk@allsafeit.com';
   <section class="section padding-small">
     <div class="container">
       <div class="centered-title">
-        <h1 class="h2">How to Clear Login Cache and Authorization in the AllSafe App</h1>
+        <h1 class="h3 bold-text text-center">How to Clear Login Cache and Authorization in the AllSafe App</h1>
         <p class="lead-text">
           If you are having trouble logging in to the AllSafe App, you may need to clear your login cache and reset the authorization.
         </p>
@@ -38,11 +32,6 @@ const HELPDESK_EMAIL = 'mailto:helpdesk@allsafeit.com';
     </div>
   </section>
 
-  <section class="section padding-small">
-    <div class="container">
-      <TocSidebar items={toc} />
-    </div>
-  </section>
 
   <section id="steps" class="section padding-small">
     <div class="container">
