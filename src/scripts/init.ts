@@ -12,7 +12,6 @@
 // Reference: https://docs.astro.build/en/guides/view-transitions/#script-behavior-with-view-transitions
 
 import { initNav } from './nav';
-import { initScrollReveal } from './scrollReveal';
 
 // Initial wire-up. The navbar element itself uses `transition:persist` so
 // its event listeners survive ClientRouter navigations, but the mobile
@@ -47,10 +46,6 @@ function onPageReady(): void {
   // Re-wire the nav so the mobile hamburger always points at the LIVE
   // drawer DOM. Idempotent — see nav.ts for the guard flags.
   initNav();
-
-  // Apply slide-up reveal to every section on the current page. The
-  // function is idempotent across navigations.
-  initScrollReveal();
 
   if (document.querySelector('[data-slider]')) {
     import('./slider').then(({ initSliders }) => initSliders());
