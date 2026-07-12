@@ -99,27 +99,47 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
   </div>
 </div>
 
-<!-- Turnstile lazy-load (shared API script — see InquiryForm) -->
+<!-- Turnstile lazy-load (shared API script — see InquiryForm).
+     Wired to astro:page-load so it re-fires after ClientRouter view
+     transitions swap in fresh widgets Turnstile never saw. -->
 <script>
-  const ebookTurnstileWidgets = document.querySelectorAll('.form-block-ebook .cf-turnstile');
-  if (ebookTurnstileWidgets.length > 0) {
+  function bootEbookTurnstile() {
+    const targets = document.querySelectorAll('.form-block-ebook .cf-turnstile');
+    if (targets.length === 0) return;
+
+    const w = window as unknown as {
+      turnstile?: { render(el: Element): void };
+    };
+    if (document.querySelector('script[src*="challenges.cloudflare.com"]')) {
+      if (w.turnstile) {
+        targets.forEach((t) => {
+          const el = t as HTMLElement;
+          if (!el.dataset.rendered) {
+            w.turnstile!.render(t);
+            el.dataset.rendered = 'true';
+          }
+        });
+      }
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          if (!document.querySelector('script[src*="challenges.cloudflare.com"]')) {
-            const s = document.createElement('script');
-            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-            s.async = true;
-            s.defer = true;
-            document.head.appendChild(s);
-          }
+          const s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+          s.async = true;
+          s.defer = true;
+          document.head.appendChild(s);
           observer.disconnect();
         }
       },
       { rootMargin: '200px' },
     );
-    ebookTurnstileWidgets.forEach((w) => observer.observe(w));
+    targets.forEach((t) => observer.observe(t));
   }
+
+  document.addEventListener('astro:page-load', bootEbookTurnstile);
 </script>
 
 <!-- Submit handler — shared with EbookCta via src/scripts/ebookForm.ts -->

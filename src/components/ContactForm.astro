@@ -183,27 +183,53 @@ const services = [
 </div>
 
 <!-- Turnstile loaded lazily — only when the form enters the viewport,
-     and only once per page (multiple ContactForms share one script). -->
+     and only once per page (multiple ContactForms share one script).
+     Runs on astro:page-load so it re-fires after ClientRouter view
+     transitions (the bare inline body wouldn't otherwise re-execute
+     when Astro swaps the DOM). -->
 <script>
-  const turnstileTargets = document.querySelectorAll('.cf-turnstile');
-  if (turnstileTargets.length > 0) {
+  function bootTurnstile() {
+    const targets = document.querySelectorAll('.cf-turnstile');
+    if (targets.length === 0) return;
+
+    const w = window as unknown as {
+      turnstile?: { render(el: Element): void };
+    };
+    // Case B — script already loaded on a prior page. Explicitly render
+    // the widgets Astro just swapped in; Turnstile only auto-renders
+    // widgets it saw at initial script-load time.
+    if (document.querySelector('script[src*="challenges.cloudflare.com"]')) {
+      if (w.turnstile) {
+        targets.forEach((t) => {
+          const el = t as HTMLElement;
+          if (!el.dataset.rendered) {
+            w.turnstile!.render(t);
+            el.dataset.rendered = 'true';
+          }
+        });
+      }
+      return;
+    }
+
+    // Case A — first load. Lazy-inject api.js when a widget approaches
+    // the viewport so the initial paint isn't blocked by the request.
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          if (!document.querySelector('script[src*="challenges.cloudflare.com"]')) {
-            const s = document.createElement('script');
-            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-            s.async = true;
-            s.defer = true;
-            document.head.appendChild(s);
-          }
+          const s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+          s.async = true;
+          s.defer = true;
+          document.head.appendChild(s);
           observer.disconnect();
         }
       },
       { rootMargin: '200px' },
     );
-    turnstileTargets.forEach((t) => observer.observe(t));
+    targets.forEach((t) => observer.observe(t));
   }
+
+  document.addEventListener('astro:page-load', bootTurnstile);
 </script>
 
 <script>

@@ -222,26 +222,52 @@ const deviceTypes = [
 </div>
 
 <script>
-  // Turnstile lazy-load.
-  const assetTurnstile = document.querySelectorAll('.form-block-asset-tag .cf-turnstile');
-  if (assetTurnstile.length > 0) {
+  // Turnstile lazy-load. Runs on astro:page-load so it re-fires after
+  // ClientRouter view transitions (Astro doesn't re-execute inline
+  // <script> bodies when swapping DOM).
+  function bootAssetTagTurnstile() {
+    const targets = document.querySelectorAll(
+      '.form-block-asset-tag .cf-turnstile',
+    );
+    if (targets.length === 0) return;
+
+    const w = window as unknown as {
+      turnstile?: { render(el: Element): void };
+    };
+    // api.js already present (visited a form page before)? Explicitly
+    // render the freshly-swapped-in widgets — Turnstile only auto-renders
+    // widgets it saw at initial script-load time.
+    if (document.querySelector('script[src*="challenges.cloudflare.com"]')) {
+      if (w.turnstile) {
+        targets.forEach((t) => {
+          const el = t as HTMLElement;
+          if (!el.dataset.rendered) {
+            w.turnstile!.render(t);
+            el.dataset.rendered = 'true';
+          }
+        });
+      }
+      return;
+    }
+
+    // First-load path: intersection-observe + lazy inject api.js.
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          if (!document.querySelector('script[src*="challenges.cloudflare.com"]')) {
-            const s = document.createElement('script');
-            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-            s.async = true;
-            s.defer = true;
-            document.head.appendChild(s);
-          }
+          const s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+          s.async = true;
+          s.defer = true;
+          document.head.appendChild(s);
           observer.disconnect();
         }
       },
       { rootMargin: '200px' },
     );
-    assetTurnstile.forEach((w) => observer.observe(w));
+    targets.forEach((t) => observer.observe(t));
   }
+
+  document.addEventListener('astro:page-load', bootAssetTagTurnstile);
 </script>
 
 <script>

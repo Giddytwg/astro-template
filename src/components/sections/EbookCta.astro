@@ -116,27 +116,49 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
   </section>
 </section>
 
-<!-- Lazy-load Turnstile API (once per page, shared with other ebook/contact forms) -->
+<!-- Lazy-load Turnstile API (once per page, shared with other ebook/contact forms).
+     Wired to astro:page-load so widgets re-render after ClientRouter view
+     transitions swap in fresh DOM nodes. -->
 <script>
-  const ebookCtaTurnstile = document.querySelectorAll('.large-quote-box.book .cf-turnstile');
-  if (ebookCtaTurnstile.length > 0) {
+  function bootEbookCtaTurnstile() {
+    const targets = document.querySelectorAll(
+      '.large-quote-box.book .cf-turnstile',
+    );
+    if (targets.length === 0) return;
+
+    const w = window as unknown as {
+      turnstile?: { render(el: Element): void };
+    };
+    if (document.querySelector('script[src*="challenges.cloudflare.com"]')) {
+      if (w.turnstile) {
+        targets.forEach((t) => {
+          const el = t as HTMLElement;
+          if (!el.dataset.rendered) {
+            w.turnstile!.render(t);
+            el.dataset.rendered = 'true';
+          }
+        });
+      }
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          if (!document.querySelector('script[src*="challenges.cloudflare.com"]')) {
-            const s = document.createElement('script');
-            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-            s.async = true;
-            s.defer = true;
-            document.head.appendChild(s);
-          }
+          const s = document.createElement('script');
+          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+          s.async = true;
+          s.defer = true;
+          document.head.appendChild(s);
           observer.disconnect();
         }
       },
       { rootMargin: '200px' },
     );
-    ebookCtaTurnstile.forEach((w) => observer.observe(w));
+    targets.forEach((t) => observer.observe(t));
   }
+
+  document.addEventListener('astro:page-load', bootEbookCtaTurnstile);
 </script>
 
 <!-- Submit handler — shared with EbookEmailForm via src/scripts/ebookForm.ts -->

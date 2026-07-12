@@ -134,6 +134,16 @@ export default defineConfig({
   // genuine 404s). Static prerendered pages never invoke the Worker —
   // they're served directly from edge cache.
   trailingSlash: "never",
+  // Prefetch every visible internal <a> when it enters the viewport.
+  // ClientRouter can then swap in ~50 ms instead of paying a full HTML
+  // roundtrip on each click — kills the "stuck for a second" feel on
+  // in-nav clicks. The browser caches these prefetched responses per its
+  // own rules, so the extra bandwidth is bounded (only actually-visible
+  // links, only once each).
+  prefetch: {
+    prefetchAll: true,
+    defaultStrategy: "viewport",
+  },
   redirects: {},
   integrations: [
     mdx(),
