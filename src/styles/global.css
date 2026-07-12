@@ -44,7 +44,11 @@
   --color-light-1-faded: #0054a51f;
   --color-dark-faded: #3b3b3366;
   --color-dark-border: #0019442e;
-  --color-navbar-bg: #c0e0ff66;
+  /* Opaque so the sticky header reads the same on every page. The old
+     translucent #c0e0ff66 + backdrop-blur tinted from the hero behind it,
+     turning muddy steel-blue over dark heroes. #e0eefc is that same glass
+     blended over the light hero, so the homepage look is unchanged. */
+  --color-navbar-bg: #e0eefc;
 
   /* --- Text Colors --- */
   --color-text-base: #333333;
@@ -278,6 +282,9 @@
   font-size: var(--text-lead);
   line-height: var(--leading-lead);
   color: var(--color-text-dark-body);
+  /* Break long reference URLs so they wrap instead of forcing horizontal
+     scroll on mobile (e.g. the References list in blog posts). */
+  overflow-wrap: anywhere;
 }
 
 /* Webflow `.article h2` — h4 size, dark brand color, weight 400 */

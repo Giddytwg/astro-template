@@ -148,6 +148,10 @@ const learningOutcomes = [
     display: flex;
     flex-direction: column;
     gap: 1.5rem;
+    /* Let the column shrink below its content's intrinsic width and break
+       long words, so the H1 / benefits don't push past the mobile viewport. */
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
   .hero-benefits {
     list-style: none;

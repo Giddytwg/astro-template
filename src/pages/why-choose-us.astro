@@ -383,7 +383,10 @@ const industries = (
     justify-content: center;
   }
   .flow-icon .widget__embed-icons { width: 3rem; }
-  .flow-item-text { color: var(--color-light-1); }
+  /* .badge-text sets white-space:nowrap; override it here so long labels
+     ("cybersecurity-focused…") wrap within the flow-item's 156px max-width
+     instead of forcing horizontal scroll on mobile. */
+  .flow-item-text { color: var(--color-light-1); white-space: normal; overflow-wrap: anywhere; }
   .flow-wide-line {
     flex: 1;
     border-bottom: 1px dotted var(--color-brand-dark);

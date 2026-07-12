@@ -66,7 +66,9 @@ function renderNode(node: RichTextNode): string {
     case 'paragraph':
       return `<p>${renderChildren(node.children)}</p>`;
     case 'h1':
-      return `<h1>${renderChildren(node.children)}</h1>`;
+      // Body content never owns the page <h1> (the hero does) — render a body
+      // h1 as h2 to avoid duplicate/empty top-level headings on the page.
+      return `<h2>${renderChildren(node.children)}</h2>`;
     case 'h2':
       return `<h2>${renderChildren(node.children)}</h2>`;
     case 'h3':
@@ -165,7 +167,8 @@ function parseMarkdown(s: string): string {
       if (lines.length === 1) {
         const m = lines[0].match(/^(#{1,6})\s+(.+)$/);
         if (m) {
-          const level = m[1].length;
+          // Never emit a body <h1> — the page hero owns the single h1.
+          const level = Math.max(2, m[1].length);
           return `<h${level}>${parseMarkdownInline(m[2])}</h${level}>`;
         }
       }
