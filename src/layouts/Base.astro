@@ -168,7 +168,7 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname, cmsSchemaJson, extr
 
     {/* `transition:persist for navbar`  */}
     <Navbar transition:persist />
-    <main transition:animate="fade">
+    <main>
       <slot />
     </main>
     <Footer transition:persist />
