@@ -15,6 +15,8 @@
  * nodes render their children (graceful degradation, no crash).
  */
 
+import { renderAnchor } from './link-policy';
+
 interface RichTextNode {
   type: string;
   children?: RichTextNode[];
@@ -25,65 +27,6 @@ interface RichTextNode {
   code?: boolean;
   url?: string;
   ordered?: boolean;
-  /**
-   * Optional per-link opt-out from auto-nofollow. Set to `true` on a
-   * `trustedLink` node (or on a `link` node with explicit trust) to skip
-   * the default `rel="nofollow"` treatment applied to external hosts.
-   */
-  trusted?: boolean;
-}
-
-/**
- * Internal-host allowlist for external-link detection. Anything not in
- * this list is treated as external and gets `rel="nofollow noopener
- * noreferrer" target="_blank"` (auto-applied by `renderAnchor`). Add
- * subdomains here (e.g. `blog.allsafeit.com`) if they should be treated
- * as first-party.
- */
-const INTERNAL_HOSTS = new Set<string>([
-  'allsafeit.com',
-  'www.allsafeit.com',
-]);
-
-/** Non-http protocols that should never receive nofollow/target=_blank. */
-const NON_WEB_PROTOCOL_RE = /^(mailto:|tel:|sms:|#)/i;
-
-function isExternalUrl(rawHref: string): boolean {
-  const href = rawHref.trim();
-  if (!href) return false;
-  if (NON_WEB_PROTOCOL_RE.test(href)) return false;
-  if (href.startsWith('/')) return false;
-  // Relative path with no scheme (`about-us`, `services/managed-it`) —
-  // treat as internal.
-  if (!/^https?:\/\//i.test(href)) return false;
-  try {
-    const host = new URL(href).host.toLowerCase();
-    return !INTERNAL_HOSTS.has(host);
-  } catch {
-    return false;
-  }
-}
-
-/**
- * Render an anchor tag with the site's link-attribute policy applied.
- * External links get `rel="nofollow noopener noreferrer" target="_blank"`
- * unless `trusted` is true (partner/press links you want to endorse for
- * SEO — Google will count them as an endorsement rather than an ad).
- */
-function renderAnchor(
-  rawHref: string | undefined,
-  innerHtml: string,
-  opts?: { trusted?: boolean },
-): string {
-  const href = rawHref ?? '#';
-  const attrs = [`href="${escapeAttr(href)}"`];
-  if (isExternalUrl(href)) {
-    const rel = opts?.trusted
-      ? 'noopener noreferrer'
-      : 'nofollow noopener noreferrer';
-    attrs.push(`rel="${rel}"`, 'target="_blank"');
-  }
-  return `<a ${attrs.join(' ')}>${innerHtml}</a>`;
 }
 
 export type RichTextValue =
@@ -100,8 +43,6 @@ const escapeHtml = (s: string): string =>
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-
-const escapeAttr = (s: string): string => escapeHtml(s);
 
 function renderText(node: RichTextNode): string {
   let html = escapeHtml(node.text ?? '');
@@ -140,16 +81,7 @@ function renderNode(node: RichTextNode): string {
       return `<h6>${renderChildren(node.children)}</h6>`;
     case 'a':
     case 'link':
-      return renderAnchor(node.url, renderChildren(node.children), {
-        trusted: node.trusted,
-      });
-    case 'trustedLink':
-    case 'trusted_link':
-      // Editor-marked trusted external link — external rel/target still
-      // applied, but nofollow is suppressed so SEO endorsement passes.
-      return renderAnchor(node.url, renderChildren(node.children), {
-        trusted: true,
-      });
+      return renderAnchor(node.url, renderChildren(node.children));
     case 'ul':
       return `<ul>${renderChildren(node.children)}</ul>`;
     case 'ol':
@@ -339,14 +271,7 @@ function renderInlineNode(node: RichTextNode): string {
       return renderText(node);
     case 'a':
     case 'link':
-      return renderAnchor(node.url, renderInlineChildren(node.children), {
-        trusted: node.trusted,
-      });
-    case 'trustedLink':
-    case 'trusted_link':
-      return renderAnchor(node.url, renderInlineChildren(node.children), {
-        trusted: true,
-      });
+      return renderAnchor(node.url, renderInlineChildren(node.children));
     case 'br':
       return '<br />';
     // Block-level wrappers: drop the wrapper, keep the inline content.

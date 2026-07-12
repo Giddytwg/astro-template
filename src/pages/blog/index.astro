@@ -49,6 +49,11 @@ const dateFmt = new Intl.DateTimeFormat('en-US', {
               <div class="featured-post-title">
                 <div class="blog-meta">
                   <span class="badge-text">{dateFmt.format(featured.data.firstPublishedDate)}</span>
+                  {featured.data.category && (
+                    <a href={`/blog-categories/${featured.data.category}`} class="badge-text">
+                      {featured.data.category.charAt(0).toUpperCase() + featured.data.category.slice(1)}
+                    </a>
+                  )}
                 </div>
                 <a href={`/blog/${featured.id}`} class="featured-post-headline-link">
                   <h2 class="h3 long-text">{featured.data.name}</h2>
@@ -91,6 +96,11 @@ const dateFmt = new Intl.DateTimeFormat('en-US', {
               <div class="blog-item-title">
                 <div class="blog-meta">
                   <span class="badge-text">{dateFmt.format(post.data.firstPublishedDate)}</span>
+                  {post.data.category && (
+                    <a href={`/blog-categories/${post.data.category}`} class="badge-text">
+                      {post.data.category.charAt(0).toUpperCase() + post.data.category.slice(1)}
+                    </a>
+                  )}
                 </div>
                 <a href={`/blog/${post.id}`} class="blog-item-headline h5">{post.data.name}</a>
               </div>

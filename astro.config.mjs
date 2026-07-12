@@ -10,6 +10,47 @@ import tinaDirective from "./astro-tina-directive/register";
 
 import cloudflare from "@astrojs/cloudflare";
 import { LEGACY_REDIRECTS } from "./src/data/redirects.ts";
+import { classifyHref } from "./src/lib/link-policy.ts";
+
+// ─────────────────────────────────────────────────────────────
+// Rehype plugin — applies the site-wide external-link policy
+// (see src/lib/link-policy.ts) to every anchor produced by the
+// MDX pipeline. Same classification the rich-text walker uses,
+// so blog MDX links get identical rel/target treatment as CMS
+// JSON rich-text links.
+//
+// HAST anchor shape:
+//   { type: 'element', tagName: 'a',
+//     properties: { href: 'https://…', rel?: string[], target?: string },
+//     children: [...] }
+// ─────────────────────────────────────────────────────────────
+function rehypeLinkPolicy() {
+  const walk = (node) => {
+    if (
+      node &&
+      node.type === "element" &&
+      node.tagName === "a" &&
+      node.properties &&
+      typeof node.properties.href === "string"
+    ) {
+      const { href, isExternal, shouldNofollow } = classifyHref(
+        node.properties.href,
+      );
+      // Strip the #nofollow sentinel from the rendered href.
+      node.properties.href = href || "#";
+      if (isExternal) {
+        node.properties.rel = shouldNofollow
+          ? ["nofollow", "noopener", "noreferrer"]
+          : ["noopener", "noreferrer"];
+        node.properties.target = "_blank";
+      }
+    }
+    if (node && Array.isArray(node.children)) {
+      for (const child of node.children) walk(child);
+    }
+  };
+  return (tree) => walk(tree);
+}
 
 // ─────────────────────────────────────────────────────────────
 // Sitemap overrides — read the manifest produced by
@@ -146,7 +187,11 @@ export default defineConfig({
   },
   redirects: {},
   integrations: [
-    mdx(),
+    mdx({
+      // Apply the site-wide external-link policy to every MDX anchor —
+      // matches the walker in src/lib/rich-text.ts.
+      rehypePlugins: [rehypeLinkPolicy],
+    }),
     sitemap({
       // CMS-driven exclusions: pages where editor set `noIndex: true` or
       // `sitemapInclude: false` in Tina Page Settings.
