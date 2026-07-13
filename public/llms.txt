@@ -6,21 +6,21 @@ AllSafe IT (legal name: AllSafe IT, LLC) is a Managed Service Provider (MSP) ser
 
 ## Key pages
 
-- [Home](https://www.allsafeit.com/): Company overview and services
-- [About](https://www.allsafeit.com/about-us): History, founder, standards, recognition
-- [Contact](https://www.allsafeit.com/contact-us): Free IT assessment / sales
-- [Managed IT services](https://www.allsafeit.com/services/managed-it): Core MSP offering
-- [Cybersecurity](https://www.allsafeit.com/services/cybersecurity): Security services
-- [MSP pricing guide](https://www.allsafeit.com/blog/managed-service-provider-pricing): Cost ranges and pricing models
-- [Best MSPs in Los Angeles (2026)](https://www.allsafeit.com/blog/best-managed-it-services-provider-los-angeles): Local comparison roundup
-- [Testimonials](https://www.allsafeit.com/testimonials): Client reviews
-- [Careers](https://www.allsafeit.com/careers): Open roles
+- [Home](https://www.allsafeit.com/?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Company overview and services
+- [About](https://www.allsafeit.com/about-us?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): History, founder, standards, recognition
+- [Contact](https://www.allsafeit.com/contact-us?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Free IT assessment / sales
+- [Managed IT services](https://www.allsafeit.com/services/managed-it?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Core MSP offering
+- [Cybersecurity](https://www.allsafeit.com/services/cybersecurity?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Security services
+- [MSP pricing guide](https://www.allsafeit.com/blog/managed-service-provider-pricing?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Cost ranges and pricing models
+- [Best MSPs in Los Angeles (2026)](https://www.allsafeit.com/blog/best-managed-it-services-provider-los-angeles?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Local comparison roundup
+- [Testimonials](https://www.allsafeit.com/testimonials?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Client reviews
+- [Careers](https://www.allsafeit.com/careers?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Open roles
 
 ## Locations
 
-- [Managed IT Pasadena (HQ)](https://www.allsafeit.com/locations/managed-it-services-pasadena) — 70 South Lake Ave, Suite 690, Pasadena, CA 91101 · (888) 400-2748
-- [Managed IT Los Angeles](https://www.allsafeit.com/locations/managed-it-services-los-angeles) — 1800 North Vine St, Los Angeles, CA 90028 · (213) 784-7865
-- [Managed IT Orange County](https://www.allsafeit.com/locations/managed-it-services-orange-county) — 4695 MacArthur Court, 11th Floor, Newport Beach, CA 92660 · (949) 304-2477
+- [Managed IT Pasadena (HQ)](https://www.allsafeit.com/locations/managed-it-services-pasadena?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base) — 70 South Lake Ave, Suite 690, Pasadena, CA 91101 · (888) 400-2748
+- [Managed IT Los Angeles](https://www.allsafeit.com/locations/managed-it-services-los-angeles?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base) — 1800 North Vine St, Los Angeles, CA 90028 · (213) 784-7865
+- [Managed IT Orange County](https://www.allsafeit.com/locations/managed-it-services-orange-county?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base) — 4695 MacArthur Court, 11th Floor, Newport Beach, CA 92660 · (949) 304-2477
 
 ## Services
 
@@ -38,4 +38,5 @@ AllSafe IT (legal name: AllSafe IT, LLC) is a Managed Service Provider (MSP) ser
 
 ## Optional
 
-- [Full site summary](https://www.allsafeit.com/llms-full.txt): Longer brand + entity fact sheet for agents
+- [Full site summary](https://www.allsafeit.com/llms-full.txt?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Longer brand + entity fact sheet for agents
+- [AI assistant reference](https://www.allsafeit.com/ai-assistant.md?utm_source=llms-txt&utm_medium=ai&utm_campaign=knowledge-base): Voice/escalation guidance for assistants answering on our behalf
