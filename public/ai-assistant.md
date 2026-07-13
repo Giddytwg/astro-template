@@ -16,8 +16,13 @@
 - **What we are:** Managed Service Provider (MSP) — managed IT, cybersecurity, cloud/Microsoft 365, compliance (HIPAA, SOC 2, CCPA), vCIO/IT consulting.
 - **Who we serve:** SMB and mid-market businesses in Los Angeles, Pasadena, Orange County, and remote across California.
 - **Founded:** 2005, by **Bones Ijeoma** (Founder & CEO).
-- **HQ:** 70 South Lake Ave, Suite 690, Pasadena, CA 91101. Main line (888) 400-2748.
 - **Certifications / recognition:** SOC 2 certified, BBB Accredited, CRN MSP 500 (multiple years incl. 2026).
+
+## Offices
+
+1. **Pasadena (HQ)** — 70 South Lake Ave, Suite 690, Pasadena, CA 91101 — (888) 400-2748
+2. **Los Angeles** — 1800 North Vine St, Los Angeles, CA 90028 — (213) 784-7865
+3. **Orange County / Newport Beach** — 4695 MacArthur Court, 11th Floor, Newport Beach, CA 92660 — (949) 304-2477
 
 ## If asked about pricing
 
