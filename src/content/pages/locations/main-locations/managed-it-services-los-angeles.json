@@ -20,7 +20,7 @@
         },
         {
           "label": "Locations",
-          "href": "/locations"
+          "href": "/areas-we-serve"
         },
         {
           "label": "Managed IT Services Los Angeles"
@@ -56,27 +56,22 @@
       "lead": "AllSafe IT's managed IT services in Los Angeles are built on four core services. Each one addresses a specific part of what it takes to keep a business running reliably, securely, and with predictable costs. These are the services at the heart of every managed IT engagement we run in the LA market, built around what Los Angeles businesses specifically need from an MSP.\n",
       "items": [
         {
-          "title": "24/7 IT Helpdesk",
-          "description": "When something breaks, your team needs a real engineer, not an answering service or a ticket queue. Our helpdesk operates around the clock with engineers who have the technical depth to resolve issues on the first call. For issues that cannot be solved remotely, a local technician dispatches directly from our LA office. Most support interactions close within minutes, not days, and your team never has to wait until business hours to get help.",
-          "href": ""
+          "title": "24/7 IT Helpdesk\n",
+          "description": "When something breaks, your team needs a real engineer, not an answering service or a ticket queue. Our helpdesk operates around the clock with engineers who have the technical depth to resolve issues on the first call. For issues that cannot be solved remotely, a local technician dispatches directly from our LA office. Most support interactions close within minutes, not days, and your team never has to wait until business hours to get help.\n"
         },
         {
-          "title": "Cybersecurity",
-          "description": "Every business in Los Angeles carries data that someone wants. Healthcare records, financial information, intellectual property, and legal communications are all active targets. Cybersecurity is not an optional add-on in our managed IT agreements. It is the foundation of every engagement.\n\nEvery client gets threat monitoring, email protection, endpoint security, and compliance controls built into the plan from day one. If your business operates in a regulated sector or has specific security requirements, our [cybersecurity services in Los Angeles](../locations/cybersecurity-services-los-angeles.html) go further with dedicated compliance controls, penetration testing, and 24/7 managed detection.",
-          "href": ""
+          "title": "Cybersecurity\n",
+          "description": "Every business in Los Angeles carries data that someone wants. Healthcare records, financial information, intellectual property, and legal communications are all active targets. Cybersecurity is not an optional add-on in our managed IT agreements. It is the foundation of every engagement.\n\nEvery client gets threat monitoring, email protection, endpoint security, and compliance controls built into the plan from day one. If your business operates in a regulated sector or has specific security requirements, our [cybersecurity services in Los Angeles](../locations/cybersecurity-services-los-angeles.html) go further with dedicated compliance controls, penetration testing, and 24/7 managed detection.\n"
         },
         {
-          "title": "Cloud Services",
-          "description": "Most businesses running managed IT services in Los Angeles operate on a mix of cloud platforms, on-premise systems, and remote access tools that were never designed to work together cleanly. Our [cloud services in Los Angeles](../locations/cloud-services-los-angeles.html) cover Microsoft 365 configuration and optimization, cloud infrastructure management, migrations, backup and disaster recovery through Datto and Veeam, and ongoing cost management to eliminate the licensing waste most organizations accumulate over time.",
-          "href": ""
+          "title": "Cloud Services\n",
+          "description": "Most businesses running managed IT services in Los Angeles operate on a mix of cloud platforms, on-premise systems, and remote access tools that were never designed to work together cleanly. Our [cloud services in Los Angeles](../locations/cloud-services-los-angeles.html) cover Microsoft 365 configuration and optimization, cloud infrastructure management, migrations, backup and disaster recovery through Datto and Veeam, and ongoing cost management to eliminate the licensing waste most organizations accumulate over time.\n"
         },
         {
-          "title": "IT Consulting (vCIO)",
-          "description": "Technology decisions made without a strategy tend to be expensive to undo. Our [IT consulting services in Los Angeles](../locations/it-consulting-los-angeles.html) gives business owners and leadership teams the same quality of guidance they would get from a dedicated CIO, without the overhead of that hire. Roadmaps, compliance planning, vendor decisions, and budget optimization are all part of the service.",
-          "href": ""
+          "title": "IT Consulting (vCIO)\n",
+          "description": "Technology decisions made without a strategy tend to be expensive to undo. Our [IT consulting services in Los Angeles](../locations/it-consulting-los-angeles.html) gives business owners and leadership teams the same quality of guidance they would get from a dedicated CIO, without the overhead of that hire. Roadmaps, compliance planning, vendor decisions, and budget optimization are all part of the service.\n"
         }
       ],
-      "defaultHref": "/contact-us",
       "_template": "serviceCardList"
     },
     {
@@ -85,9 +80,9 @@
       "image": "/images/webflow-migrated/managedIThollywood.avif",
       "imageAlt": "Top managed IT services provider in Los Angeles County",
       "imageRight": true,
+      "sticky": true,
       "bg": "gradient",
-      "_template": "splitContent",
-      "sticky": true
+      "_template": "splitContent"
     },
     {
       "heading": "Why AllSafe IT is the Best Managed IT Services Provider in Los Angeles?\n",
