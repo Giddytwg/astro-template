@@ -29,7 +29,7 @@
       "body": "Technology shouldn't slow you down. But for most small businesses, it does.\n\nYour team waits twenty minutes for programs to load. Your sales staff can't access business data on the road. Your accounting software crashes every Friday afternoon. These aren't just annoyances. They're revenue leaks.\n\nSmall business technology consulting fixes these problems by identifying where technology actually hurts your operations, then replacing those bottlenecks with IT systems that accelerate your work. Our services for small businesses address your unique challenges with tailored services designed around your business needs.\n\nReal examples matter more than promises. Take the production company we worked with. File transfer failures were costing them entire days of productivity. Within three months of implementing our recommendations, they reduced project delivery times by 40%.\n\nOr consider the medical practice facing HIPAA compliance issues. Our IT audit and technology alignment process helped them avoid a potential $50,000 violation during their regulatory review while keeping their business data secure.\n\nThat's what happens when business IT consulting services focus on outcomes instead of just installing software."
     },
     {
-      "_template": "serviceCardList",
+      "_template": "serviceCardLink",
       "heading": "Core IT Consulting Services we offer",
       "lead": "Your business needs more than generic advice. Our experienced professionals deliver various services that work together to create technology systems supporting actual growth. We provide advisory services and support services tailored to your specific business needs.",
       "items": [
@@ -127,8 +127,64 @@
       "body": "Our IT consulting experience spans diverse business challenges. We've guided construction firms through digital transformation, helped healthcare practices maintain HIPAA compliance, supported retail businesses with secure payment systems, and enabled manufacturing operations with automation. From entertainment companies to hospitality businesses and nonprofits, we understand the unique technology requirements and business objectives each sector faces."
     },
     {
-      "_template": "locationCards",
-      "heading": "IT Consulting Across the LA Metro"
+      "_template": "sectionCenteredCards",
+      "heading": "IT Consulting Across the LA Metro",
+      "intro": {
+        "type": "root",
+        "children": [
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "We work with businesses in "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-los-angeles",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Los Angeles"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-pasadena",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Pasadena"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-orange-county",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Orange County"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", with on-site discovery sessions available across all three markets."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "_template": "faqSection",
@@ -158,7 +214,8 @@
           "q": "Do I need IT consulting if I already have an IT person?",
           "a": "Yes. Your internal IT person handles daily tasks and troubleshooting. Consultants provide specialized expertise your in-house team may lack, like cloud migrations, security assessments, or compliance audits. They also offer an objective outside perspective on technology decisions and can support your IT staff during major projects or periods of high demand."
         }
-      ]
+      ],
+      "lead": "If you don’t see your question here, we’re always available to help. Get in touch to discuss your needs, explore opportunities, or clarify how we work."
     },
     {
       "_template": "contactSection",

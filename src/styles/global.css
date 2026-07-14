@@ -202,7 +202,12 @@
 .h5 {
   font-family: var(--font-headings);
   color: var(--color-brand-dark);
-  font-size: var(--text-h6);
+  /* Webflow parity: `.h5` renders at 25px (--text-h5), NOT 20px
+     (--text-h6). Was previously sized to h6 by mistake — noticeable on
+     info-card headings (industries we serve, certifications, "what
+     makes us different" cards) which use `.h5.bold` and were rendering
+     visibly smaller than WF live. */
+  font-size: var(--text-h5);
   line-height: var(--leading-h5);
   text-align: left;
   font-weight: 400;
@@ -468,6 +473,74 @@
 .article.topintro p,
 .article.topintro li {
   color: var(--color-text-dark);
+}
+
+/* ── Block-text (numbered-list term header) ──────────────────
+   Webflow's `<strong class="block-text color__lightblue">Term.</strong>
+   description text…` pattern used inside `<ol>`s across the site
+   (service-pillar "How our process works", location "What to look for in
+   a … Managed IT Services Provider", etc). WF's `.block-text` class
+   restyles the `<strong>` at 20px / weight 500 with accent colour so the
+   term reads as a mini-heading before its inline description.
+   Our markdown parser outputs plain `<strong>` (no class) from `**foo**`,
+   so we scope the same styling to any `<strong>` sitting at the start of
+   an `<ol> > li` within any `.body-text` (or `.richtext`) wrapper. That
+   covers every rendered body without a per-item class hint. */
+/* Match every WF pattern for the numbered-list term header:
+     - `<ol class="body-text">` (Astro `NumberedListSplit` — ol itself is body-text)
+     - `<ol class="numbered-list …">`
+     - `<div class="body-text"><ol>…` (rich-text bodies where ol is a descendant)
+     - `<div class="richtext"><ol>…`
+   Also matches the WF-authored explicit `.color__lightblue` class on
+   `<strong>` even when it sits outside these list wrappers. */
+ol.body-text      > li > strong:first-child,
+ol.numbered-list  > li > strong:first-child,
+.body-text ol     > li > strong:first-child,
+.richtext  ol     > li > strong:first-child,
+li > strong.color__lightblue:first-child {
+  display: inline-block;
+  color: var(--color-accent);
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 500;
+  margin-right: 0.35em;
+}
+
+/* ── Compliance table ───────────────────────────────────────────
+   Renders WF's `.allsafe-compliance-table` — a 3-col framework list
+   embedded as raw HTML in the Compliance section body. Values mirror
+   WF live computed styles: dark navy header row, off-white borders,
+   15.2px cell text. Table is added inline in `splitContent` bodies
+   (or any rich-text container). Overflow-x auto so wide screens see
+   the full table and narrow screens can scroll. */
+.allsafe-compliance-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1.5rem;
+  font-family: var(--font-body);
+  font-size: 15.2px;
+  color: var(--color-brand-dark);
+}
+.allsafe-compliance-table th,
+.allsafe-compliance-table td {
+  padding: 16px;
+  border: 1px solid #e6edf5;
+  text-align: left;
+  vertical-align: top;
+}
+.allsafe-compliance-table thead th {
+  background-color: var(--color-brand-dark, #102A43);
+  color: #ffffff;
+  font-weight: 700;
+}
+.allsafe-compliance-table tbody td {
+  background-color: #ffffff;
+}
+
+/* Horizontal scroll wrapper for very narrow viewports. */
+.compliance-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 /* ── Badge / monospace text ─────────────────────────────────── */
@@ -1243,6 +1316,71 @@
   a {
     color: inherit;
     text-decoration: none;
+  }
+
+  /* Paragraph spacing — matches Webflow's global `p { margin-top: 0;
+     margin-bottom: 10px }` so stacked paragraphs in body-text, lead-text,
+     rich-text, and article contexts have visible separation instead of
+     collapsing tight against each other. Scoped to the same text-content
+     wrappers used for the anchor-color rule below. */
+  .body-text p,
+  .lead-text p,
+  .rich-text p,
+  .richtext p,
+  .split-body p,
+  .hero-lead-stack p,
+  .card-paragraph p,
+  .legal-body p,
+  .accordion-text p,
+  .article-richtext p {
+    margin-top: 0;
+    margin-bottom: 10px;
+  }
+  .body-text p:last-child,
+  .lead-text p:last-child,
+  .rich-text p:last-child,
+  .richtext p:last-child,
+  .split-body p:last-child,
+  .hero-lead-stack p:last-child,
+  .card-paragraph p:last-child,
+  .legal-body p:last-child,
+  .accordion-text p:last-child,
+  .article-richtext p:last-child {
+    margin-bottom: 0;
+  }
+
+  /* Inline text-content links — light-blue accent (matches Webflow's
+     global `a { color: var(--_colors---primary-gradient) }` rule =
+     #0e73d6 = our --color-accent).
+     Scoped to text-content wrappers (rich-text, body-text, lead-text,
+     etc.) so wrapper anchors (nav, cards, buttons, image links) keep
+     their component-level colors. Add new wrapper classes here when a
+     new text-content context is introduced. */
+  .body-text a,
+  .lead-text a,
+  .rich-text a,
+  .richtext a,
+  .split-body a,
+  .hero-lead-stack a,
+  .card-paragraph a,
+  .legal-body a,
+  .accordion-text a,
+  .article-richtext a {
+    color: var(--color-accent);
+    text-decoration: none;
+  }
+  .body-text a:hover,
+  .lead-text a:hover,
+  .rich-text a:hover,
+  .richtext a:hover,
+  .split-body a:hover,
+  .hero-lead-stack a:hover,
+  .card-paragraph a:hover,
+  .legal-body a:hover,
+  .accordion-text a:hover,
+  .article-richtext a:hover {
+    color: var(--color-brand-primary);
+    text-decoration: underline;
   }
 
   img,

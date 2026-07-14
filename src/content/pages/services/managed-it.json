@@ -45,7 +45,7 @@
       "body": "We don't wait for something to break. Our remote monitoring tools track your IT infrastructure continuously (servers, workstations, network devices, cloud based services).\n\nWhen a hard drive shows early warning signs, we replace it before it fails. When Microsoft releases security patches, we deploy them immediately through automatic updates. When your network traffic patterns shift, we investigate before employee productivity suffers.\n\nThis proactive approach relies on layered technology. We manage Microsoft 365 environments for collaboration. We optimize cloud computing infrastructure for scalability. We configure network hardware for reliability and strengthen security across end user systems. We automate routine tasks so your business runs smoothly without constant IT staff intervention.\n\nSecurity isn't an add-on. It's embedded in everything we do. Every endpoint gets monitored. Every user account gets protected. Every data backup gets tested. We implement managed cybersecurity practices and ensure business continuity through disaster recovery planning that prevents data loss.\n\nThe result? Your information technology becomes invisible in the best way possible. It just works."
     },
     {
-      "_template": "serviceCardList",
+      "_template": "serviceCardLink",
       "heading": "Core Managed IT Service for Small Businesses",
       "lead": "Your business needs more than generic tech support. These managed services work together creating complete IT operations designed around your business needs.",
       "items": [
@@ -95,7 +95,70 @@
       "heading": "What makes our Managed IT Services different",
       "image": "/images/office.avif",
       "imageAlt": "Managed IT services for small businesses supporting daily technology operations",
-      "body": "Most managed it services companies fix problems after they happen. We prevent them in the first place through proactive monitoring and management.\n\nWe solve root problems, not just symptoms. When IT network performance slows, we find and fix underlying causes rather than applying quick patches. This approach to management reduces support costs and prevents expensive emergency repairs.\n\nYou get transparent pricing with no surprise bills. Managed services should eliminate unpredictable costs, not create them. Our flat monthly fees cover everything included in your service agreement. No hidden charges for routine tech support or software updates.\n\nWe maintain a 94.9% customer satisfaction score for our IT support. Our clients see 99.999% uptime across their infrastructure. These aren't aspirations. They're metrics we track monthly proving our commitment to operational efficiency and maximum efficiency.\n\nOur IT team holds Microsoft certifications across Azure, Microsoft 365, and modern workplace solutions. We follow NIST Cybersecurity Framework standards for managed cybersecurity. We design cloud computing infrastructure that scales with growing businesses."
+      "body": {
+        "type": "root",
+        "children": [
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Most managed it services companies fix problems after they happen. We prevent them in the first place through proactive monitoring and management."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "We solve root problems, not just symptoms. When IT network performance slows, we find and fix underlying causes rather than applying quick patches. This approach to management reduces support costs and prevents expensive emergency repairs."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "You get transparent pricing with no surprise bills. Managed services should eliminate unpredictable costs, not create them. Our flat monthly fees cover everything included in your service agreement. No hidden charges for routine tech support or software updates."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "We maintain a 94.9% customer satisfaction score for our IT support. For businesses seeking "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-los-angeles",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "managed IT services in Los Angeles"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", that track record matters. This is a competitive market where downtime has real revenue consequences. Our clients see 99.999% uptime across their infrastructure. These aren’t aspirations. They’re metrics we track monthly proving our commitment to operational efficiency and maximum efficiency."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Our IT team holds Microsoft certifications across Azure, Microsoft 365, and modern workplace solutions. We follow NIST Cybersecurity Framework standards for managed cybersecurity. We design cloud computing infrastructure that scales with growing businesses."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "_template": "splitContent",
@@ -107,8 +170,64 @@
       "body": "Since 2007, we've helped small businesses across industries turn information technology from an obstacle into an advantage. Healthcare organizations rely on our managed security services to maintain HIPAA compliance while legal firms trust our cybersecurity services to safeguard sensitive client information. Financial companies depend on our managed cybersecurity practices for regulatory compliance and data protection.\n\nConstruction companies use our IT services to manage project data across multiple sites. Retail businesses secure payment systems through our managed it service offerings. Hospitality organizations protect guest information with 24/7 business IT support. Manufacturing firms optimize operations through strategic consulting services that reduce costs while driving innovation. Nonprofits stretch limited budgets with our scalable solutions, and entertainment companies defend creative assets through managed cybersecurity and data backup solutions."
     },
     {
-      "_template": "locationCards",
-      "heading": "Local IT Support Across Southern California"
+      "_template": "sectionCenteredCards",
+      "heading": "Local IT Support Across Southern California",
+      "intro": {
+        "type": "root",
+        "children": [
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Our teams serve businesses on-site in "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-los-angeles",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Los Angeles"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-pasadena",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Pasadena"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-orange-county",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Orange County"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ". Most issues are resolved remotely, but when they are not, a local engineer is ready to respond quickly."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "_template": "faqSection",
@@ -138,7 +257,8 @@
           "q": "How quickly can you respond to IT issues?",
           "a": "For emergency IT issues affecting operations, we respond within 15 minutes. For standard support requests, we aim for under one hour. Our monitoring systems often detect and fix problems before users notice them through proactive management and automatic updates that prevent data loss."
         }
-      ]
+      ],
+      "lead": "If you don’t see your question here, we’re always available to help. Get in touch to discuss your needs, explore opportunities, or clarify how we work."
     },
     {
       "_template": "contactSection",

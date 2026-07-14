@@ -18,7 +18,52 @@
     {
       "_template": "sectionIntro",
       "heading": "Cybersecurity Services that lets you focus on winning",
-      "body": "Cyber threats continue to evolve, but your business shouldn't have to spend every day worrying about them. Cybersecurity services give small businesses enterprise-level protection without the enterprise-level cost or complexity. You get 24/7 threat monitoring, proactive defense, and rapid response from a dedicated team of security experts.\n\nThis isn't about reacting to problems after they happen. It's about preventing them in the first place. We support businesses throughout Southern California with local teams who understand each region's industries and compliance needs. Our <a href=\"/locations/cybersecurity-services-los-angeles\">cybersecurity services for Los Angeles businesses</a> keep your team productive, your data protected, and your business focused on growth.\n\nUnlike one-time security audits or basic antivirus software, cybersecurity services for small business provide continuous protection. We follow frameworks like the NIST Cybersecurity Framework and Zero Trust architecture to ensure every access point, every device, and every user is verified and protected. Your security posture improves over time, adapting to new threats as they emerge."
+      "body": {
+        "type": "root",
+        "children": [
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Cyber threats continue to evolve, but your business shouldn’t have to spend every day worrying about them. Cybersecurity services give small businesses enterprise-level protection without the enterprise-level cost or complexity. You get 24/7 threat monitoring, proactive defense, and rapid response from a dedicated team of security experts."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "This isn’t about reacting to problems after they happen. It’s about preventing them in the first place. We support businesses throughout Southern California with local teams who understand each region’s industries and compliance needs. Our "
+              },
+              {
+                "type": "a",
+                "url": "/locations/cybersecurity-services-los-angeles",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "cybersecurity services for Los Angeles businesses"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " keep your team productive, your data protected, and your business focused on growth."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Unlike one-time security audits or basic antivirus software, cybersecurity services for small business provide continuous protection. We follow frameworks like the NIST Cybersecurity Framework and Zero Trust architecture to ensure every access point, every device, and every user is verified and protected. Your security posture improves over time, adapting to new threats as they emerge."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "_template": "splitContent",
@@ -29,7 +74,7 @@
       "body": "Real cybersecurity solutions require multiple layers working in harmony. Think of it like protecting a building. You wouldn't rely on just a lock or just an alarm. You need both, plus cameras, access controls, and trained security personnel.\n\nOur cybersecurity approach combines endpoint protection, network monitoring, email security, and security awareness training into a unified defense system. Each layer catches threats the others might miss. When they work together, potential threats get stopped before they can cause data loss or security breaches.\n\nWe use advanced tools like SIEM (Security Information and Event Management) for centralized threat monitoring and EDR (Endpoint Detection and Response) to protect devices wherever they are. Microsoft Defender integrates with your existing Microsoft 365 environment to provide seamless protection. This layered approach means cyber threats get detected and neutralized quickly, often before you even know they existed.\n\nThe difference between reactive and proactive security is simple. Reactive security fixes problems after they happen. Proactive security prevents them. Our security service focuses on the latter, keeping your business safe instead of just cleaning up after attacks."
     },
     {
-      "_template": "serviceCardList",
+      "_template": "serviceCardLink",
       "heading": "Core Managed Cybersecurity Services",
       "lead": "Every small business needs a solid foundation of cybersecurity services to protect against modern threats. We've built our core services around the most critical security needs facing businesses today.",
       "items": [
@@ -118,8 +163,64 @@
       "body": "We've helped businesses across industries strengthen their security and maintain compliance. Healthcare organizations rely on us to maintain HIPAA compliance while protecting patient data. Retail businesses trust our PCI-DSS expertise to secure payment processing. Manufacturing companies depend on our protection for operational technology and intellectual property.\n\nFrom construction firms protecting project data to hospitality businesses securing customer information, nonprofits safeguarding donor records to entertainment companies defending creative assets, we understand industry-specific security challenges. Our cybersecurity services adapt to your unique needs."
     },
     {
-      "_template": "locationCards",
-      "heading": "Cybersecurity Support Across Southern California"
+      "_template": "sectionCenteredCards",
+      "heading": "Cybersecurity Support Across Southern California",
+      "intro": {
+        "type": "root",
+        "children": [
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Our security teams support businesses in "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-los-angeles",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Los Angeles"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-pasadena",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Pasadena"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-orange-county",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Orange County"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", with local expertise in California’s HIPAA, CCPA, and PCI-DSS compliance landscape."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "_template": "faqSection",
@@ -145,7 +246,8 @@
           "q": "What are cybersecurity consulting services?",
           "a": "Cybersecurity consulting services provide expert guidance on security strategy, risk assessment, compliance planning, and incident response. Consultants analyze your current security posture, identify vulnerabilities, and create roadmaps for improvement. They help you make informed decisions about security investments, technology selection, and policy development based on your specific business needs and risk profile."
         }
-      ]
+      ],
+      "lead": "If you don’t see your question here, we’re always available to help. Get in touch to discuss your needs, explore opportunities, or clarify how we work."
     },
     {
       "_template": "contactSection",

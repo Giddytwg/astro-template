@@ -17,11 +17,15 @@ interface Props {
 const {
   heading = '',
   lead = '',
-  ctaLabel = 'Learn more',
+  ctaLabel = '',
   ctaHref = '/contact-us',
 } = Astro.props;
 const headingHtml = richTextToHtmlInline(heading);
 const leadHtml = richTextToHtml(lead);
+// Button only renders when ctaLabel is non-empty — lets a caller (like
+// the industries page's "Serving manufacturing" section) render just the
+// heading + a link-list in the lead, without a trailing single button.
+const hasButton = typeof ctaLabel === 'string' && ctaLabel.trim() !== '';
 ---
 
 <section class="section">
@@ -30,11 +34,13 @@ const leadHtml = richTextToHtml(lead);
       <div class="cta-banner">
         <h2 class="h3" set:html={headingHtml}></h2>
         <div class="lead-text" set:html={leadHtml}></div>
-        <a href={ctaHref} class="button small">
-          <div class="button-text-wrapper">
-            <span class="button-text">{ctaLabel}</span>
-          </div>
-        </a>
+        {hasButton && (
+          <a href={ctaHref} class="button small">
+            <div class="button-text-wrapper">
+              <span class="button-text">{ctaLabel}</span>
+            </div>
+          </a>
+        )}
       </div>
     </div>
   </div>

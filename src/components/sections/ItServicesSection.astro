@@ -63,3 +63,15 @@ const {
     </div>
   </div>
 </section>
+
+<style>
+  /* Metric card explainer text — white on the light-blue metric box.
+     Matches Webflow's `.body-text.metric-explainer { color: var(
+     --_colors---ui--light-2) }` (near-white on colored bg). */
+  .metric-box .metric-explainer {
+    color: var(--color-light-1, #fff);
+  }
+  .metric-box .metric-explainer :global(p) {
+    color: inherit;
+  }
+</style>

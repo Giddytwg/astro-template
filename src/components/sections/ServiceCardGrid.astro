@@ -1,4 +1,5 @@
 ---
+import Icon from '../primitives/Icon.astro';
 import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
 interface Card {
@@ -9,6 +10,13 @@ interface Card {
   body?: RichTextValue;
   /** Image path (icon) OR inline SVG markup. The renderer detects which. */
   icon?: string;
+  /** Optional destination URL. When provided, renders an
+   * "Explore [heading]" link at the bottom of the card (matches
+   * Webflow's home page service cards). Leave empty to render no link. */
+  href?: string;
+  /** Optional override for the link label. When empty and href is set,
+   * defaults to `Explore {heading}` in the render loop. */
+  linkLabel?: string;
 }
 
 interface Props {
@@ -100,6 +108,16 @@ const isSvgMarkup = (s: string | undefined): boolean => Boolean(s && s.trim().st
                 />
               </div>
             </div>
+            {svc.href && (
+              <div class="button-flex">
+                <a href={svc.href} class="badge-text-white">
+                  {svc.linkLabel && svc.linkLabel.trim()
+                    ? svc.linkLabel
+                    : `Explore ${typeof svc.heading === 'string' ? svc.heading : ''}`}
+                </a>
+                <Icon name="arrow-right" class="small_icon color__lightblue" />
+              </div>
+            )}
           </div>
         ))}
       </div>

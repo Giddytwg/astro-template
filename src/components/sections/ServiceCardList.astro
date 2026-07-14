@@ -1,19 +1,18 @@
 ---
 /**
- * ServiceCardList — "Core Services" 3-up card grid used on the four service
- * pillar pages and LA's "What is included" section. Matches Webflow
- * `.light-card` inside `.services-list`:
+ * ServiceCardList — "3-up card grid" of title + description, currently
+ * used by the LA location page ("Complete IT Services for LA businesses").
  *
- *   ┌──────────────────────────────┐
- *   │ Heading (.card-header, dark) │
- *   │                              │
- *   │ Paragraph (.card-paragraph)  │
- *   └──────────────────────────────┘
+ * Matches Webflow `.dark-card`: brand-dark background, white text, no
+ * per-item link. Cards are non-clickable divs.
  *
- * Title AND description are rendered as rich text so editors can add
- * inline bold/italic/links from the Tina toolbar. Cards no longer carry
- * a per-item link — Webflow live had `href=""` on every card, which was
- * a broken affordance. Removed entirely.
+ * Font weights follow WF's `.card-header` and `.card-paragraph` classes
+ * (both weight 400), NOT 600 — the previous 600 read visibly bolder
+ * than the live site on side-by-side inspection.
+ *
+ * Editors that want a clickable card with the "Explore [title]" badge
+ * link and light-card look should use the sibling block
+ * `serviceCardLink` (renders WF's service-pillar `.light-card` pattern).
  */
 import { richTextToHtml, richTextToHtmlInline, type RichTextValue } from '../../lib/rich-text';
 
@@ -30,8 +29,6 @@ interface Props {
 
 const { heading = 'Core Services', lead = '', items } = Astro.props;
 const headingHtml = richTextToHtmlInline(heading);
-// richTextToHtml wraps in <p> — for an inline lead under the heading we
-// use the inline renderer to strip block wrappers while preserving marks.
 const leadHtml = lead ? richTextToHtmlInline(lead) : '';
 ---
 
@@ -44,14 +41,14 @@ const leadHtml = lead ? richTextToHtmlInline(lead) : '';
       </div>
       <div class="cards-grid">
         {items.map((item) => (
-          <div class="light-card">
+          <div class="dark-card">
             <div class="card-inner">
               <h3
-                class="card-header color__darkblue"
+                class="card-header color__white-shade1"
                 set:html={richTextToHtmlInline(item.title)}
               />
               <div
-                class="card-paragraph color__darkblue richtext"
+                class="card-paragraph color__white-shade1 richtext"
                 set:html={richTextToHtml(item.description)}
               />
             </div>
@@ -63,29 +60,22 @@ const leadHtml = lead ? richTextToHtmlInline(lead) : '';
 </section>
 
 <style>
-  /* Don't re-define `.centered-title` here — the global rule
-     (src/styles/global.css line 546) already gives Webflow's exact spec:
-     `width: 80%; max-width: var(--container-8col)`, centered, 1rem gap.
-     Just spacing-below the title block before the cards. */
-  .centered-title {
-    margin-bottom: 3rem;
-  }
+  /* .centered-title spec comes from src/styles/global.css.
+     Only override spacing before the card grid. */
+  .centered-title { margin-bottom: 3rem; }
 
-  /* Webflow `.services-list` — `grid-column/row-gap: 16px`. */
+  /* Webflow `.services-list` — column/row gap 16px, 3-up desktop. */
   .cards-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 16px;
   }
 
-  /* Webflow `.dark-card` — dark brand-blue fill, white text.
-     Matches the "What is included" cards on Webflow's LA export.
-     Card is no longer a link — plain <div> since the "Learn more"
-     affordance was removed. */
-  .light-card {
+  /* Webflow `.dark-card` — brand-dark fill, white text. */
+  .dark-card {
     background-color: var(--color-brand-dark);
     border-radius: 6px;
-    padding: 1.5rem;
+    padding: 1rem;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -99,19 +89,15 @@ const leadHtml = lead ? richTextToHtmlInline(lead) : '';
     gap: 0.75rem;
   }
 
-  /* Webflow `.card-header` on dark card — h4 type-scale, white text. */
+  /* Webflow `.card-header` — h4 type-scale, regular weight (400).
+     Live site inspection: `.card-header { font-weight: 400 }`. Was
+     rendering at 600 previously, which read visibly heavier than WF. */
   .card-header {
     margin: 0;
     font-family: var(--font-headings);
     font-size: var(--text-h4);
     line-height: var(--leading-h4, 1.2);
-    font-weight: 600;
-    color: var(--color-light-1);
-  }
-  /* Legacy `.color__darkblue` modifier — dark card overrides it to white
-     since the class carries over from the Webflow `.light-card` era. */
-  .card-header.color__darkblue,
-  .card-paragraph.color__darkblue {
+    font-weight: 400;
     color: var(--color-light-1);
   }
 
@@ -122,17 +108,8 @@ const leadHtml = lead ? richTextToHtmlInline(lead) : '';
     line-height: var(--leading-lead);
     color: var(--color-light-1);
   }
-
-  /* Rich-text inside card paragraph — inline anchors are preserved as
-     links via set:html; light-blue accent so they're readable on the
-     dark brand-blue background. Bullets already inherit currentColor
-     from the global `.card-paragraph ul` rule in global.css. */
-  .card-paragraph :global(p) {
-    margin: 0 0 0.5rem 0;
-  }
-  .card-paragraph :global(p:last-child) {
-    margin-bottom: 0;
-  }
+  .card-paragraph :global(p)              { margin: 0 0 0.5rem 0; }
+  .card-paragraph :global(p:last-child)   { margin-bottom: 0; }
   .card-paragraph :global(a) {
     color: var(--color-accent);
     text-decoration: none;

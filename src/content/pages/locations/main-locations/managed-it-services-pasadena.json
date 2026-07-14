@@ -163,7 +163,273 @@
     },
     {
       "_template": "industriesGrid",
-      "heading": "Industries we serve"
+      "heading": "Industries we serve",
+      "cards": [
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Manufacturing"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Your ERP, production line, supply chain visibility. Every minute of uptime is money in the bank. We keep it running with reliable IT management and disaster recovery planning."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-manufacturing-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951ba46e577713d253fe9c8_helmet-safety-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951ba3f8bbb068588f478e3_helmet-safety-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Entertainment & Media"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "High-speed networks for massive file transfers. Production schedules move fast. We understand TPN standards and post-production workflows."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-media-industry-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951c58fc69bf3f95ad25c54_photo-film-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951c5890a8bd2226cbdf6a2_photo-film-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Construction"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Technology that works on tablets at job sites and in offices. High-performance systems for heavy CAD workloads and project management."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-construction-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bac53c9d2dc640f26a2f_gears-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bab3cb53560bd3633d3c_gears-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Retail"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "IT solutions that optimize inventory management, enhance efficiency, and secure transactions across digital and physical storefronts throughout Pasadena."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/retail-it-services-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bae613cfc9cc8b9c9fbb_cart-shopping-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bae4a4ab46eba0fb3ca1_cart-shopping-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Nonprofit"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Mission-driven organizations stretching every dollar toward impact. We help you get more from technology and protect donor data with cost effective IT solutions."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-non-profit-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bb57148690529e641578_hand-holding-heart-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bb51d5c33e35918491bc_hand-holding-heart-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Hospitality"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Secure payment processing, reliable booking systems, point-of-sale uptime. The technology your customer experience depends on with timely support."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/hospitality-it-services-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bb74a100350c6d299492_bed-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bb6e0a8bd2226cbd3ba3_bed-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Healthcare"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Business continuity and uptime both essential. IT and cybersecurity protect patient data while keeping care moving. HIPAA expertise and compliance support built in."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/healthcare-it-services-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bbb056e0064e6a1d5a93_heart-pulse-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bbaa1601bbcde1f06664_heart-pulse-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Professional Services"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Accounting firms, consultancies, financial advisors. Your work depends on technology that performs. We ensure regulatory compliance and protect client assets with data security solutions."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-business-management-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bbcb05ec0fef33431858_clipboard-list-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bbc6fdb7821bd149e461_clipboard-list-solid-full.svg"
+        }
+      ]
     },
     {
       "_template": "whyChooseAccordion",

@@ -1,7 +1,11 @@
 import type { APIContext } from 'astro';
 import type { FormEnv } from '../../lib/forms/types';
 import {
+  isDisposableEmail,
   isHoneypotFilled,
+  isOriginAllowed,
+  isSpamContent,
+  isTooFast,
   parseFormData,
   validateRequired,
 } from '../../lib/forms/validate';
@@ -53,6 +57,21 @@ export async function POST(context: APIContext): Promise<Response> {
   const submissionId = crypto.randomUUID();
   log({ level: 'info', event: 'form_received', submissionId });
 
+  // ── 0. Origin/Referer check — defense in depth ──────────────
+  // Turnstile sitekeys are already domain-locked, so this only fires
+  // if an attacker POSTs from an unrelated origin with a stolen token.
+  // 403 (not 200) — legitimate clients never trip this.
+  if (!isOriginAllowed(context.request)) {
+    log({
+      level: 'warn',
+      event: 'origin_rejected',
+      submissionId,
+      origin: context.request.headers.get('origin') ?? null,
+      referer: context.request.headers.get('referer') ?? null,
+    });
+    return json({ ok: false, error: 'bad_origin' }, 403);
+  }
+
   // ── 1. Parse the body ────────────────────────────────────────
   let formData: FormData;
   try {
@@ -75,6 +94,15 @@ export async function POST(context: APIContext): Promise<Response> {
     return json({ ok: true, submissionId }, 200);
   }
 
+  // ── 2b. Timing gate — reject sub-3s submissions ─────────────
+  // Real users take 15+ seconds to fill even a fast contact form;
+  // scripted bots + solver-service submissions complete in <2s.
+  // Silent 200 to match the honeypot pattern (bot thinks it succeeded).
+  if (isTooFast(formData)) {
+    log({ level: 'warn', event: 'timing_gate_rejected', submissionId });
+    return json({ ok: true, submissionId }, 200);
+  }
+
   // ── 3. Parse + validate ─────────────────────────────────────
   const data = parseFormData(formData);
   const validationError = validateRequired(data);
@@ -86,6 +114,24 @@ export async function POST(context: APIContext): Promise<Response> {
       error: validationError,
     });
     return json({ ok: false, error: validationError }, 400);
+  }
+
+  // ── 3b. Content spam filter — runs before the (expensive) captcha
+  //        round-trip so obvious junk short-circuits early. Silent 200
+  //        so bots don't learn which pattern tripped them.
+  const spam = isSpamContent({
+    nameFields: [data.firstName, data.lastName, data.company],
+    allText: [data.firstName, data.lastName, data.email, data.phone, data.company].join(' '),
+  });
+  if (spam.spam) {
+    log({ level: 'warn', event: 'spam_content_rejected', submissionId, reason: spam.reason });
+    return json({ ok: true, submissionId }, 200);
+  }
+
+  // ── 3c. Disposable-email check — same silent-200 treatment ──
+  if (isDisposableEmail(data.email)) {
+    log({ level: 'warn', event: 'disposable_email_rejected', submissionId, email: data.email });
+    return json({ ok: true, submissionId }, 200);
   }
 
   // ── 4. Captcha ──────────────────────────────────────────────

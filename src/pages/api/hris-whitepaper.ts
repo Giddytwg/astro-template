@@ -1,6 +1,13 @@
 import type { APIContext } from 'astro';
 import type { FormEnv } from '../../lib/forms/types';
 import { verifyCaptcha } from '../../lib/forms/recaptcha';
+import {
+  isDisposableEmail,
+  isHoneypotFilled,
+  isOriginAllowed,
+  isSpamContent,
+  isTooFast,
+} from '../../lib/forms/validate';
 import { log } from '../../lib/forms/log';
 import {
   loadEmailConfig,
@@ -34,6 +41,18 @@ export async function POST(context: APIContext): Promise<Response> {
   const submissionId = crypto.randomUUID();
   log({ level: 'info', event: 'hris_received', submissionId });
 
+  // ── 0. Origin check ─────────────────────────────────────────────
+  if (!isOriginAllowed(context.request)) {
+    log({
+      level: 'warn',
+      event: 'hris_origin_rejected',
+      submissionId,
+      origin: context.request.headers.get('origin') ?? null,
+      referer: context.request.headers.get('referer') ?? null,
+    });
+    return json({ ok: false, error: 'bad_origin' }, 403);
+  }
+
   // ── 1. Parse body ────────────────────────────────────────────────
   let formData: FormData;
   try {
@@ -46,6 +65,18 @@ export async function POST(context: APIContext): Promise<Response> {
       message: err instanceof Error ? err.message : String(err),
     });
     return json({ ok: false, error: 'bad_request' }, 400);
+  }
+
+  // ── 1a. Honeypot ────────────────────────────────────────────────
+  if (isHoneypotFilled(formData)) {
+    log({ level: 'warn', event: 'hris_honeypot_filled', submissionId });
+    return json({ ok: true, submissionId }, 200);
+  }
+
+  // ── 1b. Timing gate ─────────────────────────────────────────────
+  if (isTooFast(formData)) {
+    log({ level: 'warn', event: 'hris_timing_gate_rejected', submissionId });
+    return json({ ok: true, submissionId }, 200);
   }
 
   // ── 2. Validate ──────────────────────────────────────────────────
@@ -62,6 +93,22 @@ export async function POST(context: APIContext): Promise<Response> {
   if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     log({ level: 'warn', event: 'hris_invalid_email', submissionId });
     return json({ ok: false, error: 'invalid_email' }, 400);
+  }
+
+  // ── 2a. Spam content ────────────────────────────────────────────
+  const spam = isSpamContent({
+    nameFields: [firstName, lastName, company],
+    allText: [firstName, lastName, email, company].join(' '),
+  });
+  if (spam.spam) {
+    log({ level: 'warn', event: 'hris_spam_content_rejected', submissionId, reason: spam.reason });
+    return json({ ok: true, submissionId }, 200);
+  }
+
+  // ── 2b. Disposable email ────────────────────────────────────────
+  if (isDisposableEmail(email)) {
+    log({ level: 'warn', event: 'hris_disposable_email_rejected', submissionId, email });
+    return json({ ok: true, submissionId }, 200);
   }
 
   // ── 3. Captcha ───────────────────────────────────────────────────

@@ -7,7 +7,10 @@ interface Props {
   body?: RichTextValue;
 }
 
-const DEFAULT_BODY = `Start with a conversation. No pressure. No decks. Just an honest look at your current IT setup, what's working, and what's not.<br /><br />If we can help, we'll say how. If we're not the right fit, we'll tell you that too. Because we want you to win. And that starts with the truth.`;
+// Webflow-verbatim contact body (same string across every location + pillar
+// page on WF live). Pages that need a different body can pass their own
+// `body` prop from the CMS.
+const DEFAULT_BODY = `We start with a conversation. No pressure. No lengthy presentations. Just an honest look at where you are, what's working, what could be better, and what it would take to align your technology with your business goals. If we can help, we'll show you how. If we're not the right fit, we'll tell you that too. Because we want you to win.<br /><br />Schedule a free consultation.`;
 
 const {
   heading = 'Ready to Make Technology Work for You?',

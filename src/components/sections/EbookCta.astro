@@ -33,11 +33,11 @@ interface Props {
 const {
   heading = 'Everything to know about AllSafe IT support in California',
   body =
-    'This e-book contains everything you need to know about our local IT support across Southern California. Get your free copy now and gain a sneak peek into our world of IT bliss.',
+    'This e-book contains everything you need to know about our local IT support accross Southern California. Get your free copy now and gain a sneak peek into our world of IT bliss.',
   redirectTo = '/lead-magnet-download',
   coverImage = '/images/book.avif',
-  coverImageAlt = 'E-book PDF about local IT support California',
-  submitText = 'Download Ebook',
+  coverImageAlt = 'e-book pdf about local IT support California',
+  submitText = 'download ebook',
   formId = 'email-book-download-form',
 } = Astro.props;
 
@@ -54,7 +54,7 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
         <div class="large-quote-box-text">
           <div class="section-content">
             <div class="content">
-              <h2 class="h4 color__white-shade1" set:html={richTextToHtmlInline(heading)}></h2>
+              <h3 class="h4 color__white-shade1" set:html={richTextToHtmlInline(heading)}></h3>
               <div class="lead-text color__white-shade1" set:html={bodyHtml}></div>
             </div>
             <form
@@ -84,6 +84,19 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
                 tabindex="-1"
                 aria-hidden="true"
               />
+              {/* Timing-gate token — populated on page load. */}
+              <input class="hidden-form-input" name="_ts" type="hidden" value="" />
+              {/* Honeypot — off-screen, bots fill it, real users can't see it. */}
+              <div class="hp-field" aria-hidden="true">
+                <label for={`${formId}-hp`}>Website (leave blank)</label>
+                <input
+                  type="text"
+                  name="website"
+                  id={`${formId}-hp`}
+                  tabindex="-1"
+                  autocomplete="off"
+                />
+              </div>
               <div
                 class="cf-turnstile"
                 data-sitekey={TURNSTILE_SITEKEY}
@@ -107,8 +120,6 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
             src={coverImage}
             loading="lazy"
             alt={coverImageAlt}
-            width="200"
-            height="260"
           />
         </div>
       </div>
@@ -177,24 +188,77 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
     align-self: center;
   }
 
+  /* Base input styling — mirrors EbookEmailForm.astro so both components
+     render an identical email field. Was missing here, which is why the
+     EbookCta input rendered as unstyled browser default. */
+  .form-input {
+    flex: 1 1 240px;
+    height: var(--input-height, 48px);
+    border: 1px solid var(--color-dark-border);
+    border-radius: var(--radius-default, 6px);
+    color: var(--color-text-dark);
+    font-size: var(--text-body);
+    background-color: transparent;
+    padding: 0 16px;
+    font-family: var(--font-body);
+  }
+  .form-input:focus { outline: none; border-color: var(--color-accent); }
+  .form-input::placeholder { color: #3b3b33cc; }
+
+  /* Light variant — the .large-quote-box.book background is the
+     accent-blue solid, so borders + text switch to white for contrast. */
   .form-input.whiteversion {
     border-color: var(--color-light-1);
     color: var(--color-light-2);
   }
-
   .form-input.whiteversion::placeholder {
     color: var(--color-light-1);
   }
 
+  /* Submit button — light-on-dark variant to match the branded box. */
+  .form.book .form-button {
+    flex: 0 0 auto;
+    background: var(--color-light-1);
+    color: var(--color-brand-dark);
+    border: none;
+    border-radius: var(--radius-default, 6px);
+    height: var(--input-height, 48px);
+    padding: 0 20px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .form.book .form-button:hover { background: var(--color-light-2, #eef0f3); }
+
+  /* Hidden honeypot */
+  .hidden-form-input {
+    position: absolute;
+    left: -9999px;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* Book image container — matches Webflow's `.quote-author {
+     padding-left: 24px; padding-right: 24px }`. Also drops the
+     dotted divider Webflow doesn't render. */
   .quote-author {
     gap: 24px;
-    border-left: 1px dotted var(--color-dark-faded);
     justify-content: center;
     align-items: center;
-    padding-left: 48px;
-    padding-right: 48px;
+    padding-left: 24px;
+    padding-right: 24px;
     display: flex;
     flex-shrink: 0;
+  }
+  /* Cover image — auto width so the aspect ratio matches the source
+     asset. Bounded max-height keeps large book covers from dominating
+     the CTA on desktop. */
+  .quote-author img {
+    height: auto;
+    max-height: 320px;
+    width: auto;
   }
 
   @media (max-width: 767px) {

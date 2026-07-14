@@ -37,7 +37,7 @@
       "body": "Many IT providers focus solely on fixing problems after they occur. We prevent problems from happening in the first place. Our cloud management services include predictive analytics that identify potential issues weeks before they could impact your operations.\n\nWe also believe in transparent pricing. You'll never get surprised by hidden fees or unexpected charges. Our pricing model makes budgeting simple and ensures you get maximum value from every dollar invested in technology.\n\nAnother key difference is our local presence. While some companies provide support from distant call centers, our technicians live and work in the communities we serve. When you need help, you get a real person who understands your business and can be on-site quickly if needed."
     },
     {
-      "_template": "serviceCardList",
+      "_template": "serviceCardLink",
       "heading": "Your IT Infrastructure and Cloud toolkit",
       "lead": "Real IT infrastructure and cloud services solve actual business problems. Here's what we deliver.",
       "items": [
@@ -122,8 +122,64 @@
       "body": "Most IT infrastructure service providers fix problems after they happen. We prevent them in the first place. Our managed IT infrastructure services use cutting edge tools for infrastructure monitoring and security monitoring that catch issues weeks before they could affect your business operations.\n\nWe solve root problems, not just symptoms. When performance slows, we find and fix the underlying cause in your IT infrastructure rather than applying quick patches. This approach to infrastructure management reduces service interruptions and prevents expensive emergency repairs.\n\nYou get a unified managed service provider handling both infrastructure and cloud. No coordination headaches between multiple vendors. One team understands your complete IT environment and ensures infrastructure services and cloud management work together seamlessly. Local expertise meets enterprise-grade capabilities.\n\nTransparent pricing means no surprises. You know exactly what infrastructure management service costs before we start. No hidden fees for routine tasks or infrastructure monitoring. Service availability stays high while your infrastructure management costs stay predictable."
     },
     {
-      "_template": "locationCards",
-      "heading": "Infrastructure and Cloud Services Across Southern California"
+      "_template": "sectionCenteredCards",
+      "heading": "Infrastructure and Cloud Services Across Southern California",
+      "intro": {
+        "type": "root",
+        "children": [
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Our "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-los-angeles",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Los Angeles"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-pasadena",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Pasadena"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", and "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-orange-county",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Orange County"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " teams handle on-site infrastructure work when remote support isn’t enough, with local engineers who know your environment."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "_template": "faqSection",
@@ -157,7 +213,8 @@
           "q": "How do you ensure data security during cloud migration?",
           "a": "We ensure data security during cloud migration through encrypted transfer protocols, maintaining air-gapped Veeam backups throughout the transition, and conducting security monitoring before, during, and after migration. Our cloud management process includes security assessments at every stage, with no production data moving until security measures are verified and disaster recovery capabilities are confirmed in the cloud environment."
         }
-      ]
+      ],
+      "lead": "If you don’t see your question here, we’re always available to help. Get in touch to discuss your needs, explore opportunities, or clarify how we work."
     },
     {
       "_template": "contactSection",

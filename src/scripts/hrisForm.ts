@@ -26,6 +26,11 @@ export function initHrisForms(): void {
     );
     if (sourceUrlInput) sourceUrlInput.value = window.location.href;
 
+    // Stamp the timing-gate `_ts` field with page-mount timestamp.
+    // Server rejects (silent 200) if the form submits < 3s after this.
+    const tsInput = form.querySelector<HTMLInputElement>('input[name="_ts"]');
+    if (tsInput) tsInput.value = String(Date.now());
+
     // The success/error blocks live in the same `.hris-form` wrapper as
     // the form itself (matches Webflow's `w-form` markup).
     const wrap = form.parentElement;

@@ -26,9 +26,14 @@ interface TableRow {
 
 interface Panel {
   heading: string;
-  intro?: string;
+  /** intro + paragraphs accept rich-text: plain strings, markdown strings
+   *  (`[label](url)` inline links, `**bold**`, `*italic*`), or full Tina
+   *  rich-text JSON trees. Renders via `richTextToHtmlInline`, so authors
+   *  can drop in outbound links from Tina admin without a schema change.
+   *  See feedback-rich-text-fields memory. */
+  intro?: RichTextValue;
   table?: TableRow[];
-  paragraphs?: string[];
+  paragraphs?: RichTextValue[];
 }
 
 interface Props {
@@ -51,8 +56,13 @@ const esc = (s: string): string =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
 // Build the panel HTML the existing Tabs component expects.
+// intro + paragraphs are rich-text — parsed with `richTextToHtmlInline`
+// so inline markdown links (`[label](url)`), bold, italic, and full
+// rich-text JSON trees all render. Table cells stay HTML-escaped since
+// they're display-only labels.
 const tabItems = panels.map((p) => {
-  const intro = p.intro ? `<p class="panel-intro">${esc(p.intro)}</p>` : '';
+  const introHtml = !richTextIsEmpty(p.intro) ? richTextToHtmlInline(p.intro) : '';
+  const intro = introHtml ? `<p class="panel-intro">${introHtml}</p>` : '';
   const table =
     p.table && p.table.length
       ? `<div class="coverage-table">
@@ -68,7 +78,7 @@ const tabItems = panels.map((p) => {
          </div>`
       : '';
   const paragraphs = (p.paragraphs ?? [])
-    .map((s) => `<p>${esc(s)}</p>`)
+    .map((s) => `<p>${richTextToHtmlInline(s)}</p>`)
     .join('');
   return { label: p.heading, content: `${intro}${table}${paragraphs}` };
 });

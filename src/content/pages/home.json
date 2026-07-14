@@ -16,13 +16,50 @@
       "_template": "awardMarquee"
     },
     {
-      "heading": "Proactive Managed IT Services in California\n",
-      "body": "You're tired of talking about tech support. We hear that. It's time for tech to support you.\n\nMany businesses across Southern California turn to our proactive managed IT services to escape reactive support and build technology that supports growth.\n\nWe align your business technology with your objectives. Your team gets empowered. Your business grows, and you win. We want you to win.\n\n[Explore our managed IT services in Los Angeles](/locations/managed-it-services-los-angeles)\n",
+      "heading": "Proactive Managed IT Services in California",
+      "body": "You're tired of talking about tech support. We hear that. It's time for tech to support you.\n\nMany businesses across Southern California turn to our proactive managed IT services to escape reactive support and build technology that supports growth.\n\nWe align your business technology with your objectives. Your team gets empowered. Your business grows, and you win. We want you to win.",
       "_template": "sectionIntro"
     },
     {
-      "heading": "",
-      "lead": "",
+      "heading": "Our Complete Managed IT & Cybersecurity Services",
+      "lead": "We simplify technology into clear systems designed to help you win.",
+      "cards": [
+        {
+          "heading": "Managed IT Services",
+          "tagline": "Reliable IT solutions that work for you.",
+          "body": "Round the clock monitoring. Proactive maintenance. <br/>A help desk with real people who help. We manage Microsoft 365, optimize cloud, and handle day-to-day IT services California businesses need to keep operations running smoothly.",
+          "href": "/services/managed-it",
+          "linkLabel": "Explore Managed IT Services"
+        },
+        {
+          "heading": "AllSafe Intelligence",
+          "tagline": "AI that amplifies your team.",
+          "body": "With your foundation secure, multiply what your team can do. AllSafe Intelligence builds AI-powered workflows and custom agents that work in the real world. Technology becomes a force multiplier for business growth.",
+          "href": "https://www.allsafeit.com/services/it-consulting/artificial-intelligence",
+          "linkLabel": "Explore allsafe intelligence"
+        },
+        {
+          "heading": "Infrastructure & Cloud",
+          "tagline": "Scalable, cost-effective cloud management.",
+          "body": "Cloud Solutions that fit your business objectives. We manage Microsoft 365, optimize Azure, and cut what you don't need. Scale infrastructure with confidence as your business operations expand.",
+          "href": "/services/it-infrastructure-and-cloud",
+          "linkLabel": "Explore Infrastructure & Cloud"
+        },
+        {
+          "heading": "Managed Cybersecurity",
+          "tagline": "Security that lets you focus on winning.",
+          "body": "We run 24/7 Managed Detection and Response. Real humans actively respond to cyber threats. Safe Cloud monitors business email compromise and AI-powered attacks that traditional security misses. Enhanced security for California organizations under HIPAA, CCPA, and PCI DSS requirements.",
+          "href": "/services/cybersecurity",
+          "linkLabel": "Explore Managed Cybersecurity"
+        },
+        {
+          "heading": "IT Consulting Services",
+          "tagline": "Strategic planning turning IT into a business asset.",
+          "body": "vCIO planning turns IT management from a cost center into a strategic advantage. Budget for growth, not repairs. We anticipate your business needs before they arise through strategic planning and deep expertise.",
+          "href": "/services/it-consulting",
+          "linkLabel": "Explore IT Consulting Services"
+        }
+      ],
       "_template": "serviceCardGrid"
     },
     {
@@ -30,9 +67,9 @@
       "_template": "tiredOfWaiting"
     },
     {
-      "heading": "",
-      "eyebrow": "",
-      "body": "",
+      "heading": "Strategic Managed IT Support for California Enterprises",
+      "eyebrow": "Not Just Support. Strategic Growth.<br />Managed IT services in California have evolved. So have we.",
+      "body": "For 20+ years, we've kept IT systems running smoothly across Southern California. Businesses searching for [managed IT services in Los Angeles](/locations/managed-it-services-los-angeles) often come to us after outgrowing national providers who don't understand the local market. We've seen companies try to bolt new tools onto broken processes. It fails. That is why every solution we design is backed by 24/7 helpdesk access and remote IT support, giving businesses reliable IT Support California teams can depend on when it matters most.\n\nWe build differently:\n\n- **Cloud that works:** Tailored Microsoft 365 and Microsoft Azure solutions. No paying for what you don't need. Technology solutions designed for mid sized businesses and growing enterprises.\n- **Security built in:** Zero trust and layered protection with Dark Web Monitoring, Vulnerability Scanning, and Penetration Testing. Security is how IT should work. Cybersecurity services that protect sensitive data.\n- **AI-powered operations:** AllSafe Intelligence automates your busywork so your team focuses on high-value tasks. Best IT solutions backed by the EOS (Entrepreneurial Operating System) process delivering clear accountability and consistent results.",
       "_template": "strategicSupport"
     },
     {
@@ -51,8 +88,274 @@
       "_template": "incAward"
     },
     {
-      "heading": "## Industries We Serve:\n",
-      "lead": "Managed IT Solutions for California Businesses\n",
+      "heading": "Industries We Serve: Managed IT Solutions for California Businesses",
+      "lead": "",
+      "cards": [
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Manufacturing"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "IoT and network management to keep production lines running without interruption. Your ERP stays online. Your supply chain stays visible. Business operations depend on uptime."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-manufacturing-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951ba46e577713d253fe9c8_helmet-safety-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951ba3f8bbb068588f478e3_helmet-safety-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Entertainment & Media"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "High-speed Network Infrastructure for massive file transfers and tight production deadlines. Network management built for SoCal studios and production companies. We've seen post-production workflows transform with the right setup."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-media-industry-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951c58fc69bf3f95ad25c54_photo-film-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951c5890a8bd2226cbdf6a2_photo-film-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Construction"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Rugged, mobile-first IT services for job sites and field teams. CAD workstations that perform. Hands on support when you need it most."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-construction-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bac53c9d2dc640f26a2f_gears-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bab3cb53560bd3633d3c_gears-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Retail"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Point of sale systems, inventory management, and customer data protection. Business technology that keeps transactions flowing and customers happy."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/retail-it-services-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bae613cfc9cc8b9c9fbb_cart-shopping-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bae4a4ab46eba0fb3ca1_cart-shopping-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Nonprofit"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Maximizing impact while protecting donor data. Mission-driven organizations get personalized service and predictable costs. We've helped nonprofits optimize their current IT setup."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-non-profit-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bb57148690529e641578_hand-holding-heart-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bb51d5c33e35918491bc_hand-holding-heart-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Hospitality"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Secure payment processing, reliable booking systems, and smooth operations. Stable IT infrastructure your guest experience depends on."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/hospitality-it-services-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bb74a100350c6d299492_bed-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bb6e0a8bd2226cbd3ba3_bed-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Healthcare"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "HIPAA-compliant infrastructure ensuring patient data never leaves your secure perimeter. Data backup and Business Continuity planning keep care delivery uninterrupted. We've worked with California clinics scaling from 30 to 150 employees."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/healthcare-it-services-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bbb056e0064e6a1d5a93_heart-pulse-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bbaa1601bbcde1f06664_heart-pulse-solid-full.svg"
+        },
+        {
+          "heading": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Professional Services"
+                  }
+                ]
+              }
+            ]
+          },
+          "description": {
+            "type": "root",
+            "children": [
+              {
+                "type": "p",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "SOC 2 compliant data protection for firms that can't afford a breach. We're a reputable provider serving accounting, legal, and financial services across Southern California."
+                  }
+                ]
+              }
+            ]
+          },
+          "href": "/industries/it-services-for-business-management-los-angeles",
+          "iconWhite": "/images/webflow-migrated/6951bbcb05ec0fef33431858_clipboard-list-solid-full-(1).svg",
+          "iconBlue": "/images/webflow-migrated/6951bbc6fdb7821bd149e461_clipboard-list-solid-full.svg"
+        }
+      ],
       "_template": "industriesGrid"
     },
     {
@@ -61,8 +364,9 @@
       "_template": "ebookCta"
     },
     {
-      "heading": "",
-      "_template": "locationCards"
+      "heading": "Managed IT Services Across Southern California",
+      "body": "We provide on-site managed IT support across [Los Angeles](/locations/managed-it-services-los-angeles), [Pasadena](/locations/managed-it-services-pasadena), and [Orange County](/locations/managed-it-services-orange-county), with local technicians, local knowledge, and response times national providers can't match.",
+      "_template": "sectionIntro"
     },
     {
       "heading": "",
@@ -75,7 +379,7 @@
       "_template": "blogGrid"
     },
     {
-      "heading": "Common Questions About Managed IT Services in California\n",
+      "heading": "Common Questions About Managed IT Services",
       "lead": "",
       "faqs": [
         {
@@ -106,7 +410,7 @@
       "_template": "faqSection"
     },
     {
-      "heading": "",
+      "heading": "Ready to make IT support you and your business goals?",
       "body": "",
       "_template": "contactSection"
     }

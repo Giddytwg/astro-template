@@ -146,6 +146,17 @@ const services = [
       aria-hidden="true"
     />
 
+    {/* Timing-gate token — populated on page load with Date.now(). The
+        API rejects submissions where (now - _ts) is under 3s as
+        bot-like. Real users always take 15+ seconds to fill the form
+        so this is invisible to humans. */}
+    <input
+      class="hidden-form-input"
+      name="_ts"
+      type="hidden"
+      value=""
+    />
+
     {/* Honeypot — bots auto-fill every input they find. This field is
         positioned off-screen (see .hp-field in global.css), invisible to
         humans (both visually and via tab order). If the server sees any
@@ -237,6 +248,19 @@ const services = [
   document.querySelectorAll<HTMLInputElement>('input[name="source_url"]').forEach((el) => {
     el.value = window.location.href;
   });
+
+  // Populate hidden _ts (timing-gate) field with page-load timestamp.
+  // Runs on both initial load AND astro:page-load so it refreshes after
+  // ClientRouter view transitions (otherwise a fresh form on a new route
+  // would inherit the old timestamp and instantly pass the gate).
+  function stampTs(): void {
+    const now = String(Date.now());
+    document.querySelectorAll<HTMLInputElement>('input[name="_ts"]').forEach((el) => {
+      el.value = now;
+    });
+  }
+  stampTs();
+  document.addEventListener('astro:page-load', stampTs);
 </script>
 
 <style>

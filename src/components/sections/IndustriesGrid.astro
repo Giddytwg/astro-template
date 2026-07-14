@@ -3,16 +3,61 @@ import Icon from '../primitives/Icon.astro';
 import { INDUSTRIES } from '../../data/industries';
 import { richTextToHtml, richTextToHtmlInline, richTextIsEmpty, type RichTextValue } from '../../lib/rich-text';
 
+/**
+ * IndustriesGrid — supports two data sources:
+ *
+ *   1. CMS-supplied `cards[]` — editor-controlled per-page cards
+ *      (used by the home page, where the copy differs from the
+ *      /industries page). Field names match the Tina schema.
+ *
+ *   2. Shared `INDUSTRIES` array in src/data/industries.ts — used
+ *      when no `cards[]` is provided (default for the /industries
+ *      page and other pages that want the shared set).
+ */
+interface CmsCard {
+  heading?: RichTextValue;
+  description?: RichTextValue;
+  href?: string;
+  linkLabel?: string;
+  iconWhite?: string;
+  iconBlue?: string;
+}
+
 interface Props {
   heading?: RichTextValue;
   lead?: RichTextValue;
+  cards?: CmsCard[];
 }
 
 const {
   heading = 'Industries We Serve: <br/>Managed IT Solutions for California Businesses',
   lead,
+  cards,
 } = Astro.props;
 const hasLead = !richTextIsEmpty(lead);
+
+// Normalize CMS-provided cards into the same shape the render loop uses.
+// Fall back to the shared INDUSTRIES set when no cards are supplied. Both
+// heading and description are rich-text now (see feedback-rich-text-fields);
+// `richTextToHtml*` handles plain strings from INDUSTRIES too, so the same
+// call works for both sources.
+const items = (Array.isArray(cards) && cards.length > 0)
+  ? cards.map((c) => ({
+      heading: c.heading ?? '',
+      desc: c.description ?? '',
+      href: c.href ?? '#',
+      linkLabel: (c.linkLabel && c.linkLabel.trim()) ? c.linkLabel : '',
+      iconWhite: c.iconWhite ?? '',
+      iconBlue: c.iconBlue ?? '',
+    }))
+  : INDUSTRIES.map((ind) => ({
+      heading: ind.heading,
+      desc: ind.desc,
+      href: ind.href,
+      linkLabel: ind.heading,
+      iconWhite: ind.iconWhite,
+      iconBlue: ind.iconBlue,
+    }));
 ---
 
 <section class="section">
@@ -25,19 +70,25 @@ const hasLead = !richTextIsEmpty(lead);
         {hasLead && <div class="lead-text" set:html={richTextToHtml(lead)}></div>}
       </div>
       <div class="industry-card-grid">
-        {INDUSTRIES.map(ind => (
+        {items.map(ind => (
           <div class="info-card">
             <div class="icon">
-              <img src={ind.iconWhite} class="embed-icons-white" alt="" width="32" height="32" loading="lazy" />
-              <img src={ind.iconBlue}  class="embed-icons-blue"  alt="" width="32" height="32" loading="lazy" />
+              {ind.iconWhite && <img src={ind.iconWhite} class="embed-icons-white" alt="" width="32" height="32" loading="lazy" />}
+              {ind.iconBlue && <img src={ind.iconBlue} class="embed-icons-blue" alt="" width="32" height="32" loading="lazy" />}
             </div>
             <div class="card-body">
               <div class="card-text-copy">
-                <h3 class="h4">{ind.heading}</h3>
-                <div class="lead-text body-text">{ind.desc}</div>
+                <h3 class="h4" set:html={richTextToHtmlInline(ind.heading)}></h3>
+                <div class="lead-text body-text" set:html={richTextToHtml(ind.desc)}></div>
               </div>
               <div class="button-flex">
-                <a href={ind.href} class="badge-text-blue">{ind.heading}</a>
+                <a
+                  href={ind.href}
+                  class="badge-text-blue"
+                  set:html={ind.linkLabel
+                    ? richTextToHtmlInline(ind.linkLabel)
+                    : `Explore ${richTextToHtmlInline(ind.heading)}`}
+                ></a>
                 <Icon name="arrow-right" class="small_icon color__lightblue" />
               </div>
             </div>

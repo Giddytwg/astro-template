@@ -394,6 +394,25 @@ const blockSchema = z.discriminatedUnion('_template', [
         z.object({
           title: richTextField.optional(),
           description: richTextField.optional(),
+          // Legacy dead field on some existing JSONs — kept optional so
+          // Zod doesn't strip a value editors might rely on later; the
+          // component does not render it. Use `serviceCardLink` block for
+          // cards that need a per-item link.
+          href: z.string().optional(),
+        }),
+      )
+      .optional(),
+  }),
+  z.object({
+    _template: z.literal('serviceCardLink'),
+    heading: richTextField.optional(),
+    lead: richTextField.optional(),
+    items: z
+      .array(
+        z.object({
+          title: richTextField.optional(),
+          description: richTextField.optional(),
+          href: z.string().optional(),
         }),
       )
       .optional(),
@@ -514,11 +533,15 @@ const blockSchema = z.discriminatedUnion('_template', [
       .array(
         z.object({
           heading: z.string(),
-          intro: z.string().optional(),
+          // Rich-text — accepts plain strings (legacy), markdown strings
+          // with `[label](url)` inline links, or full Tina rich-text JSON
+          // trees. Component renders via richTextToHtmlInline.
+          intro: richTextField.optional(),
           table: z
             .array(z.object({ label: z.string(), body: z.string() }))
             .optional(),
-          paragraphs: z.array(z.string()).optional(),
+          // Same treatment per paragraph — each item accepts rich-text.
+          paragraphs: z.array(richTextField).optional(),
         }),
       )
       .optional(),
@@ -578,6 +601,8 @@ const blockSchema = z.discriminatedUnion('_template', [
         tagline: richTextField.optional(),
         body: richTextField.optional(),
         icon: z.string().optional(),
+        href: z.string().optional(),
+        linkLabel: z.string().optional(),
       }))
       .optional(),
   }),
@@ -655,6 +680,21 @@ const blockSchema = z.discriminatedUnion('_template', [
     _template: z.literal('industriesGrid'),
     heading: richTextField.optional(),
     lead: richTextField.optional(),
+    // Optional per-page cards override — when present, replaces the shared
+    // INDUSTRIES list from src/data/industries.ts (e.g. home vs /industries
+    // page use different copy per Webflow).
+    cards: z
+      .array(
+        z.object({
+          heading: richTextField.optional(),
+          description: richTextField.optional(),
+          href: z.string().optional(),
+          linkLabel: z.string().optional(),
+          iconWhite: z.string().optional(),
+          iconBlue: z.string().optional(),
+        }),
+      )
+      .optional(),
   }),
   z.object({
     _template: z.literal('blogGrid'),

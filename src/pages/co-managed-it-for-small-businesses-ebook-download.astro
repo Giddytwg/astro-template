@@ -5,20 +5,29 @@
  * Shown after a user submits the email-capture form on
  * /co-managed-it-for-small-businesses-ebook. Surfaces the PDF for download.
  *
- * Composed entirely from existing/new design-system components:
- *   - Base layout for SEO/head/navbar/footer
- *   - inline compact hero (centered-title utility)
- *   - PdfDownloadCard for the download CTA
- *   - TalkToExpertCta for the closing brand banner
+ * Layout mirrors Webflow's live equivalent:
+ *   .section > .container > .grid
+ *     ├── .section-content > .content loose  (H1 + bold copy + button)
+ *     └── ebook cover image (right column)
+ *
+ * Where Webflow uses a CSS-styled 3D "book" widget with Lorem ipsum on
+ * its cover (their template placeholder was never customized), we
+ * substitute the real ebook cover image — cleaner than the WF version
+ * while keeping the two-column split.
+ *
+ * Copy is verbatim from Webflow with the `manufacturing industry`
+ * wording swapped to `small businesses` (WF live has a copy-paste bug
+ * from the manufacturing ebook page — replicating it here would be
+ * wrong content on the wrong URL).
  *
  * Indexing: noindex — landing page, not for search.
  */
 
 import Base from '../layouts/Base.astro';
-import PdfDownloadCard from '../components/sections/PdfDownloadCard.astro';
-import TalkToExpertCta from '../components/sections/TalkToExpertCta.astro';
 
-// Webflow's original cover image (filename includes spaces — URL-encode when referencing)
+// Matches Webflow live — routes through the tracked engage.allsafeit.com
+// download flow (opens in new tab) rather than a direct static PDF.
+const DOWNLOAD_URL = 'https://engage.allsafeit.com/download/68/?tmstv=1755801493';
 const COVER_IMAGE = '/images/co-managed-it-small-businesses-cover.avif';
 ---
 
@@ -27,27 +36,111 @@ const COVER_IMAGE = '/images/co-managed-it-small-businesses-cover.avif';
   description="Discover how co-managed IT services can help small businesses thrive. Get your free eBook and explore solutions for better security, productivity, and IT support."
   noindex={true}
 >
-  <section class="section padding-small">
+  <section class="section">
     <div class="container">
-      <div class="centered-title">
-        <h1 class="h2">Your FREE e-book is ready for download</h1>
-        <p class="lead-text">
-          Discover how AI and automation are revolutionizing IT management
-          for small businesses — and what that means for your bottom line.
-        </p>
+      <div class="grid ebook-grid">
+        <div class="section-content">
+          <div class="content loose">
+            <div class="title">
+              <h1 class="h2 color__darkblue">Your FREE e-book is ready for download</h1>
+            </div>
+            <div class="lead-text-wrapper">
+              <p class="lead-text">
+                <strong>
+                  In this insightful book, you'll discover how AI and automation
+                  are revolutionizing IT management, driving efficiency and
+                  innovation in small businesses and how to use this to your
+                  advantage.
+                </strong>
+              </p>
+            </div>
+            <a
+              href={DOWNLOAD_URL}
+              target="_blank"
+              rel="noopener"
+              class="button small"
+            >
+              <div class="button-text-wrapper">
+                <div class="button-text">Get the e-book!</div>
+                <div class="button-text">Get the e-book!</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="ebook-cover-wrap">
+          <img
+            src={COVER_IMAGE}
+            alt="Co-Managed IT for Small Businesses ebook cover"
+            class="ebook-cover"
+            loading="eager"
+          />
+        </div>
       </div>
     </div>
   </section>
-
-  <PdfDownloadCard
-    title="Co-Managed IT for Small Businesses"
-    body="A practical guide covering co-managed services, AI &amp; automation, provider selection, and aligning IT strategy with business goals."
-    pdfUrl="/files/co-managed-it-small-businesses.pdf"
-    downloadAs="AllSafe-IT-Co-Managed-IT-Small-Businesses.pdf"
-    previewImage={COVER_IMAGE}
-    previewImageAlt="Co-Managed IT for Small Businesses ebook cover"
-    fileSizeText="PDF · 2.9 MB · 24 pages"
-  />
-
-  <TalkToExpertCta />
 </Base>
+
+<style>
+  /* Two-column split: text left, book cover right.
+     Mirrors Webflow's .grid pattern on this page — 1fr text | max-width cover. */
+  .ebook-grid {
+    display: grid;
+    grid-template-columns: 1fr minmax(240px, 360px);
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .content.loose {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+
+  .ebook-cover-wrap {
+    display: flex;
+    justify-content: center;
+  }
+  .ebook-cover {
+    width: 100%;
+    max-width: 360px;
+    height: auto;
+    display: block;
+    border-radius: var(--radius-default, 6px);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+  }
+
+  /* Webflow's button hover-swap: the wrapper holds two identical
+     .button-text divs stacked. On hover the wrapper translates -100%
+     to reveal the second label. Global .button base class already
+     provides colors/padding; this only adds the swap animation. */
+  .button-text-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 1.5em;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+  }
+  .button-text {
+    line-height: 1.5em;
+    height: 1.5em;
+  }
+  .button:hover .button-text-wrapper {
+    transform: translateY(-1.5em);
+  }
+
+  @media (max-width: 767px) {
+    .ebook-grid {
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+    }
+    .content.loose {
+      align-items: center;
+      text-align: center;
+    }
+    .ebook-cover {
+      max-width: 260px;
+    }
+  }
+</style>

@@ -79,6 +79,22 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
       aria-hidden="true"
     />
 
+    {/* Timing-gate token — populated on page load. See /api/ebook-download. */}
+    <input class="hidden-form-input" name="_ts" type="hidden" value="" />
+
+    {/* Honeypot — off-screen, bots fill it, real users can't see it.
+        See /api/ebook-download `isHoneypotFilled` check. */}
+    <div class="hp-field" aria-hidden="true">
+      <label for={`${formId}-hp`}>Website (leave blank)</label>
+      <input
+        type="text"
+        name="website"
+        id={`${formId}-hp`}
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
     <div
       class="cf-turnstile"
       data-sitekey={TURNSTILE_SITEKEY}
@@ -140,6 +156,20 @@ const TURNSTILE_SITEKEY = '0x4AAAAAAAQTptj2So4dx43e';
   }
 
   document.addEventListener('astro:page-load', bootEbookTurnstile);
+</script>
+
+<!-- Stamp the timing-gate `_ts` field on load + after ClientRouter swaps. -->
+<script>
+  function stampEbookTs(): void {
+    const now = String(Date.now());
+    document
+      .querySelectorAll<HTMLInputElement>('[data-ebook-form] input[name="_ts"]')
+      .forEach((el) => {
+        el.value = now;
+      });
+  }
+  stampEbookTs();
+  document.addEventListener('astro:page-load', stampEbookTs);
 </script>
 
 <!-- Submit handler — shared with EbookCta via src/scripts/ebookForm.ts -->

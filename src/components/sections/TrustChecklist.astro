@@ -123,11 +123,14 @@ const {
     display: flex;
   }
 
+  /* Line-height 1.4 mirrors Webflow's `.accordion-title.no_padding` rule
+     used across the accordion patterns (problems, why-choose, trust). */
   .accordion-title.no_padding {
     color: var(--color-brand-dark);
     padding: 0;
     font-size: 1.25rem;
     font-weight: 500;
+    line-height: 1.4;
   }
 
   /* Collapsible body (hidden until the <details> is open). */

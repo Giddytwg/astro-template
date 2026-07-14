@@ -200,6 +200,21 @@ const deviceTypes = [
       aria-hidden="true"
     />
 
+    {/* Timing-gate token — populated on page load. */}
+    <input class="hidden-form-input" name="_ts" type="hidden" value="" />
+
+    {/* Honeypot — off-screen, bots fill it, real users can't see it. */}
+    <div class="hp-field" aria-hidden="true">
+      <label for="asset-hp">Website (leave blank)</label>
+      <input
+        type="text"
+        name="website"
+        id="asset-hp"
+        tabindex="-1"
+        autocomplete="off"
+      />
+    </div>
+
     <!-- Cloudflare Turnstile -->
     <div
       class="cf-turnstile"
@@ -290,6 +305,11 @@ const deviceTypes = [
         'input[name="source_url"]',
       );
       if (sourceUrlInput) sourceUrlInput.value = window.location.href;
+
+      // Stamp the timing-gate `_ts` field with page-mount timestamp.
+      // Server rejects (silent 200) if the form submits < 3s after this.
+      const tsInput = form.querySelector<HTMLInputElement>('input[name="_ts"]');
+      if (tsInput) tsInput.value = String(Date.now());
 
       form.addEventListener('submit', async (e) => {
         e.preventDefault();

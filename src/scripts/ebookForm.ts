@@ -28,6 +28,12 @@ export function initEbookForms(): void {
     );
     if (sourceUrlInput) sourceUrlInput.value = window.location.href;
 
+    // Stamp the timing-gate `_ts` field with the page-mount timestamp.
+    // Server rejects (silent 200) if the form is submitted < 3s after
+    // this stamp — a strong bot signature.
+    const tsInput = form.querySelector<HTMLInputElement>('input[name="_ts"]');
+    if (tsInput) tsInput.value = String(Date.now());
+
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
 

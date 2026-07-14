@@ -134,6 +134,21 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname);
               aria-hidden="true"
             />
 
+            {/* Timing-gate token — populated on page load. */}
+            <input class="hris-hidden" name="_ts" type="hidden" value="" />
+
+            {/* Honeypot — off-screen, bots fill it, real users can't see it. */}
+            <div class="hp-field" aria-hidden="true">
+              <label for="hris-hp">Website (leave blank)</label>
+              <input
+                type="text"
+                name="website"
+                id="hris-hp"
+                tabindex="-1"
+                autocomplete="off"
+              />
+            </div>
+
             <div class="cf-turnstile" data-sitekey={TURNSTILE_SITEKEY}></div>
 
             <input

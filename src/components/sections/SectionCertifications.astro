@@ -226,11 +226,14 @@ const marqueeGroups = marqueeLogos.length > 0 ? [marqueeLogos, marqueeLogos] : [
     gap: 1.5rem;
   }
 
+  /* Webflow parity for the cert / recognition cards inside the sticky
+     column: off-white `#F5F7FA` bg (--_colors---ui--light-1), 16px
+     padding, no shadow — matches WF live's `.info-card-full`. Was
+     previously white + 28px + shadow. */
   .info-card-full {
-    background-color: #fff;
+    background-color: #F5F7FA;
     border-radius: var(--radius-default);
-    padding: 1.75rem;
-    box-shadow: 0 2px 8px #00000008;
+    padding: 1rem;
   }
 
   .info-card-content {

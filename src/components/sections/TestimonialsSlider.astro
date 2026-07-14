@@ -149,10 +149,12 @@ const testimonials = entries
     min-width: 0;
   }
 
-  /* Ensure long quotes wrap rather than push the slide wider. */
+  /* Fixed card height per breakpoint — mirrors Webflow's compiled
+     `.quote-box { height: var(--_containers---3-cols) }` (333px on
+     desktop) and the 991px override that grows it to 4-col (452px). */
   .quote-box-slide .quote-box {
     min-width: 0;
-    height: 100%;
+    height: var(--container-3col);
   }
   .quote-box-slide .lead-text {
     word-wrap: break-word;
@@ -266,8 +268,16 @@ const testimonials = entries
   }
 
   @media (max-width: 991px) {
-    /* Mobile/tablet: one full-width slide visible at a time. */
-    .quote-box-slider-mask { width: 100%; }
-    .quote-box-slide       { flex: 0 0 100%; padding-right: 0; }
+    /* Mobile/tablet: one full-width slide visible at a time. Webflow
+       also switches the card height to 4-col (452px) at ≤991. */
+    .quote-box-slider-mask       { width: 100%; }
+    .quote-box-slide             { flex: 0 0 100%; padding-right: 0; }
+    .quote-box-slide .quote-box  { height: var(--container-4col); }
+  }
+
+  /* Small mobile: Webflow drops height and falls back to a min-height
+     of 400px so cards can grow if the quote wraps to many lines. */
+  @media (max-width: 479px) {
+    .quote-box-slide .quote-box  { height: auto; min-height: 400px; }
   }
 </style>

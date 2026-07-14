@@ -21,6 +21,13 @@ const introHtml = intro ? richTextToHtml(intro) : '';
 const midpoint = Math.ceil(cards.length / 2);
 const leftCards = cards.slice(0, midpoint);
 const rightCards = cards.slice(midpoint);
+
+// When no cards are supplied, this block collapses to a plain
+// "centered heading + centered lead" section — reused across the four
+// service pillar pages for the "Support Across Southern California"
+// row that WF live renders as heading-only + inline location links,
+// without a card grid.
+const hasCards = cards.length > 0;
 ---
 
 <section class="section padding-small">
@@ -34,36 +41,38 @@ const rightCards = cards.slice(midpoint);
           <div class="lead-text text_center w-richtext" set:html={introHtml} />
         )}
       </div>
-      <div class="accrdion-grid">
-        <div class="accordion-column">
-          {leftCards.map((c) => (
-            <article class="info-card-full">
-              <div class="info-card-content-2">
-                <div class="flex align-top">
-                  <h3 class="h5 bold">{c.title}</h3>
+      {hasCards && (
+        <div class="accrdion-grid">
+          <div class="accordion-column">
+            {leftCards.map((c) => (
+              <article class="info-card-full">
+                <div class="info-card-content-2">
+                  <div class="flex align-top">
+                    <h3 class="h5 bold">{c.title}</h3>
+                  </div>
+                  {c.description && (
+                    <div class="body-text" set:html={richTextToHtml(c.description)} />
+                  )}
                 </div>
-                {c.description && (
-                  <div class="body-text" set:html={richTextToHtml(c.description)} />
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-        <div class="accordion-column">
-          {rightCards.map((c) => (
-            <article class="info-card-full">
-              <div class="info-card-content-2">
-                <div class="flex align-top">
-                  <h3 class="h5 bold">{c.title}</h3>
+              </article>
+            ))}
+          </div>
+          <div class="accordion-column">
+            {rightCards.map((c) => (
+              <article class="info-card-full">
+                <div class="info-card-content-2">
+                  <div class="flex align-top">
+                    <h3 class="h5 bold">{c.title}</h3>
+                  </div>
+                  {c.description && (
+                    <div class="body-text" set:html={richTextToHtml(c.description)} />
+                  )}
                 </div>
-                {c.description && (
-                  <div class="body-text" set:html={richTextToHtml(c.description)} />
-                )}
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   </div>
 </section>
@@ -94,11 +103,13 @@ const rightCards = cards.slice(midpoint);
     gap: 1.5rem;
   }
 
+  /* Webflow parity for the "What Makes … Different" card set on the LA
+     location page: off-white `#F5F7FA`, 16px padding, no shadow —
+     matches WF's `.info-card-full`. */
   .info-card-full {
-    background-color: var(--color-light-1);
+    background-color: #F5F7FA;
     border-radius: var(--radius-default);
-    padding: 1.75rem;
-    box-shadow: 0 2px 8px #00000008;
+    padding: 1rem;
   }
 
   .info-card-content-2 {

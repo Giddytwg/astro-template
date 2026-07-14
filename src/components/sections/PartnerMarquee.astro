@@ -17,15 +17,20 @@ interface Props {
 const { label = 'Some of our multi-national partners' } = Astro.props;
 const labelHtml = richTextToHtmlInline(label);
 
+// Logo order matches Webflow's live marquee on /industries verbatim.
+// `invert: true` flips the fill on assets whose source PNG is pure
+// white — needed so they render visibly against our light background.
+// (Webflow's live has the same white-logo-on-light-bg bug — we fix it
+// here rather than replicating it.)
 const logos = [
   { src: '/images/Sophos_logo_colored.avif', alt: 'Sophos' },
   { src: '/images/Veeam-Logo.png', alt: 'Veeam' },
+  { src: '/images/Open-AI-White-Logo-PNG.avif', alt: 'OpenAI', invert: true },
   { src: '/images/microsoft-logo-png-13.avif', alt: 'Microsoft' },
   { src: '/images/ring-central-colored-logo.avif', alt: 'RingCentral' },
+  { src: '/images/Apple_logo_with_text_white.avif', alt: 'Apple', invert: true },
   { src: '/images/Datto_logo_colored.avif', alt: 'Datto' },
-  { src: '/images/Open-AI-White-Logo-PNG.avif', alt: 'OpenAI' },
-  { src: '/images/anthropic-text.avif', alt: 'Anthropic' },
-  { src: '/images/Apple_logo_with_text_white.avif', alt: 'Apple' },
+  { src: '/images/anthropic-text.avif', alt: 'Anthropic', invert: true },
 ];
 ---
 
@@ -36,14 +41,14 @@ const logos = [
       <div class="partner-marquee-group">
         <div class="partner-logos">
           {logos.map((l) => (
-            <div class="plogo"><img src={l.src} alt={l.alt} width="80" loading="lazy" /></div>
+            <div class={`plogo${l.invert ? ' plogo--invert' : ''}`}><img src={l.src} alt={l.alt} width="80" loading="lazy" /></div>
           ))}
         </div>
       </div>
       <div class="partner-marquee-group" aria-hidden="true">
         <div class="partner-logos">
           {logos.map((l) => (
-            <div class="plogo"><img src={l.src} alt="" width="80" loading="lazy" /></div>
+            <div class={`plogo${l.invert ? ' plogo--invert' : ''}`}><img src={l.src} alt="" width="80" loading="lazy" /></div>
           ))}
         </div>
       </div>
@@ -82,18 +87,31 @@ const logos = [
     padding-right: 72px;
   }
 
+  /* Full-color logos — matches Webflow's `variant="colored"` on the
+     industries page. No grayscale filter, no opacity dimming. */
   .plogo {
     display: flex;
     align-items: center;
     flex-shrink: 0;
-    opacity: 0.6;
-    filter: grayscale(1);
   }
 
+  /* Matches Webflow: .marquee-logo { width: 120px } on desktop,
+     { width: 100px } on smaller viewports. Height auto keeps
+     aspect ratio across mixed logo shapes. */
   .plogo img {
-    height: 24px;
-    width: auto;
+    width: 120px;
+    height: auto;
     object-fit: contain;
+  }
+  @media (max-width: 991px) {
+    .plogo img { width: 100px; }
+  }
+
+  /* White-fill logos (Apple, OpenAI, Anthropic assets are pure white
+     PNGs) — invert on light backgrounds so they render as dark
+     silhouettes and stay visible. */
+  .plogo--invert img {
+    filter: invert(1);
   }
 
   @keyframes ind-scroll {

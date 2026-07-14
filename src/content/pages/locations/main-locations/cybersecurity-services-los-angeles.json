@@ -9,7 +9,7 @@
       "_template": "heroService",
       "heading": "Cybersecurity Services Los Angeles",
       "lead": "Cybersecurity Services for Los Angeles Businesses That Protect Your Data, Meet Compliance, and Keep Your Team Focused on Growth",
-      "image": "/images/Cybersecurity.avif",
+      "image": "/images/cybersecurity__allsafeit.jpg",
       "imageAlt": "AllSafe IT cybersecurity services in Los Angeles"
     },
     {
@@ -29,11 +29,9 @@
       "label": "Some of our multi-national partners"
     },
     {
-      "_template": "introSplit",
+      "_template": "sectionIntro",
       "heading": "Cybersecurity Services for Local LA Industries",
-      "body": "Los Angeles businesses face a level of cyber risk that most other cities don't. The mix of industries, the density of regulated data, and California's strict privacy laws create an environment where a security gap has real financial and legal consequences.\n\nCybersecurity services give your business 24/7 threat monitoring, proactive defense, and rapid incident response without the cost of building an in-house security team.\n\nFor over 20 years, AllSafe IT has protected small and mid-sized businesses across Southern California from our local office in Los Angeles. We diagnose your environment before recommending anything. Then, we build security that fits how your business actually operates.",
-      "image": "/images/cybersecurity__allsafeit.jpg",
-      "imageAlt": "AllSafe IT cybersecurity-focused IT solutions for Los Angeles businesses"
+      "body": "Los Angeles businesses face a level of cyber risk that most other cities don't. The mix of industries, the density of regulated data, and California's strict privacy laws create an environment where a security gap has real financial and legal consequences.\n\nCybersecurity services give your business 24/7 threat monitoring, proactive defense, and rapid incident response without the cost of building an in-house security team.\n\nFor over 20 years, AllSafe IT has protected small and mid-sized businesses across Southern California from our local office in Los Angeles. We diagnose your environment before recommending anything. Then, we build security that fits how your business actually operates."
     },
     {
       "_template": "splitContent",
@@ -52,71 +50,85 @@
       "imageAlt": "Cybersecurity managed services covering layered defense"
     },
     {
-      "_template": "serviceCardGrid",
+      "_template": "coverageTabs",
       "heading": "Complete Cybersecurity for Los Angeles Business Environments",
       "lead": "Protect your business with layered cybersecurity services designed to reduce risk, strengthen defenses, and support your day-to-day operations.",
-      "cards": [
+      "panels": [
         {
           "heading": "Penetration Testing",
-          "tagline": "Find your vulnerabilities before an attacker does.",
-          "body": "Our penetration testing covers network, web application, wireless, and social engineering vectors. The output isn't just a list of findings — it's a prioritized remediation plan that tells you what to fix first, why it matters, and how long your window of exposure is. For businesses subject to HIPAA, PCI-DSS, or other compliance frameworks, documented penetration testing is often a requirement, not a recommendation.",
-          "href": "/services/cybersecurity/penetration-testing",
-          "label": "Explore Penetration Testing"
+          "paragraphs": [
+            "Finding your vulnerabilities before an attacker does is the most direct way to reduce risk. Our penetration testing services cover network, web application, wireless, and social engineering vectors.",
+            "The output isn’t just a list of findings. It’s a prioritized remediation plan that tells you what to fix first, why it matters, and how long your window of exposure is. For businesses subject to HIPAA, PCI-DSS, or other compliance frameworks, documented penetration testing is often a requirement, not a recommendation.",
+            "Pen testing also serves as an honest benchmark. It tells you how your existing defenses perform against real-world attack techniques."
+          ]
         },
         {
           "heading": "Managed Firewall",
-          "tagline": "A firewall that doesn't get stale.",
-          "body": "AllSafe IT manages next-generation firewalls using Sophos and Cisco Meraki, with continuous policy tuning, intrusion detection and prevention (IDS/IPS), and Zero Trust network access. Monthly security reviews ensure your firewall rules reflect your current business environment, not what your environment looked like when the system was first set up.",
-          "href": "/services/cybersecurity/managed-firewall",
-          "label": "Explore Managed Firewall"
+          "paragraphs": [
+            "A firewall that was configured three years ago and never revisited is not protecting your business. Threat actors are constantly probing for misconfigurations, outdated rules, and open ports that shouldn’t be open.",
+            "AllSafe IT manages next-generation firewalls using Sophos and Cisco Meraki, with continuous policy tuning, intrusion detection and prevention (IDS/IPS), and Zero Trust network access. Zero Trust means every user and every device is verified before being granted access, regardless of whether they are inside or outside the office.",
+            "Monthly security reviews ensure your firewall rules reflect your current business environment, not what your environment looked like when the system was first set up."
+          ]
         },
         {
           "heading": "Security Awareness Training",
-          "tagline": "Train your team to spot what filters miss.",
-          "body": "Our program uses role-based training modules and simulated phishing campaigns to build recognition and response. Employees learn to identify social engineering, suspicious attachments, and credential harvesting attempts before they become incidents. Training content updates as the threat environment changes.",
-          "href": "/services/cybersecurity/security-awareness-training",
-          "label": "Explore Awareness Training"
+          "paragraphs": [
+            "The most expensive firewall in the world won’t stop an employee from clicking a convincing phishing link. Human error is involved in the majority of security incidents. Training is not optional.",
+            "Our security awareness program uses role-based training modules and simulated phishing campaigns to build recognition and response. Employees learn to identify social engineering, suspicious attachments, and credential harvesting attempts before they become incidents.",
+            "Training content updates as the threat environment changes. A campaign using AI-generated voice messages to impersonate executives requires different recognition skills than a traditional phishing email. The curriculum reflects that."
+          ]
         },
         {
           "heading": "Email Security",
-          "tagline": "Stop the #1 attack vector for small business.",
-          "body": "We deploy layered email protection using Mimecast and Ironscales. DMARC enforcement prevents attackers from spoofing your domain. Advanced filtering blocks malicious attachments and links before they reach inboxes. Compliance-ready configurations protect regulated industries from data exposure through email.",
-          "href": "/services/cybersecurity/email-security",
-          "label": "Explore Email Security"
+          "paragraphs": [
+            "The majority of successful cyberattacks start with an email. According to [Verizon’s 2024 Data Breach Investigations Report](https://www.verizon.com/business/resources/reports/dbir/), phishing was involved in a significant portion of breaches across industries. Business email compromise (BEC), where an attacker impersonates a vendor or executive, has cost companies billions.",
+            "We deploy layered email protection using Mimecast and Ironscales. DMARC enforcement prevents attackers from spoofing your domain. Advanced filtering blocks malicious attachments and links before they reach inboxes. Compliance-ready configurations protect regulated industries from data exposure through email.",
+            "No filter catches everything. That is why email security works best as part of a broader layered defense, not as a standalone solution."
+          ]
         },
         {
           "heading": "Cybersecurity and Antivirus",
-          "tagline": "Beyond a list of known threats.",
-          "body": "Next-generation endpoint protection with managed detection and response (MDR) capabilities, real-time threat intelligence, and continuous monitoring through a 24/7 security operations center. Endpoint detection and response (EDR) tools protect every device on your network, containing threats quickly and limiting damage before it spreads. For businesses running Microsoft 365, Microsoft Defender integrates directly into your existing environment.",
-          "href": "/services/cybersecurity/cybersecurity-and-antivirus",
-          "label": "Explore Cybersecurity & Antivirus"
+          "paragraphs": [
+            "Antivirus software alone compares files against a list of known threats. Our cybersecurity and antivirus services go further. We deploy next-generation endpoint protection with managed detection and response (MDR) capabilities, real-time threat intelligence, and continuous monitoring through a 24/7 security operations center. Endpoint detection and response (EDR) tools protect every device on your network, containing threats quickly and limiting damage before it spreads.",
+            "For businesses running Microsoft 365, Microsoft Defender integrates directly into your existing environment for seamless protection across your users and devices."
+          ]
         }
       ]
     },
     {
       "_template": "whyChooseAccordion",
       "heading": "Additional Security Services for LA Businesses",
-      "intro": "Some businesses need protections beyond the standard security stack. Industry regulations, client contracts, or a specific risk event can create requirements that go further. Not every business needs all of these — AllSafe IT assesses your current risk profile before recommending additional services.",
+      "intro": "Some businesses need protections beyond the standard security stack. Industry regulations, client contracts, or a specific risk event can create requirements that go further. Not every business needs all of these. AllSafe IT assesses your current risk profile before recommending additional services. The goal is appropriate protection, not a longer invoice.",
       "items": [
         {
           "label": "Dark web monitoring",
-          "body": "Stolen credentials from past breaches are bought and sold on the dark web, often long before anyone notices. AllSafe IT monitors for exposed usernames, passwords, and business data tied to your domain and alerts you before those credentials are used against you."
+          "body": "Stolen credentials from past breaches are bought and sold on the dark web, often long before anyone notices. AllSafe IT monitors for exposed usernames, passwords, and business data tied to your domain and alerts you before those credentials are used against you.",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\"><path d=\"M128 64C92.7 64 64 92.7 64 128L64 512C64 547.3 92.7 576 128 576L329.2 576C293 533.4 272 478.5 272 420.4L272 389.3C272 354.9 294 324.3 326.7 313.4L438.7 276.1C441.8 275.1 444.9 274.3 448 273.6L448 234.5C448 217.5 441.3 201.2 429.3 189.2L322.7 82.7C310.7 70.7 294.5 64 277.5 64L128 64zM389.5 240L296 240C282.7 240 272 229.3 272 216L272 122.5L389.5 240zM477.3 552.5L464 558.8L464 370.7L560 402.7L560 422.3C560 478.1 527.8 528.8 477.3 552.6zM453.9 323.5L341.9 360.8C328.8 365.2 320 377.4 320 391.2L320 422.3C320 496.7 363 564.4 430.2 596L448.7 604.7C453.5 606.9 458.7 608.1 463.9 608.1C469.1 608.1 474.4 606.9 479.1 604.7L497.6 596C565 564.3 608 496.6 608 422.2L608 391.1C608 377.3 599.2 365.1 586.1 360.7L474.1 323.4C467.5 321.2 460.4 321.2 453.9 323.4z\"></path></svg>",
+          "iconClass": "lightbackground"
         },
         {
           "label": "Vulnerability scanning and management",
-          "body": "Knowing where your weaknesses are is the first step to fixing them. AllSafe IT runs regular vulnerability scans across your network, applications, and devices, then prioritizes findings so your team addresses the highest-risk exposures first. Required for many compliance frameworks including PCI-DSS and HIPAA."
+          "body": "Knowing where your weaknesses are is the first step to fixing them. AllSafe IT runs regular vulnerability scans across your network, applications, and devices, then prioritizes findings so your team addresses the highest-risk exposures first. Required for many compliance frameworks including PCI-DSS and HIPAA.",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\"><path d=\"M232 120L232 160L153.9 160C139.6 160 128 171.6 128 185.9C128 189.9 128.9 193.9 130.7 197.5L164.1 264.3C152.7 266.1 143.9 276 143.9 288C143.9 301.3 154.6 312 167.9 312L173.5 312L159.9 448L103.7 518.3C98.7 524.6 95.9 532.4 95.9 540.5C95.9 560.1 111.8 576 131.4 576L380.3 576C399.9 576 415.8 560.1 415.8 540.5C415.8 532.4 413.1 524.6 408 518.3L352 448L338.4 312L344 312C357.3 312 368 301.3 368 288C368 276.1 359.3 266.1 347.8 264.3L381.2 197.5C383 193.9 383.9 189.9 383.9 185.9C383.9 171.6 372.3 160 358 160L279.9 160L279.9 120L295.9 120C309.2 120 319.9 109.3 319.9 96C319.9 82.7 309.3 72 296 72L280 72L280 56C280 42.7 269.3 32 256 32C242.7 32 232 42.7 232 56L232 72L216 72C202.7 72 192 82.7 192 96C192 109.3 202.7 120 216 120L232 120zM389.8 343.6L398.3 429.1L445.7 488.3L449.9 494C459.1 507.7 464 523.9 464 540.5C464 553.2 461.2 565.3 456.1 576L539.2 576C559.5 576 576 559.5 576 539.2C576 531.9 573.8 524.8 569.8 518.8L544 480.1L544 416.1L557.3 402.8C569.3 390.8 576 374.5 576 357.5L576 256C576 238.3 561.7 224 544 224C526.3 224 512 238.3 512 256L512 272L480 272L480 256C480 238.3 465.7 224 448 224C430.3 224 416 238.3 416 256L416 288C416 310.4 405.8 330.4 389.8 343.6z\"></path></svg>",
+          "iconClass": "lightbackground"
         },
         {
           "label": "Incident response planning",
-          "body": "When an attack happens, the decisions made in the first hour determine the outcome. AllSafe IT builds a documented incident response plan specific to your environment, so your team knows exactly what to do and who to call before a crisis requires those answers."
+          "body": "When an attack happens, the decisions made in the first hour determine the outcome. AllSafe IT builds a documented incident response plan specific to your environment, so your team knows exactly what to do and who to call before a crisis requires those answers.",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\"><path d=\"M296.5 69.2C311.4 62.3 328.6 62.3 343.5 69.2L562.1 170.2C570.6 174.1 576 182.6 576 192C576 201.4 570.6 209.9 562.1 213.8L343.5 314.8C328.6 321.7 311.4 321.7 296.5 314.8L77.9 213.8C69.4 209.8 64 201.3 64 192C64 182.7 69.4 174.1 77.9 170.2L296.5 69.2zM112.1 282.4L276.4 358.3C304.1 371.1 336 371.1 363.7 358.3L528 282.4L562.1 298.2C570.6 302.1 576 310.6 576 320C576 329.4 570.6 337.9 562.1 341.8L343.5 442.8C328.6 449.7 311.4 449.7 296.5 442.8L77.9 341.8C69.4 337.8 64 329.3 64 320C64 310.7 69.4 302.1 77.9 298.2L112 282.4zM77.9 426.2L112 410.4L276.3 486.3C304 499.1 335.9 499.1 363.6 486.3L527.9 410.4L562 426.2C570.5 430.1 575.9 438.6 575.9 448C575.9 457.4 570.5 465.9 562 469.8L343.4 570.8C328.5 577.7 311.3 577.7 296.4 570.8L77.9 469.8C69.4 465.8 64 457.3 64 448C64 438.7 69.4 430.1 77.9 426.2z\"></path></svg>",
+          "iconClass": "lightbackground"
         },
         {
           "label": "SIEM services",
-          "body": "For businesses managing complex environments or multiple locations, a Security Information and Event Management (SIEM) platform provides centralized visibility across every system and user. AllSafe IT deploys and manages SIEM so your security data is aggregated, analyzed, and acted on in real time."
+          "body": "For businesses managing complex environments or multiple locations, a Security Information and Event Management (SIEM) platform provides centralized visibility across every system and user. AllSafe IT deploys and manages SIEM so your security data is aggregated, analyzed, and acted on in real time.",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 512 512\" fill=\"currentColor\"><path d=\"M256 0a64 64 0 1 1 0 128 64 64 0 1 1 0-128zm96 312c0 25-12.7 47-32 59.9l0 92.1c0 26.5-21.5 48-48 48l-32 0c-26.5 0-48-21.5-48-48l0-92.1C172.7 359 160 337 160 312l0-40c0-53 43-96 96-96s96 43 96 96l0 40zM96 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112zm16 240l0 32c0 32.5 12.1 62.1 32 84.7l0 75.3c0 1.2 0 2.5 .1 3.7-8.5 7.6-19.7 12.3-32.1 12.3l-32 0c-26.5 0-48-21.5-48-48l0-56.6C12.9 364.4 0 343.7 0 320l0-32c0-53 43-96 96-96 12.7 0 24.8 2.5 35.9 6.9-12.6 21.4-19.9 46.4-19.9 73.1zM368 464l0-75.3c19.9-22.5 32-52.2 32-84.7l0-32c0-26.7-7.3-51.6-19.9-73.1 11.1-4.5 23.2-6.9 35.9-6.9 53 0 96 43 96 96l0 32c0 23.7-12.9 44.4-32 55.4l0 56.6c0 26.5-21.5 48-48 48l-32 0c-12.3 0-23.6-4.6-32.1-12.3 0-1.2 .1-2.5 .1-3.7zM416 32a56 56 0 1 1 0 112 56 56 0 1 1 0-112z\"></path></svg>",
+          "iconClass": "lightbackground"
         },
         {
           "label": "Continuous monitoring & optimization",
-          "body": "Threats change. Your defenses need to keep pace. AllSafe IT reviews your security posture on an ongoing basis, updating rules, refining detection logic, and adjusting controls as your business grows and the threat environment shifts."
+          "body": "Threats change. Your defenses need to keep pace. AllSafe IT reviews your security posture on an ongoing basis, updating rules, refining detection logic, and adjusting controls as your business grows and the threat environment shifts.",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\"><path d=\"M415.9 274.5C428.1 271.2 440.9 277 446.4 288.3L465 325.9C475.3 327.3 485.4 330.1 494.9 334L529.9 310.7C540.4 303.7 554.3 305.1 563.2 314L582.4 333.2C591.3 342.1 592.7 356.1 585.7 366.5L562.4 401.4C564.3 406.1 566 411 567.4 416.1C568.8 421.2 569.7 426.2 570.4 431.3L608.1 449.9C619.4 455.5 625.2 468.3 621.9 480.4L614.9 506.6C611.6 518.7 600.3 526.9 587.7 526.1L545.7 523.4C539.4 531.5 532.1 539 523.8 545.4L526.5 587.3C527.3 599.9 519.1 611.3 507 614.5L480.8 621.5C468.6 624.8 455.9 619 450.3 607.7L431.7 570.1C421.4 568.7 411.3 565.9 401.8 562L366.8 585.3C356.3 592.3 342.4 590.9 333.5 582L314.3 562.8C305.4 553.9 304 540 311 529.5L334.3 494.5C332.4 489.8 330.7 484.9 329.3 479.8C327.9 474.7 327 469.6 326.3 464.6L288.6 446C277.3 440.4 271.6 427.6 274.8 415.5L281.8 389.3C285.1 377.2 296.4 369 309 369.8L350.9 372.5C357.2 364.4 364.5 356.9 372.8 350.5L370.1 308.7C369.3 296.1 377.5 284.7 389.6 281.5L415.8 274.5zM448.4 404C424.1 404 404.4 423.7 404.5 448.1C404.5 472.4 424.2 492 448.5 492C472.8 492 492.5 472.3 492.5 448C492.4 423.6 472.7 404 448.4 404zM192.4 148C168.1 148 148.4 167.7 148.4 192C148.4 216.3 168.1 236 192.4 236C216.7 236 236.4 216.3 236.4 192C236.4 167.7 216.7 148 192.4 148z\"></path></svg>",
+          "iconClass": "lightbackground"
         }
       ],
       "image": "/images/personalized-it-support.jpg",
@@ -126,7 +138,7 @@
     {
       "_template": "splitContent",
       "heading": "Compliance Is a Legal Obligation in California, Not a Best Practice",
-      "body": "California businesses operate under a more demanding compliance environment than most states. The CCPA requires businesses to protect consumer data and disclose how it is used. Violations can result in statutory damages of $100 to $750 per consumer per incident, plus civil penalties.\n\nThat is separate from federal requirements. Healthcare organizations must meet HIPAA. Businesses processing payment cards must comply with PCI-DSS. Technology companies handling client data often need SOC 2 alignment for enterprise contracts.\n\nAllSafe IT maps your security controls to the frameworks that apply to your business. The work doesn't stop after an initial assessment. Compliance requires ongoing monitoring, updated documentation, and controls that adapt as regulations change.",
+      "body": "<p>California businesses operate under a more demanding compliance environment than most states. The CCPA requires businesses to protect consumer data and disclose how it is used. Violations can result in statutory damages of $100 to $750 per consumer per incident, plus civil penalties.</p><p>That is separate from federal requirements. Healthcare organizations must meet HIPAA. Businesses processing payment cards must comply with PCI-DSS. Technology companies handling client data often need SOC 2 alignment for enterprise contracts.</p><p>AllSafe IT maps your security controls to the frameworks that apply to your business. The work doesn't stop after an initial assessment. Compliance requires ongoing monitoring, updated documentation, and controls that adapt as regulations change.</p><div class=\"compliance-table-wrap\"><table class=\"allsafe-compliance-table\"><thead><tr><th>Framework</th><th>Who It Applies To</th><th>What AllSafe IT Provides</th></tr></thead><tbody><tr><td>CCPA</td><td>California businesses handling consumer data</td><td>Data access controls, documentation, breach response procedures</td></tr><tr><td>HIPAA</td><td>Healthcare providers and business associates</td><td>Risk assessments, M365 hardening, 24/7 audit logs</td></tr><tr><td>PCI-DSS</td><td>Businesses processing payment card data</td><td>Network segmentation, vulnerability scanning, compliance reporting</td></tr><tr><td>SOC 2</td><td>Technology and service businesses</td><td>Control mapping, evidence collection, ongoing monitoring</td></tr><tr><td>NIST CSF</td><td>Any organization seeking a security baseline</td><td>Framework alignment across all security layers</td></tr></tbody></table></div>",
       "image": "/images/allsafe-employee-1.avif",
       "imageAlt": "Compliance specialists supporting Los Angeles businesses"
     },
@@ -145,19 +157,19 @@
       "intro": "Becoming a client doesn't mean handing over access and waiting for an incident report. AllSafe IT's process is structured to give you visibility, not just protection.",
       "items": [
         {
-          "term": "Security Assessment.",
+          "term": "Step 1: Security Assessment",
           "body": "Before recommending anything, AllSafe IT evaluates your current environment. The assessment covers your existing tools, network configuration, access controls, backup status, and compliance gaps. The findings determine the right security approach for your business, not a pre-packaged product tier."
         },
         {
-          "term": "Layered Defense Deployment.",
+          "term": "Step 2: Layered Defense Deployment",
           "body": "Based on the assessment, AllSafe IT configures and deploys the appropriate security layers. This includes endpoint protection, email security, firewall management, and monitoring tools calibrated to your specific environment. Nothing is deployed until it is configured correctly."
         },
         {
-          "term": "Continuous Monitoring and Response.",
+          "term": "Step 3: Continuous Monitoring and Response",
           "body": "Once deployed, your environment is monitored 24 hours a day. The SIEM platform aggregates data from all security layers. Security analysts investigate alerts. Behavioral analysis flags anomalies that standard rules might miss. Your defenses improve over time as threat intelligence is incorporated into the monitoring environment."
         },
         {
-          "term": "Reporting and Strategic Review.",
+          "term": "Step 4: Reporting and Strategic Review",
           "body": "You receive regular reporting on your security posture, incidents detected, and any changes to your risk profile. An account strategist reviews the findings with you and recommends adjustments as your business changes. Security is not a static state. The reviews keep it current."
         }
       ],
@@ -166,12 +178,96 @@
       "bg": "plain"
     },
     {
-      "_template": "splitContent",
+      "_template": "sectionCenteredCards",
       "heading": "Local Cybersecurity Support Across Los Angeles",
-      "body": "AllSafe IT's Los Angeles office is located at 1800 N. Vine St, Los Angeles, CA. Our Los Angeles Managed IT team serves businesses across Hollywood, Burbank, Glendale, Santa Monica, Culver City, and the broader Los Angeles area.\n\nOur Pasadena office supports clients throughout the San Gabriel Valley, while our Orange County team covers Newport Beach, and surrounding cities.\n\nLocal presence means a technician who knows your environment can be on-site when remote resolution isn't sufficient. For security incidents, that proximity has real value.",
-      "image": "/images/office.avif",
-      "imageAlt": "AllSafe IT local cybersecurity support across Los Angeles",
-      "imageRight": true
+      "intro": {
+        "type": "root",
+        "children": [
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "AllSafe IT's Los Angeles office is located at 1800 N. Vine St, Los Angeles, CA. Our "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-los-angeles",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Los Angeles Managed IT team"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " serves businesses across "
+              },
+              {
+                "type": "a",
+                "url": "/hollywood-it-support",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Hollywood"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ", Burbank, Glendale, Santa Monica, Culver City, and the broader Los Angeles area."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Our "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-pasadena",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Pasadena office"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " supports clients throughout the San Gabriel Valley, while our "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-orange-county",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Orange County team"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " covers Newport Beach, and surrounding cities."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Local presence means a technician who knows your environment can be on-site when remote resolution isn't sufficient. For security incidents, that proximity has real value."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "_template": "faqSection",

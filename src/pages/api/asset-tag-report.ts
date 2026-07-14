@@ -1,6 +1,13 @@
 import type { APIContext } from 'astro';
 import type { FormEnv } from '../../lib/forms/types';
 import { verifyCaptcha } from '../../lib/forms/recaptcha';
+import {
+  isDisposableEmail,
+  isHoneypotFilled,
+  isOriginAllowed,
+  isSpamContent,
+  isTooFast,
+} from '../../lib/forms/validate';
 import { log } from '../../lib/forms/log';
 import {
   loadEmailConfig,
@@ -47,6 +54,18 @@ export async function POST(context: APIContext): Promise<Response> {
   const submissionId = crypto.randomUUID();
   log({ level: 'info', event: 'asset_tag_received', submissionId });
 
+  // ── 0. Origin check ─────────────────────────────────────────────
+  if (!isOriginAllowed(context.request)) {
+    log({
+      level: 'warn',
+      event: 'asset_tag_origin_rejected',
+      submissionId,
+      origin: context.request.headers.get('origin') ?? null,
+      referer: context.request.headers.get('referer') ?? null,
+    });
+    return json({ ok: false, error: 'bad_origin' }, 403);
+  }
+
   // ── 1. Parse multipart ────────────────────────────────────────────
   let formData: FormData;
   try {
@@ -59,6 +78,18 @@ export async function POST(context: APIContext): Promise<Response> {
       message: err instanceof Error ? err.message : String(err),
     });
     return json({ ok: false, error: 'bad_request' }, 400);
+  }
+
+  // ── 1a. Honeypot ────────────────────────────────────────────────
+  if (isHoneypotFilled(formData)) {
+    log({ level: 'warn', event: 'asset_tag_honeypot_filled', submissionId });
+    return json({ ok: true, submissionId }, 200);
+  }
+
+  // ── 1b. Timing gate ─────────────────────────────────────────────
+  if (isTooFast(formData)) {
+    log({ level: 'warn', event: 'asset_tag_timing_gate_rejected', submissionId });
+    return json({ ok: true, submissionId }, 200);
   }
 
   // ── 2. Validate required fields ───────────────────────────────────
@@ -96,6 +127,32 @@ export async function POST(context: APIContext): Promise<Response> {
       missing,
     });
     return json({ ok: false, error: 'missing_fields', missing }, 400);
+  }
+
+  // ── 2a. Spam content — check name/company for URLs; keywords across all text
+  const spam = isSpamContent({
+    nameFields: [fields.reporterName, fields.reporterCompany],
+    allText: [
+      fields.reporterName,
+      fields.reporterCompany,
+      fields.reporterEmail,
+      fields.notes,
+    ].join(' '),
+  });
+  if (spam.spam) {
+    log({ level: 'warn', event: 'asset_tag_spam_content_rejected', submissionId, reason: spam.reason });
+    return json({ ok: true, submissionId }, 200);
+  }
+
+  // ── 2b. Disposable email ────────────────────────────────────────
+  if (isDisposableEmail(fields.reporterEmail)) {
+    log({
+      level: 'warn',
+      event: 'asset_tag_disposable_email_rejected',
+      submissionId,
+      email: fields.reporterEmail,
+    });
+    return json({ ok: true, submissionId }, 200);
   }
 
   // ── 3. Captcha ────────────────────────────────────────────────────

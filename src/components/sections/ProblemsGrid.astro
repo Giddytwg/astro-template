@@ -167,13 +167,15 @@ const colB = problems.slice(half);
     display: block;
   }
 
-  /* Webflow `.accordion-title.no_padding` — 1.4rem dark heading, no padding. */
+  /* Webflow `.accordion-title.no_padding` — 1.4rem dark heading, no padding.
+     Line-height 1.4 mirrors WF live: 22.4px × 1.4 = 31.36px. Was 1.3
+     (29.12px) — read visibly tighter than WF on side-by-side. */
   .accordion-title.no_padding {
     margin: 0;
     padding: 0;
     color: var(--color-brand-dark);
     font-size: 1.4rem;
-    line-height: 1.3;
+    line-height: 1.4;
     font-weight: 500;
   }
 

@@ -38,15 +38,15 @@
       "_template": "splitContent"
     },
     {
-      "heading": "",
-      "lead": "",
+      "heading": "Industries we serve",
+      "lead": "Our IT support caters to industries with unique technology needs and challenges. Key industries we serve include:",
       "_template": "industriesGrid"
     },
     {
-      "heading": "Serving manufacturing companies in Los Angeles?\n",
-      "lead": "Download our free co-managed IT guide built specifically for LA manufacturing firms — covering compliance, OT/IT integration, and scalable support models.\n",
-      "ctaLabel": "Download the guide",
-      "ctaHref": "/co-managed-it-for-small-businesses-ebook",
+      "heading": "Serving manufacturing companies in Los Angeles?",
+      "lead": "<a href=\"/it-services-for-manufacturing-los-angeles\">Download our Co-Managed IT Guide for Manufacturing Companies</a><br /><a href=\"/it-services-for-manufacturing-los-angeles\">Co-Managed IT for Manufacturing Companies — Los Angeles</a><br /><br />Manufacturing IT resources: Co-Managed IT for Manufacturing Companies in Los Angeles<br /><a href=\"/it-services-for-manufacturing-los-angeles\">Co-Managed IT for Manufacturing — Los Angeles Guide</a><br /><a href=\"/it-services-for-manufacturing-los-angeles\">Co-Managed IT for Manufacturing — Download our Los Angeles guide</a>",
+      "ctaLabel": "",
+      "ctaHref": "",
       "_template": "ctaBanner"
     },
     {

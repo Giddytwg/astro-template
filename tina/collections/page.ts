@@ -286,6 +286,36 @@ const CONTENT_BLOCKS: Template[] = [
     ],
   },
   {
+    // Distinct from `serviceCardList` — this variant renders WF's
+    // service-pillar `.light-card` pattern: off-white card, a per-item
+    // "Explore [heading]" badge link at the bottom, hover flips bg to
+    // brand-dark + text to white (link stays accent-blue).
+    name: "serviceCardLink",
+    label: "Service card (link)",
+    fields: [
+      { type: "rich-text", name: "heading", label: "Heading" },
+      { type: "rich-text", name: "lead", label: "Lead paragraph" },
+      {
+        type: "object",
+        name: "items",
+        label: "Cards",
+        list: true,
+        ui: { itemProps: (i) => ({ label: i?.title ?? "Card" }) },
+        fields: [
+          { type: "rich-text", name: "title", label: "Title" },
+          { type: "rich-text", name: "description", label: "Description" },
+          {
+            type: "string",
+            name: "href",
+            label: "Link URL",
+            description:
+              "Destination for the 'Explore [title]' badge link at the bottom of the card.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     name: "valueMetrics",
     label: "Value metrics (stat cards)",
     fields: [
@@ -569,10 +599,14 @@ const CONTENT_BLOCKS: Template[] = [
         fields: [
           { type: "string", name: "heading", label: "Tab label / panel heading" },
           {
-            type: "string",
+            // Rich-text so editors can add inline links / bold / italic via
+            // the Tina toolbar. Component parses with `richTextToHtmlInline`
+            // which handles both JSON trees and plain strings, so any
+            // legacy string values already saved keep rendering unchanged.
+            // See feedback-rich-text-fields memory.
+            type: "rich-text",
             name: "intro",
             label: "Intro paragraph",
-            ui: { component: "textarea" },
           },
           {
             type: "object",
@@ -724,6 +758,19 @@ const EDITABLE_WIDGETS: Template[] = [
           },
           { type: "rich-text", name: "body", label: "Body" },
           { type: "image", name: "icon", label: "Icon (image — SVG/PNG)" },
+          {
+            type: "string",
+            name: "href",
+            label: "Link URL (optional)",
+            description:
+              "When set, renders an 'Explore [heading]' link at the bottom of the card (matches Webflow's home page cards).",
+          },
+          {
+            type: "string",
+            name: "linkLabel",
+            label: "Link label (optional)",
+            description: "Overrides the default 'Explore [heading]' text.",
+          },
         ],
       },
     ],
@@ -877,7 +924,28 @@ const EDITABLE_WIDGETS: Template[] = [
         name: "lead",
         label: "Lead paragraph",
         description:
-          "Editor controls heading + lead. Industry cards are pulled from the Industries collection.",
+          "Editor controls heading + lead. If `Cards` below is empty, the grid falls back to the shared industries list in src/data/industries.ts.",
+      },
+      {
+        type: "object",
+        name: "cards",
+        label: "Cards (overrides shared industries list)",
+        description:
+          "Populate to render editor-controlled cards for this page (e.g. the home page uses different copy than /industries). Leave empty to use the shared list.",
+        list: true,
+        ui: { itemProps: (i) => ({ label: "Industry card" }) },
+        // heading + description are rich-text so this block's cards subfields
+        // line up with every other `cards[]` block on a page — Tina unions
+        // same-named subfields across templates and would fail codegen if the
+        // types diverged.
+        fields: [
+          { type: "rich-text", name: "heading", label: "Card heading (e.g. Manufacturing)" },
+          { type: "rich-text", name: "description", label: "Description" },
+          { type: "string", name: "href", label: "Link URL" },
+          { type: "string", name: "linkLabel", label: "Link label (optional — defaults to heading)" },
+          { type: "image", name: "iconWhite", label: "Icon (white variant, shown on hover)" },
+          { type: "image", name: "iconBlue", label: "Icon (blue variant, shown by default)" },
+        ],
       },
     ],
   },
