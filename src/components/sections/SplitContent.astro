@@ -121,6 +121,40 @@ const headingHtml = richTextToHtmlInline(heading);
     margin-top: 1rem;
   }
 
+  /* Body text — WF live renders these bodies in true black; ours was
+     inheriting `--color-text-base` (#333). Bump to `--color-brand-dark`
+     for closer parity while staying inside the design system. Cascades
+     to any child paragraphs / table cells so rich bodies with inline
+     tables (Cloud LA Public/Private) stay consistent. */
+  .split-body { color: var(--color-brand-dark); }
+  .split-body :global(p),
+  .split-body :global(li) {
+    color: inherit;
+  }
+  /* Rich-text `<h3>` subsections inside a split body — WF renders these
+     as small bold subheadings (h4-scale). Our global `h3` is 40px which
+     read WAY heavier than WF's inline subheadings. Scope to `.split-body`
+     so global h3 elsewhere is untouched. Uses the same 22.4px/500/1.4
+     rhythm as `.accordion-title.no_padding` for design consistency. */
+  .split-body :global(h3) {
+    margin: 1.25rem 0 0.35rem 0;
+    font-family: var(--font-headings);
+    font-size: 1.4rem;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--color-brand-dark);
+  }
+  .split-body :global(h3:first-child) { margin-top: 0; }
+  /* Same treatment for h4 (in case editors ever use `#### `). */
+  .split-body :global(h4) {
+    margin: 1rem 0 0.35rem 0;
+    font-family: var(--font-headings);
+    font-size: 1.15rem;
+    line-height: 1.4;
+    font-weight: 500;
+    color: var(--color-brand-dark);
+  }
+
   @media (max-width: 991px) {
     .split-grid {
       grid-template-columns: 1fr;

@@ -86,7 +86,49 @@
     },
     {
       "_template": "serviceCardGrid",
-      "heading": "IT Support Beverly Hills: Complete Coverage"
+      "heading": "IT Support Beverly Hills: Complete Coverage",
+      "cards": [
+        {
+          "heading": "Managed IT Services",
+          "tagline": "IT that works for you, not against you.",
+          "body": "Our help desk responds in seconds with professional team members who solve problems efficiently around the clock. We manage Microsoft 365, optimize cloud environments, handle software updates, monitor network performance so your team focuses on core business activities. Proactive maintenance prevents issues before they impact productivity which matters when serving high-expectations clients who demand excellence in every interaction. Complete IT services Beverly Hills companies trust.",
+          "href": "/services/managed-it",
+          "linkLabel": "Explore Managed IT",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M160 96C124.7 96 96 124.7 96 160L96 224C96 259.3 124.7 288 160 288L480 288C515.3 288 544 259.3 544 224L544 160C544 124.7 515.3 96 480 96L160 96zM376 168C389.3 168 400 178.7 400 192C400 205.3 389.3 216 376 216C362.7 216 352 205.3 352 192C352 178.7 362.7 168 376 168zM432 192C432 178.7 442.7 168 456 168C469.3 168 480 178.7 480 192C480 205.3 469.3 216 456 216C442.7 216 432 205.3 432 192zM160 352C124.7 352 96 380.7 96 416L96 480C96 515.3 124.7 544 160 544L480 544C515.3 544 544 515.3 544 480L544 416C544 380.7 515.3 352 480 352L160 352zM376 424C389.3 424 400 434.7 400 448C400 461.3 389.3 472 376 472C362.7 472 352 461.3 352 448C352 434.7 362.7 424 376 424zM432 448C432 434.7 442.7 424 456 424C469.3 424 480 434.7 480 448C480 461.3 469.3 472 456 472C442.7 472 432 461.3 432 448z\"/></svg>"
+        },
+        {
+          "heading": "Managed Cybersecurity",
+          "tagline": "Security that lets you focus on winning.",
+          "body": "Phishing, ransomware, credential theft. Human-targeted threats target entertainment and finance companies daily. Our 24/7 Managed Detection and Response means certified security analysts actively monitoring environments stopping threats in real time. Safe Cloud monitoring protects Microsoft 365 from business email compromise and AI-powered attacks standard security tools miss. Cybersecurity Beverly Hills businesses depend on delivers enhanced security without internal expertise costs protecting sensitive data.",
+          "href": "/services/cybersecurity",
+          "linkLabel": "Explore Cybersecurity",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M320 64C324.6 64 329.2 65 333.4 66.9L521.8 146.8C543.8 156.1 560.2 177.8 560.1 204C559.6 303.2 518.8 484.7 346.5 567.2C329.8 575.2 310.4 575.2 293.7 567.2C121.3 484.7 80.6 303.2 80.1 204C80 177.8 96.4 156.1 118.4 146.8L306.7 66.9C310.9 65 315.4 64 320 64zM320 130.8L320 508.9C458 442.1 495.1 294.1 496 205.5L320 130.9L320 130.9z\"/></svg>"
+        },
+        {
+          "heading": "Strategic IT Consulting",
+          "tagline": "Technology roadmaps built for growth.",
+          "body": "Your business evolves in competitive landscapes. We assess where you are, map where you’re going, build IT strategies supporting expansion without disruption. From infrastructure planning to vendor evaluation to technology budgeting, we align investments with business goals driving measurable outcomes. This is how entertainment companies plan production infrastructure, financial firms prepare for scaling, professional services expand operations. IT consulting Beverly Hills organizations need creates IT solutions supporting unique demands and competitive advantage.",
+          "href": "/services/it-consulting",
+          "linkLabel": "Explore IT Consulting",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M280 152L360 152L360 200L280 200L280 152zM272 96C245.5 96 224 117.5 224 144L224 208C224 234.5 245.5 256 272 256L288 256L288 288L64 288C46.3 288 32 302.3 32 320C32 337.7 46.3 352 64 352L160 352L160 384L144 384C117.5 384 96 405.5 96 432L96 496C96 522.5 117.5 544 144 544L240 544C266.5 544 288 522.5 288 496L288 432C288 405.5 266.5 384 240 384L224 384L224 352L416 352L416 384L400 384C373.5 384 352 405.5 352 432L352 496C352 522.5 373.5 544 400 544L496 544C522.5 544 544 522.5 544 496L544 432C544 405.5 522.5 384 496 384L480 384L480 352L576 352C593.7 352 608 337.7 608 320C608 302.3 593.7 288 576 288L352 288L352 256L368 256C394.5 256 416 234.5 416 208L416 144C416 117.5 394.5 96 368 96L272 96zM480 440L488 440L488 488L408 488L408 440L480 440zM224 440L232 440L232 488L152 488L152 440L224 440z\"/></svg>"
+        },
+        {
+          "heading": "Infrastructure & Cloud",
+          "tagline": "Cloud solutions designed around your business.",
+          "body": "Microsoft 365 management, Azure optimization, cloud infrastructure built for how you actually work. We migrate smoothly, optimize spending, eliminate unnecessary tools, ensure cloud environments scale as you grow. Entertainment needs high-capacity storage. Finance requires secure transaction processing. Professional services need collaboration platforms. Retail operations need inventory management. Cloud services Beverly Hills area companies trust deliver operational efficiency improvements without wasted spending maximizing technology investments.",
+          "href": "/services/it-infrastructure-and-cloud",
+          "linkLabel": "Explore Infrastructure & Cloud",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M32 400C32 479.5 96.5 544 176 544L480 544C550.7 544 608 486.7 608 416C608 364.4 577.5 319.9 533.5 299.7C540.2 286.6 544 271.7 544 256C544 203 501 160 448 160C430.3 160 413.8 164.8 399.6 173.1C375.5 127.3 327.4 96 272 96C192.5 96 128 160.5 128 240C128 248 128.7 255.9 129.9 263.5C73 282.7 32 336.6 32 400z\"/></svg>"
+        },
+        {
+          "heading": "AllSafe Intelligence",
+          "tagline": "AI that amplifies your team.",
+          "body": "Foundation secured with fully managed IT services? Multiply what people accomplish. We identify where automation delivers impact, build AI-powered workflows integrating with existing systems, implement smoothly because we already manage your infrastructure. Entertainment automates production workflows. Finance streamlines client reporting. Professional services optimize documentation. Retail operations enhance inventory tracking. This is how technology becomes force multiplier moving your business forward helping Beverly Hills firms maintain competitive advantage across various industries.",
+          "href": "/services/it-consulting/artificial-intelligence",
+          "linkLabel": "Explore AllSafe Intelligence",
+          "icon": "<img src=\"/images/happy-robot-white.svg\" alt=\"\" width=\"32\" height=\"32\" loading=\"lazy\" />"
+        }
+      ]
     },
     {
       "_template": "numberedListSplit",
@@ -146,10 +188,11 @@
     {
       "_template": "serviceAreas",
       "heading": "Serving Beverly Hills' Business Hubs",
-      "addressLine": "Our mobile engineers support businesses throughout the Beverly Hills area. Whether you operate an entertainment company in the Golden Triangle, manage a professional services office along Rodeo Drive, run a financial firm near Wilshire Boulevard, or oversee luxury retail operations in commercial districts, we understand the unique needs and connectivity requirements across every business hub. We deliver efficient IT support Beverly Hills companies trust that transforms how your technology serves operations.",
+      "addressLine": "",
       "image": "/images/DSC_1834DSC_1833.avif",
       "imageAlt": "IT Help desk technician resolving a software issue via remote support.",
-      "bg": "plain"
+      "bg": "plain",
+      "body": "Our mobile engineers support businesses throughout the Beverly Hills area. Whether you operate an entertainment company in the Golden Triangle, manage a professional services office along Rodeo Drive, run a financial firm near Wilshire Boulevard, or oversee luxury retail operations in commercial districts, we understand the unique needs and connectivity requirements across every business hub. We deliver efficient IT support Beverly Hills companies trust that transforms how your technology serves operations."
     },
     {
       "_template": "accreditations",
@@ -159,13 +202,14 @@
     {
       "_template": "awardsBanner",
       "heading": "Award-winning IT Support in Beverly Hills",
-      "body": "",
+      "body": "Our steadfast commitment to providing top-tier IT support has earned us extensive acclaim and multiple awards as a leading IT company in Beverly Hills. Our dedication to excellence and effective problem-solving is consistently lauded by our clients, positioning us as a premier provider in the region.<br /><br />We pride ourselves on proactive strategies to keep our clients’ businesses secure and prosperous, continually gaining their trust and accolades.",
       "image": "/images/allsafeitdreamteam.jpg",
       "imageAlt": "Group photo of the technology partners at AllSafe IT LA headquarters"
     },
     {
       "_template": "testimonials",
-      "heading": "Reviews from our customers"
+      "heading": "Testimonials",
+      "lead": "See what our clients are saying about our IT services"
     },
     {
       "_template": "faqSection",
@@ -202,7 +246,8 @@
       ]
     },
     {
-      "_template": "contactSection"
+      "_template": "contactSection",
+      "body": "Let’s talk. No pressure. No lengthy presentations. Just an honest conversation about your current technology environment and where it supports your mission. We’ll assess what’s working, identify what could be better, and show you exactly what it takes to align your infrastructure with your business goals. If we can help, we’ll show you how. If we’re not the right fit, we’ll tell you that too. Because we want you to win.<br /><br />Schedule a free consultation."
     }
   ],
   "pageSettings": {

@@ -7,9 +7,12 @@
     {
       "heading": "IT Consulting Services Los Angeles\n",
       "lead": "Strategic IT Consulting Services for Los Angeles Businesses That Align Technology With Your Goals, Reduce Costs, and Support Long-Term Growth\n",
-      "image": "/images/ITconsultingservices.avif",
-      "imageAlt": "IT consulting services in Los Angeles",
-      "_template": "heroService"
+      "_template": "heroService",
+      "video": {
+        "poster": "/videos/itconsulting2_poster.0000000.jpg",
+        "mp4": "/videos/itconsulting2_mp4.mp4",
+        "webm": "/videos/itconsulting2_webm.webm"
+      }
     },
     {
       "crumbs": [
@@ -22,10 +25,6 @@
         }
       ],
       "_template": "breadcrumb"
-    },
-    {
-      "label": "Some of our multi-national partners\n",
-      "_template": "partnerMarquee"
     },
     {
       "heading": "Business-Focused IT Consulting Services in Los Angeles\n",
@@ -44,129 +43,179 @@
       "_template": "splitContent"
     },
     {
-      "heading": "IT Consulting Services AllSafe IT Provides in Los Angeles\n",
-      "lead": "Each of our consulting services is designed to solve a specific business problem. We never force you into bloated packages filled with services you don't actually need.\n",
-      "cards": [
+      "_template": "coverageTabs",
+      "heading": "IT Consulting Services AllSafe IT Provides in Los Angeles",
+      "lead": "Each of our consulting services is designed to solve a specific business problem. We never force you into bloated packages filled with services you don’t actually need.",
+      "panels": [
         {
           "heading": "Technology Alignment and IT Strategy",
-          "tagline": "Map every system to your real business goals.",
-          "body": "Our technology alignment process starts with an assessment of your current infrastructure. We map your existing systems to your business requirements, identify integration gaps, and build a prioritized roadmap for improvement. The process is designed to reduce IT costs by approximately 30% and eliminate the operational drag that disconnected systems create.\n",
-          "href": "/services/it-consulting/technology-alignment",
-          "label": "Explore Technology Alignment"
+          "paragraphs": [
+            "Most businesses add technology over time without a plan for how it all fits together. Systems that were purchased separately end up duplicating work, creating bottlenecks, or failing to connect at all.",
+            "Our technology alignment process starts with an assessment of your current infrastructure. We map your existing systems to your business requirements, identify integration gaps, and build a prioritized roadmap for improvement. The process is designed to reduce IT costs by approximately 30% and eliminate the operational drag that disconnected systems create. Furthermore, our implementation timelines always account for your day-to-day operations, ensuring changes are phased carefully to minimize disruption."
+          ]
         },
         {
           "heading": "Virtual CIO Services",
-          "tagline": "Executive technology leadership on a part-time basis.",
-          "body": "Our virtual CIO services give you executive-level technology leadership on a part-time basis. That includes technology roadmaps, risk management, vendor decisions, IT budget planning, and guidance on major technology investments. Clients who have implemented our vCIO services have successfully reduced downtime by 40% and cut overall IT costs by 30% within their first 90 days.\n",
-          "href": "/services/it-consulting/vcio-services",
-          "label": "Explore vCIO Services"
+          "paragraphs": [
+            "Not every Los Angeles business requires a full-time Chief Information Officer on their payroll, but almost all of them desperately need the high-level strategic thinking that comes with the role.",
+            "Our [virtual CIO services](/services/it-consulting/vcio-services) give you executive-level technology leadership on a part-time basis. That includes technology roadmaps, risk management, vendor decisions, IT budget planning, and guidance on major technology investments. In fact, clients who have implemented our vCIO services have successfully reduced downtime by 40% and cut overall IT costs by 30% within their first 90 days.",
+            "Your vCIO attends planning conversations, reviews strategic decisions, and keeps your technology aligned with where your business is going. No executive salary required."
+          ]
         },
         {
           "heading": "IT Audit and Compliance",
-          "tagline": "Pass California audits with confidence.",
-          "body": "Our IT audit and compliance services assess your systems against the frameworks that apply to your business — CCPA, HIPAA, PCI-DSS, SOC 2. We identify gaps before auditors do, build the documentation your controls require, and maintain ongoing monitoring so compliance doesn't slip between annual reviews.\n",
-          "href": "/services/it-consulting/it-audit-compliance",
-          "label": "Explore IT Audit & Compliance"
+          "paragraphs": [
+            "California businesses carry a compliance burden that businesses in most other states don’t face. CCPA applies to companies handling consumer data. HIPAA governs healthcare organizations. PCI-DSS covers payment card processing. SOC 2 is increasingly required for technology and professional services companies.",
+            "Our IT audit and compliance services assess your systems against the frameworks that apply to your business. We identify gaps before auditors do, build the documentation your controls require, and maintain ongoing monitoring so compliance doesn’t slip between annual reviews. A compliance audit is not a one-time event. Regulations change, systems change, and your documentation needs to reflect both."
+          ]
         },
         {
           "heading": "AI Automation and Robotic Process Automation",
-          "tagline": "Automation that integrates with your existing systems.",
-          "body": "Our AI automation consulting starts with a discovery phase. We map your current processes to identify where automation creates the most value. Implementation follows, using tools that integrate with your existing systems rather than replacing them. Clients see an average 35% reduction in processing time and 28% cost reduction within eight months.\n",
-          "href": "/services/it-consulting/artificial-intelligence",
-          "label": "Explore AI Automation"
+          "paragraphs": [
+            "Manual work that your team does every day is worth examining. Invoice processing, data entry, report generation, client onboarding steps: these are tasks that automation handles consistently and without errors. They do not need to take time away from work that requires human judgment.",
+            "Our AI automation consulting starts with a discovery phase. We map your current processes to identify where automation creates the most value. Implementation follows, using tools that integrate with your existing systems rather than replacing them. Clients see an average 35% reduction in processing time and 28% cost reduction within eight months.",
+            "For more targeted process automation, Our robotic process automation consulting handles specific workflow tasks. Data migration, scheduled reporting, and approval routing can all run automatically without requiring a full system overhaul."
+          ]
         },
         {
           "heading": "Application Development",
-          "tagline": "Custom software tailored to your workflows.",
-          "body": "Our application development team builds custom, lightweight software specifically tailored to your unique workflows. Every project is scoped with highly measurable outcomes in mind, focusing on reducing error rates, accelerating processing times, and ensuring clean integration with the tools your team already uses. For most small business projects, our development timelines run three to six months.\n",
-          "href": "/services/it-consulting/application-development",
-          "label": "Explore Application Development"
+          "paragraphs": [
+            "Off-the-shelf software rarely fits the way your business actually works. Gaps between what the software does and what your team needs get filled with manual workarounds, which create errors and slow things down.",
+            "Our application development team builds custom, lightweight software specifically tailored to your unique workflows. Every project is scoped with highly measurable outcomes in mind, focusing on reducing error rates, accelerating processing times, and ensuring clean integration with the tools your team already uses. For most small business projects, our development timelines run three to six months."
+          ]
         },
         {
           "heading": "HIPAA Security Consulting",
-          "tagline": "Healthcare-grade compliance, end to end.",
-          "body": "Our HIPAA security consulting covers risk assessments, network audits, staff training, and the configuration of Microsoft 365 and SharePoint environments to meet federal standards. Clients who have completed our HIPAA security process have successfully reduced their system vulnerabilities by 89% within just six months. We also provide continuous monitoring post-implementation to ensure your compliance posture always stays current.\n",
-          "href": "/services/it-consulting/hipaa-security-overview",
-          "label": "Explore HIPAA Consulting"
+          "paragraphs": [
+            "Healthcare organizations in Los Angeles face compliance requirements that go beyond standard IT security. Protected Health Information (PHI) must be secured across every single touchpoint, including local networks, employee emails, cloud storage, mobile devices, and third-party applications.",
+            "Our [HIPAA security consulting](/services/it-consulting/hipaa-security-overview) covers risk assessments, network audits, staff training, and the configuration of Microsoft 365 and SharePoint environments to meet federal standards. Clients who have completed our HIPAA security process have successfully reduced their system vulnerabilities by 89% within just six months. We also provide continuous monitoring post-implementation to ensure your compliance posture always stays current."
+          ]
         }
-      ],
-      "_template": "serviceCardGrid"
+      ]
     },
     {
-      "heading": "How Our IT Consulting Process Works\n",
-      "intro": "At AllSafe IT, we do not walk through your door with a pre-packaged solution. Instead, we arrive asking the right questions.\n",
-      "items": [
-        {
-          "term": "1. Discovery and assessment.",
-          "body": "The very first step is understanding exactly what you have. We review your current systems, daily workflows, legal compliance obligations, vendor contracts, and budget constraints. This is where we find the gaps that are costing you time or money.\n"
-        },
-        {
-          "term": "Roadmap Development.",
-          "body": "Based on the assessment, we build a prioritized plan. Each recommendation is mapped to a business outcome, not a technical specification. You know what you are getting, why it matters, and what it will cost.\n"
-        },
-        {
-          "term": "Implementation Support.",
-          "body": "Once the roadmap is approved, AllSafe IT handles the full configuration, deployment, and integration of the recommended changes. For businesses with internal IT staff, we work alongside your team, rather than trying to step around them.\n"
-        },
-        {
-          "term": "Ongoing Optimization.",
-          "body": "Technology requirements change as your business grows. We conduct regular strategic reviews to keep your roadmap current, flagging new operational opportunities and mitigating emerging risks long before they can impact your daily operations.\n"
-        }
-      ],
-      "outro": "",
+      "_template": "whyChooseAccordion",
+      "heading": "How Our IT Consulting Process Works",
+      "intro": "At AllSafe IT, we do not walk through your door with a pre-packaged solution. Instead, we arrive asking the right questions.",
       "image": "/images/managementservice.avif",
-      "imageAlt": "AllSafe IT consulting process for Los Angeles businesses",
-      "bg": "plain",
-      "_template": "numberedListSplit"
-    },
-    {
-      "heading": "IT Consulting for Los Angeles Industries\n",
-      "intro": "We know that different industries carry different technology requirements. AllSafe IT brings decades of specialized consulting experience across the core sectors that drive the Los Angeles business community.\n",
+      "imageAlt": "AllSafe IT consultants discussing an IT roadmap in Los Angeles",
+      "bg": "gradient",
       "items": [
         {
-          "label": "Healthcare",
-          "body": "Medical practices and healthcare organizations in Los Angeles need technology that supports HIPAA compliance and protects patient data at every touchpoint. AllSafe IT handles HIPAA risk assessments, secure Microsoft 365 configuration, and the documentation your organization needs to pass a compliance review.\n"
+          "label": "Discovery and assessment",
+          "body": "The very first step is understanding exactly what you have. We review your current systems, daily workflows, legal compliance obligations, vendor contracts, and budget constraints. This is where we find the gaps that are costing you time or money.",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\"><path d=\"M128 64C92.7 64 64 92.7 64 128L64 512C64 547.3 92.7 576 128 576L329.2 576C293 533.4 272 478.5 272 420.4L272 389.3C272 354.9 294 324.3 326.7 313.4L438.7 276.1C441.8 275.1 444.9 274.3 448 273.6L448 234.5C448 217.5 441.3 201.2 429.3 189.2L322.7 82.7C310.7 70.7 294.5 64 277.5 64L128 64zM389.5 240L296 240C282.7 240 272 229.3 272 216L272 122.5L389.5 240zM477.3 552.5L464 558.8L464 370.7L560 402.7L560 422.3C560 478.1 527.8 528.8 477.3 552.6zM453.9 323.5L341.9 360.8C328.8 365.2 320 377.4 320 391.2L320 422.3C320 496.7 363 564.4 430.2 596L448.7 604.7C453.5 606.9 458.7 608.1 463.9 608.1C469.1 608.1 474.4 606.9 479.1 604.7L497.6 596C565 564.3 608 496.6 608 422.2L608 391.1C608 377.3 599.2 365.1 586.1 360.7L474.1 323.4C467.5 321.2 460.4 321.2 453.9 323.4z\"></path></svg>",
+          "iconClass": "lightbackground"
         },
         {
-          "label": "Entertainment and Media",
-          "body": "Production companies, studios, and creative agencies in LA depend on reliable file infrastructure, secure collaboration tools, and protection for intellectual property. Our consulting work in this sector focuses on the technology that supports creative workflows without creating security exposure.\n"
+          "label": "Roadmap Development",
+          "body": "Based on the assessment, we build a prioritized plan. Each recommendation is mapped to a business outcome, not a technical specification. You know what you are getting, why it matters, and what it will cost.",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\"><path d=\"M232 120L232 160L153.9 160C139.6 160 128 171.6 128 185.9C128 189.9 128.9 193.9 130.7 197.5L164.1 264.3C152.7 266.1 143.9 276 143.9 288C143.9 301.3 154.6 312 167.9 312L173.5 312L159.9 448L103.7 518.3C98.7 524.6 95.9 532.4 95.9 540.5C95.9 560.1 111.8 576 131.4 576L380.3 576C399.9 576 415.8 560.1 415.8 540.5C415.8 532.4 413.1 524.6 408 518.3L352 448L338.4 312L344 312C357.3 312 368 301.3 368 288C368 276.1 359.3 266.1 347.8 264.3L381.2 197.5C383 193.9 383.9 189.9 383.9 185.9C383.9 171.6 372.3 160 358 160L279.9 160L279.9 120L295.9 120C309.2 120 319.9 109.3 319.9 96C319.9 82.7 309.3 72 296 72L280 72L280 56C280 42.7 269.3 32 256 32C242.7 32 232 42.7 232 56L232 72L216 72C202.7 72 192 82.7 192 96C192 109.3 202.7 120 216 120L232 120zM389.8 343.6L398.3 429.1L445.7 488.3L449.9 494C459.1 507.7 464 523.9 464 540.5C464 553.2 461.2 565.3 456.1 576L539.2 576C559.5 576 576 559.5 576 539.2C576 531.9 573.8 524.8 569.8 518.8L544 480.1L544 416.1L557.3 402.8C569.3 390.8 576 374.5 576 357.5L576 256C576 238.3 561.7 224 544 224C526.3 224 512 238.3 512 256L512 272L480 272L480 256C480 238.3 465.7 224 448 224C430.3 224 416 238.3 416 256L416 288C416 310.4 405.8 330.4 389.8 343.6z\"></path></svg>",
+          "iconClass": "lightbackground"
         },
         {
-          "label": "Manufacturing",
-          "body": "Supply chain data, production systems, and proprietary processes require technology that scales reliably as operations grow. We help Los Angeles manufacturers align IT infrastructure with operational goals and prepare for compliance requirements tied to their supply chain relationships.\n"
+          "label": "Implementation Support",
+          "body": "Once the roadmap is approved, AllSafe IT handles the full configuration, deployment, and integration of the recommended changes. For businesses with internal IT staff, we work alongside your team, rather than trying to step around them.",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\"><path d=\"M256.5 72C322.8 72 376.5 125.7 376.5 192C376.5 258.3 322.8 312 256.5 312C190.2 312 136.5 258.3 136.5 192C136.5 125.7 190.2 72 256.5 72zM226.7 368L286.1 368L287.6 368C274.7 394.8 279.8 426.2 299.1 447.5C278.9 469.8 274.3 503.3 289.7 530.9L312.2 571.3C313.1 572.9 314.1 574.5 315.1 576L78.1 576C61.7 576 48.4 562.7 48.4 546.3C48.4 447.8 128.2 368 226.7 368zM432.6 311.6C432.6 298.3 443.3 287.6 456.6 287.6L504.6 287.6C517.9 287.6 528.6 298.3 528.6 311.6L528.6 317.7C528.6 336.6 552.7 350.5 569.1 341.1L574.1 338.2C585.7 331.5 600.6 335.6 607.1 347.3L629.5 387.5C635.7 398.7 632.1 412.7 621.3 419.5L616.6 422.4C600.4 432.5 600.4 462.3 616.6 472.5L621.2 475.4C632 482.2 635.7 496.2 629.5 507.4L607 547.8C600.5 559.5 585.6 563.7 574 556.9L569.1 554C552.7 544.5 528.6 558.5 528.6 577.4L528.6 583.5C528.6 596.8 517.9 607.5 504.6 607.5L456.6 607.5C443.3 607.5 432.6 596.8 432.6 583.5L432.6 577.6C432.6 558.6 408.4 544.6 391.9 554.1L387.1 556.9C375.5 563.6 360.7 559.5 354.1 547.8L331.5 507.4C325.3 496.2 328.9 482.1 339.8 475.3L344.2 472.6C360.5 462.5 360.5 432.5 344.2 422.4L339.7 419.6C328.8 412.8 325.2 398.7 331.4 387.5L353.9 347.2C360.4 335.5 375.3 331.4 386.8 338.1L391.6 340.9C408.1 350.4 432.3 336.4 432.3 317.4L432.3 311.5zM532.5 447.8C532.5 419.1 509.2 395.8 480.5 395.8C451.8 395.8 428.5 419.1 428.5 447.8C428.5 476.5 451.8 499.8 480.5 499.8C509.2 499.8 532.5 476.5 532.5 447.8z\"></path></svg>",
+          "iconClass": "lightbackground"
         },
         {
-          "label": "Legal and Financial Services",
-          "body": "Client confidentiality obligations make technology decisions consequential in ways that other industries don't face. Our consulting work with law firms and financial services businesses in Los Angeles focuses on data access controls, compliance documentation, and secure communication infrastructure.\n"
-        },
-        {
-          "label": "Construction",
-          "body": "Project management systems, on-site connectivity, and secure document sharing create specific IT challenges for construction firms. Our team has experience helping Los Angeles construction businesses standardize their technology across multiple job sites and project teams.\n"
-        },
-        {
-          "label": "Non-Profits",
-          "body": "Technology budgets are tighter in the non-profit sector. Donor data still needs to be protected. Compliance requirements don't disappear because the organization is mission-driven. We structure consulting engagements for non-profits that deliver measurable results within constrained budgets.\n"
+          "label": "Ongoing Optimization",
+          "body": "Technology requirements change as your business grows. We conduct regular strategic reviews to keep your roadmap current, flagging new operational opportunities and mitigating emerging risks long before they can impact your daily operations.",
+          "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 640 640\" fill=\"currentColor\"><path d=\"M415.9 274.5C428.1 271.2 440.9 277 446.4 288.3L465 325.9C475.3 327.3 485.4 330.1 494.9 334L529.9 310.7C540.4 303.7 554.3 305.1 563.2 314L582.4 333.2C591.3 342.1 592.7 356.1 585.7 366.5L562.4 401.4C564.3 406.1 566 411 567.4 416.1C568.8 421.2 569.7 426.2 570.4 431.3L608.1 449.9C619.4 455.5 625.2 468.3 621.9 480.4L614.9 506.6C611.6 518.7 600.3 526.9 587.7 526.1L545.7 523.4C539.4 531.5 532.1 539 523.8 545.4L526.5 587.3C527.3 599.9 519.1 611.3 507 614.5L480.8 621.5C468.6 624.8 455.9 619 450.3 607.7L431.7 570.1C421.4 568.7 411.3 565.9 401.8 562L366.8 585.3C356.3 592.3 342.4 590.9 333.5 582L314.3 562.8C305.4 553.9 304 540 311 529.5L334.3 494.5C332.4 489.8 330.7 484.9 329.3 479.8C327.9 474.7 327 469.6 326.3 464.6L288.6 446C277.3 440.4 271.6 427.6 274.8 415.5L281.8 389.3C285.1 377.2 296.4 369 309 369.8L350.9 372.5C357.2 364.4 364.5 356.9 372.8 350.5L370.1 308.7C369.3 296.1 377.5 284.7 389.6 281.5L415.8 274.5zM448.4 404C424.1 404 404.4 423.7 404.5 448.1C404.5 472.4 424.2 492 448.5 492C472.8 492 492.5 472.3 492.5 448C492.4 423.6 472.7 404 448.4 404zM192.4 148C168.1 148 148.4 167.7 148.4 192C148.4 216.3 168.1 236 192.4 236C216.7 236 236.4 216.3 236.4 192C236.4 167.7 216.7 148 192.4 148z\"></path></svg>",
+          "iconClass": "lightbackground"
         }
-      ],
-      "image": "/images/ITconsultingprovidersinLA.avif",
-      "imageAlt": "IT consulting for diverse LA industries",
-      "bg": "gradient",
-      "_template": "whyChooseAccordion"
+      ]
+    },
+    {
+      "_template": "splitContent",
+      "heading": "IT Consulting for Los Angeles Industries",
+      "body": "<p>We know that different industries carry different technology requirements. AllSafe IT brings decades of specialized consulting experience across the core sectors that drive the Los Angeles business community.</p><ol class=\"body-text\" role=\"list\"><li><strong>Healthcare:</strong> Medical practices and <a href=\"/industries/healthcare-it-services-los-angeles\">healthcare organizations in Los Angeles</a> need technology that supports HIPAA compliance and protects patient data at every touchpoint. AllSafe IT handles HIPAA risk assessments, secure Microsoft 365 configuration, and the documentation your organization needs to pass a compliance review.</li><li><strong>Entertainment and Media:</strong> Production companies, studios, and creative agencies in LA depend on reliable file infrastructure, secure collaboration tools, and protection for intellectual property. Our consulting work in this sector focuses on the technology that supports creative workflows without creating security exposure.</li><li><strong>Manufacturing:</strong> Supply chain data, production systems, and proprietary processes require technology that scales reliably as operations grow. We help Los Angeles manufacturers align IT infrastructure with operational goals and prepare for compliance requirements tied to their supply chain relationships.</li><li><strong>Legal and Financial Services:</strong> Client confidentiality obligations make technology decisions consequential in ways that other industries don’t face. Our consulting work with law firms and <a href=\"/industries/it-services-for-business-management-los-angeles\">financial services businesses in Los Angeles</a> focuses on data access controls, compliance documentation, and secure communication infrastructure.</li><li><strong>Construction:</strong> Project management systems, on-site connectivity, and secure document sharing create specific IT challenges for construction firms. Our team has experience helping <a href=\"/industries/it-services-for-manufacturing-los-angeles\">Los Angeles construction businesses</a> standardize their technology across multiple job sites and project teams.</li><li><strong>Non-Profits:</strong> Technology budgets are tighter in the non-profit sector. Donor data still needs to be protected. Compliance requirements don’t disappear because the organization is mission-driven. We structure consulting engagements for non-profits that deliver measurable results within constrained budgets.</li></ol><div class=\"button-flex\" style=\"margin-top:1.5rem\"><a href=\"#form\" class=\"button hero-cta\">Talk to an Expert</a></div>",
+      "image": "/images/ITsupportworking.avif",
+      "imageAlt": "AllSafe IT consulting across Los Angeles industries",
+      "imageRight": true
     },
     {
       "heading": "Why Los Angeles Businesses Choose AllSafe IT\n",
-      "body": "Our approach remains the same for every single client we take on: we must completely understand the problem before we ever recommend a solution.\n\nAllSafe IT does not lead with a product catalog. We start with a technology assessment and build recommendations from what we find. Clients are not sold services they don't need. Proposals are built around your situation, not around standard packages.\n\nWe have proudly served Southern California businesses for over 20 years. That proven track record includes premier recognition from the Inc. 5000, Channel Futures MSP 501, and the CRN MSP 500. Today, our client satisfaction runs at an exceptional 94.9%, boasting a 98% retention rate and delivering a verified 99.999% network uptime across all our managed environments.\n\nAbove all, security is built natively into every consulting engagement, never treated as an optional afterthought. From day one, every technology recommendation we make fully accounts for your legal compliance obligations, your internal data protection requirements, and your overall risk exposure.\n",
+      "body": "<p>Our approach remains the same for every single client we take on: we must completely understand the problem before we ever recommend a solution.</p><p>AllSafe IT does not lead with a product catalog. We start with a technology assessment and build recommendations from what we find. Clients are not sold services they don’t need. Proposals are built around your situation, not around standard packages.</p><p>We have proudly served Southern California businesses for over 20 years. That proven track record includes premier recognition from the Inc. 5000, Channel Futures MSP 501, and the CRN MSP 500. Today, our client satisfaction runs at an exceptional 94.9%, boasting a 98% retention rate and delivering a verified 99.999% network uptime across all our managed environments.</p><p>Above all, security is built natively into every consulting engagement, never treated as an optional afterthought. From day one, every technology recommendation we make fully accounts for your legal compliance obligations, your internal data protection requirements, and your overall risk exposure.</p><div class=\"button-flex\" style=\"margin-top:1.5rem\"><a href=\"#form\" class=\"button hero-cta\">Talk to an Expert</a></div>",
       "image": "/images/ITconsultingpartner.jpg",
       "imageAlt": "Why Los Angeles businesses choose AllSafe IT as their consulting partner",
       "imageRight": true,
       "_template": "splitContent"
     },
     {
-      "heading": "IT Consulting Support Across Los Angeles and Southern California\n",
-      "body": "AllSafe IT's Los Angeles office is located at 1800 N. Vine St, Los Angeles, CA. We provide full on-site consulting, in-depth discovery sessions, and hands-on implementation support throughout the entire LA metro area. Additionally, our Pasadena and Orange County teams provide IT consulting and managed IT services across Southern California. Local presence means a consultant who knows your environment can be on-site when the work requires it. For assessments, roadmap sessions, and implementation reviews, that proximity matters.\n",
-      "image": "/images/office.avif",
-      "imageAlt": "AllSafe IT local IT consulting offices across Southern California",
-      "_template": "splitContent"
+      "_template": "sectionCenteredCards",
+      "heading": "IT Consulting Support Across Los Angeles and Southern California",
+      "intro": {
+        "type": "root",
+        "children": [
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-los-angeles",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "AllSafe IT’s Los Angeles office"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " is located at 1800 N. Vine St, Los Angeles, CA. We provide full on-site consulting, in-depth discovery sessions, and hands-on implementation support throughout the entire LA metro area."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Additionally, our "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-pasadena",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Pasadena"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " and "
+              },
+              {
+                "type": "a",
+                "url": "/locations/managed-it-services-orange-county",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "Orange County"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": " teams provide IT consulting and managed IT services across Southern California."
+              }
+            ]
+          },
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "Local presence means a consultant who knows your environment can be on-site when the work requires it. For assessments, roadmap sessions, and implementation reviews, that proximity matters."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "heading": "Frequently Asked Questions\n",

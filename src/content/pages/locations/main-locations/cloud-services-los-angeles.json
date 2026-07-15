@@ -9,8 +9,11 @@
       "_template": "heroService",
       "heading": "Cloud Services Los Angeles Businesses Trust",
       "lead": "Managed cloud solutions and migration support for Los Angeles businesses, backed by a local team for more than 20 years.\n\nLos Angeles businesses run on cloud platforms that rarely get the attention they need. AllSafe IT provides cloud services and cloud migration support for Los Angeles companies, covering public, private, and hybrid environments. Local engineers handle the day-to-day oversight. You get one team accountable for performance and cost, not a vendor that disappears after setup.",
-      "image": "/images/It-infrastructure.jpg",
-      "imageAlt": "Cloud services for Los Angeles businesses"
+      "video": {
+        "poster": "/videos/servers_poster.0000000.jpg",
+        "mp4": "/videos/servers_mp4.mp4",
+        "webm": "/videos/servers_webm.webm"
+      }
     },
     {
       "_template": "breadcrumb",
@@ -25,86 +28,79 @@
       ]
     },
     {
-      "_template": "partnerMarquee",
-      "label": "Some of our multi-national partners"
-    },
-    {
       "_template": "introSplit",
       "heading": "Cloud Computing Services Built for Los Angeles Businesses",
-      "body": "Cloud adoption in Los Angeles moves fast. Entertainment companies handle massive media libraries that grow every week. Finance firms manage data under strict compliance rules. Each industry needs a different cloud setup, not a shared template.\n\nOffice leases in Los Angeles keep climbing, and so does the cost of running a private server room. Moving workloads to the cloud cuts that overhead immediately. It also gives growing teams access to systems from anywhere. That matters in a city where hybrid work is now standard. AllSafe IT has guided Los Angeles businesses through this shift for more than 20 years.\n\nA cloud bill with no oversight grows quietly until it becomes a real problem. Unused storage, idle servers, and forgotten licenses add up month after month. Many Los Angeles businesses discover this only after reviewing a year of invoices. AllSafe IT monitors usage continuously, flags waste early, and keeps your monthly cost predictable instead of reactive.",
-      "image": "/images/ladyfromourteam.avif",
-      "imageAlt": "Cloud services provider in Los Angeles"
+      "body": "Cloud adoption in Los Angeles moves fast. Entertainment companies handle massive media libraries that grow every week. Finance firms manage data under strict compliance rules. Each industry needs a different cloud setup, not a shared template.\n\n### Why Los Angeles Companies Are Moving Workloads to the Cloud\n\nOffice leases in Los Angeles keep climbing, and so does the cost of running a private server room. Moving workloads to the cloud cuts that overhead immediately. It also gives growing teams access to systems from anywhere. That matters in a city where hybrid work is now standard. AllSafe IT has guided Los Angeles businesses through this shift for more than 20 years.\n\n### The Hidden Cost of Unmanaged Cloud\n\nA cloud bill with no oversight grows quietly until it becomes a real problem. Unused storage, idle servers, and forgotten licenses add up month after month. Many Los Angeles businesses discover this only after reviewing a year of invoices. AllSafe IT monitors usage continuously, flags waste early, and keeps your monthly cost predictable instead of reactive."
     },
     {
       "_template": "splitContent",
       "heading": "Public, Private, and Hybrid Cloud Computing Explained",
-      "body": "Not every workload belongs in the same cloud model. A retail company processing payments has different needs than a law firm storing case files for years. The right starting point is matching the environment to the data, not picking whatever is popular this year.\n\n**Public cloud** runs your applications on shared infrastructure from providers like Microsoft Azure, AWS, or Google Cloud Platform. You pay for what you use, and capacity expands the moment you need it. This model fits companies with unpredictable demand, like a Los Angeles retailer scaling up before the holidays.\n\n**Private cloud** gives you a dedicated environment, isolated from other tenants. It costs more than public cloud, but it buys control. Law firms, healthcare providers, and financial firms in Los Angeles often choose private cloud because regulators expect it. We build and manage these environments to meet HIPAA, PCI DSS, and SOC 2 Type 2 requirements.\n\n**Hybrid cloud** combines your existing on-site systems with platforms like Microsoft Azure or AWS. You keep sensitive data close while still gaining cloud scale for everything else. This setup works well for manufacturers and entertainment companies with older systems and growing data needs.",
+      "body": "<p>Not every workload belongs in the same cloud model. A retail company processing payments has different needs than a law firm storing case files for years. The right starting point is matching the environment to the data, not picking whatever is popular this year.</p><h3>Public Cloud Computing</h3><p>Public cloud computing runs your applications on shared infrastructure from providers like Microsoft Azure, AWS, or Google Cloud Platform. You pay for what you use, and capacity expands the moment you need it. This model fits companies with unpredictable demand, like a Los Angeles retailer scaling up before the holidays.</p><h3>Private Cloud Computing</h3><p>Private cloud computing gives you a dedicated environment, isolated from other tenants. It costs more than public cloud, but it buys control.</p><p>Law firms, healthcare providers, and financial firms in Los Angeles often choose private cloud because regulators expect it. We build and manage these environments to meet HIPAA, PCI DSS, and SOC 2 Type 2 requirements.</p><h3>Hybrid Cloud Computing</h3><p>Hybrid cloud computing combines your existing on-site systems with platforms like Microsoft Azure or AWS. You keep sensitive data close while still gaining cloud scale for everything else.</p><p>This setup works well for manufacturers and entertainment companies with older systems and growing data needs.</p><div class=\"cloud-comparison-table-wrap\"><table class=\"cloud-comparison-table\"><thead><tr><th>Cloud Model</th><th>Best For</th><th>Control Level</th><th>Typical Cost Pattern</th></tr></thead><tbody><tr><td>Public Cloud</td><td>Variable or seasonal workloads</td><td>Lower control, shared infrastructure</td><td>Pay for usage, can spike without monitoring</td></tr><tr><td>Private Cloud</td><td>Regulated data, strict compliance needs</td><td>Full control, dedicated environment</td><td>Higher fixed cost, more predictable</td></tr><tr><td>Hybrid Cloud</td><td>Mixed legacy and modern systems</td><td>Split control across both environments</td><td>Balanced, depends on workload split</td></tr></tbody></table></div>",
       "image": "/images/managementservice.avif",
       "imageAlt": "Public, private, and hybrid cloud computing for Los Angeles",
       "imageRight": true,
       "bg": "gradient"
     },
     {
-      "_template": "serviceCardGrid",
+      "_template": "splitContent",
       "heading": "Managed Cloud Services and Public Cloud Support in Los Angeles",
-      "lead": "Managed cloud services exist because a public cloud account without active oversight tends to drift. Permissions get added and never removed. Storage gets provisioned and forgotten. AllSafe IT keeps the environment clean through ongoing oversight, not a one-time setup.",
-      "cards": [
-        {
-          "heading": "24/7 Cloud Monitoring",
-          "tagline": "Performance issues caught before users complain.",
-          "body": "Performance issues in the cloud rarely announce themselves. A slow application or a failed backup job often goes unnoticed until someone complains. AllSafe IT monitors your cloud environment around the clock, catching these issues before they reach your team.",
-          "href": "/contact-us#form",
-          "label": "Talk to an expert"
-        },
-        {
-          "heading": "Cost Optimization & Cloud Spend Control",
-          "tagline": "Stop the silent cloud-bill creep.",
-          "body": "Cloud invoices rarely explain themselves. AllSafe IT reviews usage patterns regularly and removes what you no longer need. We also use predictive monitoring to flag rising costs weeks in advance. That gives your finance team time to plan instead of react.",
-          "href": "/services/it-infrastructure-and-cloud/cloud-migration",
-          "label": "Explore Cost Optimization"
-        },
-        {
-          "heading": "Security and Compliance in the Cloud",
-          "tagline": "HIPAA, PCI DSS, SOC 2 — managed continuously.",
-          "body": "Cloud security is not a checkbox. It requires continuous monitoring, access controls, and a clear incident response plan. Our SafeTotal framework applies the same security standard to your cloud environment as it does to your on-site network. That includes HIPAA, PCI DSS, SOC 2 Type 2, and SOX requirements where they apply.",
-          "href": "/services/cybersecurity",
-          "label": "Explore Cloud Security"
-        },
-        {
-          "heading": "Cloud Backup for Los Angeles Businesses",
-          "tagline": "When your office goes dark, your data doesn't.",
-          "body": "Earthquakes, wildfires, and rolling power outages are a real risk for Los Angeles offices. Cloud backup keeps a current copy of your data outside the building, away from whatever happens locally. AllSafe IT runs automated, encrypted cloud backup alongside our cloud computing services. Backups get tested regularly, not just assumed to work.",
-          "href": "/services/managed-it/data-backup-and-recovery",
-          "label": "Explore Cloud Backup"
-        }
-      ]
+      "body": "Managed cloud services exist because a public cloud account without active oversight tends to drift. Permissions get added and never removed. Storage gets provisioned and forgotten. AllSafe IT keeps the environment clean through ongoing oversight, not a one-time setup.\n\n### 24/7 Cloud Monitoring and Performance Management\n\nPerformance issues in the cloud rarely announce themselves. A slow application or a failed backup job often goes unnoticed until someone complains. AllSafe IT monitors your cloud environment around the clock, catching these issues before they reach your team.\n\n### Cost Optimization and Cloud Spend Control\n\nCloud invoices rarely explain themselves. AllSafe IT reviews usage patterns regularly and removes what you no longer need. We also use predictive monitoring to flag rising costs weeks in advance. That gives your finance team time to plan instead of react.\n\n### Security and Compliance in the Cloud\n\nCloud security is not a checkbox. It requires continuous monitoring, access controls, and a clear incident response plan. Our SafeTotal framework applies the same security standard to your cloud environment as it does to your on-site network. That includes HIPAA, PCI DSS, SOC 2 Type 2, and SOX requirements where they apply.\n\n### Cloud Backup for Los Angeles Businesses\n\nEarthquakes, wildfires, and rolling power outages are a real risk for Los Angeles offices. Cloud backup keeps a current copy of your data outside the building, away from whatever happens locally. AllSafe IT runs automated, encrypted cloud backup alongside our cloud computing services. Backups get tested regularly, not just assumed to work.",
+      "image": "/images/managementservice.avif",
+      "imageAlt": "Managed cloud services for Los Angeles businesses",
+      "imageRight": true,
+      "bg": "gradient"
     },
     {
       "_template": "splitContent",
       "heading": "Cloud Migration Services for Los Angeles Companies",
-      "body": "Moving systems to the cloud carries real risk if it is rushed. A failed migration means downtime, lost data, or both. AllSafe IT follows a structured process built around our broader onboarding model. It is the same approach we use to stabilize every new client relationship.\n\nEvery migration starts with an audit of what you actually have. We map applications, dependencies, and data volumes before touching anything. From there, we follow our 30-day onboarding sequence. First we stabilize the environment. Then we standardize configurations, build in resilience, and align the system with how your team works.\n\nDowntime during a migration is rarely necessary. We test every component before it goes live. Migrations run during off-peak hours, with a rollback plan ready if anything behaves unexpectedly. Most Los Angeles clients see no disruption their staff would even notice.\n\nData is most vulnerable in motion, not at rest. We encrypt every transfer and verify backups before any production data moves. Nothing goes live until our team confirms the new environment matches the old one's security standard.",
+      "body": "Moving systems to the cloud carries real risk if it is rushed. A failed migration means downtime, lost data, or both. AllSafe IT follows a structured process built around our broader onboarding model. It is the same approach we use to stabilize every new client relationship.\n\n### Our Cloud Migration Process\n\nEvery migration starts with an audit of what you actually have. We map applications, dependencies, and data volumes before touching anything.\n\nFrom there, we follow our 30-day onboarding sequence. First we stabilize the environment. Then we standardize configurations, build in resilience, and align the system with how your team works.\n\n### Minimizing Downtime During Migration\n\nDowntime during a migration is rarely necessary. We test every component before it goes live. Migrations run during off-peak hours, with a rollback plan ready if anything behaves unexpectedly. Most Los Angeles clients see no disruption their staff would even notice.\n\n### Data Security During Cloud Migration\n\nData is most vulnerable in motion, not at rest. We encrypt every transfer and verify backups before any production data moves. Nothing goes live until our team confirms the new environment matches the old one’s security standard.",
       "image": "/images/ITsupportworking.avif",
       "imageAlt": "Cloud migration services Los Angeles"
     },
     {
       "_template": "splitContent",
       "heading": "Why Los Angeles Businesses Choose AllSafe IT for Cloud Services",
-      "body": "Most cloud service providers in Los Angeles offer comparable tools. What separates them is who answers the phone, and how fast they show up. AllSafe IT has operated from Los Angeles for more than 20 years. Our technicians work in the neighborhoods they serve.\n\n**Local engineers, not a call center.** A ticket logged at 2 a.m. should reach someone who can actually fix it. AllSafe IT commits to a 15-minute response time. Our engineers are based here, not routed through a distant call center. AllSafe IT is BBB-accredited and recognized on the Channel Futures MSP 501 and CRN MSP 500 lists.\n\n**Transparent, predictable pricing.** Surprise invoices erode trust fast. AllSafe IT prices cloud management as a flat, predictable fee tied to your environment. It does not move with usage the way some providers' fees do. You know the cost before the month starts, every month.\n\n**One team for cloud and cybersecurity.** Splitting cloud management and security between two vendors creates gaps. Each one assumes the other is covering a risk that neither actually owns. AllSafe IT manages both under one roof. Cloud performance and security decisions come from the same team, not two competing vendors.",
+      "body": "Most cloud service providers in Los Angeles offer comparable tools. What separates them is who answers the phone, and how fast they show up. AllSafe IT has operated from Los Angeles for more than 20 years. Our technicians work in the neighborhoods they serve.\n\n### Local Engineers, Not a Call Center\n\nA ticket logged at 2 a.m. should reach someone who can actually fix it. AllSafe IT commits to a 15-minute response time. Our engineers are based here, not routed through a distant call center. AllSafe IT is BBB-accredited and recognized on the Channel Futures MSP 501 and CRN MSP 500 lists.\n\n### Transparent, Predictable Pricing\n\nSurprise invoices erode trust fast. AllSafe IT prices cloud management as a flat, predictable fee tied to your environment. It does not move with usage the way some providers’ fees do. You know the cost before the month starts, every month.\n\n### One Team for Cloud and Cybersecurity\n\nSplitting cloud management and security between two vendors creates gaps. Each one assumes the other is covering a risk that neither actually owns. AllSafe IT manages both under one roof. Cloud performance and security decisions come from the same team, not two competing vendors.",
       "image": "/images/managementservice.avif",
       "imageAlt": "Why choose AllSafe IT for cloud services in Los Angeles",
       "imageRight": true,
       "bg": "gradient"
     },
     {
-      "_template": "splitContent",
+      "_template": "sectionCenteredCards",
       "heading": "Get Cloud Services LA Businesses Can Count On",
-      "body": "AllSafe IT has spent more than 20 years delivering cloud solutions for Los Angeles businesses. That covers everything from a single migration to a full hybrid environment. Large or small, the process starts with a short assessment, not a sales pitch. That assessment is how we figure out which cloud computing services LA companies in your position actually need. Talk to our team about your environment.",
-      "image": "/images/office.avif",
-      "imageAlt": "Talk to AllSafe IT about cloud services LA businesses can count on"
+      "intro": {
+        "type": "root",
+        "children": [
+          {
+            "type": "p",
+            "children": [
+              {
+                "type": "text",
+                "text": "AllSafe IT has spent more than 20 years delivering "
+              },
+              {
+                "type": "a",
+                "url": "/locations/cloud-services-los-angeles",
+                "children": [
+                  {
+                    "type": "text",
+                    "text": "cloud solutions for Los Angeles businesses"
+                  }
+                ]
+              },
+              {
+                "type": "text",
+                "text": ". That covers everything from a single migration to a full hybrid environment. Large or small, the process starts with a short assessment, not a sales pitch. That assessment is how we figure out which cloud computing services LA companies in your position actually need. Talk to our team about your environment."
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "_template": "faqSection",
-      "heading": "Frequently Asked Questions",
+      "heading": "Frequently Asked Questions About Cloud Services in Los Angeles",
       "faqs": [
         {
           "q": "What's the difference between public, private, and hybrid cloud?",
