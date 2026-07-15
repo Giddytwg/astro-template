@@ -43,7 +43,7 @@ const {
   featuredImageAlt,
   metaTitle,
   metaDescription,
-  buttonLabelText,
+  cta,
 } = entry.data;
 
 // Hero subhead — falls back from Sub Heading → Short Description for Cards
@@ -109,7 +109,11 @@ const serviceSchema = {
 // into the sitewide Org + WebSite graph.
 const perItemSchemas: Record<string, unknown>[] = [breadcrumbSchema, serviceSchema];
 
-const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
+// WF-verbatim CTA body — same on all 8 industry pages on the WF live site.
+// Preserves WF's authoring bug ("IT consulting in Westlake" — copied from the
+// Westlake page but never re-scoped per industry) per the migration's
+// verbatim rule. Per-page override available via the `cta` frontmatter field.
+const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts for top-notch IT consulting in Westlake. Whether you’re looking to enhance your IT infrastructure, improve cybersecurity, or need support with your current technology, we’re here to help. Contact us today to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
 ---
 
 <Base
@@ -141,6 +145,6 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
 
   <ContactSection
     heading="Ready to transform your IT? Contact us today!"
-    body={buttonLabelText ?? DEFAULT_CTA_BODY}
+    body={cta ?? DEFAULT_CTA_BODY}
   />
 </Base>

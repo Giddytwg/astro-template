@@ -85,7 +85,6 @@ const {
   faqs,
   metaTitle,
   metaDescription,
-  linkDescriptionText,
 } = entry.data;
 
 const pageTitle = metaTitle ?? `${name} | AllSafe IT`;
@@ -144,7 +143,11 @@ const serviceSchema = {
 // sitewide Org + WebSite graph.
 const perItemSchemas: Record<string, unknown>[] = [breadcrumbSchema, serviceSchema];
 
-const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
+// WF-verbatim CTA body — WF live renders the same paragraph on every
+// sub-service page. Preserves WF's authoring bug ("IT consulting in
+// Westlake" — copied from the Westlake page but never re-scoped per
+// service) per the migration's verbatim rule.
+const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to our experts for top-notch IT consulting in Westlake. Whether you’re looking to enhance your IT infrastructure, improve cybersecurity, or need support with your current technology, we’re here to help. Contact us today to discuss how our tailored solutions can meet your business needs and keep your technology running smoothly.`;
 ---
 
 <Base
@@ -186,6 +189,6 @@ const DEFAULT_CTA_BODY = `Ready to transform your IT experience? Reach out to ou
 
   <ContactSection
     heading="Ready to transform your IT? Contact us today!"
-    body={linkDescriptionText ?? DEFAULT_CTA_BODY}
+    body={DEFAULT_CTA_BODY}
   />
 </Base>

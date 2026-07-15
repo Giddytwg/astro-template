@@ -33,16 +33,22 @@ function rehypeLinkPolicy() {
       node.properties &&
       typeof node.properties.href === "string"
     ) {
-      const { href, isExternal, shouldNofollow } = classifyHref(
+      const { href, isExternal, shouldNofollow, openInNewTab } = classifyHref(
         node.properties.href,
       );
-      // Strip the #nofollow sentinel from the rendered href.
+      // Strip any recognized sentinel from the rendered href.
       node.properties.href = href || "#";
-      if (isExternal) {
-        node.properties.rel = shouldNofollow
-          ? ["nofollow", "noopener", "noreferrer"]
-          : ["noopener", "noreferrer"];
+      if (openInNewTab) {
+        // Cross-origin (external) needs noopener/noreferrer to defuse
+        // reverse-tabnabbing. Same-origin `#targetblank` doesn't — the
+        // opened page already has full same-origin access.
+        const relParts = [];
+        if (shouldNofollow) relParts.push("nofollow");
+        if (isExternal) relParts.push("noopener", "noreferrer");
+        if (relParts.length > 0) node.properties.rel = relParts;
         node.properties.target = "_blank";
+      } else if (shouldNofollow) {
+        node.properties.rel = ["nofollow"];
       }
     }
     if (node && Array.isArray(node.children)) {

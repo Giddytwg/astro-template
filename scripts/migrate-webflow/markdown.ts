@@ -65,6 +65,27 @@ export function createConverter(flags: Flags): TurndownService {
     },
   });
 
+  // ── Anchor href cleanup ──
+  // A subset of WF-authored links carry a stray leading `(` in the href
+  // (source-side paste error), which Turndown faithfully emits as
+  // `[label]((/url)` — an invalid markdown link that renders as literal
+  // text after remark. Strip the leading `(` (and any matched trailing
+  // `)`) so the produced markdown link parses cleanly. `src/lib/link-policy`
+  // applies the same defense at render time, so this is belt-and-braces;
+  // the migration output should be clean either way.
+  td.addRule("webflowStrayParenHref", {
+    filter: (node) =>
+      node.nodeName === "A" && /^\((/i.test(node.getAttribute("href") || ""),
+    replacement: (content, node) => {
+      let href = (node as Element).getAttribute("href") || "";
+      while (href.startsWith("(")) {
+        href = href.slice(1);
+        if (href.endsWith(")")) href = href.slice(0, -1);
+      }
+      return `[${content}](${href})`;
+    },
+  });
+
   // ── Webflow embed blocks ──
   // <div class="w-embed">…</div> typically contains custom HTML / scripts.
   // Markdown can't represent script tags safely. MDX accepts raw HTML, so

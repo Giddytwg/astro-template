@@ -9,9 +9,15 @@
  *   • External http(s) links → always add `rel="noopener noreferrer"
  *     target="_blank"`.
  *   • External + host in NOFOLLOW_HOSTS → also add `nofollow`.
- *   • External + href ends with `#nofollow` → also add `nofollow`; the
- *     9-char sentinel is stripped from the rendered href so it never
- *     reaches the browser.
+ *   • Editor sentinels appended to the href (per-link opt-in):
+ *       – `#nofollow`    → add `rel="nofollow"`. Works on both external
+ *         and internal links — an editor can nofollow an internal path.
+ *       – `#targetblank` → force `target="_blank"` + `rel="noopener
+ *         noreferrer"` on any link, including internal ones.
+ *     Both may appear on the same href in either order — e.g. both
+ *     `url#nofollow#targetblank` and `url#targetblank#nofollow` work.
+ *     All recognized sentinels are stripped from the rendered href so
+ *     none reach the browser.
  *
  * Hand-authored `<a>` tags in .astro components are NOT touched by this
  * policy — component authors write the exact attributes they want.
@@ -46,18 +52,26 @@ const NOFOLLOW_HOSTS = new Set<string>([
 const NON_WEB_PROTOCOL_RE = /^(mailto:|tel:|sms:|#)/i;
 
 /**
- * Editor sentinel appended to a URL to force `nofollow` on a specific
- * link (per-link opt-in). Stripped from the rendered href.
+ * Editor sentinels appended to a URL for per-link opt-in behavior.
+ * Both are stripped from the rendered href and may co-occur in either
+ * order (see the strip loop in classifyHref).
+ *   • `#nofollow`    — force `rel="nofollow"` on any link (external
+ *     or internal).
+ *   • `#targetblank` — force `target="_blank"` + `rel="noopener
+ *     noreferrer"` on any link, including internal ones.
  */
 const NOFOLLOW_SUFFIX = '#nofollow';
+const TARGETBLANK_SUFFIX = '#targetblank';
 
 interface HrefClassification {
-  /** The href to actually write into the `<a>` — sentinel stripped. */
+  /** The href to actually write into the `<a>` — sentinels stripped. */
   href: string;
   /** True for http(s) URLs whose host is NOT in INTERNAL_HOSTS. */
   isExternal: boolean;
   /** True when the link should receive `rel="nofollow"`. */
   shouldNofollow: boolean;
+  /** True when the link should open in a new tab (`target="_blank"`). */
+  openInNewTab: boolean;
 }
 
 /**
@@ -68,14 +82,39 @@ interface HrefClassification {
 export function classifyHref(rawHref: string): HrefClassification {
   const trimmed = (rawHref ?? '').trim();
 
-  // 1. Strip the #nofollow sentinel from the end if present. Only the
-  //    exact 9-character suffix — a real fragment like `#section` is
-  //    left untouched, and `#nofollowextra` doesn't count either.
+  // 0. Defensive href cleanup — strip a stray leading `(` (and any matched
+  //    trailing `)`) that occasionally survives WF-export → MDX conversion
+  //    or a copy-paste in the Tina admin. Standard hrefs never begin with
+  //    `(`, so this cannot break a valid URL; it turns visibly-broken
+  //    hrefs like `(/services/foo` into `/services/foo` so the anchor
+  //    still lands and the link-policy classification below is meaningful.
+  //    Applies uniformly whether the link came from MDX (via rehype), a
+  //    rich-text JSON tree, or a hand-authored markdown string.
   let href = trimmed;
+  while (href.startsWith('(')) {
+    href = href.slice(1);
+    if (href.endsWith(')')) href = href.slice(0, -1);
+  }
+
+  // 1. Strip recognized editor sentinels from the end. Loops so both
+  //    `url#nofollow#targetblank` and `url#targetblank#nofollow` are
+  //    handled — order doesn't matter. Only exact-suffix matches; a
+  //    real fragment like `#section` is left untouched, and neither
+  //    `#nofollowextra` nor `#targetblanks` counts.
   let manualNofollow = false;
-  if (href.endsWith(NOFOLLOW_SUFFIX)) {
-    href = href.slice(0, -NOFOLLOW_SUFFIX.length);
-    manualNofollow = true;
+  let manualTargetBlank = false;
+  for (;;) {
+    if (href.endsWith(NOFOLLOW_SUFFIX)) {
+      href = href.slice(0, -NOFOLLOW_SUFFIX.length);
+      manualNofollow = true;
+      continue;
+    }
+    if (href.endsWith(TARGETBLANK_SUFFIX)) {
+      href = href.slice(0, -TARGETBLANK_SUFFIX.length);
+      manualTargetBlank = true;
+      continue;
+    }
+    break;
   }
 
   // 2. Classify as external. Anchor-only (`#foo`), mailto:, tel:, sms:,
@@ -98,17 +137,25 @@ export function classifyHref(rawHref: string): HrefClassification {
     }
   }
 
-  // 3. Determine nofollow. Sentinel wins; otherwise consult the
-  //    dev-managed domain list. Internal links never get nofollow.
-  //    `www.` prefix is stripped before lookup so `crn.com` in the
-  //    list matches both `crn.com` and `www.crn.com` (widely-treated-as
-  //    -cosmetic subdomain). Sub-subdomains like `blog.crn.com` still
+  // 3. Determine nofollow. `#nofollow` sentinel opts any link in —
+  //    external OR internal — per the editor's explicit choice. The
+  //    dev-managed NOFOLLOW_HOSTS auto-list only applies to external
+  //    hosts (there's no meaningful host lookup for internal paths).
+  //    `www.` prefix is stripped before lookup so `crn.com` in the list
+  //    matches both `crn.com` and `www.crn.com` (widely-treated-as-
+  //    cosmetic subdomain). Sub-subdomains like `blog.crn.com` still
   //    require an explicit list entry.
   const nofollowLookupHost = host.replace(/^www\./, '');
   const shouldNofollow =
-    isExternal && (manualNofollow || NOFOLLOW_HOSTS.has(nofollowLookupHost));
+    manualNofollow || (isExternal && NOFOLLOW_HOSTS.has(nofollowLookupHost));
 
-  return { href, isExternal, shouldNofollow };
+  // 4. New-tab decision. External always opens in a new tab (existing
+  //    behavior); `#targetblank` opts any link in — including internal
+  //    ones the editor wants to launch separately (e.g. a PDF or
+  //    partner portal path served from our own origin).
+  const openInNewTab = isExternal || manualTargetBlank;
+
+  return { href, isExternal, shouldNofollow, openInNewTab };
 }
 
 const escapeAttr = (s: string): string =>
@@ -128,14 +175,31 @@ export function renderAnchor(
   rawHref: string | undefined,
   innerHtml: string,
 ): string {
-  const { href, isExternal, shouldNofollow } = classifyHref(rawHref ?? '#');
+  const { href, isExternal, shouldNofollow, openInNewTab } = classifyHref(rawHref ?? '#');
   const finalHref = href || '#';
   const attrs = [`href="${escapeAttr(finalHref)}"`];
-  if (isExternal) {
-    const rel = shouldNofollow
-      ? 'nofollow noopener noreferrer'
-      : 'noopener noreferrer';
-    attrs.push(`rel="${rel}"`, 'target="_blank"');
+  // rel handling:
+  //  - External + new tab: always add `noopener noreferrer` — required
+  //    to defuse reverse-tabnabbing across origins. Layer `nofollow`
+  //    on when applicable.
+  //  - Internal + `#targetblank`: emit `target="_blank"` alone. Same
+  //    origin means noopener/noreferrer add nothing (opener has full
+  //    same-origin access already, referrer is same-site) — matches the
+  //    editor's "just open in a new tab" intent without extra noise.
+  //    `nofollow` still added when the editor requested it via sentinel.
+  //  - Internal without `#targetblank` but with `#nofollow`: rel="nofollow"
+  //    only. No target.
+  if (openInNewTab) {
+    const relParts: string[] = [];
+    if (shouldNofollow) relParts.push('nofollow');
+    if (isExternal) relParts.push('noopener', 'noreferrer');
+    if (relParts.length > 0) attrs.push(`rel="${relParts.join(' ')}"`);
+    attrs.push('target="_blank"');
+  } else if (shouldNofollow) {
+    // Nofollow-only path — an editor's `#nofollow` on an internal link,
+    // or (rarely) an external host in NOFOLLOW_HOSTS that we want to
+    // stay in-tab for some reason.
+    attrs.push('rel="nofollow"');
   }
   return `<a ${attrs.join(' ')}>${innerHtml}</a>`;
 }

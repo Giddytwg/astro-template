@@ -185,6 +185,12 @@ const OVERRIDES = {
   '/author/rredullaallsafeit-com': '/blog',                                  // legacy WordPress author archive
   '/author/asitadmin': '/blog',                                              // legacy WordPress author archive
   '/category/uncategorized': '/blog',                                        // legacy WordPress category archive
+
+  // Slug realigned to WF canonical: WF publishes this post at
+  // `/blog/best-msp-in-orange-county`. Our earlier import produced
+  // `best-managed-it-services-in-orange-county`; redirect that path so
+  // any inbound links we may have accumulated under it still land.
+  '/blog/best-managed-it-services-in-orange-county': '/blog/best-msp-in-orange-county',
 };
 
 const raw = readFileSync(CSV_PATH, 'utf-8');
