@@ -47,6 +47,8 @@ function onPageReady(): void {
   // drawer DOM. Idempotent — see nav.ts for the guard flags.
   initNav();
 
+  initScrollReveal();
+
   if (document.querySelector('[data-slider]')) {
     import('./slider').then(({ initSliders }) => initSliders());
   }
@@ -62,6 +64,61 @@ function onPageReady(): void {
   deferUntilNeeded('[data-contact-form]', () =>
     import('./contactForm').then(({ initContactForm }) => initContactForm()),
   );
+}
+
+/**
+ * Reveal `[data-animate]` elements (and, on the home page, every top-level
+ * `<section>`) once they scroll into the viewport. Paired with the CSS in
+ * src/styles/_animations.css which owns the hidden and revealed states.
+ *
+ * Trigger point: 15% up from the bottom of the viewport — the section's
+ * 700ms slide finishes roughly when the user's eye reaches its middle.
+ * One-shot (unobserved after firing) so scrolling back never re-triggers.
+ * Idempotent across `astro:page-load` — already-revealed elements are
+ * skipped via the `.in-view` filter, and new-page elements are picked up
+ * fresh each call.
+ *
+ * Server-rendered content stays fully in the DOM either way — the reveal
+ * is purely presentational, so no-JS visitors or crawlers see the final
+ * state (`.in-view` short-circuits below via the fallback selector's
+ * absence, so the base hidden state applies; the CSS reduced-motion
+ * override + immediate `.in-view` fallback keep them visible — see the
+ * NoJS fallback in _animations.css if we tighten this further).
+ */
+function initScrollReveal(): void {
+  if (!('IntersectionObserver' in window)) {
+    // Older browsers: reveal everything immediately, no animation.
+    document
+      .querySelectorAll<HTMLElement>(
+        '[data-animate], [data-page] main > section:not(:first-child)',
+      )
+      .forEach((el) => el.classList.add('in-view'));
+    return;
+  }
+
+  const targets = document.querySelectorAll<HTMLElement>(
+    '[data-animate]:not(.in-view), [data-page] main > section:not(:first-child):not(.in-view)',
+  );
+  if (targets.length === 0) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add('in-view');
+        observer.unobserve(entry.target);
+      }
+    },
+    {
+      // Fires when the top edge of the element is 15% up from the bottom
+      // of the viewport. The 700ms slide completes just as the user's
+      // eye lands on the middle of the section.
+      rootMargin: '0px 0px -15% 0px',
+      threshold: 0,
+    },
+  );
+
+  targets.forEach((el) => observer.observe(el));
 }
 
 /**

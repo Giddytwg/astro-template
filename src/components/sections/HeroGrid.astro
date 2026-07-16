@@ -42,11 +42,11 @@ const leadHtml = richTextToHtml(lead);
         <!-- Heading row -->
         <div class="content_grid">
           <div class="title">
-            <h1 class="h3" set:html={headingHtml}></h1>
+            <h1 class="h3" data-hero-slide="1" set:html={headingHtml}></h1>
           </div>
           <div class="content hgrid-lead">
-            <div class="lead-text" set:html={leadHtml}></div>
-            <a href={ctaHref} class="button small hgrid-cta">
+            <div class="lead-text" data-hero-slide="2" set:html={leadHtml}></div>
+            <a href={ctaHref} class="button small hgrid-cta" data-hero-slide="3">
               <div class="button-text-wrapper">
                 <span class="button-text">{ctaText}</span>
               </div>
@@ -64,9 +64,10 @@ const leadHtml = richTextToHtml(lead);
             height="800"
             loading="eager"
             fetchpriority="high"
+            data-hero-slide="4"
           />
 
-          <div class="hero-metric-box">
+          <div class="hero-metric-box" data-hero-slide="5">
             <div class="hgrid-noise"></div>
             <div class="line-wrapper bottom-lines">
               <div class="lines short"></div>
@@ -88,6 +89,7 @@ const leadHtml = richTextToHtml(lead);
             width="600"
             height="800"
             loading="eager"
+            data-hero-slide="5"
           />
         </div>
 

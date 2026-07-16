@@ -19,13 +19,13 @@ interface Props {
 const { badge, heading } = Astro.props;
 ---
 
-<div class="hero-centered-wrap">
+<div class="hero-centered-wrap" data-hero-tone="dark">
   <div aria-hidden="true" style="height: var(--navbar-height)"></div>
   <section class="section bg-brand-2 hero-centered-section">
     <div class="container">
       <div class="centered-title">
-        {badge && <div class="badge-text color__white-shade1">{badge}</div>}
-        <h1 class="h2 text_center color__white-shade1" set:html={heading}></h1>
+        {badge && <div class="badge-text color__white-shade1" data-hero-slide="1">{badge}</div>}
+        <h1 class="h2 text_center color__white-shade1" data-hero-slide="2" set:html={heading}></h1>
         <slot />
       </div>
     </div>

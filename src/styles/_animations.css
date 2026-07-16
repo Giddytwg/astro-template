@@ -1,0 +1,118 @@
+/* ============================================================
+   ON-SCROLL REVEAL ANIMATIONS
+   - `[data-animate]`     → opt-in per element
+   - `[data-page="home"] main > section` → auto-applied on home
+   - `.in-view`           → added by src/scripts/animate-in.ts
+   - `prefers-reduced-motion` fully opts out
+   Only `opacity` + `transform` animated → GPU-composited, no layout
+   thrash. Duration + easing + distance live as CSS vars in :root so
+   tuning is a one-line change.
+   ============================================================ */
+
+:root {
+  --anim-duration: 700ms;
+  --anim-easing: cubic-bezier(0.16, 1, 0.3, 1);
+  --anim-distance: 24px;
+}
+
+/* Base opt-in reveal — any element with data-animate slides up + fades in
+   once it enters the viewport. */
+[data-animate] {
+  opacity: 0;
+  transform: translateY(var(--anim-distance));
+  transition:
+    opacity var(--anim-duration) var(--anim-easing),
+    transform var(--anim-duration) var(--anim-easing);
+}
+
+[data-animate].in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Auto-apply to every top-level section EXCEPT the first (the hero).
+   Enabled per-page by setting `<body data-page="…">` in Base.astro —
+   the presence of the attribute (any value) opts the page in. Industry
+   detail pages leave `data-page` unset so their sections are not
+   auto-animated (they get a bespoke animation instead). The hero is
+   exempt because an `opacity: 0` hero would push LCP back by the full
+   animation duration (web.dev's LCP spec excludes elements with
+   `opacity: 0` from paint measurement). Hero elements have their own
+   on-load slide via the `data-hero-slide` rules below. */
+[data-page] main > section:not(:first-child) {
+  opacity: 0;
+  transform: translateY(var(--anim-distance));
+  transition:
+    opacity var(--anim-duration) var(--anim-easing),
+    transform var(--anim-duration) var(--anim-easing);
+}
+
+[data-page] main > section:not(:first-child).in-view {
+  opacity: 1;
+  transform: none;
+}
+
+/* Hero slide-in — opt-in via `data-hero-slide="N"` on any element inside
+   any hero component. N controls the stagger index (1 = fires first).
+   Transform-only (no opacity) so LCP paint is captured on the first
+   frame at the FROM position — the transform is a compositor-only
+   operation that never blocks paint. Animation-fill-mode: both applies
+   the FROM state before the animation delay so no element visually
+   snaps into place mid-load. Reduced-motion opts everyone out. */
+[data-hero-slide] {
+  animation-name: heroSlideUp;
+  animation-duration: 700ms;
+  animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  animation-fill-mode: both;
+  will-change: transform;
+}
+
+[data-hero-slide="1"] { animation-delay:   0ms; }
+[data-hero-slide="2"] { animation-delay: 120ms; }
+[data-hero-slide="3"] { animation-delay: 240ms; }
+[data-hero-slide="4"] { animation-delay: 360ms; }
+[data-hero-slide="5"] { animation-delay: 480ms; }
+
+@keyframes heroSlideUp {
+  from { transform: translateY(16px); }
+  to   { transform: translateY(0); }
+}
+
+/* Shorter travel on dark-background heroes. High-contrast white text on
+   navy amplifies the visual weight of any motion — 16px reads as choppy
+   there, 12px lands smoother. Opt in by adding `data-hero-tone="dark"`
+   anywhere up the ancestor tree of the animated element (typically on
+   the <section> root). */
+[data-hero-tone="dark"] [data-hero-slide] {
+  animation-name: heroSlideUpShort;
+}
+
+@keyframes heroSlideUpShort {
+  from { transform: translateY(12px); }
+  to   { transform: translateY(0); }
+}
+
+/* Anchor-jump landing offset — matches the fixed navbar so
+   `#section-id` targets don't hide underneath it. */
+html {
+  scroll-padding-top: var(--navbar-height, 72px);
+}
+
+/* Reduced-motion override — accessibility preference wins over any
+   animation. Elements are visible immediately, no transitions, no
+   smooth-scroll (smooth-scroll itself already respects reduced-motion
+   in global.css). !important is appropriate here — this is a user
+   preference override, not styling. */
+@media (prefers-reduced-motion: reduce) {
+  [data-animate],
+  [data-page] main > section:not(:first-child) {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  [data-hero-slide] {
+    animation: none !important;
+    transform: none !important;
+    will-change: auto;
+  }
+}

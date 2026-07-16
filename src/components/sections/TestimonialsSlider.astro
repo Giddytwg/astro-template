@@ -127,6 +127,12 @@ const testimonials = entries
 
   .quote-box-slider-mask {
     display: flex;
+    /* Prevent flex-stretch from growing every sibling slide to the tallest
+       one's height — on mobile a single long quote was ballooning short
+       quote slides to 1000px+ of empty space and pushing the prev/next
+       buttons way below the visible slide. Each slide now takes only
+       its own content height. */
+    align-items: flex-start;
     transition: transform 0.5s ease;
     /* Mask width matches one slide's width so translateX(-100%) advances
        exactly one slide at a time. */

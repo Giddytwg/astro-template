@@ -53,18 +53,18 @@ const hasCustomAvatars = Array.isArray(avatars) && avatars.length > 0;
 
         <div class="content hero-content">
           <div class="hero-title align-left">
-            <h1 class="hero-text">
+            <h1 class="hero-text" data-hero-slide="1">
               {!richTextIsEmpty(headingAccent) && (
                 <span class="text-span-4" set:html={richTextToHtmlInline(headingAccent)}></span>
               )}
               <span set:html={` ${richTextToHtmlInline(heading)}`}></span>
             </h1>
             {!richTextIsEmpty(subheading) && (
-              <div class="hero-lead-text" set:html={richTextToHtml(subheading)}></div>
+              <div class="hero-lead-text" data-hero-slide="2" set:html={richTextToHtml(subheading)}></div>
             )}
           </div>
           {ctaLabel && ctaHref && (
-            <a href={ctaHref} class="contact-link-cta">
+            <a href={ctaHref} class="contact-link-cta" data-hero-slide="3">
               <div class="avatar-text">
                 <div class="avatar-group">
                   {hasCustomAvatars
@@ -100,7 +100,7 @@ const hasCustomAvatars = Array.isArray(avatars) && avatars.length > 0;
           )}
         </div>
 
-        <div class="hero-image-wrapper">
+        <div class="hero-image-wrapper" data-hero-slide="4">
           <div class="blur-overlay"></div>
           <img
             src={image ?? heroImg.src}
@@ -262,16 +262,6 @@ const hasCustomAvatars = Array.isArray(avatars) && avatars.length > 0;
       place-items: center;
     }
 
-    .hero-title,
-    .hero-title.align-left {
-      transform: translateY(20px);
-      animation: slideUpFade 0.5s ease-out forwards;
-      will-change: transform;
-    }
-
-    @keyframes slideUpFade {
-      to { transform: translateY(0); }
-    }
   }
 
   @media (max-width: 767px) {
@@ -280,11 +270,7 @@ const hasCustomAvatars = Array.isArray(avatars) && avatars.length > 0;
     .hero-image  { width: 100%; margin-bottom: 0; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .hero-title,
-    .hero-title.align-left {
-      animation: none;
-      transform: none;
-    }
-  }
+  /* On-load hero slide-in is now driven by the shared `data-hero-slide`
+     attributes in the markup + rules in src/styles/_animations.css.
+     Reduced-motion is handled globally there too. */
 </style>

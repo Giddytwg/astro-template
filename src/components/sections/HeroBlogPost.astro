@@ -56,7 +56,7 @@ const crumbs = [
 
   <div class="container">
     <div class="section-content blog-post">
-      <div class="title blog-post-title-block">
+      <div class="title blog-post-title-block" data-hero-slide="1">
         <div class="blog-meta">
           {categoryHref ? (
             <a href={categoryHref} class="badge-text blog-meta-category">{category}</a>
@@ -76,9 +76,10 @@ const crumbs = [
         height="675"
         loading="eager"
         fetchpriority="high"
+        data-hero-slide="2"
       />
 
-      <div class="article-wrapper article-richtext">
+      <div class="article-wrapper article-richtext" data-hero-slide="3">
         <div class="h5 article-intro" set:html={richTextToHtml(lead)}></div>
         <slot />
       </div>

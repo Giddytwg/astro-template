@@ -26,10 +26,10 @@ const {
 } = Astro.props;
 ---
 
-<section class="section hero-2-section hero-detail">
+<section class="section hero-2-section hero-detail" data-hero-tone="dark">
   <div class="container">
     <div class="grid hero-detail-grid">
-      <div class="hero-detail-image-col">
+      <div class="hero-detail-image-col" data-hero-slide="1">
         <div class="featuredimg width-95">
           <img
             src={image}
@@ -39,18 +39,19 @@ const {
             height="600"
             loading="eager"
             fetchpriority="high"
+            fetchpriority="high"
           />
         </div>
       </div>
 
       <div class="h-right hero-title">
         <div class="title">
-          <div class="badge-text color__white-shade1">{badge}</div>
-          <h1 class="h2 color__white-shade1">{heading}</h1>
+          <div class="badge-text color__white-shade1" data-hero-slide="1">{badge}</div>
+          <h1 class="h2 color__white-shade1" data-hero-slide="2">{heading}</h1>
         </div>
         <div class="content large-content">
-          <div class="lead-text color__white-shade1" set:html={richTextToHtml(lead)}></div>
-          <a href="#form" class="button small hero-detail-cta">Talk to an expert</a>
+          <div class="lead-text color__white-shade1" data-hero-slide="3" set:html={richTextToHtml(lead)}></div>
+          <a href="#form" class="button small hero-detail-cta" data-hero-slide="4">Talk to an expert</a>
         </div>
       </div>
     </div>

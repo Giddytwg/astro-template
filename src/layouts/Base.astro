@@ -39,6 +39,17 @@ interface Props {
    */
   headScript?: string;
   /**
+   * Public-path URL of the hero image the page will render above the
+   * fold. Emits `<link rel="preload" as="image">` in <head> so browsers
+   * begin fetching + decoding it before the CSS/HTML parse completes —
+   * shortens the window where the animated hero-image-wrapper slides
+   * over a blank space while the image is still decoding. Pass the same
+   * href that reaches the hero's `<img src>` attribute (Astro's
+   * fingerprinted asset URL if it's an import, or the /images/… string
+   * for CMS-referenced images). Omit for pages without a hero image.
+   */
+  preloadImage?: string;
+  /**
    * Raw HTML injected just before </body>. Page-level late scripts
    * (Calendly widgets, late analytics).
    */
@@ -59,6 +70,7 @@ const {
   noindex = false,
   headScript,
   footerScript,
+  preloadImage,
 } = Astro.props;
 
 const SITE_URL = 'https://www.allsafeit.com';
@@ -72,6 +84,22 @@ const resolvedOgImage = ogImage.startsWith('http') ? ogImage : `${SITE_URL}${ogI
 // CMS overrides, then sitewide Org + WebSite wrapped in a single
 // @graph script.
 const schemaScripts = buildSchemaScripts(Astro.url.pathname, cmsSchemaJson, extraSchemas);
+
+// Derive a short page id from the URL so the CSS in _animations.css can
+// auto-apply the section-reveal animation. The attribute's PRESENCE opts
+// a page in — the value is informational (useful for future per-page
+// tweaks). Industry detail pages leave the attribute UNSET so their
+// sections aren't auto-animated: they'll get a bespoke effect later.
+// Trailing-slash-agnostic.
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+let pageDataAttr: string | undefined;
+if (pathname === '/') {
+  pageDataAttr = 'home';
+} else if (pathname.startsWith('/industries/')) {
+  pageDataAttr = undefined;               // opt-out — bespoke anim TBD
+} else {
+  pageDataAttr = 'default';
+}
 ---
 
 <!doctype html>
@@ -126,6 +154,21 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname, cmsSchemaJson, extr
       crossorigin
     />
 
+    {/* Hero image preload — set by pages via `preloadImage`. Only emits
+        when a hero image is defined, and always AFTER the font preloads
+        so fonts still win the network race (they block first paint;
+        the image just needs to be ready when the hero settles ~360ms
+        into the load). fetchpriority="high" matches the <img> attr on
+        every hero component. */}
+    {preloadImage && (
+      <link
+        rel="preload"
+        href={preloadImage}
+        as="image"
+        fetchpriority="high"
+      />
+    )}
+
     <!-- Schema.org JSON-LD — one <script> per block, matching Webflow live.
          Per-URL page-type schemas emit individually; sitewide constants
          (Org + WebSite) emit together in a single @graph script. -->
@@ -155,7 +198,7 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname, cmsSchemaJson, extr
       })(window,document,'script','dataLayer','GTM-568DZP8K');
     </script>
   </head>
-  <body>
+  <body data-page={pageDataAttr}>
     <!-- GTM noscript fallback -->
     <noscript>
       <iframe

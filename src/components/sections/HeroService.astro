@@ -48,7 +48,7 @@ const leadHtml = Array.isArray(lead)
 const hasMedia = Boolean(image) || Boolean(video);
 ---
 
-<div class="hero-service-wrap">
+<div class="hero-service-wrap" data-hero-tone="dark">
   <div aria-hidden="true" style="height: var(--navbar-height)"></div>
   <section class="section bg-brand-2 hero-service-inner">
     <div class="container">
@@ -58,7 +58,7 @@ const hasMedia = Boolean(image) || Boolean(video);
              playsinline gives the inline background-video behavior with no
              JS. The poster covers the box before the video loads and during
              prefers-reduced-motion (handled by CSS below). */
-          <div class="h-left">
+          <div class="h-left" data-hero-slide="4">
             <video
               class="square-parallax-image hero-video"
               poster={video.poster}
@@ -74,7 +74,7 @@ const hasMedia = Boolean(image) || Boolean(video);
             </video>
           </div>
         ) : image && (
-          <div class="h-left">
+          <div class="h-left" data-hero-slide="4">
             <img
               src={image}
               alt={imageAlt}
@@ -92,11 +92,11 @@ const hasMedia = Boolean(image) || Boolean(video);
             the bottom, matching the live Webflow layout. */}
         <div class="h-right">
           <div class="hero_title">
-            <h1 class="h2 color__white-shade1" set:html={richTextToHtmlInline(heading)}></h1>
+            <h1 class="h2 color__white-shade1" data-hero-slide="1" set:html={richTextToHtmlInline(heading)}></h1>
           </div>
           <div class="hero-content">
-          <div class="hero-lead-stack lead-text color__white-shade1" set:html={leadHtml}></div>
-          <a href="#form" class="button small hero-cta">Talk to an expert</a>
+          <div class="hero-lead-stack lead-text color__white-shade1" data-hero-slide="2" set:html={leadHtml}></div>
+          <a href="#form" class="button small hero-cta" data-hero-slide="3">Talk to an expert</a>
           <div class="partner-addendum">
             <p class="badge-text partner-label color__white-shade1">Some of our<br />multi-national partners</p>
             <div class="partner-marquee">

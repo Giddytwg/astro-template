@@ -1,5 +1,6 @@
 @import "tailwindcss";
 /* @config "../../tailwind.config.mjs"; */
+@import "./_animations.css";
 
 /* ============================================================
    FONT FACES — self-hosted variable fonts (public/fonts/)
@@ -943,8 +944,17 @@ li > strong.color__lightblue:first-child {
   border-radius: var(--radius-default);
   object-fit: cover;
   width: 110%;
-  /* Mirror image horizontally (as in Webflow source) */
-  transform: rotateY(180deg);
+}
+
+/* Mirror image horizontally — opt-in only. Webflow's export mirrored
+   `.square-parallax-image` by default, which silently flipped every
+   subject image on the site (screens showing "AllSafeIT" appeared
+   backwards, faces reversed). Mirror is now opt-in via `.mirrored`.
+   `.reversed` is kept as a harmless no-op so any legacy markup that
+   still carries it (e.g. StrategicSupport, added to opt OUT of the
+   old default) doesn't need churn to remove. */
+.square-parallax-image.mirrored {
+  transform: scaleX(-1);
 }
 
 .square-parallax-image.reversed {
