@@ -74,4 +74,24 @@ const {
   .metric-box .metric-explainer :global(p) {
     color: inherit;
   }
+
+  /* iOS WebKit workaround: on iPhone the global `.grid` + `position: sticky`
+     combo occasionally fails to release sticky to `static` at ≤991px — the
+     image stays pinned to the viewport while text scrolls underneath,
+     appearing to overlay. Converting the wrapper to a flex column (image
+     is DOM-first so natural column flow places it on top) severs the
+     grid+sticky interaction entirely, and the explicit `position: static`
+     is belt-and-suspenders in case any inherited rule persists. */
+  @media (max-width: 991px) {
+    .grid {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+      width: 100%;
+      max-width: var(--container-6col);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .square-image-wrap { position: static; }
+  }
 </style>

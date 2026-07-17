@@ -39,9 +39,9 @@ const leadHtml = lead ? richTextToHtmlInline(lead) : '';
         <h2 class="h3 text_center" set:html={headingHtml}></h2>
         {leadHtml && <p class="lead-text text_center" set:html={leadHtml}></p>}
       </div>
-      <div class="cards-grid">
-        {items.map((item) => (
-          <div class="dark-card">
+      <div class="cards-grid" data-stagger>
+        {items.map((item, i) => (
+          <div class="dark-card" style={`--anim-index: ${i}`}>
             <div class="card-inner">
               <h3
                 class="card-header color__white-shade1"

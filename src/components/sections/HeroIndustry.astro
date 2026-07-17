@@ -175,10 +175,12 @@ const crumbs = [
     z-index: 1;
   }
 
-  /* Webflow `.metric-text` — 81px geist mono, line-height 0.9em */
+  /* Webflow `.metric-text` — geist mono, line-height 0.9em. Fluid size
+     from 40px → 81px so the card content never overflows on portrait
+     tablets. */
   .hero-metric-box .metric-text {
     font-family: var(--font-badges);
-    font-size: 81px;
+    font-size: clamp(2.5rem, 6vw + 1rem, 5.0625rem);
     line-height: 0.9em;
     font-weight: 400;
     text-transform: uppercase;
@@ -204,22 +206,34 @@ const crumbs = [
       gap: 24px;
     }
 
-    /* Webflow `.hero-4-grid` at ≤991px: column flow, gap stays 12px
-       (NOT 1rem — verified against Webflow CSS). */
+    /* Webflow tablet layout applied down to mobile (verified against WF
+       live at 768px): 2-column grid with the metric box spanning both
+       columns in row 1 and the square/portrait images side-by-side in
+       row 2. Gives a richer mobile collage than the previous 3-row
+       stack, matching WF's intended presentation on smaller screens.
+       Grid children use auto-placement — `.hero-metric-box` claims
+       row 1 explicitly; the two images fall into row 2's cells in
+       DOM order (square left, portrait right). */
     .hero-4-grid {
-      grid-template-columns: 1fr;
+      grid-template-columns: 1.5fr 1fr;
+      grid-auto-rows: auto;
       gap: 12px;
     }
-
-    /* Stacked: image-link parent is unconstrained, give portrait a
-       defined aspect so it doesn't stretch awkwardly tall on phones. */
+    .hero-metric-box {
+      grid-column: 1 / -1;
+      grid-row: 1;
+    }
+    /* Portrait fills its 2nd-row cell — same width as its column, same
+       height as sibling `.square-image` (whose `aspect-ratio: 1` sets
+       the row height). Drop the previous `aspect-ratio: 4/3` override
+       so portrait stretches naturally to match. */
     .portrait-image {
-      aspect-ratio: 4 / 3;
+      aspect-ratio: auto;
+      height: 100%;
     }
 
-    .hero-metric-box .metric-text {
-      font-size: 64px;
-    }
+    /* .metric-text mobile override removed — the clamp() on the base
+       rule already scales fluidly from 40px → 81px across all viewports. */
 
     /* Tighten breadcrumb spacing slightly on tablet — Webflow's 96/48
        feels disproportionate when the navbar is also smaller. Keeping

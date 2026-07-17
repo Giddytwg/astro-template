@@ -204,8 +204,27 @@ const useUnifiedBody = !richTextIsEmpty(body);
     display: block;
   }
 
-  /* #5: image stacks above the text when the grid collapses on mobile. */
+  /* Image stacks above the text when the grid collapses on mobile.
+     Uses `flex-direction: column-reverse` on the parent instead of
+     `order: -1` on the image because iOS WebKit has known bugs applying
+     `order` to grid items — the heading would occasionally render
+     overlaid on the image on iPhone (reproducible in both Safari and
+     Chrome on iOS since they share the WebKit engine). Column-reverse
+     inverts the source order (`content`, `image-wrap`) into visual
+     order (`image-wrap`, `content`) at the compositor level and is
+     rock-solid across every iOS version. `gap` on flex containers is
+     supported from iOS 14.4; `--container-6col` centering is preserved
+     by keeping the width rules from global `.grid` and re-applying
+     the max-width here so nothing shifts. */
   @media (max-width: 991px) {
-    .square-image-wrap { order: -1; }
+    .grid {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 3rem;
+      width: 100%;
+      max-width: var(--container-6col);
+      margin-left: auto;
+      margin-right: auto;
+    }
   }
 </style>

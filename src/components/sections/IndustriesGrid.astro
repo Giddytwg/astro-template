@@ -69,9 +69,9 @@ const items = (Array.isArray(cards) && cards.length > 0)
         </div>
         {hasLead && <div class="lead-text" set:html={richTextToHtml(lead)}></div>}
       </div>
-      <div class="industry-card-grid">
-        {items.map(ind => (
-          <div class="info-card">
+      <div class="industry-card-grid" data-stagger>
+        {items.map((ind, i) => (
+          <div class="info-card" style={`--anim-index: ${i}`}>
             <div class="icon">
               {ind.iconWhite && <img src={ind.iconWhite} class="embed-icons-white" alt="" width="32" height="32" loading="lazy" />}
               {ind.iconBlue && <img src={ind.iconBlue} class="embed-icons-blue" alt="" width="32" height="32" loading="lazy" />}

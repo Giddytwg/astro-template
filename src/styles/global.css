@@ -1012,7 +1012,10 @@ li > strong.color__lightblue:first-child {
 .metric-text {
   font-family: var(--font-badges);
   text-transform: uppercase;
-  font-size: 81px;
+  /* Fluid: 40px min at narrow phones, ~81px cap at wide desktop. Prevents
+     the ~200–300px metric card overflowing on portrait tablets (768–991px)
+     where the fixed 81px was too wide for the card content area. */
+  font-size: clamp(2.5rem, 6vw + 1rem, 5.0625rem);
   font-weight: 400;
   line-height: 0.9em;
 }
@@ -1180,6 +1183,26 @@ li > strong.color__lightblue:first-child {
     gap: 3rem;
   }
 
+  /* iOS WebKit safety net — any `.grid` that CONTAINS a sticky-behavior
+     image wrapper switches to a flex column on mobile. Fixes two known
+     WebKit render bugs on iPhone (reproducible in both Safari + Chrome
+     on iOS since they share the WebKit engine):
+       1. `order: -1` on a grid item + `position: sticky` on the same
+          element sometimes leaves text overlaid on the image.
+       2. `position: sticky` on a grid item at ≤991px does not always
+          release to `static` cleanly, so the image stays pinned while
+          text scrolls underneath.
+     Converting to flex severs the grid+sticky interaction entirely and
+     removes any reliance on `order`. Image lands on top via source
+     order (image is DOM-first in most sections that use this pattern).
+     Individual components already override this rule where they need
+     column-reverse or a specific gap; those scoped rules cascade over
+     this global default without conflict. */
+  .grid:has(.square-image-wrap) {
+    display: flex;
+    flex-direction: column;
+  }
+
   .card-grid,
   .card-grid.thirds {
     grid-template-columns: 1fr 1fr;
@@ -1248,9 +1271,8 @@ li > strong.color__lightblue:first-child {
     grid-template-columns: 1fr;
   }
 
-  .metric-text {
-    font-size: 52px;
-  }
+  /* .metric-text: mobile override no longer needed — the clamp() on the
+     base rule handles fluid scaling from 40px → 81px across all viewports. */
 
   .large-quote-box {
     flex-direction: column;
@@ -1269,6 +1291,33 @@ li > strong.color__lightblue:first-child {
   /* Tighter section-content gap on mobile (Webflow uses 2rem). */
   .section-content {
     gap: 2rem;
+  }
+
+  /* Universal mobile left-align — headings and text default to left on
+     phones regardless of any desktop centering (`.text_center`, scoped
+     component rules, etc). Centered typography reads awkwardly narrow
+     at ≤767px. `!important` is intentional: this is a design-system
+     override that must beat per-component centering. */
+  main .text_center,
+  main .text-center,
+  main :is(h1, h2, h3, h4, h5, h6),
+  main :is(.h1, .h2, .h3, .h4, .h5, .h6),
+  main p,
+  main .lead-text,
+  main .body-text,
+  main .heading-20 {
+    text-align: left !important;
+    align-self: flex-start !important;
+  }
+
+  /* Opt-back-in for elements that should STAY centered on phones.
+     Higher specificity than the block above (element + class + element)
+     so scoped-component-scoped rules aren't needed — just add
+     `class="award-text"` (or any of these) to the markup and it
+     overrides. Sitewide, additive — grows as new exemptions arise. */
+  main p.award-text {
+    text-align: center !important;
+    align-self: center !important;
   }
 }
 

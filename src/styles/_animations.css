@@ -15,18 +15,16 @@
   --anim-distance: 24px;
 }
 
-/* Base opt-in reveal — any element with data-animate slides up + fades in
-   once it enters the viewport. */
+/* Base opt-in reveal — any element with data-animate slides up once it
+   enters the viewport. Transform-only (no opacity fade) for the same
+   iOS WebKit resilience reason as the section-reveal below: if the
+   observer fails to add `.in-view`, the element still paints. */
 [data-animate] {
-  opacity: 0;
   transform: translateY(var(--anim-distance));
-  transition:
-    opacity var(--anim-duration) var(--anim-easing),
-    transform var(--anim-duration) var(--anim-easing);
+  transition: transform var(--anim-duration) var(--anim-easing);
 }
 
 [data-animate].in-view {
-  opacity: 1;
   transform: none;
 }
 
@@ -34,21 +32,26 @@
    Enabled per-page by setting `<body data-page="…">` in Base.astro —
    the presence of the attribute (any value) opts the page in. Industry
    detail pages leave `data-page` unset so their sections are not
-   auto-animated (they get a bespoke animation instead). The hero is
-   exempt because an `opacity: 0` hero would push LCP back by the full
-   animation duration (web.dev's LCP spec excludes elements with
-   `opacity: 0` from paint measurement). Hero elements have their own
-   on-load slide via the `data-hero-slide` rules below. */
+   auto-animated.
+
+   TRANSFORM-ONLY reveal (no opacity fade) — critical for iOS WebKit
+   resilience. Earlier revisions used `opacity: 0 → 1`, but Safari on
+   iPhone occasionally failed to add the `.in-view` class in time (or
+   the transition never settled), leaving whole sections stuck at
+   opacity 0 with fully-loaded images invisible. Transform-only means:
+     • If the IntersectionObserver fires — smooth 24px slide up.
+     • If it doesn't fire (any reason: JS error, observer glitch,
+       WebKit quirk) — content is still fully painted, just 24px too
+       low. Imperceptible offset vs. an invisible section.
+   Same safety pattern the hero uses. Also LCP-friendly: images inside
+   below-fold sections can't be LCP candidates anyway, but keeping
+   opacity 1 avoids any surprises. */
 [data-page] main > section:not(:first-child) {
-  opacity: 0;
   transform: translateY(var(--anim-distance));
-  transition:
-    opacity var(--anim-duration) var(--anim-easing),
-    transform var(--anim-duration) var(--anim-easing);
+  transition: transform var(--anim-duration) var(--anim-easing);
 }
 
 [data-page] main > section:not(:first-child).in-view {
-  opacity: 1;
   transform: none;
 }
 
@@ -92,6 +95,24 @@
   to   { transform: translateY(0); }
 }
 
+/* Staggered card reveal — opt-in via `data-stagger` on a container
+   (a grid, list, or row). Each direct child slides up + fades in with
+   its own delay based on the `--anim-index` CSS custom property set
+   inline via `style="--anim-index: {i}"` in the markup. The container
+   itself is watched by the same IntersectionObserver as section
+   reveals; when the container becomes `.in-view`, its children cascade
+   into view. Duration/easing/distance inherit the section tokens so
+   the cadence stays consistent sitewide. */
+[data-stagger] > * {
+  transform: translateY(var(--anim-distance));
+  transition: transform var(--anim-duration) var(--anim-easing);
+  transition-delay: calc(var(--anim-index, 0) * 80ms);
+}
+
+[data-stagger].in-view > * {
+  transform: none;
+}
+
 /* Anchor-jump landing offset — matches the fixed navbar so
    `#section-id` targets don't hide underneath it. */
 html {
@@ -105,8 +126,8 @@ html {
    preference override, not styling. */
 @media (prefers-reduced-motion: reduce) {
   [data-animate],
-  [data-page] main > section:not(:first-child) {
-    opacity: 1 !important;
+  [data-page] main > section:not(:first-child),
+  [data-stagger] > * {
     transform: none !important;
     transition: none !important;
   }

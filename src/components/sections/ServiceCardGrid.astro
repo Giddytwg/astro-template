@@ -78,9 +78,9 @@ const isSvgMarkup = (s: string | undefined): boolean => Boolean(s && s.trim().st
         </div>
         <div class="lead-text" set:html={richTextToHtml(lead)}></div>
       </div>
-      <div class="card-grid thirds">
-        {cards.map(svc => (
-          <div class="service-card centered bg-brand-2">
+      <div class="card-grid thirds" data-stagger>
+        {cards.map((svc, i) => (
+          <div class="service-card centered bg-brand-2" style={`--anim-index: ${i}`}>
             <div class="div-block-20">
               <div class="boxed-icon">
                 {svc.icon && isSvgMarkup(svc.icon) ? (

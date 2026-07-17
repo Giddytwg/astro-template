@@ -156,13 +156,27 @@ const headingHtml = richTextToHtmlInline(heading);
   }
 
   @media (max-width: 991px) {
+    /* Same-shape mobile fix as the home-page image sections: convert the
+       grid to a flex column so image (always DOM-first here) lands on top
+       naturally, without relying on the `order` property. Fixes the iOS
+       WebKit bug where `order:-1` on a grid item + `position: sticky` on
+       the same element sometimes left the image pinned to the viewport
+       while text scrolled underneath (appearing to overlay). Flex layout
+       severs the grid+sticky interaction entirely. */
     .split-grid {
-      grid-template-columns: 1fr;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
     }
-    .split-grid.img-right .square-image-wrap { order: -1; }
-    .split-grid.img-right .content { order: 0; }
-    /* Wrapper keeps aspect-ratio: 1 on mobile — matches Webflow live. */
-    /* Webflow: `.square-image-wrap.sticky { position: static }` at ≤991px. */
+    /* `.img-right` had `order: -1` on the image on mobile — no longer
+       needed since flex-column already puts the DOM-first image on top. */
+    .split-grid.img-right .square-image-wrap,
+    .split-grid.img-right .content {
+      order: 0;
+    }
+    /* Belt-and-braces: explicitly release sticky in case any inherited
+     rule persists. Global .square-image-wrap.sticky already resets at
+     this breakpoint but this variant uses `.is-sticky`. */
     .square-image-wrap.is-sticky {
       position: static;
       top: auto;

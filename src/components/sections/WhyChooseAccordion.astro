@@ -229,4 +229,29 @@ const bgClass = bg === 'gradient' ? ' bg-gradient' : '';
   @media (max-width: 767px) {
     .accordion-title.no_padding { font-size: 1.15rem; }
   }
+
+  /* iOS WebKit workaround: on iPhone the global `.grid` + `position: sticky`
+     combo occasionally fails to release sticky to `static` at ≤991px — the
+     image stays pinned to the viewport while text scrolls underneath,
+     appearing to overlay. Converting the wrapper to a flex column severs
+     the grid+sticky interaction entirely. Direction depends on `imageLeft`:
+     default markup has image AFTER content, so column-reverse puts image
+     visually on top; `imageLeft=true` puts image BEFORE content in DOM,
+     so natural column flow works. `position: static` on the wrapper is
+     belt-and-suspenders in case any inherited rule persists. */
+  @media (max-width: 991px) {
+    .grid {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 3rem;
+      width: 100%;
+      max-width: var(--container-6col);
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .grid.image-left {
+      flex-direction: column;
+    }
+    .square-image-wrap { position: static; }
+  }
 </style>

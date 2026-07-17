@@ -21,12 +21,17 @@ function pick<T>(value: T | undefined | null, fallback: T): T {
 
 // All testimonials from TinaCMS, ordered. First one is the featured quote;
 // the rest fill the "Reviews from Our Customers" grid.
+//
+// `hide: true` is respected only by the home-page slider (TestimonialsSlider),
+// where very long quotes would blow out the slide height. On this dedicated
+// page every published testimonial is shown regardless of `hide` — mirrors
+// the Webflow live behavior where visitors landing on /testimonials see the
+// full archive.
 const entries = await getCollection(
   'testimonial',
   (e) =>
     e.data.status !== 'archived' &&
-    e.data.status !== 'draft' &&
-    !e.data.hide,
+    e.data.status !== 'draft',
 );
 const testimonials = entries
   .map((e) => ({

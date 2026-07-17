@@ -176,7 +176,10 @@ const leadHtml = richTextToHtml(lead);
   .hgrid-metric {
     font-family: var(--font-sans);
     text-transform: uppercase;
-    font-size: 81px;
+    /* Fluid metric size (matches global .metric-text): scales 40px → 81px
+       across viewports so the number never overflows the metric card on
+       portrait tablets (768–991px). */
+    font-size: clamp(2.5rem, 6vw + 1rem, 5.0625rem);
     font-weight: 400;
     line-height: 0.9em;
     color: var(--color-text-light);
@@ -229,36 +232,29 @@ const leadHtml = richTextToHtml(lead);
     background-image: linear-gradient(135deg, rgba(255,255,255,0.3), var(--color-brand-dark));
   }
 
-  /* ── Responsive ── */
+  /* ── Responsive ──
+     Matches Webflow's tablet layout at 768px (verified live) applied
+     down to mobile: 2-col grid with the metric box spanning row 1 and
+     the square + portrait images side-by-side in row 2. Same shape
+     used on the industry detail hero (HeroIndustry.astro) for parity. */
   @media (max-width: 991px) {
     .hero-4-grid {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: 1.5fr 1fr;
+      grid-auto-rows: auto;
+      gap: 12px;
     }
-
-    .portrait-image {
-      display: none;
-    }
-
     .hero-metric-box {
-      padding-top: 120px;
-      padding-bottom: 120px;
-    }
-  }
-
-  @media (max-width: 767px) {
-    .hero-4-grid {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .portrait-image {
-      display: block;
-    }
-
-    .hero-metric-box {
-      order: -1;
+      grid-column: 1 / -1;
+      grid-row: 1;
       padding-top: 96px;
       padding-bottom: 96px;
+    }
+    /* Portrait fills its row-2 cell — same height as the square-image
+       sibling whose `aspect-ratio: 1` sets the row height. */
+    .portrait-image {
+      display: block;
+      aspect-ratio: auto;
+      height: 100%;
     }
   }
 </style>

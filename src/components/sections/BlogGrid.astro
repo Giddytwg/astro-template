@@ -29,9 +29,9 @@ const hasLead = !richTextIsEmpty(lead);
         </div>
       </div>
       <div class="latest-blogs">
-        <div class="blogs-grid">
-          {BLOGS.map(post => (
-            <div class="blog-card">
+        <div class="blogs-grid" data-stagger>
+          {BLOGS.map((post, i) => (
+            <div class="blog-card" style={`--anim-index: ${i}`}>
               <div class="card">
                 <div>
                   <img

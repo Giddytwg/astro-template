@@ -90,14 +90,14 @@ function initScrollReveal(): void {
     // Older browsers: reveal everything immediately, no animation.
     document
       .querySelectorAll<HTMLElement>(
-        '[data-animate], [data-page] main > section:not(:first-child)',
+        '[data-animate], [data-page] main > section:not(:first-child), [data-stagger]',
       )
       .forEach((el) => el.classList.add('in-view'));
     return;
   }
 
   const targets = document.querySelectorAll<HTMLElement>(
-    '[data-animate]:not(.in-view), [data-page] main > section:not(:first-child):not(.in-view)',
+    '[data-animate]:not(.in-view), [data-page] main > section:not(:first-child):not(.in-view), [data-stagger]:not(.in-view)',
   );
   if (targets.length === 0) return;
 

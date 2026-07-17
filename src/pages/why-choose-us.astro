@@ -214,7 +214,7 @@ const industries = (
             `At AllSafe IT, innovation doesn't stop at managed services. Through AllSafe Intelligence, we help Los Angeles and Orange County businesses move from spreadsheets to smart automation. We build <strong>AI solutions that fit your workflow</strong>, not the other way around — eliminating repetitive tasks, improving visibility, and giving teams time to focus on strategy instead of manual work.`,
           )}></div>
         </div>
-        <div class="card-grid">
+        <div class="card-grid thirds">
           {aiCards.map((card) => (
             <div class="icon-card">
               <div class="boxed-icon bg__color-blue">
@@ -324,15 +324,22 @@ const industries = (
 </Base>
 
 <style>
-  /* ── Parallax image wrap (shared look with the About page). ── */
+  /* ── Parallax image wrap (shared look with the About page). ──
+     `aspect-ratio` shipped in Safari 15.4 (March 2022) — most iPhone X
+     users are on iOS ≥15.4, but the `padding-bottom` intrinsic-ratio
+     fallback works on every WebKit version and doesn't cost anything
+     (browsers that support aspect-ratio still honor it). */
   .parallax-wrap {
-    aspect-ratio: 3 / 2;
-    border-radius: var(--radius-default);
-    width: 100%;
-    overflow: hidden;
     position: relative;
+    width: 100%;
+    padding-bottom: 66.67%;                /* 3 / 2 intrinsic ratio */
+    aspect-ratio: 3 / 2;                    /* modern browsers use this */
+    border-radius: var(--radius-default);
+    overflow: hidden;
   }
   .parallax-image {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
     object-fit: cover;
@@ -401,18 +408,37 @@ const industries = (
   .built-card {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
+    /* Fluid gap so the image sits closer to the text on narrow cards. */
+    gap: clamp(1rem, 2vw, 1.5rem);
     background-color: var(--color-light-1);
     border-radius: var(--radius-default);
-    overflow: hidden;
+    /* `overflow: hidden` removed — iOS WebKit occasionally clips flex-
+       column children in unexpected ways when the container also has
+       aspect-ratio descendants. The rounded look is preserved by
+       rounding the top corners of the image wrap only (below) and
+       giving the card body its own bottom rounded corners. */
+    min-width: 0;
   }
-  .built-card .parallax-wrap { border-radius: 0; }
+  /* Image sits flush against the card's top edge — round the top two
+     corners of the image wrap so the visual match with the card's
+     overall rounded shape is preserved. */
+  .built-card .parallax-wrap {
+    border-top-left-radius: var(--radius-default);
+    border-top-right-radius: var(--radius-default);
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
   .built-card-body {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    padding: 0 1.5rem 1.5rem;
+    /* Fluid horizontal + bottom padding so the card breathes on narrow
+       phones without the text hugging the edge. */
+    padding: 0 clamp(1rem, 3vw, 1.5rem) clamp(1rem, 3vw, 1.5rem);
   }
+  /* Long bullet items should wrap cleanly, not overflow past the card
+     edge and get clipped by the card's `overflow: hidden`. */
+  .built-list li { overflow-wrap: anywhere; }
   .built-list {
     list-style: disc;
     padding-left: 1.25rem;

@@ -63,11 +63,11 @@ function plainTitle(v: RichTextValue): string {
         <h2 class="h3 text_center" set:html={headingHtml}></h2>
         {leadHtml && <p class="lead-text text_center" set:html={leadHtml}></p>}
       </div>
-      <div class="cards-grid">
-        {items.map((item) => {
+      <div class="cards-grid" data-stagger>
+        {items.map((item, i) => {
           const title = plainTitle(item.title);
           return (
-            <div class="light-card">
+            <div class="light-card" style={`--anim-index: ${i}`}>
               <div class="blog-item-content">
                 <div class="blog-item-title">
                   <div class="flex">
@@ -120,8 +120,13 @@ function plainTitle(v: RichTextValue): string {
     background-color: #F5F7FA;
     color: var(--color-brand-dark);
     border-radius: 6px;
-    padding: 1rem;
+    /* Fluid padding so content breathes on narrower viewports where
+       cards are already tight (2-col at ≤991, 1-col at ≤767). */
+    padding: clamp(1rem, 2vw + 0.5rem, 1.5rem);
     height: 100%;
+    /* Prevent overly long words in a heading from pushing the card past
+       its column and getting clipped by an ancestor's overflow. */
+    min-width: 0;
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -145,10 +150,16 @@ function plainTitle(v: RichTextValue): string {
   .card-header {
     margin: 0;
     font-family: var(--font-headings);
-    font-size: var(--text-h4);
+    /* Fluid — scales 20px → 32px so the heading fits comfortably inside
+       a ~150px 3-col card on tablet and doesn't push content out of the
+       card box on narrow phones. */
+    font-size: clamp(1.25rem, 2.2vw + 0.75rem, 2rem);
     line-height: var(--leading-h4, 1.2);
     font-weight: 400;
     color: inherit;
+    /* Break overly long words (WF-copied headings can include hyphenless
+       compound terms) so nothing extends past the card edge. */
+    overflow-wrap: anywhere;
   }
 
   /* ── Card paragraph ──
