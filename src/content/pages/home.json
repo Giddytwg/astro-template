@@ -212,7 +212,7 @@
     }
   ],
   "pageSettings": {
-    "headScript": "<a href=\"https://intentwire.com/\" target=\"_blank\" rel=\"noopener noreferrer\" title=\"Verified on IntentWire\">\n  <img src=\"https://intentwire.com/verified-badge.png\" alt=\"Verified on IntentWire\" width=\"120\" loading=\"lazy\" style=\"max-width:160px;height:auto;display:inline-block;vertical-align:middle;\" />\n</a>"
+    "headScript": ""
   },
   "_template": "blocks"
 }
