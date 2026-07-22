@@ -70,13 +70,19 @@ export async function POST(context: APIContext): Promise<Response> {
   // ── 1a. Honeypot ────────────────────────────────────────────────
   if (isHoneypotFilled(formData)) {
     log({ level: 'warn', event: 'hris_honeypot_filled', submissionId });
-    return json({ ok: true, submissionId }, 200);
+    // Anti-abuse paths must return ok:false. The client (hrisForm.ts) reveals
+    // the whitepaper download on ANY ok:true, so a silent-success here handed
+    // the asset to anyone (bot or human) who filled the honeypot — bypassing
+    // Turnstile entirely. ok:false makes the client show the failure block and
+    // never deliver the file. Same reasoning for the timing/spam/disposable
+    // gates below.
+    return json({ ok: false, submissionId }, 200);
   }
 
   // ── 1b. Timing gate ─────────────────────────────────────────────
   if (isTooFast(formData)) {
     log({ level: 'warn', event: 'hris_timing_gate_rejected', submissionId });
-    return json({ ok: true, submissionId }, 200);
+    return json({ ok: false, submissionId }, 200);
   }
 
   // ── 2. Validate ──────────────────────────────────────────────────
@@ -102,13 +108,13 @@ export async function POST(context: APIContext): Promise<Response> {
   });
   if (spam.spam) {
     log({ level: 'warn', event: 'hris_spam_content_rejected', submissionId, reason: spam.reason });
-    return json({ ok: true, submissionId }, 200);
+    return json({ ok: false, submissionId }, 200);
   }
 
   // ── 2b. Disposable email ────────────────────────────────────────
   if (isDisposableEmail(email)) {
     log({ level: 'warn', event: 'hris_disposable_email_rejected', submissionId, email });
-    return json({ ok: true, submissionId }, 200);
+    return json({ ok: false, submissionId }, 200);
   }
 
   // ── 3. Captcha ───────────────────────────────────────────────────

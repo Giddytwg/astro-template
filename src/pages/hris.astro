@@ -137,8 +137,17 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname);
             {/* Timing-gate token — populated on page load. */}
             <input class="hris-hidden" name="_ts" type="hidden" value="" />
 
-            {/* Honeypot — off-screen, bots fill it, real users can't see it. */}
-            <div class="hp-field" aria-hidden="true">
+            {/* Honeypot — off-screen, bots fill it, real users can't see it.
+                Hide style is INLINE (not just the .hp-field class): .hp-field
+                lives in src/styles/global.css, which this standalone page does
+                NOT import, so on /hris the class never applied and the field
+                rendered visibly. Inline off-screen (not display:none) keeps the
+                honeypot effective against bots that skip display:none inputs. */}
+            <div
+              class="hp-field"
+              aria-hidden="true"
+              style="position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;"
+            >
               <label for="hris-hp">Website (leave blank)</label>
               <input
                 type="text"
@@ -202,11 +211,20 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname);
       const observer = new IntersectionObserver(
         (entries) => {
           if (entries.some((e) => e.isIntersecting)) {
-            const s = document.createElement('script');
-            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-            s.async = true;
-            s.defer = true;
-            document.head.appendChild(s);
+            // Idempotent: bootHrisTurnstile may run twice (direct call +
+            // astro:page-load) and set up two observers — never inject api.js
+            // more than once, or Turnstile double-renders the widget.
+            if (
+              !document.querySelector(
+                'script[src*="challenges.cloudflare.com"]',
+              )
+            ) {
+              const s = document.createElement('script');
+              s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+              s.async = true;
+              s.defer = true;
+              document.head.appendChild(s);
+            }
             observer.disconnect();
           }
         },
@@ -215,6 +233,14 @@ const schemaScripts = buildSchemaScripts(Astro.url.pathname);
       targets.forEach((t) => observer.observe(t));
     }
 
+    // Run on the initial (direct) page load AND after every view transition.
+    // The listener ALONE misses the first astro:page-load: this deferred
+    // module registers its listener after ClientRouter has already fired the
+    // initial event, so on a direct load bootHrisTurnstile never ran, api.js
+    // never loaded, and Turnstile never initialised — the "form is broken for
+    // everyone" root cause. src/scripts/hrisForm.ts calls its init directly
+    // for exactly this reason; mirror it here.
+    bootHrisTurnstile();
     document.addEventListener('astro:page-load', bootHrisTurnstile);
   </script>
 
