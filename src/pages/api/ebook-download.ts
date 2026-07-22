@@ -9,6 +9,7 @@ import {
   isTooFast,
 } from '../../lib/forms/validate';
 import { log } from '../../lib/forms/log';
+import { buildWebflowPayload, fireWebhook } from '../../lib/forms/webhooks';
 import {
   loadEmailConfig,
   mergeEnvSources,
@@ -126,7 +127,10 @@ export async function POST(context: APIContext): Promise<Response> {
     return json({ ok: false, error: 'captcha_failed' }, 400);
   }
 
-  // ── 4. Email ─────────────────────────────────────────────────────
+  // ── 4. Fan out: notification email + CRM/lead webhooks ───────────
+  // Same destinations as the contact form so ebook leads land in the CRM
+  // and lead systems, not just the notification inbox. Ebook captures only
+  // an email, so name/company go out empty in the shared Webflow payload.
   let emailConfig;
   try {
     emailConfig = loadEmailConfig(
@@ -147,23 +151,72 @@ export async function POST(context: APIContext): Promise<Response> {
     .map((s) => s.trim())
     .filter(Boolean);
 
-  const result = await sendEbookDownloadEmail(emailConfig, {
-    to: recipients,
-    data: { email, sourceUrl, submissionId },
-  });
-
-  log({
-    level: result.ok ? 'info' : 'error',
-    event: 'ebook_email_complete',
+  const payload = buildWebflowPayload(
+    { firstName: '', lastName: '', email, phone: '', company: '', services: [], sourceUrl },
+    env.SITE_ID,
     submissionId,
-    ok: result.ok,
-    durationMs: result.durationMs,
-    ...(result.ok
-      ? { meta: { ...result.meta, messageId: result.id } }
-      : { error: result.code, meta: { ...result.meta, message: result.message } }),
-  });
+    'Ebook Download',
+  );
 
-  if (!result.ok) {
+  const results = await Promise.allSettled([
+    sendEbookDownloadEmail(emailConfig, {
+      to: recipients,
+      data: { email, sourceUrl, submissionId },
+    }),
+    fireWebhook('crm', env.WEBHOOK_CRM_URL, payload),
+    fireWebhook('lead_1', env.WEBHOOK_LEAD_URL_1, payload),
+    fireWebhook('lead_2', env.WEBHOOK_LEAD_URL_2, payload),
+  ]);
+
+  const [emailResult, ...webhookResults] = results;
+
+  if (emailResult.status === 'fulfilled') {
+    const v = emailResult.value;
+    log({
+      level: v.ok ? 'info' : 'error',
+      event: 'ebook_email_complete',
+      submissionId,
+      ok: v.ok,
+      durationMs: v.durationMs,
+      ...(v.ok
+        ? { meta: { ...v.meta, messageId: v.id } }
+        : { error: v.code, meta: { ...v.meta, message: v.message } }),
+    });
+  } else {
+    log({
+      level: 'error',
+      event: 'ebook_email_threw',
+      submissionId,
+      reason: String(emailResult.reason),
+    });
+  }
+
+  for (const r of webhookResults) {
+    if (r.status === 'fulfilled') {
+      log({
+        level: r.value.ok ? 'info' : 'error',
+        event: 'ebook_webhook_complete',
+        submissionId,
+        label: r.value.label,
+        ok: r.value.ok,
+        durationMs: r.value.durationMs,
+        ...(r.value.ok
+          ? { meta: r.value.meta }
+          : { error: r.value.error, meta: r.value.meta }),
+      });
+    } else {
+      log({
+        level: 'error',
+        event: 'ebook_webhook_threw',
+        submissionId,
+        reason: String(r.reason),
+      });
+    }
+  }
+
+  const emailOk = emailResult.status === 'fulfilled' && emailResult.value.ok;
+  if (!emailOk) {
+    log({ level: 'error', event: 'ebook_form_failed_user_visible', submissionId });
     return json({ ok: false, error: 'email_failed' }, 502);
   }
 
