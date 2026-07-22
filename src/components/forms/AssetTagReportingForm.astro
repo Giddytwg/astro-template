@@ -269,11 +269,15 @@ const deviceTypes = [
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
-          const s = document.createElement('script');
-          s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
-          s.async = true;
-          s.defer = true;
-          document.head.appendChild(s);
+          if (
+            !document.querySelector('script[src*="challenges.cloudflare.com"]')
+          ) {
+            const s = document.createElement('script');
+            s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js';
+            s.async = true;
+            s.defer = true;
+            document.head.appendChild(s);
+          }
           observer.disconnect();
         }
       },
@@ -282,6 +286,9 @@ const deviceTypes = [
     targets.forEach((t) => observer.observe(t));
   }
 
+  // Run on the initial (direct) page load too — the listener alone misses
+  // the first astro:page-load, leaving Turnstile uninitialised (the HRIS bug).
+  bootAssetTagTurnstile();
   document.addEventListener('astro:page-load', bootAssetTagTurnstile);
 </script>
 

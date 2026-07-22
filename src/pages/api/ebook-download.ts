@@ -73,13 +73,17 @@ export async function POST(context: APIContext): Promise<Response> {
   // ── 1a. Honeypot ────────────────────────────────────────────────
   if (isHoneypotFilled(formData)) {
     log({ level: 'warn', event: 'ebook_honeypot_filled', submissionId });
-    return json({ ok: true, submissionId }, 200);
+    // ok:false, not ok:true — the client redirects to the download on any
+    // ok:true, so a silent-success here would hand the asset to a bot (or
+    // anyone) that filled the honeypot. Same download-bypass class as the
+    // HRIS form; same reasoning for the timing/spam/disposable gates below.
+    return json({ ok: false, submissionId }, 200);
   }
 
   // ── 1b. Timing gate ─────────────────────────────────────────────
   if (isTooFast(formData)) {
     log({ level: 'warn', event: 'ebook_timing_gate_rejected', submissionId });
-    return json({ ok: true, submissionId }, 200);
+    return json({ ok: false, submissionId }, 200);
   }
 
   // ── 2. Validate ──────────────────────────────────────────────────
@@ -95,13 +99,13 @@ export async function POST(context: APIContext): Promise<Response> {
   const spam = isSpamContent({ nameFields: [], allText: email });
   if (spam.spam) {
     log({ level: 'warn', event: 'ebook_spam_content_rejected', submissionId, reason: spam.reason });
-    return json({ ok: true, submissionId }, 200);
+    return json({ ok: false, submissionId }, 200);
   }
 
   // ── 2b. Disposable email ────────────────────────────────────────
   if (isDisposableEmail(email)) {
     log({ level: 'warn', event: 'ebook_disposable_email_rejected', submissionId, email });
-    return json({ ok: true, submissionId }, 200);
+    return json({ ok: false, submissionId }, 200);
   }
 
   // ── 3. Captcha ───────────────────────────────────────────────────
