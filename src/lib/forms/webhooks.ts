@@ -19,6 +19,7 @@ export function buildWebflowPayload(
   data: ContactFormData,
   siteId: string,
   submissionId: string,
+  formName = 'Contact Form',
 ): WebflowPayload {
   const fields: Record<string, string> = {
     Firstname: data.firstName,
@@ -36,7 +37,7 @@ export function buildWebflowPayload(
   if (data.sourceUrl) fields.source_url = data.sourceUrl;
 
   return {
-    name: 'Contact Form',
+    name: formName,
     site: siteId,
     data: fields,
     d: new Date().toISOString(),
