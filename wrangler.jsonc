@@ -26,11 +26,12 @@
     "SITE_ID": "allsafeit-website",
     "EMAIL_FROM": "AllSafe IT <form@allsafeit.com>",
     "FROM_NAME": "AllSafeIT Form Submission",
-    // Lead notifications. Matches where the live Webflow contact form delivers
-    // today (verified: To: bijeoma@allsafeit.com). Was pointed at dev Gmail
-    // accounts pre-cutover — MUST be an AllSafe inbox before go-live so leads
-    // aren't lost. Comma-separated to add a shared/sales inbox later.
-    "NOTIFICATION_TO_EMAILS": "bijeoma@allsafeit.com",
+    // Lead notifications (comma-separated). Bones kept on so he retains
+    // visibility; Nathan (COO) + Raquel (Client Success) added 2026-07-24 so a
+    // lead reaches a human who can action it, not only Bones. Was pointed at
+    // dev Gmail accounts pre-cutover — MUST stay AllSafe inboxes so leads
+    // aren't lost.
+    "NOTIFICATION_TO_EMAILS": "bijeoma@allsafeit.com,nphinney@allsafeit.com,rredulla@allsafeit.com",
     "PUBLIC_TINA_CLIENT_ID": "03829083-94cc-41c3-b059-57a5b4a5e6d0"
   }
 
