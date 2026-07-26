@@ -64,6 +64,17 @@ export const BlogCollection: Collection = {
   path: "src/content/blog",
   format: "mdx",
   ui: {
+    // Force new filenames to lowercase kebab-case so posts created in the
+    // Tina admin match the migrated posts (which came from lowercase Webflow
+    // slugs). Without this, Tina keeps the title's original capitalization
+    // (e.g. "Best MSP in Pasadena" → Best-MSP-in-Pasadena.mdx).
+    filename: {
+      slugify: (values) =>
+        String(values?.name ?? "")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, ""),
+    },
     router({ document }) {
       return `/blog/${document._sys.filename}`;
     },
